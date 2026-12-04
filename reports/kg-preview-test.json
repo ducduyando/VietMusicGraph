@@ -1,0 +1,50 @@
+{
+  "source_run": "itunes-local-002",
+  "tested_at": "2026-11-03T19:29:02.667327+00:00",
+  "mode": "temporary_catalog_preview",
+  "snapshot_path": "data/discovery/itunes/graph-011a45dc76384ea0be0cdbf1befdcb98.preview.html",
+  "expires_at": 1793736328.836052,
+  "total_nodes": 107,
+  "total_edges": 49,
+  "connected_nodes": 51,
+  "nodes_by_type": {
+    "Artist": 1,
+    "Song": 56,
+    "Album": 50,
+    "Collective": 0,
+    "Competition": 0,
+    "Event": 0
+  },
+  "edges_by_relation": {
+    "PERFORMED": 0,
+    "FEATURED_ON": 0,
+    "PRODUCED": 0,
+    "SONGWRITER_OF": 0,
+    "CONTAINS": 25,
+    "RELEASED": 24,
+    "AFFILIATED_WITH": 0,
+    "CONTESTANT_IN": 0,
+    "COACH_IN": 0,
+    "JUDGE_IN": 0,
+    "COACHED_BY": 0,
+    "PERFORMED_AT": 0
+  },
+  "live_api_calls": 0,
+  "neo4j_imported": false,
+  "manual_precision": null,
+  "production_decision": "STOP",
+  "preview_decision": "CONDITIONAL GO",
+  "conditions": [
+    "iTunes storage rights pending",
+    "No human edge precision review",
+    "No full crawl"
+  ],
+  "automated_tests": {
+    "total": 86,
+    "passed": 84,
+    "skipped_live_tests": 2
+  },
+  "javascript_syntax": "passed",
+  "localhost_server": "blocked: Operation not permitted",
+  "browser_render_check": "not_completed: browser launch blocked in execution environment"
+}

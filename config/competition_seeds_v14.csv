@@ -1,0 +1,11 @@
+series_name,season,year,wikipedia_language,page_title,source_url,source_status
+Rap Việt,1,2020,vi,Rap Việt,https://vi.wikipedia.org/wiki/Rap_Vi%E1%BB%87t,baseline_materialized
+Rap Việt,2,2021,vi,Rap Việt,https://vi.wikipedia.org/wiki/Rap_Vi%E1%BB%87t,baseline_materialized
+Rap Việt,3,2023,vi,Rap Việt,https://vi.wikipedia.org/wiki/Rap_Vi%E1%BB%87t,baseline_materialized
+Rap Việt,4,2024,vi,Rap Việt,https://vi.wikipedia.org/wiki/Rap_Vi%E1%BB%87t,baseline_materialized
+King of Rap,1,2020,vi,Thế giới Rap - King of Rap (mùa 1),https://vi.wikipedia.org/wiki/Th%E1%BA%BF_gi%E1%BB%9Bi_Rap_-_King_of_Rap_(m%C3%B9a_1),needs_live_source_resolution
+Anh Trai Say Hi,1,2024,vi,"Anh trai ""say hi"" (mùa 1)",https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_1),baseline_materialized
+Anh Trai Say Hi,2,2025,vi,"Anh trai ""say hi"" (mùa 2)",https://vi.wikipedia.org/wiki/Anh_trai_%22say_hi%22_(m%C3%B9a_2),needs_live_source_resolution
+Anh Trai Vượt Ngàn Chông Gai,1,2024,vi,Anh trai vượt ngàn chông gai (mùa 1),https://vi.wikipedia.org/wiki/Anh_trai_v%C6%B0%E1%BB%A3t_ng%C3%A0n_ch%C3%B4ng_gai_(m%C3%B9a_1),needs_live_source_resolution
+Anh Trai Vượt Ngàn Chông Gai,2,2026,en,Call Me by Fire Vietnam season 2,https://en.wikipedia.org/wiki/Call_Me_by_Fire_Vietnam_season_2,needs_live_source_resolution
+Em Xinh Say Hi,1,2025,vi,"Em xinh ""say hi"" (mùa 1)",https://vi.wikipedia.org/wiki/Em_xinh_%22say_hi%22_(m%C3%B9a_1),needs_live_source_resolution

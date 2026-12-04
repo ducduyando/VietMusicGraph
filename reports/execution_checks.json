@@ -1,0 +1,87 @@
+{
+  "observed_at": "2026-11-03T17:20:40.265315+00:00",
+  "checks": [
+    {
+      "check": "unit_tests",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "reports/unit_tests.log"
+    },
+    {
+      "check": "live_integration",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "tests.test_live",
+        "-v"
+      ],
+      "exit_code": 1,
+      "log": "reports/live_integration.log"
+    },
+    {
+      "check": "import_dry_run",
+      "command": [
+        "python3",
+        "scripts/import_neo4j.py",
+        "data/runs/offline-fixture-001",
+        "--dry-run"
+      ],
+      "exit_code": 0,
+      "log": "reports/import_dry_run.log"
+    },
+    {
+      "check": "precision_live",
+      "command": [
+        "python3",
+        "scripts/evaluate.py",
+        "data/runs/spotify-smoke-001"
+      ],
+      "exit_code": 2,
+      "log": "reports/precision_live.log"
+    },
+    {
+      "check": "precision_offline",
+      "command": [
+        "python3",
+        "scripts/evaluate.py",
+        "data/runs/offline-fixture-001"
+      ],
+      "exit_code": 2,
+      "log": "reports/precision_offline.log"
+    },
+    {
+      "check": "full_pipeline_guard",
+      "command": [
+        "python3",
+        "scripts/run_pipeline.py",
+        "--smoke-run",
+        "data/runs/spotify-smoke-001"
+      ],
+      "exit_code": 2,
+      "log": "reports/full_pipeline_guard.log"
+    },
+    {
+      "check": "compile",
+      "command": [
+        "python3",
+        "-m",
+        "compileall",
+        "-q",
+        "src",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "log": "reports/compile.log"
+    }
+  ]
+}

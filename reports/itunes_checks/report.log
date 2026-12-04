@@ -1,0 +1,195 @@
+{
+  "total_nodes": 0,
+  "total_edges": 0,
+  "nodes_per_type": {
+    "Artist": 0,
+    "Song": 0,
+    "Album": 0,
+    "Collective": 0,
+    "Competition": 0,
+    "Event": 0
+  },
+  "edges_per_relation": {
+    "PERFORMED": 0,
+    "FEATURED_ON": 0,
+    "PRODUCED": 0,
+    "SONGWRITER_OF": 0,
+    "CONTAINS": 0,
+    "RELEASED": 0,
+    "AFFILIATED_WITH": 0,
+    "CONTESTANT_IN": 0,
+    "COACH_IN": 0,
+    "JUDGE_IN": 0,
+    "COACHED_BY": 0,
+    "PERFORMED_AT": 0
+  },
+  "active_relation_types": 0,
+  "unique_artist_count": 0,
+  "unique_song_count": 0,
+  "song_touching_edges": 0,
+  "edges_touching_song_per_unique_song": null,
+  "artist_connected_ratio": null,
+  "isolated_node_ratio": null,
+  "duplicate_ratio": null,
+  "duplicate_ratio_definition": "duplicate insertion attempts / all node and edge insertion attempts; shared endpoints count as repeated attempts",
+  "duplicate_node_attempts": 0,
+  "duplicate_edge_attempts": 0,
+  "exported_duplicate_nodes": 0,
+  "exported_duplicate_edges": 0,
+  "percentage_songs_with_multiple_artists": null,
+  "multiple_artists_definition": "distinct artists with any evidenced song relation, including producer/songwriter",
+  "percentage_songs_with_multiple_performers": null,
+  "unique_artist_artist_collaboration_pairs": 0,
+  "projection": {
+    "definition": "undirected unique co-performer pairs sharing an evidenced PERFORMED/FEATURED_ON song",
+    "pairs": [],
+    "included_in_original_edges": false
+  },
+  "source_coverage": {
+    "itunes": {
+      "nodes": {
+        "Artist": 0,
+        "Song": 0,
+        "Album": 0,
+        "Collective": 0,
+        "Competition": 0,
+        "Event": 0
+      },
+      "edges": {
+        "PERFORMED": 0,
+        "FEATURED_ON": 0,
+        "PRODUCED": 0,
+        "SONGWRITER_OF": 0,
+        "CONTAINS": 0,
+        "RELEASED": 0,
+        "AFFILIATED_WITH": 0,
+        "CONTESTANT_IN": 0,
+        "COACH_IN": 0,
+        "JUDGE_IN": 0,
+        "COACHED_BY": 0,
+        "PERFORMED_AT": 0
+      },
+      "evidenced_edges": 0
+    },
+    "wikidata": {
+      "nodes": {
+        "Artist": 0,
+        "Song": 0,
+        "Album": 0,
+        "Collective": 0,
+        "Competition": 0,
+        "Event": 0
+      },
+      "edges": {
+        "PERFORMED": 0,
+        "FEATURED_ON": 0,
+        "PRODUCED": 0,
+        "SONGWRITER_OF": 0,
+        "CONTAINS": 0,
+        "RELEASED": 0,
+        "AFFILIATED_WITH": 0,
+        "CONTESTANT_IN": 0,
+        "COACH_IN": 0,
+        "JUDGE_IN": 0,
+        "COACHED_BY": 0,
+        "PERFORMED_AT": 0
+      },
+      "evidenced_edges": 0
+    },
+    "wikipedia": {
+      "nodes": {
+        "Artist": 0,
+        "Song": 0,
+        "Album": 0,
+        "Collective": 0,
+        "Competition": 0,
+        "Event": 0
+      },
+      "edges": {
+        "PERFORMED": 0,
+        "FEATURED_ON": 0,
+        "PRODUCED": 0,
+        "SONGWRITER_OF": 0,
+        "CONTAINS": 0,
+        "RELEASED": 0,
+        "AFFILIATED_WITH": 0,
+        "CONTESTANT_IN": 0,
+        "COACH_IN": 0,
+        "JUDGE_IN": 0,
+        "COACHED_BY": 0,
+        "PERFORMED_AT": 0
+      },
+      "evidenced_edges": 0
+    },
+    "custom": {
+      "nodes": {
+        "Artist": 0,
+        "Song": 0,
+        "Album": 0,
+        "Collective": 0,
+        "Competition": 0,
+        "Event": 0
+      },
+      "edges": {
+        "PERFORMED": 0,
+        "FEATURED_ON": 0,
+        "PRODUCED": 0,
+        "SONGWRITER_OF": 0,
+        "CONTAINS": 0,
+        "RELEASED": 0,
+        "AFFILIATED_WITH": 0,
+        "CONTESTANT_IN": 0,
+        "COACH_IN": 0,
+        "JUDGE_IN": 0,
+        "COACHED_BY": 0,
+        "PERFORMED_AT": 0
+      },
+      "evidenced_edges": 0
+    }
+  },
+  "missing_credit_statistics": {
+    "song_count": 0,
+    "songs_without_evidenced_role": {
+      "PERFORMED": 0,
+      "FEATURED_ON": 0,
+      "PRODUCED": 0,
+      "SONGWRITER_OF": 0
+    },
+    "absence_of_credit_means_absent_role": false,
+    "itunes_roles": "not supplied as verified composer/producer/featured identities; no inference from names"
+  },
+  "fixture_nodes": 0,
+  "fixture_edges": 0,
+  "run_id": "itunes-wiki-pilot-002",
+  "pipeline": "itunes_wikipedia_wikidata",
+  "pilot_seed_count": 16,
+  "observed_discovery_seed_count": 0,
+  "verified_live_artist_matches": 0,
+  "artist_match_rate": null,
+  "artist_matching_accuracy": {
+    "reviewed": 0,
+    "total": 16,
+    "accuracy": null,
+    "uncertain_counts_as_correct": false
+  },
+  "manual_precision": {
+    "sample_size": 0,
+    "correct": 0,
+    "incorrect": 0,
+    "uncertain": 0,
+    "unreviewed": 0,
+    "required_size": 40,
+    "required_correct": 37,
+    "precision": null,
+    "uncertain_counts_as_correct": false,
+    "passed": false,
+    "status": "insufficient_edges"
+  },
+  "unresolved_identities": 16,
+  "duplicate_fact_candidate_rate": null,
+  "evidence_availability": null,
+  "fixture_records_used": false,
+  "full_crawl_enabled": false,
+  "decision": "STOP",
+  "live_smoke_passed": false
+}

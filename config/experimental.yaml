@@ -1,0 +1,23 @@
+pipeline: wikipedia_wikidata_apple
+storefront: vn
+priority_seeds: [Wxrdie, Gió, MCK, tlinh]
+limits:
+  max_seeds: 24
+  search_candidates: 5
+  albums_per_artist: 2
+  tracks_per_album: 25
+  total_catalog_songs: 150
+  wiki_pages: 24
+  requests_per_source: 100
+network:
+  timeout: 8
+  retries: 2
+  max_wait: 30
+pilot:
+  manual_edges: 40
+  min_correct_edges: 37
+  min_matching_accuracy: 0.95
+  min_verified_seed_matches: 8
+  min_real_songs: 30
+  min_real_relation_types: 6
+# Larger target remains unproven; full crawl is not implemented/enabled.

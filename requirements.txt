@@ -1,0 +1,6 @@
+requests>=2.32,<3
+pandas>=2.2,<4
+beautifulsoup4>=4.12,<5
+neo4j>=5.28,<7
+PyYAML>=6,<7
+python-dotenv>=1,<2

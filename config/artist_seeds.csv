@@ -1,0 +1,23 @@
+seed_id,name,aliases,itunes_artist_id,wikidata_qid,primary_role,secondary_roles,identity_status,priority
+seed-01,RPT MCK,MCK,1533293457,,performer,rapper,selected_prior_profile,1
+seed-02,Wxrdie,,1452734309,,performer,rapper,identity_locked,2
+seed-03,Low G,LowG,1537153447,,performer,rapper,user_confirmed_apple_music_profile,3
+seed-04,Karik,,384038714,,performer,rapper,selected_prior_profile,4
+seed-05,Sơn Tùng M-TP,Nguyễn Thanh Tùng,705007874,,performer,singer,selected_prior_profile,5
+seed-06,Mỹ Tâm,,1492507625,,performer,singer,selected_prior_profile,6
+seed-07,Hoàng Thùy Linh,,385693827,,performer,singer,selected_prior_profile,7
+seed-08,Bích Phương,,321704711,,performer,singer,selected_prior_profile,8
+seed-09,Touliver,Hoàng Touliver,791122930,,producer,DJ,selected_prior_profile,9
+seed-10,Masew,,1287706934,,producer,producer,selected_prior_profile,10
+seed-11,SlimV,,1218813498,,producer,DJ,selected_prior_profile,11
+seed-12,Khắc Hưng,,1147144279,,producer,composer,selected_prior_profile,12
+seed-13,Vũ.,Vũ,1369025793,,performer,singer,selected_prior_profile,13
+seed-14,Tiên Tiên,,357031346,,performer,singer,selected_prior_profile,14
+seed-15,Phan Mạnh Quỳnh,,603500535,,performer,singer|songwriter,selected_prior_profile,15
+seed-16,MIN,Min,1354823848,,performer,singer,selected_prior_profile,16
+custom-cau-phat,Cậu Phát,Cậu,1553454885,,performer,rapper,selected_prior_profile,17
+custom-tlinh,tlinh,,1492872981,,performer,rapper|singer,selected_prior_profile,18
+custom-dangrangto,dangrangto,,1537281045,,performer,rapper,selected_prior_profile,19
+custom-2pillz,2pillz,,1644287041,,producer,producer,selected_prior_profile,20
+custom-shiki,Shiki,,151975111,,performer,producer|singer,user_confirmed_apple_music_profile,21
+custom-marzuz,Marzuz,,1168654332,,performer,singer,selected_prior_profile,22

@@ -1,0 +1,53 @@
+{
+  "is_fixture": true,
+  "description": "Synthetic schema fixture; not an API response captured from Spotify",
+  "albums": [
+    {
+      "id": "XXXXXXXXXXXXXXXXXXXXXX",
+      "name": "Fixture Album",
+      "release_date": "2020-01",
+      "release_date_precision": "month",
+      "artists": [
+        {
+          "id": "AAAAAAAAAAAAAAAAAAAAAA",
+          "name": "Fixture Artist A"
+        }
+      ]
+    }
+  ],
+  "tracks_by_album": {
+    "XXXXXXXXXXXXXXXXXXXXXX": [
+      {
+        "id": "TTTTTTTTTTTTTTTTTTTTTT",
+        "name": "Fixture Recording One",
+        "duration_ms": 180000,
+        "artists": [
+          {
+            "id": "AAAAAAAAAAAAAAAAAAAAAA",
+            "name": "Fixture Artist A"
+          },
+          {
+            "id": "BBBBBBBBBBBBBBBBBBBBBB",
+            "name": "Fixture Artist B"
+          },
+          {
+            "id": "CCCCCCCCCCCCCCCCCCCCCC",
+            "name": "Fixture Producer C"
+          }
+        ]
+      },
+      {
+        "id": "UUUUUUUUUUUUUUUUUUUUUU",
+        "name": "Fixture Recording Two",
+        "duration_ms": 200000,
+        "artists": [
+          {
+            "id": "BBBBBBBBBBBBBBBBBBBBBB",
+            "name": "Fixture Artist B"
+          }
+        ]
+      }
+    ]
+  },
+  "performer_confirmations": {}
+}

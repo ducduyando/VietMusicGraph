@@ -1,0 +1,4 @@
+artist_name,artist_itunes_id,collection_id,title,expected_track_count,release_year,source_url
+RPT MCK,1533293457,6773655341,99%,16,2023,https://music.apple.com/vn/album/99/6773655341
+RPT MCK,1533293457,6796647839,HVL,11,2026,https://music.apple.com/vn/album/hvl/6796647839
+Wxrdie,1452734309,1760429691,420ent.,17,2023,https://music.apple.com/vn/album/420ent/1760429691

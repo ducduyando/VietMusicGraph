@@ -1,0 +1,8 @@
+name,aliases,locked_itunes_artist_id,priority,reason
+Cậu Phát,Cậu,1553454885,1,missing_artist_locked_seed
+Yello Sosa,,,2,missing_artist_identity_review
+Rocky CDE,,,2,missing_artist_identity_review
+Low G,LowG,1537153447,2,user_confirmed_apple_music_profile
+Shiki,,151975111,2,user_confirmed_apple_music_profile
+Young Puppy,,,3,existing_competition_artist_missing_catalog
+Robber,HUSTLANG Robber,,3,existing_competition_artist_missing_catalog

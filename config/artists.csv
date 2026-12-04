@@ -1,0 +1,20 @@
+local_id,entity_id,name,aliases,official_url,priority,identity_status,wikipedia_title
+seed-01,vmg:artist:521bab35-35b6-4266-96fa-67e66490dea8,MCK,RPT MCK,,3,unresolved,MCK (rapper)
+seed-02,vmg:artist:6b61708c-e8ea-442d-a7eb-7ac5f0f186f5,Wxrdie,,,1,unresolved,Wxrdie
+seed-03,vmg:artist:e6d3c569-193a-42e7-878b-4aeee75d6ea3,Low G,,,90,unresolved,Low G
+seed-04,vmg:artist:3942cd72-193b-4e2d-b928-c9d33030030b,Karik,,,91,unresolved,Karik
+seed-05,vmg:artist:f21d995e-99ab-4b11-b45d-317c28eca351,Sơn Tùng M-TP,Nguyễn Thanh Tùng,,14,unresolved,Sơn Tùng M-TP
+seed-06,vmg:artist:833fb55b-ce96-4631-a749-9569b3456424,Mỹ Tâm,,,15,unresolved,Mỹ Tâm
+seed-07,vmg:artist:f67b5dc4-d644-4067-bde1-ad07c8c50261,Hoàng Thùy Linh,,,16,unresolved,Hoàng Thùy Linh
+seed-08,vmg:artist:31cd7d17-3f64-4f79-81ce-bb9fde117a82,Bích Phương,,,17,unresolved,Bích Phương
+seed-09,vmg:artist:d8d3a296-3ba4-4026-a39d-6172a804a9a4,Touliver,Hoàng Touliver,,18,unresolved,Touliver
+seed-10,vmg:artist:ac4aa732-6cb5-4585-9466-2fb86e6ef6b0,Masew,,,19,unresolved,Masew
+seed-11,vmg:artist:7aff4d3d-f0c2-441d-87d3-2298dbb10eb1,SlimV,,,20,unresolved,SlimV
+seed-12,vmg:artist:7ea4af5a-ba98-4df8-8da7-2df18f2359ef,Khắc Hưng,,,21,unresolved,Khắc Hưng
+seed-13,vmg:artist:44c984b9-af07-41e0-a1d7-8d870df6df23,Vũ.,Vũ,,22,unresolved,Vũ (ca sĩ)
+seed-14,vmg:artist:b1e9b4c4-ff85-4d14-ba61-1d7558a393a0,Tiên Tiên,,,23,unresolved,Tiên Tiên
+seed-15,vmg:artist:df51af52-f63c-4ed4-9e98-f9196b0a99cd,Phan Mạnh Quỳnh,,,24,unresolved,Phan Mạnh Quỳnh
+seed-16,vmg:artist:2347c088-1e98-4775-951c-5348f97067a6,MIN,Min,,25,unresolved,Min (ca sĩ)
+custom-4e3f0cba-2dd8-43b8-bd71-7f414e170b86,vmg:artist:4e3f0cba-2dd8-43b8-bd71-7f414e170b86,Cậu Phát,,,2,unresolved,
+custom-02,vmg:artist:912b8660-2479-4aae-a492-d954c33b426f,tlinh,,,4,unresolved,tlinh
+seed-v4-dangrangto,vmg:artist:seed-v4-dangrangto,dangrangto,,,26,unresolved,

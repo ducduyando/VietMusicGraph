@@ -1,0 +1,2 @@
+STOP: Spotify Developer Policy III.13 restricts analysis of Spotify Content; Developer Terms IV.3 restrict persistent storage/aggregation/databases and caching. The requested research KG has no documented applicable permission. Live Spotify graph ingestion and raw persistence are disabled.
+No full-scale crawler was started.

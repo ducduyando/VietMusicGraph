@@ -1,0 +1,44 @@
+{
+  "observed_at": "2026-11-03T18:40:27.563617+00:00",
+  "python": "3.14.0",
+  "targets": {
+    "itunes": {
+      "host": "itunes.apple.com",
+      "dns": "resolver_failed_in_runtime",
+      "tls": "not_established",
+      "http_status": null,
+      "status": "connection_error",
+      "credentials_validity": "not_established",
+      "root_cause": "not_determined; DNS/proxy/routing/sandbox may contribute"
+    },
+    "wikipedia": {
+      "host": "vi.wikipedia.org",
+      "dns": "resolver_failed_in_runtime",
+      "tls": "not_established",
+      "http_status": null,
+      "status": "connection_error",
+      "credentials_validity": "not_established",
+      "root_cause": "not_determined; DNS/proxy/routing/sandbox may contribute"
+    },
+    "wikidata": {
+      "host": "www.wikidata.org",
+      "dns": "resolver_failed_in_runtime",
+      "tls": "not_established",
+      "http_status": null,
+      "status": "connection_error",
+      "credentials_validity": "not_established",
+      "root_cause": "not_determined; DNS/proxy/routing/sandbox may contribute"
+    },
+    "wikidata_query": {
+      "host": "query.wikidata.org",
+      "dns": "resolver_failed_in_runtime",
+      "tls": "not_established",
+      "http_status": null,
+      "status": "connection_error",
+      "credentials_validity": "not_established",
+      "root_cause": "not_determined; DNS/proxy/routing/sandbox may contribute"
+    }
+  },
+  "proxy_config_present": false,
+  "neo4j_driver_available": false
+}

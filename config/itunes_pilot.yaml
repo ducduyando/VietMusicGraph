@@ -1,0 +1,19 @@
+pipeline: itunes_wikipedia_wikidata
+pilot_size: 16
+limit: 50
+# 16 seeds * up to 8 bounded discovery/lookup requests, plus a retry reserve.
+max_requests: 150
+profile_selection: first_result
+timeout: 8
+retries: 2
+requests_per_minute: 15
+discovery_ttl: 3600
+max_alias_queries: 2
+max_album_lookups: 2
+max_wikipedia_pages: 24
+manual_sample_size: 40
+min_correct: 37
+min_match_accuracy: 0.95
+min_verified_matches: 8
+min_songs: 30
+min_relation_types: 6

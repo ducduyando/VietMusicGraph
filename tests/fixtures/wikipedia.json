@@ -1,0 +1,53 @@
+{
+  "is_fixture": true,
+  "pages": [
+    {
+      "parse": {
+        "pageid": 101,
+        "title": "Fixture Recording One",
+        "revid": 1101,
+        "text": "<table class=\"infobox\"><tr><th>Ca sĩ</th><td><a href=\"/wiki/Fixture_Artist_A\">Fixture Artist A</a></td></tr><tr><th>Featured artist</th><td><a href=\"/wiki/Fixture_Artist_B\">Fixture Artist B</a></td></tr><tr><th>Nhà sản xuất</th><td><a href=\"/wiki/Fixture_Producer_C\">Fixture Producer C</a></td></tr><tr><th>Sáng tác</th><td><a href=\"/wiki/Fixture_Writer_D\">Fixture Writer D</a></td></tr><tr><th>Viết lời</th><td><a href=\"/wiki/Fixture_Writer_D\">Fixture Writer D</a></td></tr></table>"
+      }
+    },
+    {
+      "parse": {
+        "pageid": 102,
+        "title": "Fixture Recording Two",
+        "revid": 1102,
+        "text": "<table class=\"infobox\"><tr><th>Ca sĩ</th><td><a href=\"/wiki/Fixture_Artist_B\">Fixture Artist B</a></td></tr><tr><th>Nhà sản xuất</th><td><a href=\"/wiki/Fixture_Producer_C\">Fixture Producer C</a></td></tr><tr><th>Sáng tác</th><td><a href=\"/wiki/Fixture_Writer_D\">Fixture Writer D</a></td></tr></table>"
+      }
+    },
+    {
+      "parse": {
+        "pageid": 301,
+        "title": "Fixture Collective",
+        "revid": 1301,
+        "text": "<table class=\"infobox\"><tr><th>Thành viên</th><td><a href=\"/wiki/Fixture_Artist_A\">Fixture Artist A</a><br><a href=\"/wiki/Fixture_Artist_B\">Fixture Artist B</a></td></tr></table>"
+      }
+    },
+    {
+      "parse": {
+        "pageid": 201,
+        "title": "Fixture Competition Season One",
+        "revid": 1201,
+        "text": "<table class=\"wikitable\"><tr><th>Thí sinh</th><th>Huấn luyện viên</th><th>Giám khảo</th></tr><tr><td><a href=\"/wiki/Fixture_Artist_A\">Fixture Artist A</a></td><td><a href=\"/wiki/Fixture_Artist_B\">Fixture Artist B</a></td><td><a href=\"/wiki/Fixture_Producer_C\">Fixture Producer C</a></td></tr><tr><td><a href=\"/wiki/Fixture_Writer_D\">Fixture Writer D</a></td><td><a href=\"/wiki/Fixture_Artist_B\">Fixture Artist B</a></td><td><a href=\"/wiki/Fixture_Producer_C\">Fixture Producer C</a></td></tr></table>"
+      }
+    },
+    {
+      "parse": {
+        "pageid": 202,
+        "title": "Fixture Competition Season Two",
+        "revid": 1202,
+        "text": "<table class=\"wikitable\"><tr><th>Thí sinh</th><th>Huấn luyện viên</th><th>Giám khảo</th></tr><tr><td><a href=\"/wiki/Fixture_Artist_A\">Fixture Artist A</a></td><td><a href=\"/wiki/Fixture_Producer_C\">Fixture Producer C</a></td><td><a href=\"/wiki/Fixture_Artist_B\">Fixture Artist B</a></td></tr></table>"
+      }
+    },
+    {
+      "parse": {
+        "pageid": 401,
+        "title": "Fixture Music Event",
+        "revid": 1401,
+        "text": "<table class=\"wikitable\"><tr><th>Nghệ sĩ biểu diễn</th><th>Ngày</th></tr><tr><td><a href=\"/wiki/Fixture_Artist_A\">Fixture Artist A</a></td><td>2020-01-01</td></tr><tr><td><a href=\"/wiki/Fixture_Artist_B\">Fixture Artist B</a></td><td>2020-01-01</td></tr></table>"
+      }
+    }
+  ]
+}

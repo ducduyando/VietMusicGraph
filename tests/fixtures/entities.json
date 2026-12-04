@@ -1,0 +1,71 @@
+{
+  "is_fixture": true,
+  "entities": [
+    {
+      "key": "a",
+      "pageid": 11,
+      "name": "Fixture Artist A",
+      "spotify_id": "AAAAAAAAAAAAAAAAAAAAAA",
+      "node_type": "Artist"
+    },
+    {
+      "key": "b",
+      "pageid": 12,
+      "name": "Fixture Artist B",
+      "spotify_id": "BBBBBBBBBBBBBBBBBBBBBB",
+      "node_type": "Artist"
+    },
+    {
+      "key": "c",
+      "pageid": 13,
+      "name": "Fixture Producer C",
+      "spotify_id": "CCCCCCCCCCCCCCCCCCCCCC",
+      "node_type": "Artist"
+    },
+    {
+      "key": "d",
+      "pageid": 14,
+      "name": "Fixture Writer D",
+      "spotify_id": "DDDDDDDDDDDDDDDDDDDDDD",
+      "node_type": "Artist"
+    },
+    {
+      "key": "song1",
+      "pageid": 101,
+      "name": "Fixture Recording One",
+      "node_type": "Song",
+      "spotify_track_id": "TTTTTTTTTTTTTTTTTTTTTT"
+    },
+    {
+      "key": "song2",
+      "pageid": 102,
+      "name": "Fixture Recording Two",
+      "node_type": "Song",
+      "spotify_track_id": "UUUUUUUUUUUUUUUUUUUUUU"
+    },
+    {
+      "key": "crew",
+      "pageid": 301,
+      "name": "Fixture Collective",
+      "node_type": "Collective"
+    },
+    {
+      "key": "competition1",
+      "pageid": 201,
+      "name": "Fixture Competition Season One",
+      "node_type": "Competition"
+    },
+    {
+      "key": "competition2",
+      "pageid": 202,
+      "name": "Fixture Competition Season Two",
+      "node_type": "Competition"
+    },
+    {
+      "key": "event",
+      "pageid": 401,
+      "name": "Fixture Music Event",
+      "node_type": "Event"
+    }
+  ]
+}

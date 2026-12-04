@@ -1,0 +1,13 @@
+{
+  "sample_size": 0,
+  "correct": 0,
+  "incorrect": 0,
+  "uncertain": 0,
+  "unreviewed": 0,
+  "required_size": 40,
+  "required_correct": 37,
+  "precision": null,
+  "uncertain_counts_as_correct": false,
+  "passed": false,
+  "status": "insufficient_edges"
+}

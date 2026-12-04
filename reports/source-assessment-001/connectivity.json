@@ -1,0 +1,45 @@
+{
+  "observed_at": "2026-11-03T18:01:54.014645+00:00",
+  "seed_count": 16,
+  "scope": "preflight and bounded identity candidates only; no catalogue crawl or accepted graph facts",
+  "diagnostics": {
+    "wikidata": {
+      "status": "connection_error",
+      "host": "www.wikidata.org",
+      "dns": "resolver_failed_in_runtime",
+      "schema_valid": false,
+      "public_read_auth": "not_required",
+      "root_cause": "not_determined",
+      "ready_for_bounded_search": false
+    },
+    "wikidata_query": {
+      "status": "connection_error",
+      "host": "query.wikidata.org",
+      "dns": "resolver_failed_in_runtime",
+      "schema_valid": false,
+      "public_read_auth": "not_required",
+      "root_cause": "not_determined",
+      "ready_for_bounded_search": false
+    },
+    "musicbrainz": {
+      "status": "connection_error",
+      "host": "musicbrainz.org",
+      "dns": "resolver_failed_in_runtime",
+      "schema_valid": false,
+      "public_read_auth": "not_required",
+      "root_cause": "not_determined",
+      "ready_for_bounded_search": false
+    },
+    "wikipedia": {
+      "status": "connection_error",
+      "host": "vi.wikipedia.org",
+      "dns": "resolver_failed_in_runtime",
+      "schema_valid": false,
+      "public_read_auth": "not_required",
+      "root_cause": "not_determined",
+      "ready_for_bounded_search": false
+    }
+  },
+  "catalogue_coverage_measured": false,
+  "coverage_unknown_is_not_absent": true
+}

@@ -1,0 +1,46 @@
+test_artist_schema_missing (test_clients.ClientTests.test_artist_schema_missing) ... ok
+test_auth_and_tls_are_not_retried (test_clients.ClientTests.test_auth_and_tls_are_not_retried) ... ok
+test_large_retry_after_does_not_retry_early (test_clients.ClientTests.test_large_retry_after_does_not_retry_early) ... ok
+test_pagination_bound_and_host_protection (test_clients.ClientTests.test_pagination_bound_and_host_protection) ... ok
+test_per_account_quota_exceeded_stops_immediately (test_clients.ClientTests.test_per_account_quota_exceeded_stops_immediately) ... ok
+test_policy_stop_before_request (test_clients.ClientTests.test_policy_stop_before_request) ... ok
+test_rate_limit_retry_after (test_clients.ClientTests.test_rate_limit_retry_after) ... ok
+test_refresh_token_after_401 (test_clients.ClientTests.test_refresh_token_after_401) ... ok
+test_spotify_auth_and_schema (test_clients.ClientTests.test_spotify_auth_and_schema) ... ok
+test_spotify_permission_not_dns (test_clients.ClientTests.test_spotify_permission_not_dns) ... ok
+test_wikipedia_bad_schema (test_clients.ClientTests.test_wikipedia_bad_schema) ... ok
+test_wikipedia_cache_and_maxlag (test_clients.ClientTests.test_wikipedia_cache_and_maxlag) ... ok
+test_wikipedia_pagination (test_clients.ClientTests.test_wikipedia_pagination) ... ok
+test_37_correct_required_uncertain_not_correct (test_evaluation.ReviewTests.test_37_correct_required_uncertain_not_correct) ... ok
+test_duplicate_review_and_changed_evidence_rejected (test_evaluation.ReviewTests.test_duplicate_review_and_changed_evidence_rejected) ... ok
+test_label_requires_human_fields (test_evaluation.ReviewTests.test_label_requires_human_fields) ... ok
+test_review_starts_blank_and_cannot_pass (test_evaluation.ReviewTests.test_review_starts_blank_and_cannot_pass) ... ok
+test_sample_stratified_reproducible (test_evaluation.ReviewTests.test_sample_stratified_reproducible) ... ok
+test_short_sample_not_padded_or_passed (test_evaluation.ReviewTests.test_short_sample_not_padded_or_passed) ... ok
+test_all_six_types_and_twelve_relations_from_fixtures (test_extraction.ExtractionTests.test_all_six_types_and_twelve_relations_from_fixtures) ... ok
+test_ambiguous_coach_assignment_is_not_inferred (test_extraction.ExtractionTests.test_ambiguous_coach_assignment_is_not_inferred) ... ok
+test_arbitrary_context_cannot_inflate_edges (test_extraction.ExtractionTests.test_arbitrary_context_cannot_inflate_edges) ... ok
+test_associated_acts_not_formal_affiliation (test_extraction.ExtractionTests.test_associated_acts_not_formal_affiliation) ... ok
+test_coaching_is_contextual (test_extraction.ExtractionTests.test_coaching_is_contextual) ... ok
+test_composer_lyricist_deduplicate (test_extraction.ExtractionTests.test_composer_lyricist_deduplicate) ... ok
+test_csv_round_trip_preserves_unicode_and_evidence (test_extraction.ExtractionTests.test_csv_round_trip_preserves_unicode_and_evidence) ... ok
+test_identity_conflicts_and_diacritics (test_extraction.ExtractionTests.test_identity_conflicts_and_diacritics) ... ok
+test_metrics_projection_separate_and_missing_roles (test_extraction.ExtractionTests.test_metrics_projection_separate_and_missing_roles) ... ok
+test_no_roles_inferred_from_spotify_credit_list (test_extraction.ExtractionTests.test_no_roles_inferred_from_spotify_credit_list) ... ok
+test_non_fixture_spotify_rejected (test_extraction.ExtractionTests.test_non_fixture_spotify_rejected) ... ok
+test_rowspan_team_assignment (test_extraction.ExtractionTests.test_rowspan_team_assignment) ... ok
+test_unverified_page_cannot_assert_relationships (test_extraction.ExtractionTests.test_unverified_page_cannot_assert_relationships) ... ok
+test_wrong_direction_and_missing_evidence_rejected (test_extraction.ExtractionTests.test_wrong_direction_and_missing_evidence_rejected) ... ok
+test_mediawiki_identity_response_schema (test_live.LiveIntegrationTests.test_mediawiki_identity_response_schema) ... skipped 'live integration requires permitted network; set VMG_LIVE_INTEGRATION=1'
+test_changed_dataset_for_existing_run_rejected (test_neo4j.ImportTests.test_changed_dataset_for_existing_run_rejected) ... ok
+test_empty_graph_rejected_before_connection (test_neo4j.ImportTests.test_empty_graph_rejected_before_connection) ... ok
+test_fixture_import_requires_explicit_option (test_neo4j.ImportTests.test_fixture_import_requires_explicit_option) ... ok
+test_import_contract_labels_merge_run_scope_and_counts (test_neo4j.ImportTests.test_import_contract_labels_merge_run_scope_and_counts) ... ok
+test_live_network_failure_exports_empty_not_fixture (test_pipeline.PipelineTests.test_live_network_failure_exports_empty_not_fixture) ... ok
+test_offline_end_to_end_no_network (test_pipeline.PipelineTests.test_offline_end_to_end_no_network) ... ok
+test_run_id_path_traversal_rejected (test_pipeline.PipelineTests.test_run_id_path_traversal_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.649s
+
+OK (skipped=1)

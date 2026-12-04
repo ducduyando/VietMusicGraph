@@ -1,0 +1,28 @@
+wikidata:
+  catalog_memory: permitted
+  kg_storage: permitted
+  basis: https://www.wikidata.org/wiki/Wikidata:Data_access
+  license: CC0
+musicbrainz:
+  catalog_memory: permitted
+  kg_storage: permitted
+  basis: https://musicbrainz.org/doc/MusicBrainz_Database
+  license: CC0 core data
+  scope: recording, work, artist and relationship facts only; no supplementary annotations
+wikipedia:
+  catalog_memory: permitted
+  kg_storage: permitted
+  basis: https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+  license: CC-BY-SA; retain source revision/history and attribution
+custom:
+  kg_storage: permitted
+  basis: user-provided seed assertions; not source-verified identities
+  license: user-provided
+itunes:
+  catalog_memory: permitted
+  temporary_cache: permitted
+  diagnostic_metrics: permitted
+  kg_storage: pending
+  basis: https://performance-partners.apple.com/search-api
+  reason: Public search/lookup and temporary caching are documented; a durable standalone research KG redistribution right is not established. No promotional assets are retained.
+  reviewed_on: '2026-11-04'

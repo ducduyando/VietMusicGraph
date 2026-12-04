@@ -1,0 +1,25 @@
+smoke:
+  run_id: spotify-smoke-001
+  song_min: 100
+  song_max: 150
+  max_albums_per_artist: 3
+  review_size: 40
+  review_min_correct: 37
+  random_seed: 20261104
+wikipedia:
+  api_url: https://vi.wikipedia.org/w/api.php
+  cache_ttl_seconds: 86400
+  max_pages: 24
+  pilot_titles:
+    - SpaceSpeakers
+    - Rap Việt (mùa 1)
+    - Giọng hát Việt (mùa 1)
+    - Monsoon Music Festival
+network:
+  timeout_seconds: 15
+  retries: 3
+  max_retry_wait_seconds: 30
+# Policy STOP is intentional; there is no boolean override for Spotify KG ingestion.
+spotify:
+  graph_ingestion: blocked_policy
+  raw_cache: disabled
