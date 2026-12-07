@@ -1,0 +1,95 @@
+{
+  "scope": {
+    "before": "fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf",
+    "after": "Phase -1 staged branch tree",
+    "duplicate_measure": "Artist crawl implementations beyond one: BFSExpansion, ArtistFirstBFS and DualSeedBFS before; DualSeedBFS after.",
+    "entrypoint_measure": "Python source/script files with __main__ guards. The installed console script aliases the canonical CLI.",
+    "test_measure": "Declared test methods from AST. Unittest discovery totals differ because of generated tests and pre-refactor loader errors.",
+    "data_measure": "Versioned data directory includes documentation and manifests only. Local synthetic run artifacts not included.",
+    "git_storage": "Shared Git object store retains both histories; uncompressed tracked blob byte counts compare the two trees."
+  },
+  "before": {
+    "tracked_files": 210,
+    "python_files": 115,
+    "python_source_modules_including_package_init": 55,
+    "physical_python_lines_all_tracked": 14770,
+    "python_entrypoint_files": 27,
+    "python_entrypoints": [
+      "scripts/add_seed.py",
+      "scripts/assess_legacy_sources.py",
+      "scripts/assess_sources.py",
+      "scripts/check_graph_fix_v13.py",
+      "scripts/check_neo4j.py",
+      "scripts/check_reconciliation_v12.py",
+      "scripts/check_role_recovery_neo4j.py",
+      "scripts/check_v61_neo4j.py",
+      "scripts/evaluate.py",
+      "scripts/import_neo4j.py",
+      "scripts/import_rebuild_v1.py",
+      "scripts/replay_v5_cache.py",
+      "scripts/run_graph_fix_v13.py",
+      "scripts/run_pipeline.py",
+      "scripts/run_rebuild_v1.py",
+      "scripts/run_reconciliation_v12.py",
+      "scripts/run_recovery_v11.py",
+      "scripts/run_role_recovery.py",
+      "scripts/run_v14.py",
+      "scripts/run_v14_competitions.py",
+      "scripts/run_v5.py",
+      "scripts/run_v6.py",
+      "scripts/run_v61.py",
+      "scripts/run_v62.py",
+      "scripts/run_v62b.py",
+      "scripts/smoke_test.py",
+      "src/main.py"
+    ],
+    "declared_test_methods": 188,
+    "tracked_blob_bytes_excluding_this_comparison": 1305616,
+    "tracked_data_directory_bytes": 0,
+    "local_research_artifact_bytes_at_audit": 0,
+    "excess_duplicate_artist_crawlers": 2
+  },
+  "after": {
+    "tracked_files": 165,
+    "python_files": 61,
+    "python_source_modules_including_package_init": 42,
+    "physical_python_lines_all_tracked": 6636,
+    "python_entrypoint_files": 1,
+    "python_entrypoints": [
+      "src/vietmusicgraph/cli.py"
+    ],
+    "declared_test_methods": 60,
+    "tracked_blob_bytes_excluding_this_comparison": 726774,
+    "tracked_data_directory_bytes": 9147,
+    "local_research_artifact_bytes_at_audit": 0,
+    "excess_duplicate_artist_crawlers": 0
+  },
+  "offline_test_discovery": {
+    "before": {
+      "executed": 156,
+      "failed": 1,
+      "errors": 26,
+      "skipped": 7,
+      "duration_seconds": 3.646,
+      "passed": 122
+    },
+    "after": {
+      "executed": 60,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 11,
+      "duration_seconds": 3.782,
+      "passed": 49
+    }
+  },
+  "graph_invariants": {
+    "historical_payloads_compared": 0,
+    "status": "BLOCKED: private input and exports absent",
+    "synthetic_replay": {
+      "nodes": 3,
+      "relationships": 3,
+      "isolated_nodes": 0,
+      "evidence_rows": 3
+    }
+  }
+}

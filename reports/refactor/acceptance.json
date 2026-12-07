@@ -1,0 +1,106 @@
+{
+  "baseline_commit": "fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf",
+  "branch": "research/vietmusicgraph-final",
+  "criteria": [
+    {
+      "id": "A01",
+      "status": "PASS",
+      "evidence": "Research branch created from the original main commit; main ref checked."
+    },
+    {
+      "id": "A02",
+      "status": "PASS",
+      "evidence": "REPOSITORY_AUDIT.md; all 210 tracked files and 860 static imports inventoried."
+    },
+    {
+      "id": "A03",
+      "status": "PASS",
+      "evidence": "SKILL_USAGE.md records discovery, selection and actual use."
+    },
+    {
+      "id": "A04",
+      "status": "PASS",
+      "evidence": "migration_map.csv covers every original tracked path."
+    },
+    {
+      "id": "A05",
+      "status": "PASS",
+      "evidence": "18 available registry blobs preserved with identical SHA-256; data inventory records absent payloads."
+    },
+    {
+      "id": "A06",
+      "status": "PASS",
+      "evidence": "Provisional G0 vmg-rebuild-v1-002 identified using historical evidence and documented limits."
+    },
+    {
+      "id": "A07",
+      "status": "PASS",
+      "evidence": "Selected/rejected mappings and user-confirmed locks retained with matching hashes."
+    },
+    {
+      "id": "A08",
+      "status": "PASS",
+      "evidence": "V4/V5 preview crawlers retired from current tree; reusable logic ported and history preserved."
+    },
+    {
+      "id": "A09",
+      "status": "PASS",
+      "evidence": "One registered build command and source-record BFS; synthetic replay exercised."
+    },
+    {
+      "id": "A10",
+      "status": "PASS",
+      "evidence": "Core-only wheel import from outside the checkout and schema resource smoke passed."
+    },
+    {
+      "id": "A11",
+      "status": "BLOCKED",
+      "evidence": "Offline regression tests cover retained behavior; private historical specimens and real Neo4j are unavailable for full parity validation."
+    },
+    {
+      "id": "A12",
+      "status": "PASS",
+      "evidence": "Actual offline results recorded: 49 passed, 0 failed, 0 errors, 11 skipped."
+    },
+    {
+      "id": "A13",
+      "status": "PASS",
+      "evidence": "Enrichment, models, analytics, GraphRAG, evaluation and app boundaries documented with typed contracts."
+    },
+    {
+      "id": "A14",
+      "status": "PASS",
+      "evidence": "configs/pipeline.yaml, graph_schema.yaml, source_rights.yaml and pyproject.toml."
+    },
+    {
+      "id": "A15",
+      "status": "PASS",
+      "evidence": "Canonical CLI registered in pyproject.toml; historical scripts recoverable from Git."
+    },
+    {
+      "id": "A16",
+      "status": "PASS",
+      "evidence": "Dataset and baseline manifests plus immutable run export with checksums."
+    },
+    {
+      "id": "A17",
+      "status": "PASS",
+      "evidence": "Staged path and secret-pattern checks found no matches or restricted payloads."
+    },
+    {
+      "id": "A18",
+      "status": "PASS",
+      "evidence": "README, AGENTS, architecture, roadmap and migration map delivered."
+    },
+    {
+      "id": "A19",
+      "status": "PASS",
+      "evidence": "Contributor setup and commands use the canonical CLI and package boundaries."
+    },
+    {
+      "id": "A20",
+      "status": "PASS",
+      "evidence": "REFACTOR_REPORT.md, DATA_PROVENANCE.md and test_results.json record blockers and deferred work."
+    }
+  ]
+}

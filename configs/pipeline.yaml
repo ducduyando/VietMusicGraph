@@ -1,0 +1,15 @@
+artist_seeds: configs/artist_seeds.csv
+identity_locks: configs/identity_locks_v14.csv
+identity_mappings: configs/identity_mappings.csv
+role_overrides: configs/role_overrides.csv
+competition_seeds: configs/competition_seeds.csv
+competition_programs: configs/competition_seeds_v14.csv
+source_rights: configs/source_rights.yaml
+cache_dir: data/cache
+output_dir: data/runs
+wiki_replay_dirs: [data/discovery/wiki_v14, data/discovery/wiki_v6]
+max_depth: 2
+max_steps: 200
+request_budget: 45
+wiki_budget: 10
+seed: 20261208

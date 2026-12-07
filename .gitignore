@@ -1,3 +1,4 @@
+# Local configuration and Python artifacts
 .env
 .env.*
 !.env.example
@@ -5,13 +6,34 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
 .DS_Store
 .idea/
-data/discovery/
-data/raw/*
-!data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-data/runs/*
-!data/runs/.gitkeep
-tmp/matplotlib-report/
+
+# Research data stays local except reviewed documentation and manifests
+/data/*
+!/data/README.md
+!/data/manifests/
+/data/manifests/*
+!/data/manifests/dataset_manifest.json
+!/data/manifests/baseline_graph_manifest.json
+!/data/manifests/source_registry.csv
+!/data/raw/
+!/data/processed/
+!/data/canonical/
+!/data/annotations/
+!/data/snapshots/
+!/data/benchmarks/
+!/data/cache/
+!/data/runs/
+/data/*/*
+!/data/*/README.md
+!/data/manifests/dataset_manifest.json
+!/data/manifests/baseline_graph_manifest.json
+!/data/manifests/source_registry.csv
+/results/*
+!/results/README.md
+/tmp/

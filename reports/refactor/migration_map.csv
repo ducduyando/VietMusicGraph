@@ -1,0 +1,211 @@
+old_path,decision,destination,justification,recovery_commit
+.env.example,REFACTOR,.env.example,"Organize canonical entry points, dependency metadata and local data policy",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+.gitignore,REFACTOR,.gitignore,"Organize canonical entry points, dependency metadata and local data policy",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+README.md,REFACTOR,README.md,"Organize canonical entry points, dependency metadata and local data policy",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/artist_seeds.csv,MIGRATE,configs/artist_seeds.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/artists.csv,MIGRATE,configs/artists.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/competition_seeds.csv,MIGRATE,configs/competition_seeds.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/competition_seeds_v14.csv,MIGRATE,configs/competition_seeds_v14.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/experimental.yaml,MIGRATE,configs/experimental.yaml,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/identity_locks_v14.csv,MIGRATE,configs/identity_locks_v14.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/identity_mappings.csv,MIGRATE,configs/identity_mappings.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/itunes_pilot.yaml,MIGRATE,configs/itunes_pilot.yaml,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/known_albums_v11.csv,MIGRATE,configs/known_albums_v11.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/pilot_seeds.csv,MIGRATE,configs/pilot_seeds.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/priority_artists_v14.csv,MIGRATE,configs/priority_artists_v14.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/role_credit_evidence.csv,MIGRATE,configs/role_credit_evidence.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/role_overrides.csv,MIGRATE,configs/role_overrides.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/role_priors_v6.csv,MIGRATE,configs/role_priors_v6.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/seed_artists.csv,MIGRATE,configs/seed_artists.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/settings.yaml,MIGRATE,configs/settings.yaml,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/source_rights.yaml,MIGRATE,configs/source_rights.yaml,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+config/wiki_entities.csv,MIGRATE,configs/wiki_entities.csv,Preserve registry and configuration bytes; runtime uses selected root configs,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+cypher/analysis.cypher,MIGRATE,queries/cypher/historical/analysis.cypher,Retain query examples under their original schema,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+cypher/constraints.cypher,MIGRATE,queries/cypher/historical/constraints.cypher,Retain query examples under their original schema,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+cypher/graph_fix_v13.cypher,MIGRATE,queries/cypher/historical/graph_fix_v13.cypher,Retain query examples under their original schema,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+cypher/rebuild_v1_analysis.cypher,MIGRATE,queries/cypher/historical/rebuild_v1_analysis.cypher,Retain query examples under their original schema,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+cypher/reconciliation_v12_acceptance.cypher,MIGRATE,queries/cypher/historical/reconciliation_v12_acceptance.cypher,Retain query examples under their original schema,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+cypher/recovery_v11_analysis.cypher,MIGRATE,queries/cypher/historical/recovery_v11_analysis.cypher,Retain query examples under their original schema,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+cypher/role_recovery_compare.cypher,MIGRATE,queries/cypher/historical/role_recovery_compare.cypher,Retain query examples under their original schema,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+cypher/statistics.cypher,MIGRATE,queries/cypher/historical/statistics.cypher,Retain query examples under their original schema,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+cypher/v61_layered_visualize.cypher,MIGRATE,queries/cypher/historical/v61_layered_visualize.cypher,Retain query examples under their original schema,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+data/processed/.gitkeep,REMOVE,,Replace empty placeholder with directory contract,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+data/raw/.gitkeep,REMOVE,,Replace empty placeholder with directory contract,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+data/runs/.gitkeep,REMOVE,,Replace empty placeholder with directory contract,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+pyproject.toml,REFACTOR,pyproject.toml,"Organize canonical entry points, dependency metadata and local data policy",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/bao-cao-cai-tien-va-kho-khan.md,MIGRATE,reports/historical/bao-cao-cai-tien-va-kho-khan.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/compile.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/execution_checks.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/experimental_unit_tests.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/first-profile-preview-tests.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/full_pipeline_guard.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/identity-update-tests.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/identity-update-wxrdie-cau-phat.md,MIGRATE,reports/historical/identity-update-wxrdie-cau-phat.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/implementation_status.md,MIGRATE,reports/historical/implementation_status.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/import_dry_run.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes-diagnostics-20261103T183109Z.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes-diagnostics-20261103T184027Z.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes-local-001-review.md,MIGRATE,reports/historical/itunes-local-001-review.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes-local-002-preview-counts.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes-v2-pilot-001-evaluation.md,MIGRATE,reports/historical/itunes-v2-pilot-001-evaluation.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes-v2-pilot-001-private-catalog-all-002-import.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes_checks/compile.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes_checks/diagnose.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes_checks/execution_checks.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes_checks/import_guard.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes_checks/live_integrations.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes_checks/pilot.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes_checks/report.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes_checks/unit_tests.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes_network_001.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/itunes_repository_audit.md,MIGRATE,reports/historical/itunes_repository_audit.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/kg-preview-test.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/kg-preview-test.md,MIGRATE,reports/historical/kg-preview-test.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/kg-preview-tests.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/latex_vietmusicgraph/UET.png,MANUAL_REVIEW,,"Existing paper binary; baseline retains bytes, redistribution rights require review",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/latex_vietmusicgraph/VietMusicGraph_Overleaf.zip,MANUAL_REVIEW,,"Existing paper binary; baseline retains bytes, redistribution rights require review",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/live_integration.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/neo4j-connectivity.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/precision_live.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/precision_offline.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/source-assessment-001/connectivity.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/source-assessment-001/identity_candidates.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/source-assessment-001/seed_coverage.csv,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/unit_tests.log,REMOVE,,"Generated historical console log, recoverable from Git",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v4-implementation-status.md,MIGRATE,reports/historical/v4-implementation-status.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v4-offline-dry-run.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v4-preview-001-report.md,MIGRATE,reports/historical/v4-preview-001-report.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v5-cache-replay.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v5-implementation-status.md,MIGRATE,reports/historical/v5-implementation-status.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v5-offline-dry-run.json,MANUAL_REVIEW,,Existing operational receipt or source-derived report; baseline preserves original for private review,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v5-preview-001-after-400.md,MIGRATE,reports/historical/v5-preview-001-after-400.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v5-preview-001-after-600-quality.md,MIGRATE,reports/historical/v5-preview-001-after-600-quality.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v5-preview-001-analysis.md,MIGRATE,reports/historical/v5-preview-001-analysis.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v5-seed-song-coverage.md,MIGRATE,reports/historical/v5-seed-song-coverage.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v6-implementation-status.md,MIGRATE,reports/historical/v6-implementation-status.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v6-quality-report.md,MIGRATE,reports/historical/v6-quality-report.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v61-layered-improvement-report.md,MIGRATE,reports/historical/v61-layered-improvement-report.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v61-quality-report.md,MIGRATE,reports/historical/v61-quality-report.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/v61-role-recovery-report.md,MIGRATE,reports/historical/v61-role-recovery-report.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+reports/vmg-rebuild-v1-002-detailed-vi.md,MIGRATE,reports/historical/vmg-rebuild-v1-002-detailed-vi.md,Historical narrative retains context and study decisions,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+requirements.txt,REMOVE,,Superseded by the installed CLI and pyproject metadata,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/_bootstrap.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/add_seed.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/assess_legacy_sources.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/assess_sources.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/check_graph_fix_v13.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/check_neo4j.py,MERGE,src/vietmusicgraph/cli.py;src/vietmusicgraph/knowledge_graph/neo4j_diagnostics.py,Canonical CLI or reusable implementation replaces historical orchestration,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/check_private_preview.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/check_reconciliation_v12.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/check_role_recovery_neo4j.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/check_v61_neo4j.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/evaluate.py,MERGE,src/vietmusicgraph/cli.py;src/vietmusicgraph/evaluation/review.py,Canonical CLI or reusable implementation replaces historical orchestration,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/import_neo4j.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/import_private_preview.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/import_rebuild_v1.py,MERGE,src/vietmusicgraph/cli.py;src/vietmusicgraph/knowledge_graph/neo4j.py,Canonical CLI or reusable implementation replaces historical orchestration,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/replay_v5_cache.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_graph_fix_v13.py,MERGE,src/vietmusicgraph/knowledge_graph/graph_repair.py,Canonical CLI or reusable implementation replaces historical orchestration,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_pipeline.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_rebuild_v1.py,MERGE,src/vietmusicgraph/ingestion/pipeline.py;src/vietmusicgraph/ingestion/adapters/replay.py,Canonical CLI or reusable implementation replaces historical orchestration,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_reconciliation_v12.py,MERGE,src/vietmusicgraph/knowledge_graph/relationship_reconciliation.py,Canonical CLI or reusable implementation replaces historical orchestration,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_recovery_v11.py,MERGE,src/vietmusicgraph/knowledge_graph/collection_recovery.py,Canonical CLI or reusable implementation replaces historical orchestration,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_role_recovery.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_v14.py,MERGE,src/vietmusicgraph/ingestion/pipeline.py;src/vietmusicgraph/ingestion/crawler.py,Canonical CLI or reusable implementation replaces historical orchestration,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_v14_competitions.py,MERGE,src/vietmusicgraph/ingestion/pipeline.py;src/vietmusicgraph/ingestion/adapters/competition.py;src/vietmusicgraph/ingestion/adapters/itunes.py,Canonical CLI or reusable implementation replaces historical orchestration,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_v4.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_v5.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_v6.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_v61.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_v62.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/run_v62b.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/smoke_test.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/v4_status.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/v5_status.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+scripts/view_graph.py,REMOVE,,Historical entry point or support script; prior workflow recoverable from Git,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/__init__.py,REMOVE,,Superseded by the installed CLI and pyproject metadata,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/main.py,REMOVE,,Superseded by the installed CLI and pyproject metadata,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/__init__.py,KEEP,src/vietmusicgraph/__init__.py,Root package entry point,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/apple_music.py,DEFER,,Supplementary source requires a reviewed grant,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/bfs_v4.py,MERGE,src/vietmusicgraph/core/io.py;src/vietmusicgraph/ingestion/crawler.py,Atomic JSON retained; edge-expansion BFS superseded,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/bfs_v5.py,MERGE,src/vietmusicgraph/ingestion/crawler.py;src/vietmusicgraph/ingestion/adapters/replay.py,Replay source records and artist-first frontier retained,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/catalog_graph.py,MERGE,src/vietmusicgraph/knowledge_graph/contracts.py;src/vietmusicgraph/knowledge_graph/schema.py,Preserve catalog association as a separate relationship class,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/catalog_preview.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/catalog_rules.py,REFACTOR,src/vietmusicgraph/preprocessing/catalog.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/collection_recovery.py,REFACTOR,src/vietmusicgraph/knowledge_graph/collection_recovery.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/competition_queue_v62.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/competition_v14.py,REFACTOR,src/vietmusicgraph/ingestion/adapters/competition.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/competition_v14_graph.py,REFACTOR,src/vietmusicgraph/knowledge_graph/programs.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/competition_v6.py,REFACTOR,src/vietmusicgraph/ingestion/adapters/competition_tables.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/diagnostics.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/evaluation.py,REFACTOR,src/vietmusicgraph/evaluation/review.py,Retain deterministic stratified review and source digest validation,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/experimental_diagnostics.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/experimental_pipeline.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/extraction.py,DEFER,,First-schema infobox/music extraction requires explicit schema mapping,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/fixtures.py,REMOVE,,Legacy schema fixture loader replaced with canonical fixtures,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/graph.py,MERGE,src/vietmusicgraph/knowledge_graph/snapshot.py;src/vietmusicgraph/knowledge_graph/neo4j.py;src/vietmusicgraph/core/io.py,Replace first-generation CSV/Neo4j routes with the rebuild format,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/graph_repair_v13.py,REFACTOR,src/vietmusicgraph/knowledge_graph/graph_repair.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/http.py,REFACTOR,src/vietmusicgraph/ingestion/http.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/identity.py,MERGE,src/vietmusicgraph/knowledge_graph/identity_resolution.py,Maintain registered anchors; defer old schema-specific registry interface,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/itunes.py,REFACTOR,src/vietmusicgraph/ingestion/adapters/itunes.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/itunes_graph.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/itunes_pipeline.py,MERGE,src/vietmusicgraph/ingestion/pipeline.py,Rights gate retained; separate legacy pilot orchestration retired,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/legacy_pipeline.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/metrics.py,MERGE,src/vietmusicgraph/knowledge_graph/schema.py;src/vietmusicgraph/evaluation/review.py,Migrate graph summaries and seeded stratified sampling,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/models.py,MERGE,src/vietmusicgraph/knowledge_graph/contracts.py;src/vietmusicgraph/knowledge_graph/builder.py,Legacy graph classes remain in history; typed interfaces use rebuild semantics,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/neo4j_diagnostics.py,REFACTOR,src/vietmusicgraph/knowledge_graph/neo4j_diagnostics.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/normalize.py,REFACTOR,src/vietmusicgraph/preprocessing/normalize.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/pipeline.py,REMOVE,,Legacy CLI alias routed to the old pilot,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/policy.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/preview.html,DEFER,,Historical private preview UI,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/preview_import.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/preview_server.py,DEFER,,Private research viewer superseded by eventual app; baseline inspection remains available,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/producer_bfs_v6.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/rebuild_competition.py,REFACTOR,src/vietmusicgraph/knowledge_graph/competition.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/rebuild_import.py,REFACTOR,src/vietmusicgraph/knowledge_graph/neo4j.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/rebuild_v1.py,REFACTOR,src/vietmusicgraph/ingestion/crawler.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/relationship_reconciliation_v12.py,REFACTOR,src/vietmusicgraph/knowledge_graph/relationship_reconciliation.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/relationship_support.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/resolution.py,MERGE,src/vietmusicgraph/knowledge_graph/identity_resolution.py,Keep verified anchors and ambiguity handling; ranking policy historical,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/role_recovery.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/roles_v6.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/source_diagnostics.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/spotify.py,DEFER,,Legacy source is rights-blocked for graph collection,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/usage.py,REFACTOR,src/vietmusicgraph/core/rights.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/v61_pipeline.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/v62b_roles.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/v6_pipeline.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/validation.py,MERGE,src/vietmusicgraph/knowledge_graph/schema.py,"Centralize direction, evidence and uniqueness checks",fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/wiki_adapter.py,REFACTOR,src/vietmusicgraph/ingestion/adapters/wikidata.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/wikimedia_role_v62.py,DEFER,,Generation-specific pilot with incompatible preview or evidence semantics; recover from baseline commit,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+src/vietmusicgraph/wikipedia.py,REFACTOR,src/vietmusicgraph/ingestion/adapters/wikipedia.py,Retain substantive implementation in canonical source-record pipeline,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/__init__.py,KEEP,tests/__init__.py,Test discovery and historical synthetic fixtures,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/fixtures/README.md,KEEP,tests/fixtures/README.md,Test discovery and historical synthetic fixtures,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/fixtures/entities.json,KEEP,tests/fixtures/entities.json,Test discovery and historical synthetic fixtures,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/fixtures/spotify.json,KEEP,tests/fixtures/spotify.json,Test discovery and historical synthetic fixtures,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/fixtures/wikipedia.json,KEEP,tests/fixtures/wikipedia.json,Test discovery and historical synthetic fixtures,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_bfs_v4.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_bfs_v5.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_clients.py,MIGRATE,tests/unit/test_adapters.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_collection_recovery.py,MIGRATE,tests/regression/test_collection_recovery.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_competition_v14.py,MIGRATE,tests/regression/test_competition.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_evaluation.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_experimental.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_extraction.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_graph_repair_v13.py,MIGRATE,tests/regression/test_graph_repair.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_itunes.py,MIGRATE,tests/unit/test_itunes.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_itunes_live.py,MIGRATE,tests/integration/test_itunes_live.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_live.py,MIGRATE,tests/integration/test_wikipedia_live.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_neo4j.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_neo4j_diagnostics.py,MIGRATE,tests/unit/test_neo4j_diagnostics.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_pipeline.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_preview.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_rebuild_v1.py,MIGRATE,tests/regression/test_crawler.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_reconciliation_v12.py,MIGRATE,tests/regression/test_relationship_reconciliation.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_role_recovery.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_source_assessment.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_v14.py,MIGRATE,tests/regression/test_discovery.py,Preserve tests for retained behavior with canonical imports,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_v6.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_v61.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_v61_snapshot.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_v62.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf
+tests/test_v62b.py,REMOVE,,Exercises retired interface; relevant canonical behavior covered by retained or new tests,fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf

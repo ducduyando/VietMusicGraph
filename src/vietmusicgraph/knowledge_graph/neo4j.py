@@ -1,0 +1,115 @@
+"""Idempotent Neo4j snapshot import with a separate readback session."""
+
+import hashlib
+import json
+from urllib.parse import urlsplit
+
+from vietmusicgraph.core.rights import UsageBlocked
+
+from .contracts import DataRightsStatus
+from .schema import NODE_TYPES, SCHEMA, relationship_id, validate_preview
+
+
+def require_storage(preview, policy):
+    if preview.get("is_fixture"):
+        raise UsageBlocked("Synthetic graph fixtures are excluded from database import")
+    for row in preview["edges"]:
+        if row["storage_rights"] not in {DataRightsStatus.PERMITTED, DataRightsStatus.ATTRIBUTION_REQUIRED}:
+            raise UsageBlocked("Graph includes relationships pending durable-storage or attribution review")
+    for row in preview["nodes"] + preview["edges"]:
+        if any(row.get(field) for field in ("itunes_artist_id", "itunes_track_id", "itunes_collection_id")):
+            policy.require("itunes", "kg_storage")
+        urls = row.get("source_urls", []) if "type" in row else [row["source_url"]]
+        if not urls:
+            raise UsageBlocked("Graph includes a node without source provenance")
+        for url in urls:
+            host = urlsplit(url).hostname or ""
+            if host == "itunes.apple.com":
+                system = "itunes"
+            elif host == "music.apple.com":
+                system = "apple_music"
+            elif host in {"www.wikidata.org", "wikidata.org"}:
+                system = "wikidata"
+            elif host.endswith(".wikipedia.org"):
+                system = "wikipedia"
+            elif host == "musicbrainz.org":
+                system = "musicbrainz"
+            else:
+                raise UsageBlocked("Graph source lacks a registered durable-storage policy")
+            policy.require(system, "kg_storage")
+
+
+def import_rebuild(driver, preview, *, database="neo4j", policy):
+    if preview.get("scope") != "fresh_rebuild_v1_private":
+        raise ValueError("Wrong preview scope")
+    validate_preview(preview)
+    require_storage(preview, policy)
+    run_id = preview["run_id"]
+    nodes, edges = preview["nodes"], preview["edges"]
+    digest = hashlib.sha256(
+        json.dumps([nodes, edges], sort_keys=True, ensure_ascii=False).encode()
+    ).hexdigest()
+    node_rows = [{**n, "dataset_hash": digest} for n in nodes]
+    edge_rows = [{**e, "dataset_hash": digest, "edge_id": relationship_id(e)} for e in edges]
+    with driver.session(database=database) as session:
+        session.run(
+            "CREATE CONSTRAINT vmg_rebuild_v1_identity IF NOT EXISTS FOR (n:VMGRebuildV1) REQUIRE (n.run_id,n.id) IS UNIQUE"
+        ).consume()
+
+        session.run(
+            "CREATE CONSTRAINT vmg_snapshot_run IF NOT EXISTS FOR (n:VMGSnapshotImport) REQUIRE n.run_id IS UNIQUE"
+        ).consume()
+
+        def write(tx):
+            locked = tx.run(
+                "MERGE (s:VMGSnapshotImport {run_id:$run_id}) "
+                "ON CREATE SET s.dataset_hash=$digest "
+                "SET s.lock_marker=true RETURN s.dataset_hash = $digest AS matches",
+                run_id=run_id,
+                digest=digest,
+            ).single()
+            if not locked["matches"]:
+                raise ValueError("Existing import manifest differs; choose new run ID")
+            old = tx.run(
+                "MATCH (n:VMGRebuildV1 {run_id:$run_id}) RETURN count(n) AS count, collect(DISTINCT n.dataset_hash) AS hashes",
+                run_id=run_id,
+            ).single()
+            if old["count"] and (old["count"] != len(nodes) or old["hashes"] != [digest]):
+                raise ValueError("Existing run differs; choose new run ID")
+            for kind in NODE_TYPES:
+                rows = [n for n in node_rows if n["type"] == kind]
+                if rows:
+                    tx.run(
+                        f"UNWIND $rows AS row MERGE (n:VMGRebuildV1:{kind} {{run_id:row.run_id,id:row.id}}) SET n += row",
+                        rows=rows,
+                    ).consume()
+            for rel in SCHEMA:
+                rows = [e for e in edge_rows if e["relation"] == rel]
+                if rows:
+                    imported = tx.run(
+                        f"UNWIND $rows AS row MATCH (a:VMGRebuildV1 {{run_id:row.run_id,id:row.source}}) "
+                        f"MATCH (b:VMGRebuildV1 {{run_id:row.run_id,id:row.target}}) "
+                        f"MERGE (a)-[r:{rel} {{run_id:row.run_id,edge_id:row.edge_id}}]->(b) "
+                        "SET r += row RETURN count(r) AS imported",
+                        rows=rows,
+                    ).single()["imported"]
+                    if imported != len(rows):
+                        raise ValueError("Missing endpoints")
+
+        session.execute_write(write)
+    with driver.session(database=database) as reader:
+        count = reader.run(
+            "MATCH (n:VMGRebuildV1 {run_id:$run_id}) OPTIONAL MATCH (n)-[r {run_id:$run_id}]->() "
+            "RETURN count(DISTINCT n) AS nodes, count(DISTINCT r) AS edges",
+            run_id=run_id,
+        ).single()
+        receipt = {
+            "run_id": run_id,
+            "nodes": count["nodes"],
+            "edges": count["edges"],
+            "dataset_hash": digest,
+            "status": "imported_and_read_back",
+        }
+        if (receipt["nodes"], receipt["edges"]) != (len(nodes), len(edges)):
+            raise ValueError("Neo4j count verification failed")
+        return receipt

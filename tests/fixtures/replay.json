@@ -1,0 +1,22 @@
+{
+  "is_fixture": true,
+  "work": {
+    "900001": {
+      "songs": [
+        {
+          "wrapperType": "track",
+          "kind": "song",
+          "artistId": 900001,
+          "trackId": 900002,
+          "trackName": "Bài hát thử nghiệm",
+          "trackCount": 1,
+          "primaryGenreName": "Pop"
+        }
+      ],
+      "albums": [],
+      "song_limit_hit": true
+    }
+  },
+  "completed_collection_ids": [],
+  "record_index": {}
+}

@@ -1,0 +1,145 @@
+"""Command-line entry points for Phase -1 research operations."""
+
+import argparse
+import json
+import logging
+import os
+from pathlib import Path
+
+from .core.audit import audit_checkout
+from .core.io import read_json
+from .core.rights import UsageBlocked, UsagePolicy
+from .ingestion.http import APIError
+from .ingestion.pipeline import run_pipeline
+from .knowledge_graph.neo4j import import_rebuild
+from .knowledge_graph.neo4j_diagnostics import check_neo4j
+from .knowledge_graph.snapshot import read_preview, summarize, verify_run
+
+
+def _parser():
+    parser = argparse.ArgumentParser(prog="vietmusicgraph")
+    parser.add_argument(
+        "--root", type=Path, default=Path.cwd(), help="project checkout used for relative paths"
+    )
+    parser.add_argument("--log-level", choices=("DEBUG", "INFO", "WARNING", "ERROR"), default="WARNING")
+    commands = parser.add_subparsers(dest="command", required=True)
+    run = commands.add_parser("build", help="build or resume an evidence-labelled private graph preview")
+    run.add_argument("--config", type=Path, default=Path("configs/pipeline.yaml"))
+    run.add_argument("--run-id", required=True)
+    run.add_argument("--source", choices=("replay", "live"), default="replay")
+    run.add_argument("--input", type=Path, help="retained source-record checkpoint JSON")
+    run.add_argument("--output-dir", type=Path)
+    run.add_argument("--parent", type=Path, help="existing preview.json to extend using a new run ID")
+    run.add_argument("--collection-registry", type=Path)
+    run.add_argument(
+        "--seed", type=int, help="record experiment seed; crawl order follows configured seed priority"
+    )
+    run.add_argument("--max-steps", type=int)
+    run.add_argument("--resume", action="store_true")
+    run.add_argument("--dry-run", action="store_true")
+    baseline = commands.add_parser(
+        "baseline", help="show recorded G0 evidence and optionally check a recovered preview"
+    )
+    baseline.add_argument("--input", type=Path)
+    inspect = commands.add_parser(
+        "inspect", help="validate preview or run manifest and report graph invariants"
+    )
+    inspect.add_argument("input", type=Path)
+    commands.add_parser("audit", help="verify the recorded file decisions and migrated registry checksums")
+    review = commands.add_parser("review", help="create or evaluate an evidence-locked manual sample")
+    review.add_argument("action", choices=("create", "evaluate"))
+    review.add_argument("--input", type=Path, required=True)
+    review.add_argument("--output-dir", type=Path, required=True)
+    review.add_argument("--seed", type=int, default=20261208)
+    storage = commands.add_parser("neo4j", help="run a read-only diagnostic or import an authorized graph")
+    storage.add_argument("action", choices=("check", "import"))
+    storage.add_argument("--input", type=Path)
+    storage.add_argument("--rights", type=Path, default=Path("configs/source_rights.yaml"))
+    storage.add_argument("--database")
+    return parser
+
+
+def _neo4j(args, root):
+    try:
+        from dotenv import load_dotenv
+        from neo4j import GraphDatabase
+    except ImportError as exc:
+        raise ValueError("Install the neo4j extra") from exc
+    load_dotenv(root / ".env", override=False)
+    uri, user, password = (os.getenv(key) for key in ("NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD"))
+    database = args.database or os.getenv("NEO4J_DATABASE", "neo4j")
+    if args.action == "check":
+        return check_neo4j(
+            {"NEO4J_URI": uri, "NEO4J_USERNAME": user, "NEO4J_PASSWORD": password, "NEO4J_DATABASE": database}
+        )
+    if args.input is None or not all((uri, user, password)):
+        raise ValueError("Import requires --input and Neo4j connection settings")
+    preview = read_preview(root / args.input)
+    try:
+        with GraphDatabase.driver(uri, auth=(user, password)) as driver:
+            return import_rebuild(
+                driver, preview, database=database, policy=UsagePolicy.load(root / args.rights)
+            )
+    except (UsageBlocked, ValueError):
+        raise
+    except Exception as exc:
+        raise ValueError(f"Neo4j operation failed ({type(exc).__name__})") from None
+
+
+def main(argv=None):
+    args = _parser().parse_args(argv)
+    logging.basicConfig(level=args.log_level, format="%(levelname)s %(name)s %(message)s")
+    root = args.root.resolve()
+
+    def path(value):
+        return root / value if value is not None else None
+
+    try:
+        match args.command:
+            case "build":
+                result = run_pipeline(
+                    root=root,
+                    config_path=path(args.config),
+                    run_id=args.run_id,
+                    source_mode=args.source,
+                    source_path=path(args.input),
+                    output_dir=path(args.output_dir),
+                    seed=args.seed,
+                    max_steps=args.max_steps,
+                    parent_path=path(args.parent),
+                    collection_registry=path(args.collection_registry),
+                    resume=args.resume,
+                    dry_run=args.dry_run,
+                )
+            case "baseline":
+                result = read_json(root / "data/manifests/baseline_graph_manifest.json")
+                candidate = path(args.input or Path(result["expected_local_path"]))
+                if args.input or candidate.is_file():
+                    preview = read_preview(candidate)
+                    if preview["run_id"] != result["id"]:
+                        raise ValueError("Input does not match the recorded provisional run ID")
+                    result["observed_metrics"] = summarize(preview)
+            case "inspect":
+                target = path(args.input)
+                result = verify_run(target) if target.is_dir() else summarize(read_preview(target))
+            case "audit":
+                result = audit_checkout(root)
+            case "review":
+                from .evaluation.review import create_review, evaluate_review
+
+                preview = read_preview(path(args.input))
+                if args.action == "create":
+                    result = create_review(preview, path(args.output_dir), seed=args.seed)
+                else:
+                    result = evaluate_review(preview, path(args.output_dir))
+            case "neo4j":
+                result = _neo4j(args, root)
+    except (OSError, ValueError, TypeError, KeyError, APIError, UsageBlocked) as exc:
+        logging.getLogger(__name__).error("%s", exc)
+        return 1
+    print(json.dumps(result, ensure_ascii=True, indent=2))
+    return int(result.get("status") == "interrupted")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

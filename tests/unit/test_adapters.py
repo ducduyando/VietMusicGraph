@@ -1,0 +1,94 @@
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import Mock
+
+import requests
+
+from vietmusicgraph.ingestion.adapters.wikipedia import WikipediaClient, parse_page
+from vietmusicgraph.ingestion.http import APIError, HTTPClient
+
+FIXTURES = Path(__file__).parent / "fixtures"
+ARTIST_ID = "A" * 22
+ALBUM_ID = "B" * 22
+
+
+def response(status=200, data=None, headers=None):
+    r = Mock()
+    r.status_code, r.headers = status, headers or {}
+    r.json.return_value = data or {}
+    return r
+
+
+class ClientTests(unittest.TestCase):
+    def make_http(self, responses):
+        session, sleep = Mock(), Mock()
+        session.request.side_effect = responses
+        return HTTPClient(session, sleep=sleep), session, sleep
+
+    def test_rate_limit_retry_after(self):
+        http, session, sleep = self.make_http(
+            [response(429, headers={"Retry-After": "7"}), response(data={"ok": True})]
+        )
+        self.assertTrue(http.json("GET", "https://example.invalid")["ok"])
+        sleep.assert_called_once_with(7)
+        self.assertEqual(http.stats["rate_limits"], 1)
+
+    def test_large_retry_after_does_not_retry_early(self):
+        http, session, sleep = self.make_http([response(429, headers={"Retry-After": "3600"})])
+        with self.assertRaises(APIError) as caught:
+            http.json("GET", "https://example.invalid")
+        self.assertEqual(caught.exception.host, "example.invalid")
+        self.assertEqual(caught.exception.retry_after_seconds, 3600)
+        sleep.assert_not_called()
+        self.assertEqual(session.request.call_count, 1)
+
+    def test_per_account_quota_exceeded_stops_immediately(self):
+        http, session, sleep = self.make_http([response(429, data={"error": {"reason": "QUOTA_EXCEEDED"}})])
+        with self.assertRaises(APIError) as ctx:
+            http.json("GET", "https://example.invalid")
+        self.assertEqual(ctx.exception.category, "quota_exceeded")
+        self.assertEqual(session.request.call_count, 1)
+        sleep.assert_not_called()
+
+    def test_auth_and_tls_are_not_retried(self):
+        for failure, category in [
+            (response(401), "authentication_error"),
+            (requests.exceptions.SSLError(), "tls_error"),
+        ]:
+            http, session, _ = self.make_http([failure])
+            with self.assertRaises(APIError) as ctx:
+                http.json("GET", "https://example.invalid")
+            self.assertEqual(ctx.exception.category, category)
+            self.assertEqual(session.request.call_count, 1)
+
+    def test_wikipedia_cache_and_maxlag(self):
+        http, session, sleep = self.make_http(
+            [response(data={"error": {"code": "maxlag"}}), response(data={"query": {"pages": []}})]
+        )
+        with tempfile.TemporaryDirectory() as d:
+            client = WikipediaClient(cache_dir=d, http=http)
+            self.assertEqual(client.identity_candidate("Fixture"), [])
+            self.assertEqual(client.identity_candidate("Fixture"), [])
+            self.assertEqual(session.request.call_count, 2)
+            self.assertEqual(len(list(Path(d).glob("*.json"))), 1)
+        sleep.assert_called_once()
+
+    def test_wikipedia_pagination(self):
+        http, session, _ = self.make_http(
+            [
+                response(
+                    data={
+                        "query": {"categorymembers": [{"pageid": 1}]},
+                        "continue": {"cmcontinue": "next", "continue": "-||"},
+                    }
+                ),
+                response(data={"query": {"categorymembers": [{"pageid": 2}]}}),
+            ]
+        )
+        self.assertEqual(len(list(WikipediaClient(http=http).category_members("Category:Fixture"))), 2)
+        self.assertEqual(session.request.call_args.kwargs["params"]["cmcontinue"], "next")
+
+    def test_wikipedia_bad_schema(self):
+        with self.assertRaises(APIError):
+            parse_page({"parse": {"title": "Fixture", "text": "<p>hi</p>"}})

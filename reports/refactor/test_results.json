@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "python": "3.12",
+    "os": "Windows",
+    "default_suite_offline": true
+  },
+  "command": "python -m unittest discover -s tests -v",
+  "before": {
+    "executed": 156,
+    "failed": 1,
+    "errors": 26,
+    "skipped": 7,
+    "duration_seconds": 3.646,
+    "passed": 122,
+    "commit": "fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf",
+    "issues": [
+      "fcntl unavailable on Windows",
+      "UTF-8 inputs opened using Windows default encoding",
+      "required private historical state absent",
+      "loader failures counted as unittest errors"
+    ]
+  },
+  "after": {
+    "executed": 60,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 11,
+    "duration_seconds": 3.782,
+    "passed": 49,
+    "skip_categories": {
+      "missing_private_artifacts": 9,
+      "opt_in_live_api": 2
+    }
+  },
+  "verified": [
+    "Ruff lint and format checks passed for src and tests",
+    "Built and installed wheel in clean core-only Python 3.12 environment; loaded schema outside checkout",
+    "Canonical CLI audit checked every file decision and all 18 moved config checksums",
+    "Synthetic replay was checkpointed, resumed, exported and verified with 3 nodes and 3 relationships",
+    "Neo4j mocked writer and independent read session passed; pending rights blocked before database session"
+  ],
+  "blocked": [
+    "Historical graph invariants and full research replay: retained payloads and cache missing",
+    "Neo4j live write and independent readback: connection configuration missing"
+  ],
+  "not_run": [
+    "Live iTunes/Wikipedia integration tests",
+    "Remote CI jobs",
+    "macOS and Linux execution"
+  ]
+}

@@ -1,0 +1,13 @@
+generation,functions,disposition
+V4,Collaboration BFS from private catalog snapshot and hard cap,Fresh rebuild uses source-record BFS; atomic checkpoint concept carried forward
+V5,"Artist-first queue, resumable cache, source record index","Reuse checkpoint records through replay adapter, preserve truncation flags when available"
+V6,"Roles, season table parsing, producer-rooted paths",Migrate season parsers; role priors and producer paths remain historical
+V6.1,Separate catalog links and semantic edges,Preserve catalog versus credit distinction in canonical schema
+V6.1-R,Conservative role-credit patch with unchanged identity/node scope,Retain evidence registry; old projection/import semantics stay in history
+V6.2,Wikidata role pilot and competition queue,Keep Wikidata source adapter; role-pilot orchestration deferred
+V6.2b,MusicBrainz reconciliation and Apple storefront role pilots,Defer pilot adapters pending independent evidence and rights review
+Fresh Rebuild V1,"Six-node source-record rebuild, scoped IDs and track/season evidence",Canonical discovery and graph builder
+V1.1,Exact-track collection recovery and handling of absent tracklists,Migrate collection recovery primitives
+V1.2,Album and Rap Viet team reconciliation,Migrate source-scoped reconciliation functions
+V1.3,Source-supported partial albums and team names,Migrate graph repair; partial album stays explicitly incomplete
+V1.4,"Priority locks, depth gate, VN/US fallback, program-specific tables",Migrate stricter identity and cached/live program parsing into one workflow

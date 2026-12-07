@@ -1,0 +1,42 @@
+{
+  "id": "vmg-rebuild-v1-002",
+  "lifecycle": "G0",
+  "status": "provisional",
+  "availability": "historical_report_only",
+  "expected_local_path": "data/runs/vmg-rebuild-v1-002/preview.json",
+  "parent_snapshot": null,
+  "schema_version": "historical Fresh Rebuild V1 (six node types, thirteen relationship types)",
+  "created_at": null,
+  "report_date": "2026-11-09",
+  "evidence_document": "reports/historical/vmg-rebuild-v1-002-detailed-vi.md",
+  "configuration_reference": "configs/artist_seeds.csv; configs/competition_seeds.csv; configs/role_overrides.csv",
+  "code_commit": null,
+  "migration_source_commit": "fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf",
+  "source_references": [
+    "v5-preview-001 retained iTunes source checkpoint",
+    "retained MediaWiki revisions"
+  ],
+  "reported_metrics": {
+    "nodes": 4688,
+    "relationships": 5383,
+    "source_supported_candidate": 771,
+    "inferred_candidate": 4612,
+    "human_verified": 0,
+    "isolated_nodes": 0,
+    "duplicate_node_ids": 0,
+    "duplicate_relationships": 0,
+    "dangling_endpoints": 0,
+    "relationship_types_present": 11,
+    "weak_components": null,
+    "largest_weak_component": null,
+    "duplicate_entity_rate": null,
+    "relationship_evidence": "source URL, source record and evidence reported on every edge; payload unavailable",
+    "itunes_pending_rights_relationships": 5047,
+    "wikipedia_attribution_required_relationships": 336
+  },
+  "checksums": null,
+  "reported_import_dataset_hash": "527cc428848cf75b09c884f49b4167279cbcb9c944898d6174463bd8d1f953e2",
+  "validation_status": "historical candidate; no artifact, current readback or manual precision validation",
+  "source_rights_status": "mixed; iTunes durable storage and redistribution pending; MediaWiki attribution and share-alike scope review required",
+  "evidence_level": "documentary; no independent recomputation"
+}

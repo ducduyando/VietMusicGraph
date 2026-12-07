@@ -1,0 +1,15 @@
+artist_seeds: tests/fixtures/artist_seeds.csv
+identity_locks: tests/fixtures/empty.csv
+identity_mappings: tests/fixtures/empty.csv
+role_overrides: tests/fixtures/empty.csv
+competition_seeds: tests/fixtures/empty.csv
+competition_programs: tests/fixtures/empty.csv
+source_rights: configs/source_rights.yaml
+cache_dir: data/cache
+output_dir: data/runs
+wiki_replay_dirs: []
+max_depth: 2
+max_steps: 20
+request_budget: 5
+wiki_budget: 0
+seed: 42

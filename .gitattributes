@@ -1,0 +1,4 @@
+# Preserve byte-for-byte identity registry checksums across Windows and Unix.
+configs/*.csv -text
+configs/*.yaml -text
+tests/fixtures/*.json text eol=lf
