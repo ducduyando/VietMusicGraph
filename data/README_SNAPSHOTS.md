@@ -1,9 +1,10 @@
 # VietMusicGraph data snapshot
 
 - Archive: `data/snapshots/VietMusicGraph-durable-data-2026-12-09.tar.gz`
-- SHA-256: `07dfb0425977a8ab87588a50121d4940df1178fb8bdd872ff1e50cfbaad9873d`
-- Contains 690 durable files (359,944,845 bytes before compression).
+- SHA-256: `28019c7389a3cd2c59acfeca979e6849700ed68e9d18abbb89c78650b0bf1c26`
+- Contains 690 durable files (359,944,845 bytes before compression; 32,178,053 bytes compressed).
 - Excludes `data/discovery/itunes/` and `data/runs/.locks/` because they are temporary cache/lock files.
+- The archive was built without macOS Finder `._*` sidecar files.
 
 Restore from the repository root:
 
