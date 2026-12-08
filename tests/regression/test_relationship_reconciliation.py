@@ -2,7 +2,8 @@
 
 import json
 import unittest
-from pathlib import Path
+
+from tests.recovered import recovered_root
 
 from vietmusicgraph.ingestion.adapters.wikipedia import WikiPage
 from vietmusicgraph.knowledge_graph.builder import RebuildGraph
@@ -72,7 +73,7 @@ class ReconciliationTests(unittest.TestCase):
         self.assertTrue(g.validate())
 
     def test_retained_v11_albums_and_karik_source(self):
-        root = Path(__file__).resolve().parents[2]
+        root = recovered_root()
         path = root / "data/runs/vmg-recovery-v1.1-001/preview.json"
         if not path.exists():
             self.skipTest("V1.1 preview unavailable")
@@ -97,12 +98,11 @@ class ReconciliationTests(unittest.TestCase):
             sum(r["missing_released"] for r in rows if r["album_type"] != "competition_stage"), 0
         )
         self.assertEqual(sum(r["missing_contains"] for r in rows), 0)
-        from sys import path as sys_path
+        from vietmusicgraph.ingestion.adapters.competition import cached_page
 
-        sys_path.insert(0, str(root / "scripts"))
-        from run_rebuild_v1 import cached_page
-
-        stats, review = reconcile_rap_teams(g, cached_page("Rap Việt"))
+        page = cached_page("Rap Việt", "vi", [root / "data/discovery/wiki_v6"])
+        self.assertIsNotNone(page)
+        stats, review = reconcile_rap_teams(g, page)
         self.assertGreaterEqual(stats["members_resolved"], 100)
         team = next(
             n

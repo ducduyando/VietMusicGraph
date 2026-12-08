@@ -56,6 +56,9 @@ def _parser():
     storage.add_argument("--input", type=Path)
     storage.add_argument("--rights", type=Path, default=Path("configs/source_rights.yaml"))
     storage.add_argument("--database")
+    from .phase01 import add_commands
+
+    add_commands(commands)
     return parser
 
 
@@ -132,6 +135,10 @@ def main(argv=None):
                     result = create_review(preview, path(args.output_dir), seed=args.seed)
                 else:
                     result = evaluate_review(preview, path(args.output_dir))
+            case "phase0" | "corpus" | "phase01":
+                from .phase01 import run_phase
+
+                result = run_phase(root, args)
             case "neo4j":
                 result = _neo4j(args, root)
     except (OSError, ValueError, TypeError, KeyError, APIError, UsageBlocked) as exc:

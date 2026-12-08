@@ -18,6 +18,7 @@ from .contracts import (
     SourceRecord,
     ValidationStatus,
 )
+from .evidence import edge_evidence
 from .schema import SCHEMA_VERSION, relationship_id, validate_preview, validate_snapshot
 
 
@@ -39,20 +40,32 @@ def to_snapshot(preview: dict) -> GraphSnapshot:
     source_by_url = {}
     for row in preview["edges"]:
         rights = DataRightsStatus(row["storage_rights"])
-        record_id = _digest(row["source_url"], row["source_record"], rights)
-        source_records.setdefault(
-            record_id, SourceRecord(record_id, row["source_url"], row["source_record"], rights=rights)
-        )
-        source_by_url.setdefault(row["source_url"], []).append(record_id)
-        evidence_id = _digest(record_id, row["evidence"])
-        evidence.setdefault(evidence_id, Evidence(evidence_id, record_id, row["evidence"]))
+        evidence_ids = []
+        for assertion in edge_evidence(row):
+            record_rights = DataRightsStatus(assertion["storage_rights"])
+            revision = assertion.get("source_revision")
+            record_id = _digest(assertion["source_url"], assertion["source_record"], record_rights, revision)
+            source_records.setdefault(
+                record_id,
+                SourceRecord(
+                    record_id,
+                    assertion["source_url"],
+                    assertion["source_record"],
+                    str(revision) if revision is not None else None,
+                    record_rights,
+                ),
+            )
+            source_by_url.setdefault(assertion["source_url"], []).append(record_id)
+            evidence_id = assertion["id"]
+            evidence.setdefault(evidence_id, Evidence(evidence_id, record_id, assertion["evidence"]))
+            evidence_ids.append(evidence_id)
         edges.append(
             Relationship(
                 relationship_id(row),
                 row["source"],
                 row["target"],
                 row["relation"],
-                (evidence_id,),
+                tuple(evidence_ids),
                 row["attribution_method"],
                 ValidationStatus(row["validation_status"]),
                 rights,
@@ -161,6 +174,7 @@ def export_run(
     sources: list[str],
     code_commit: str | None,
     rights: str,
+    extra_files: tuple[str, ...] = (),
 ) -> dict:
     """Call under the run lock. A completed manifest makes the run immutable."""
     manifest_path = directory / "manifest.json"
@@ -177,7 +191,7 @@ def export_run(
     _export_csv(directory / "nodes.csv", preview["nodes"], ["id", "type", "name"])
     _export_csv(directory / "edges.csv", preview["edges"], ["edge_id", "source", "relation", "target"])
     atomic_json(directory / "metrics.json", stats)
-    filenames = ("preview.json", "nodes.csv", "edges.csv", "metrics.json")
+    filenames = ("preview.json", "nodes.csv", "edges.csv", "metrics.json", *extra_files)
     if (directory / "discovery_audit.json").is_file():
         filenames += ("discovery_audit.json",)
     manifest = {
@@ -203,7 +217,10 @@ def verify_run(directory: Path) -> dict:
     expected = {"preview.json", "nodes.csv", "edges.csv", "metrics.json"}
     names = set(manifest["checksums"])
     if manifest["schema_version"] != SCHEMA_VERSION or not expected <= names <= expected | {
-        "discovery_audit.json"
+        "discovery_audit.json",
+        "evidence.jsonl",
+        "schema.json",
+        "README.md",
     }:
         raise ValueError("Unexpected manifest schema or file set")
     for name, expected_digest in manifest["checksums"].items():

@@ -1,0 +1,23 @@
+[
+  "nodes_by_type.svg",
+  "nodes_by_type.png",
+  "nodes_by_type.csv",
+  "relationships_by_type.svg",
+  "relationships_by_type.png",
+  "relationships_by_type.csv",
+  "relationships_by_status.svg",
+  "relationships_by_status.png",
+  "relationships_by_status.csv",
+  "relationships_by_source.svg",
+  "relationships_by_source.png",
+  "relationships_by_source.csv",
+  "degree_distribution.svg",
+  "degree_distribution.png",
+  "degree_distribution.csv",
+  "component_size_distribution.svg",
+  "component_size_distribution.png",
+  "component_size_distribution.csv",
+  "strict_working.svg",
+  "strict_working.png",
+  "strict_working.csv"
+]

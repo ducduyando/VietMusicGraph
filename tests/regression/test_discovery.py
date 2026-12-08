@@ -1,6 +1,7 @@
 import json
 import unittest
-from pathlib import Path
+
+from tests.recovered import recovered_root
 
 from vietmusicgraph.ingestion.crawler import DualSeedBFS
 from vietmusicgraph.knowledge_graph.builder import RebuildGraph
@@ -61,7 +62,7 @@ class V14BfsTests(unittest.TestCase):
 
 class V14PreviewTests(unittest.TestCase):
     def test_preserves_baseline_if_preview_exists(self):
-        root = Path(__file__).resolve().parents[2]
+        root = recovered_root()
         base = root / "data/runs/vmg-graph-fix-v1.3-001/preview.json"
         preview = root / "data/runs/vmg-v1.4-002/preview.json"
         if not base.exists() or not preview.exists():
@@ -91,7 +92,7 @@ class V14PreviewTests(unittest.TestCase):
         self.assertEqual(0, p["metrics"]["live_api_calls"])
 
     def test_replay_does_not_promote_historical_title_candidates(self):
-        root = Path(__file__).resolve().parents[2]
+        root = recovered_root()
         preview = root / "data/runs/vmg-v1.4-003/preview.json"
         if not preview.exists():
             self.skipTest("Local V1.4 preview absent")

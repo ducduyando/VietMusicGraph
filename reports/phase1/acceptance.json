@@ -1,0 +1,79 @@
+{
+  "criteria": [
+    {
+      "id": "P1-01",
+      "status": "PASS",
+      "evidence": "Built entity-driven seed registry with 117 artist seeds plus program seeds."
+    },
+    {
+      "id": "P1-02",
+      "status": "PASS",
+      "evidence": "Reused the revisioned Vietnamese Wikipedia adapter and local cache."
+    },
+    {
+      "id": "P1-03",
+      "status": "PASS",
+      "evidence": "Two RSS feeds returned HTTP 200; three candidate news URLs kept as metadata. Relevant official-site restrictions documented."
+    },
+    {
+      "id": "P1-04",
+      "status": "PASS",
+      "evidence": "125 actual documents; six recovered and the remainder from live/cache; targeted collection executed."
+    },
+    {
+      "id": "P1-05",
+      "status": "PASS",
+      "evidence": "Mock checkpoint test and actual master CLI resume passed with completed results reused."
+    },
+    {
+      "id": "P1-06",
+      "status": "PASS",
+      "evidence": "NFC, HTML cleaning, paragraph preservation, title and heuristic Vietnamese filtering."
+    },
+    {
+      "id": "P1-07",
+      "status": "PASS",
+      "evidence": "Four duplicate URLs/revisions excluded; exact hash and near-duplicate checks executed."
+    },
+    {
+      "id": "P1-08",
+      "status": "PASS",
+      "evidence": "Verified normalized text offsets for 1570 chunks."
+    },
+    {
+      "id": "P1-09",
+      "status": "PASS",
+      "evidence": "Canonical documents.jsonl and manifest verified."
+    },
+    {
+      "id": "P1-10",
+      "status": "PASS",
+      "evidence": "Canonical chunks.jsonl and checksum verified."
+    },
+    {
+      "id": "P1-11",
+      "status": "PASS",
+      "evidence": "Measured 105/117 artist topics and one textual source."
+    },
+    {
+      "id": "P1-12",
+      "status": "PASS",
+      "evidence": "300 spans for each task; gold fields are blank."
+    },
+    {
+      "id": "P1-13",
+      "status": "PASS",
+      "evidence": "Development/test contain 100/25 unique source pages with disjoint IDs."
+    },
+    {
+      "id": "P1-14",
+      "status": "PASS",
+      "evidence": "Computed corpus statistics plus 10 actual PNG/SVG/CSV figure sets."
+    },
+    {
+      "id": "P1-15",
+      "status": "PASS",
+      "evidence": "PHASE1_REPORT.md documents collection results, source investigation and provenance."
+    }
+  ]
+}

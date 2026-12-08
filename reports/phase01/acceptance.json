@@ -1,0 +1,156 @@
+{
+  "phase0": [
+    {
+      "id": "P0-01",
+      "status": "PASS",
+      "evidence": "Inventory covers each of the 690 verified extracted files with a checksum."
+    },
+    {
+      "id": "P0-02",
+      "status": "PASS",
+      "evidence": "Selected Strategy A after measuring 33 candidate exports. No rebuild needed."
+    },
+    {
+      "id": "P0-03",
+      "status": "PASS",
+      "evidence": "Verified 18 migrated registries against Phase -1 SHA-256."
+    },
+    {
+      "id": "P0-04",
+      "status": "PASS",
+      "evidence": "Exported phase01-001-g0 from vmg-v1.4-competition-006."
+    },
+    {
+      "id": "P0-05",
+      "status": "PASS",
+      "evidence": "Verified 5667 node and 9694 edge records."
+    },
+    {
+      "id": "P0-06",
+      "status": "PASS",
+      "evidence": "Canonical validation passed for selected preview and produced snapshot."
+    },
+    {
+      "id": "P0-07",
+      "status": "PASS",
+      "evidence": "Measured identifiers, endpoints, direction, evidence, provenance and conflicts."
+    },
+    {
+      "id": "P0-08",
+      "status": "PASS",
+      "evidence": "Measured three weak components and largest component of 5653 nodes."
+    },
+    {
+      "id": "P0-09",
+      "status": "PASS",
+      "evidence": "Multi-evidence regression tests cover duplicates, conflicts and legacy reading."
+    },
+    {
+      "id": "P0-10",
+      "status": "PASS",
+      "evidence": "Strict, working-only and discovery/excluded eligibility in graph audit."
+    },
+    {
+      "id": "P0-11",
+      "status": "PASS",
+      "evidence": "Strict projection measured 280 artist pairs; working measured 455."
+    },
+    {
+      "id": "P0-12",
+      "status": "PASS",
+      "evidence": "Generated 100 entity and 200 relationship samples with empty reviewer decisions."
+    },
+    {
+      "id": "P0-13",
+      "status": "PASS",
+      "evidence": "Verified G0 snapshot/CSV/evidence/schema manifest checksums."
+    },
+    {
+      "id": "P0-14",
+      "status": "PASS",
+      "evidence": "Private working G0 and separate local Wikimedia-only derivative; source rights preserved."
+    },
+    {
+      "id": "P0-15",
+      "status": "PASS",
+      "evidence": "PHASE0_REPORT.md describes selection, use, measurements and limitations."
+    }
+  ],
+  "phase1": [
+    {
+      "id": "P1-01",
+      "status": "PASS",
+      "evidence": "Built entity-driven seed registry with 117 artist seeds plus program seeds."
+    },
+    {
+      "id": "P1-02",
+      "status": "PASS",
+      "evidence": "Reused the revisioned Vietnamese Wikipedia adapter and local cache."
+    },
+    {
+      "id": "P1-03",
+      "status": "PASS",
+      "evidence": "Two RSS feeds returned HTTP 200; three candidate news URLs kept as metadata. Relevant official-site restrictions documented."
+    },
+    {
+      "id": "P1-04",
+      "status": "PASS",
+      "evidence": "125 actual documents; six recovered and the remainder from live/cache; targeted collection executed."
+    },
+    {
+      "id": "P1-05",
+      "status": "PASS",
+      "evidence": "Mock checkpoint test and actual master CLI resume passed with completed results reused."
+    },
+    {
+      "id": "P1-06",
+      "status": "PASS",
+      "evidence": "NFC, HTML cleaning, paragraph preservation, title and heuristic Vietnamese filtering."
+    },
+    {
+      "id": "P1-07",
+      "status": "PASS",
+      "evidence": "Four duplicate URLs/revisions excluded; exact hash and near-duplicate checks executed."
+    },
+    {
+      "id": "P1-08",
+      "status": "PASS",
+      "evidence": "Verified normalized text offsets for 1570 chunks."
+    },
+    {
+      "id": "P1-09",
+      "status": "PASS",
+      "evidence": "Canonical documents.jsonl and manifest verified."
+    },
+    {
+      "id": "P1-10",
+      "status": "PASS",
+      "evidence": "Canonical chunks.jsonl and checksum verified."
+    },
+    {
+      "id": "P1-11",
+      "status": "PASS",
+      "evidence": "Measured 105/117 artist topics and one textual source."
+    },
+    {
+      "id": "P1-12",
+      "status": "PASS",
+      "evidence": "300 spans for each task; gold fields are blank."
+    },
+    {
+      "id": "P1-13",
+      "status": "PASS",
+      "evidence": "Development/test contain 100/25 unique source pages with disjoint IDs."
+    },
+    {
+      "id": "P1-14",
+      "status": "PASS",
+      "evidence": "Computed corpus statistics plus 10 actual PNG/SVG/CSV figure sets."
+    },
+    {
+      "id": "P1-15",
+      "status": "PASS",
+      "evidence": "PHASE1_REPORT.md documents collection results, source investigation and provenance."
+    }
+  ]
+}

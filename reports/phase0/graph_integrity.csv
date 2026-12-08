@@ -1,0 +1,14 @@
+category,count
+duplicate_node_ids,0
+duplicate_relationship_keys,0
+dangling_relationships,0
+self_loops,0
+invalid_node_types,0
+invalid_relationship_types,0
+invalid_direction,0
+missing_required_nodes,0
+missing_required_edges,0
+missing_evidence,0
+missing_edge_provenance,0
+missing_node_provenance,0
+external_id_conflicts,0

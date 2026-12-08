@@ -1,0 +1,16 @@
+research_paths: [data/runs, data/snapshots, data/raw, data/processed, data/discovery]
+source_rights: configs/source_rights.yaml
+recovery_dir: data/recovery/durable-2026-12-09
+archive:
+  commit: 22a53b6f28e9eb066bf04a80aa1d6f91d9187cca
+  path: data/snapshots/VietMusicGraph-durable-data-2026-12-09.tar.gz
+  sha256: 28019c7389a3cd2c59acfeca979e6849700ed68e9d18abbb89c78650b0bf1c26
+  files: 690
+  bytes: 359944845
+  compressed_bytes: 32178053
+target_documents: 120
+wikipedia_requests: 145
+min_request_interval: 0.85
+seed: 20261209
+chunk_chars: 1400
+chunk_overlap: 170

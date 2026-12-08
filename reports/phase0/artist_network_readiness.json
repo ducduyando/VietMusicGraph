@@ -1,0 +1,78 @@
+{
+  "strict": {
+    "artists": 342,
+    "connections": 280,
+    "shared_products": 37,
+    "inferred_only_connections": 0,
+    "isolated": 280,
+    "components": 285,
+    "largest_component": 31,
+    "largest_ratio": 0.09064327485380116,
+    "component_size_distribution": {
+      "8": 2,
+      "1": 280,
+      "31": 1,
+      "6": 1,
+      "9": 1
+    },
+    "degree_distribution": {
+      "7": 17,
+      "0": 280,
+      "16": 2,
+      "5": 8,
+      "8": 9,
+      "12": 6,
+      "2": 4,
+      "10": 1,
+      "17": 2,
+      "14": 3,
+      "11": 3,
+      "15": 3,
+      "13": 1,
+      "4": 1,
+      "18": 2
+    },
+    "average_degree": 1.6374269005847952
+  },
+  "working": {
+    "artists": 342,
+    "connections": 455,
+    "shared_products": 226,
+    "inferred_only_connections": 175,
+    "isolated": 155,
+    "components": 161,
+    "largest_component": 154,
+    "largest_ratio": 0.4502923976608187,
+    "component_size_distribution": {
+      "8": 2,
+      "1": 155,
+      "154": 1,
+      "6": 1,
+      "9": 1,
+      "2": 1
+    },
+    "degree_distribution": {
+      "7": 20,
+      "0": 155,
+      "18": 3,
+      "1": 53,
+      "5": 12,
+      "8": 14,
+      "4": 7,
+      "2": 39,
+      "10": 2,
+      "12": 6,
+      "3": 10,
+      "13": 3,
+      "17": 2,
+      "14": 3,
+      "11": 3,
+      "15": 3,
+      "16": 1,
+      "6": 4,
+      "21": 1,
+      "9": 1
+    },
+    "average_degree": 2.6608187134502925
+  }
+}

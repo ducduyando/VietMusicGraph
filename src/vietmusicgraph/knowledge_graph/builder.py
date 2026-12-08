@@ -1,5 +1,6 @@
 from collections import Counter
 
+from .evidence import add_evidence
 from .schema import NODE_TYPES, SCHEMA, relationship_key, validate_preview
 
 
@@ -47,9 +48,6 @@ class RebuildGraph:
         ):
             raise ValueError("Relationship provenance missing")
         key = relationship_key({**properties, "source": source, "relation": relation, "target": target})
-        if key in self.edges:
-            self.duplicate_edges += 1
-            return self.edges[key]
         row = {
             "source": source,
             "target": target,
@@ -63,6 +61,11 @@ class RebuildGraph:
             "run_id": self.run_id,
             **properties,
         }
+        if key in self.edges:
+            self.duplicate_edges += 1
+            original = self.edges[key]
+            add_evidence(original, row)
+            return original
         self.edges[key] = row
         return row
 

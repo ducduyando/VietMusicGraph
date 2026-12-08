@@ -1,0 +1,46 @@
+{
+  "status": "exported",
+  "archive": {
+    "commit": "22a53b6f28e9eb066bf04a80aa1d6f91d9187cca",
+    "path": "data/snapshots/VietMusicGraph-durable-data-2026-12-09.tar.gz",
+    "sha256": "28019c7389a3cd2c59acfeca979e6849700ed68e9d18abbb89c78650b0bf1c26",
+    "file_count": 690,
+    "uncompressed_bytes": 359944845,
+    "compressed_bytes": 32178053,
+    "path_preflight": "passed_regular_files_only"
+  },
+  "neo4j": {
+    "credentials_complete": false,
+    "dns": "not_attempted",
+    "tcp": "not_attempted",
+    "tls": "not_attempted",
+    "authentication": "not_attempted",
+    "query": "not_attempted",
+    "writes_performed": false,
+    "driver_installed": true,
+    "status": "missing_configuration"
+  },
+  "artifact_types": {
+    "run_metadata_or_report": 174,
+    "source_cache": 211,
+    "tabular_export": 175,
+    "graph_export": 76,
+    "registry_or_identity": 20,
+    "checkpoint": 34
+  },
+  "selected_run": "vmg-v1.4-competition-006",
+  "candidate_count": 33,
+  "compatible_count": 17,
+  "parse_failures": [],
+  "selection": "schema, structural integrity, attribution-scoped edges, strict coverage, types and connectivity",
+  "output": "data/snapshots/G0",
+  "snapshot_id": "phase01-001-g0",
+  "public_candidate_subset": {
+    "nodes": 489,
+    "edges": 1019
+  },
+  "annotation_samples": {
+    "entities": 100,
+    "relationships": 200
+  }
+}

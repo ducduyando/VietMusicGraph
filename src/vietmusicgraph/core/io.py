@@ -81,3 +81,20 @@ def read_csv(path: Path) -> list[dict[str, str]]:
 def sha256(path: Path) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def atomic_text(path: Path, text: str) -> None:
+    """Publish UTF-8 text without exposing a partially written file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        dir=path.parent, delete=False, mode="w", encoding="utf-8", newline="\n"
+    ) as handle:
+        temporary = Path(handle.name)
+        try:
+            handle.write(text)
+            handle.close()
+            temporary.replace(path)
+        finally:
+            if not handle.closed:
+                handle.close()
+            temporary.unlink(missing_ok=True)

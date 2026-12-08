@@ -15,7 +15,7 @@ neo4j = ["neo4j>=5.28,<7", "python-dotenv>=1,<2"]
 nlp = []
 analytics = []
 app = []
-visualization = []
+visualization = ["matplotlib>=3.9,<4"]
 
 [project.scripts]
 vietmusicgraph = "vietmusicgraph.cli:main"

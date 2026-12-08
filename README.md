@@ -2,6 +2,20 @@
 
 VietMusicGraph là dự án nghiên cứu đại học về đồ thị tri thức âm nhạc Việt Nam. Dự án kết hợp dữ liệu có cấu trúc, văn bản tiếng Việt, phân tích mạng cộng tác nghệ sĩ và trả lời câu hỏi có trích nguồn.
 
+## Phase 0 và Phase 1
+
+Đã khôi phục G0 từ archive nghiên cứu trên `origin/main` và tạo corpus tiếng Việt. Các dataset nằm ở `data/snapshots/G0/`, `data/canonical/corpus/` và `data/annotations/` trong môi trường cục bộ. Xem [Báo cáo Phase 0 và Phase 1](reports/phase01/PHASE01_FINAL_REPORT.md).
+
+```text
+git fetch origin main
+python -m pip install -e ".[dev,visualization]"
+vietmusicgraph phase01 run --config configs/phase01.yaml --run-id phase01-001
+vietmusicgraph phase01 run --config configs/phase01.yaml --run-id phase01-001 --resume
+vietmusicgraph inspect data/snapshots/G0
+```
+
+Kho dữ liệu thô và các dataset xuất có phạm vi quyền nguồn riêng. Git giữ mã và báo cáo tổng hợp. Có thể chạy thử độc lập bằng fixture theo hướng dẫn bên dưới.
+
 ## Cài đặt và chạy
 
 Yêu cầu Python 3.11 trở lên. Chạy từ thư mục gốc của repository. Trên Windows PowerShell, có thể dùng trực tiếp Python trong môi trường ảo.
@@ -42,7 +56,7 @@ vietmusicgraph baseline --input data/runs/vmg-rebuild-v1-002/preview.json
 | `tests/` | Unit, integration, regression và fixtures tổng hợp |
 | `docs/`, `reports/` | Kiến trúc, audit, migration, kết quả kiểm thử và báo cáo lịch sử |
 
-G0 là đồ thị cơ sở, G1 là đồ thị bổ sung từ văn bản, G2 là đồ thị đã xác thực, và G3 là projection cộng tác nghệ sĩ. G0 tạm chọn `vmg-rebuild-v1-002` dựa trên báo cáo lịch sử. Checkout này thiếu các bản ghi nguồn và snapshot gốc. Các cạnh suy ra, cạnh có nguồn và credit được người rà soát mang trạng thái riêng. Xem [Kiến trúc](docs/ARCHITECTURE.md), [Nguồn gốc dữ liệu](docs/DATA_PROVENANCE.md) và [Schema](docs/GRAPH_SCHEMA.md).
+G0 là đồ thị cơ sở, G1 là đồ thị bổ sung từ văn bản, G2 là đồ thị đã xác thực, và G3 là projection cộng tác nghệ sĩ. Phase −1 tạm chọn `vmg-rebuild-v1-002` theo báo cáo lịch sử. Phase 0 đã đo lại và chọn `vmg-v1.4-competition-006` từ archive khôi phục. Các cạnh suy ra, cạnh có nguồn và credit được người rà soát mang trạng thái riêng. Xem [Kiến trúc](docs/ARCHITECTURE.md), [Nguồn gốc dữ liệu](docs/DATA_PROVENANCE.md) và [Schema](docs/GRAPH_SCHEMA.md).
 
 ## Kiểm thử và những giai đoạn tiếp theo
 

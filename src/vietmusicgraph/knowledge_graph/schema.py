@@ -7,6 +7,7 @@ from importlib.resources import files
 import yaml
 
 from .contracts import DataRightsStatus, GraphSnapshot, ValidationStatus
+from .evidence import FIELDS, edge_evidence, evidence_record
 
 SCHEMA_DOCUMENT = yaml.safe_load(
     files("vietmusicgraph.configs").joinpath("graph_schema.yaml").read_text(encoding="utf-8")
@@ -76,6 +77,25 @@ def validate_preview(preview: dict) -> None:
         _direction(row["relation"], kinds[row["source"]], kinds[row["target"]])
         status = ValidationStatus(row["validation_status"])
         DataRightsStatus(row["storage_rights"])
+        records = edge_evidence(row)
+        if "evidence_records" in row and (
+            not row["evidence_records"]
+            or evidence_record(row)["id"] not in {record.get("id") for record in records}
+        ):
+            raise ValueError("Multi-evidence requires the original edge evidence")
+        _unique(records, lambda record: record["id"])
+        for record in records:
+            if (
+                not all(record.get(field) for field in FIELDS)
+                or evidence_record(record)["id"] != record["id"]
+            ):
+                raise ValueError("Invalid relationship evidence record")
+            status_at_source = ValidationStatus(record["validation_status"])
+            DataRightsStatus(record["storage_rights"])
+            if status_at_source == ValidationStatus.HUMAN_VERIFIED and not all(
+                record.get(field) for field in ("reviewer", "reviewed_at")
+            ):
+                raise ValueError("Human verification on evidence requires reviewer and reviewed_at")
         if row["relation"] == "CATALOG_ASSOCIATION" and status != ValidationStatus.CATALOG_DISCOVERY:
             raise ValueError("Catalog links require the catalog discovery status")
         if row.get("edge_id") and row["edge_id"] != relationship_id(row):

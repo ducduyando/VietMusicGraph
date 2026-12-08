@@ -1,6 +1,7 @@
 import json
 import unittest
-from pathlib import Path
+
+from tests.recovered import recovered_root
 
 from vietmusicgraph.ingestion.adapters.wikipedia import parse_page
 from vietmusicgraph.ingestion.crawler import DualSeedBFS
@@ -159,7 +160,7 @@ class RebuildTests(unittest.TestCase):
         self.assertNotIn("VMGCatalogLink", SCHEMA)
 
     def test_cached_live_stage_integrates_without_event(self):
-        root = Path(__file__).resolve().parents[2]
+        root = recovered_root()
         source = None
         for path in (root / "data/discovery/wiki_v6").glob("*.json"):
             row = json.loads(path.read_text(encoding="utf-8"))
@@ -182,7 +183,7 @@ class RebuildTests(unittest.TestCase):
                 }
             ]
         )[0]
-        from vietmusicgraph.rebuild_competition import _competition_node
+        from vietmusicgraph.knowledge_graph.competition import _competition_node
 
         _competition_node(self.graph, season, source.source_url)
         stats = add_sayhi_stages(self.graph, self.registry, source, season)

@@ -3,6 +3,8 @@ import json
 import unittest
 from pathlib import Path
 
+from tests.recovered import recovered_root
+
 from vietmusicgraph.ingestion.adapters.competition import (
     cached_page,
     extract_program_candidates,
@@ -57,11 +59,11 @@ class CompetitionV14Tests(unittest.TestCase):
         self.assertTrue(graph.validate())
 
     def test_cached_sayhi_cast_excludes_legend(self):
-        root = Path(__file__).resolve().parents[2] / "data/discovery/wiki_v6"
+        root = recovered_root() / "data/discovery/wiki_v6"
         for path in root.glob("*.json"):
             data = json.loads(path.read_text(encoding="utf-8"))
             if data.get("params", {}).get("page") == 'Anh trai "say hi" (mùa 1)':
-                from vietmusicgraph.wikipedia import parse_page
+                from vietmusicgraph.ingestion.adapters.wikipedia import parse_page
 
                 parsed = extract_program_candidates(
                     parse_page(data["response"]), series_name="Anh Trai Say Hi", season=1
@@ -97,7 +99,7 @@ class CompetitionV14Tests(unittest.TestCase):
         page = cached_page(
             "Thế giới Rap - King of Rap (mùa 1)",
             "vi",
-            [Path(__file__).resolve().parents[2] / "data/discovery/wiki_v14" / "vi"],
+            [recovered_root() / "data/discovery/wiki_v14" / "vi"],
         )
         if page is None:
             self.skipTest("King of Rap cache absent")
@@ -108,7 +110,7 @@ class CompetitionV14Tests(unittest.TestCase):
         page = cached_page(
             "Call Me by Fire Vietnam season 2",
             "en",
-            [Path(__file__).resolve().parents[2] / "data/discovery/wiki_v14" / "en"],
+            [recovered_root() / "data/discovery/wiki_v14" / "en"],
         )
         if page is None:
             self.skipTest("English page cache absent")

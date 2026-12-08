@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 from vietmusicgraph.core.rights import UsageBlocked
 
 from .contracts import DataRightsStatus
+from .evidence import edge_evidence
 from .schema import NODE_TYPES, SCHEMA, relationship_id, validate_preview
 
 
@@ -14,12 +15,20 @@ def require_storage(preview, policy):
     if preview.get("is_fixture"):
         raise UsageBlocked("Synthetic graph fixtures are excluded from database import")
     for row in preview["edges"]:
-        if row["storage_rights"] not in {DataRightsStatus.PERMITTED, DataRightsStatus.ATTRIBUTION_REQUIRED}:
+        if any(
+            record["storage_rights"]
+            not in {DataRightsStatus.PERMITTED, DataRightsStatus.ATTRIBUTION_REQUIRED}
+            for record in edge_evidence(row)
+        ):
             raise UsageBlocked("Graph includes relationships pending durable-storage or attribution review")
     for row in preview["nodes"] + preview["edges"]:
         if any(row.get(field) for field in ("itunes_artist_id", "itunes_track_id", "itunes_collection_id")):
             policy.require("itunes", "kg_storage")
-        urls = row.get("source_urls", []) if "type" in row else [row["source_url"]]
+        urls = (
+            row.get("source_urls", [])
+            if "type" in row
+            else [record["source_url"] for record in edge_evidence(row)]
+        )
         if not urls:
             raise UsageBlocked("Graph includes a node without source provenance")
         for url in urls:
@@ -50,7 +59,12 @@ def import_rebuild(driver, preview, *, database="neo4j", policy):
         json.dumps([nodes, edges], sort_keys=True, ensure_ascii=False).encode()
     ).hexdigest()
     node_rows = [{**n, "dataset_hash": digest} for n in nodes]
-    edge_rows = [{**e, "dataset_hash": digest, "edge_id": relationship_id(e)} for e in edges]
+    edge_rows = []
+    for edge in edges:
+        row = {**edge, "dataset_hash": digest, "edge_id": relationship_id(edge)}
+        if "evidence_records" in edge:
+            row["evidence_records"] = json.dumps(edge["evidence_records"], ensure_ascii=False)
+        edge_rows.append(row)
     with driver.session(database=database) as session:
         session.run(
             "CREATE CONSTRAINT vmg_rebuild_v1_identity IF NOT EXISTS FOR (n:VMGRebuildV1) REQUIRE (n.run_id,n.id) IS UNIQUE"

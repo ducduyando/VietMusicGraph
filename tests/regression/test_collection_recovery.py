@@ -1,6 +1,7 @@
 import json
 import unittest
-from pathlib import Path
+
+from tests.recovered import recovered_root
 
 from vietmusicgraph.knowledge_graph.builder import RebuildGraph
 from vietmusicgraph.knowledge_graph.collection_recovery import (
@@ -141,7 +142,7 @@ class CollectionRecoveryTests(unittest.TestCase):
         self.assertEqual({e["source"] for e in genre_edges}, {"itunes:album:20", "itunes:song:10"})
 
     def test_known_albums_from_actual_retained_source_records(self):
-        root = Path(__file__).resolve().parents[2]
+        root = recovered_root()
         if (
             not (root / "data/runs/v5-preview-001/state.json").exists()
             or not (root / "data/runs/vmg-rebuild-v1-002/preview.json").exists()

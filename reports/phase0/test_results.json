@@ -1,0 +1,40 @@
+{
+  "platform": "Windows Python 3.12",
+  "suite": "python -m unittest discover -s tests -v",
+  "before": {
+    "passed": 49,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 11
+  },
+  "after_default": {
+    "passed": 56,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 11
+  },
+  "after_with_recovered_root": {
+    "passed": 65,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 2
+  },
+  "recovered_suite_skip_reason": "two opt-in live API tests",
+  "data_verification": {
+    "preserved_g0_nodes": 5667,
+    "preserved_g0_edges": 9694,
+    "corpus_documents": 125,
+    "chunk_offsets": 1570,
+    "annotation_offsets_per_task": 300,
+    "corp_manifest": "verified",
+    "disjoint_document_splits": true,
+    "figure_sets": {
+      "phase0": 7,
+      "phase1": 10
+    }
+  },
+  "blocked_external_checks": [
+    "Neo4j real namespace inspection: credentials missing"
+  ],
+  "actual_live_collection": "Phase 1 master run issued 134 Wikimedia requests; the completed resume reused the frozen artifacts."
+}

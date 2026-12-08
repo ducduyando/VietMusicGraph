@@ -2,7 +2,8 @@
 
 import json
 import unittest
-from pathlib import Path
+
+from tests.recovered import recovered_root
 
 from vietmusicgraph.knowledge_graph.builder import RebuildGraph
 from vietmusicgraph.knowledge_graph.graph_repair import normalize_team_names, recover_partial_albums
@@ -74,7 +75,7 @@ class GraphRepairTests(unittest.TestCase):
         self.assertEqual(set(g.nodes), {"c1", "c2", "t1", "t2"})
 
     def test_completed_preview_preserves_mck_99(self):
-        path = Path(__file__).resolve().parents[2] / "data/runs/vmg-graph-fix-v1.3-001/preview.json"
+        path = recovered_root() / "data/runs/vmg-graph-fix-v1.3-001/preview.json"
         if not path.exists():
             self.skipTest("V1.3 preview unavailable")
         x = json.loads(path.read_text(encoding="utf-8"))
