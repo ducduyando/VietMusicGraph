@@ -53,6 +53,8 @@ def _parser():
         "--source-root", type=Path, required=True, help="read-only workspace with the frozen corpus"
     )
     topic.add_argument("--output", type=Path, required=True, help="new local research output directory")
+    topic.add_argument("--supplement", type=Path, help="checkpointed Wikimedia supplement directory")
+    topic.add_argument("--facts", type=Path, help="source-checked factual notes YAML")
     news = commands.add_parser(
         "career-news", help="discover bibliography through Wikipedia references and Python RSS"
     )
@@ -199,7 +201,13 @@ def main(argv=None):
                         "qa": evaluate_career_qa(snapshot, out / "qa"),
                     }
                 else:
-                    result = run_topic(path(args.source_root), path(args.output), code_commit=_commit(root))
+                    result = run_topic(
+                        path(args.source_root),
+                        path(args.output),
+                        code_commit=_commit(root),
+                        supplement=path(args.supplement),
+                        facts=path(args.facts),
+                    )
             case "review":
                 from .evaluation.review import create_review, evaluate_review
 

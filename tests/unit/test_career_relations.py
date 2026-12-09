@@ -7,9 +7,32 @@ from vietmusicgraph.knowledge_graph.career_evidence import artist_relations, man
 from vietmusicgraph.knowledge_graph.schema import relationship_id
 from vietmusicgraph.preprocessing.career_sections import career_sections
 from vietmusicgraph.preprocessing.text import article_text
+from vietmusicgraph.workflows.career_inference import prioritized_rows
 
 
 class CareerRelationsTests(unittest.TestCase):
+    def test_priority_interleaves_rare_categories_and_preserves_other_windows(self):
+        windows = [
+            {"chunk_id": key, "text": text}
+            for key, text in (
+                ("general", "Một đoạn tiểu sử"),
+                ("duet", "Ca sĩ song ca"),
+                ("writing", "Nhạc sĩ viết riêng"),
+                ("contract", "Ca sĩ ký hợp đồng"),
+            )
+        ]
+        self.assertEqual(
+            [row["chunk_id"] for row in prioritized_rows(windows)], ["writing", "contract", "duet", "general"]
+        )
+
+    def test_leaving_an_organization_is_not_a_contract_termination(self):
+        actor = {"start": 0, "end": len("Nghệ sĩ A"), "entity_id": "a"}
+        _, name, event = next(
+            management_mentions("Nghệ sĩ A xác nhận rời công ty M-TP Entertainment năm 2022", [actor])
+        )
+        self.assertEqual(name, "M-TP Entertainment")
+        self.assertEqual((event["event_type"], event["contract_status"]), ("departure", "historical"))
+
     def test_citation_urls_deduplicate_tracking_without_fetching_content(self):
         html = (
             "<h2>Sự nghiệp âm nhạc</h2><p>Ca sĩ song ca cùng bạn "

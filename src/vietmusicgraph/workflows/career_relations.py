@@ -192,7 +192,7 @@ def _windows(doc, sections):
             }
 
 
-def run_topic(source_root, output, *, code_commit=None):
+def run_topic(source_root, output, *, code_commit=None, supplement=None, facts=None):
     corpus = source_root / "data/canonical/corpus"
     base = source_root / "data/snapshots/G0"
     verify_corpus(corpus)
@@ -211,6 +211,13 @@ def run_topic(source_root, output, *, code_commit=None):
             source_root / "data/recovered/data/discovery/wiki_v6",
             source_root / "data/recovered/data/discovery/wiki_v14",
         ]
+        original_documents = len(docs)
+        if supplement:
+            known = {row["document_id"] for row in docs}
+            docs.extend(
+                row for row in read_jsonl(supplement / "documents.jsonl") if row["document_id"] not in known
+            )
+            page_dirs.append(supplement / "mediawiki")
         pages = source_pages(page_dirs, {(str(d["source_page_id"]), d["source_revision"]) for d in docs})
         dictionary = Dictionary(baseline)
         known_titles = {
@@ -225,6 +232,8 @@ def run_topic(source_root, output, *, code_commit=None):
             page_key = str(doc["source_page_id"]), doc["source_revision"]
             cached = pages.get(page_key)
             artist = artist_for_page(doc, g2.nodes)
+            if cached and doc.get("bound_artist_id") in g2.nodes:
+                artist = doc["bound_artist_id"]
             if artist:
                 artist_pages.add(doc["document_id"])
             raw_fields = []
@@ -435,6 +444,53 @@ def run_topic(source_root, output, *, code_commit=None):
                 supporting_edge_ids=[relationship_id(first), relationship_id(second)],
                 supporting_evidence_ids=[e["id"] for row in (first, second) for e in edge_evidence(row)],
             )
+        if facts:
+            from vietmusicgraph.workflows.career_fact_notes import integrate_notes
+
+            fact_stats = integrate_notes(g2, facts, lookup)
+        else:
+            fact_stats = {}
+        structured = {}
+        if supplement:
+            statement_path = supplement / "wikidata_genres.jsonl"
+            if statement_path.is_file():
+                genres = {match_key(n["name"]): n["id"] for n in g2.nodes.values() if n["type"] == "Genre"}
+                before = len(g2.edges)
+                assertions = read_jsonl(statement_path)
+                for row in assertions:
+                    if row["artist_id"] not in g2.nodes or row["rights"] != "CC0":
+                        continue
+                    key = genres.setdefault(match_key(row["genre"]), "wikidata:genre:" + row["genre_id"])
+                    g2.node("Genre", key, row["genre"])
+                    g2.edge(
+                        row["artist_id"],
+                        "HAS_GENRE",
+                        key,
+                        source_url=f"https://www.wikidata.org/wiki/{row['qid']}",
+                        source_record=f"{row['qid']}:P136:{row['genre_id']}",
+                        source_revision=str(row["source_revision"]),
+                        evidence=f"Wikidata P136 records genre {row['genre']}.",
+                        attribution_method="wikidata_p136_cc0",
+                        validation_status="source_supported_candidate",
+                        storage_rights="permitted",
+                        evidence_origin="wikidata",
+                        source_license="CC0",
+                    )
+                structured["wikidata_genre_assertions"] = len(assertions)
+                structured["wikidata_new_genre_edges"] = len(g2.edges) - before
+            mb_path = supplement / "musicbrainz_identities.jsonl"
+            if mb_path.is_file():
+                by_artist = defaultdict(set)
+                for row in read_jsonl(mb_path):
+                    if row["artist_id"] in g2.nodes and row["rights"] == "CC0_core":
+                        by_artist[row["artist_id"]].add(row["mbid"])
+                for artist, memberships in by_artist.items():
+                    if len(memberships) == 1:
+                        g2.nodes[artist]["musicbrainz_mbid"] = next(iter(memberships))
+                        g2.nodes[artist]["musicbrainz_identity_scope"] = (
+                            "Wikidata P434 and exact MusicBrainz ID"
+                        )
+                structured["musicbrainz_linked_artists"] = sum(len(v) == 1 for v in by_artist.values())
         versioned = {
             "baseline_run_id": baseline["run_id"],
             "run_id": g2.run_id,
@@ -446,6 +502,13 @@ def run_topic(source_root, output, *, code_commit=None):
             "corpus_sha256": sha256(corpus / "manifest.json"),
             "seed": 20261210,
         }
+        if supplement:
+            source_info["supplement_sha256"] = sha256(supplement / "documents.jsonl")
+            for filename in ("wikidata_genres.jsonl", "musicbrainz_identities.jsonl"):
+                if (supplement / filename).is_file():
+                    source_info[filename] = sha256(supplement / filename)
+        if facts:
+            source_info["fact_notes_sha256"] = sha256(facts)
         for stage in ("G1", "G2"):
             tag = output.name + "-" + stage.lower()
             snapshot = {
@@ -489,6 +552,9 @@ def run_topic(source_root, output, *, code_commit=None):
             "snapshot": graph["id"],
             "baseline": source_info,
             "articles": len(docs),
+            "additional_articles": len(docs) - original_documents,
+            "factual_note_contributions": fact_stats,
+            "structured_contributions": structured,
             "artist_pages_resolved": len(artist_pages),
             "matched_cached_html": len(pages),
             "artist_infobox_pages_with_fields": len(artist_boxes),

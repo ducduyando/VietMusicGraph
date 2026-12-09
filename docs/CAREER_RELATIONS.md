@@ -17,3 +17,19 @@ vietmusicgraph career-relations --source-root E:/VietMusicGraph --output results
 ~~~
 
 Chọn **G2 · Quan hệ sự nghiệp** tại Artist 360°. Biến VMG_APP_CAREER_RUN trỏ đến thư mục chứa snapshots/G2 và analysis khi chạy từ worktree khác.
+
+## Mở rộng dữ liệu
+
+~~~powershell
+python scripts/expand_career_sources.py --source-root E:/VietMusicGraph --output results/career-source-expansion --request-budget 350
+python scripts/expand_career_sources.py --source-root E:/VietMusicGraph --output results/career-source-expansion --structured-only
+vietmusicgraph career-relations --source-root E:/VietMusicGraph --output results/career-relations-expanded --supplement results/career-source-expansion --facts configs/career_fact_notes.yaml
+vietmusicgraph career-relations --source-root E:/VietMusicGraph --output results/career-relations-expanded --evaluate
+python scripts/compare_career_sources.py E:/VietMusicGraph/data/snapshots/G0 results/career-relations-expanded/snapshots/G2 results/career-relations-expanded/source_comparison.csv
+~~~
+
+Chạy lại lệnh thu thập để tiếp tục từ checkpoint. Lượt CC0 dùng liên kết Wikipedia–Wikidata đã gắn chính xác để đọc P136 và P434. MusicBrainz chỉ bổ sung danh tính lõi từ ID đối chiếu. Các ghi chú báo chí trong cấu hình là tóm tắt sự kiện có dẫn nguồn. Toàn văn báo chí nằm ngoài quy trình này. Lệnh PowerShell sau xử lý 4 batch SLM theo thứ tự ưu tiên sáng tác riêng, quản lý, biểu diễn. Dùng tham số WaitForProcess với PID của các worker đang chạy nếu cần chờ.
+
+~~~powershell
+.\scripts\resume_expanded_topic.ps1 -SourceRoot E:/VietMusicGraph
+~~~

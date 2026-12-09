@@ -1,12 +1,14 @@
 """Run the pinned local model on topic windows, retaining unreviewed proposals."""
 
 import json
+from itertools import zip_longest
 
 import requests
 import yaml
 
 from vietmusicgraph.core.io import atomic_json, file_lock, read_json, sha256
 from vietmusicgraph.evaluation.extraction_benchmark import inference_settings
+from vietmusicgraph.preprocessing.normalize import match_key
 from vietmusicgraph.workflows.research_inputs import read_jsonl
 
 PREDICATES = [
@@ -72,6 +74,24 @@ PROMPT = (
     "Trích dẫn chứa nguyên văn hai đầu quan hệ."
 )
 
+PRIORITY = (
+    ("viết riêng", "dành riêng", "sáng tác độc quyền", "đo ni đóng giày"),
+    ("ký hợp đồng", "chấm dứt", "hết hợp đồng", "rời công ty", "đầu quân", "quản lý"),
+    ("song ca", "biểu diễn cùng", "cùng biểu diễn", "thành lập nhóm"),
+)
+
+
+def prioritized_rows(rows):
+    normalized = [(row, match_key(row["text"])) for row in rows]
+    queues = [[row for row, key in normalized if any(term in key for term in terms)] for terms in PRIORITY]
+    seen = set()
+    for group in zip_longest(*queues):
+        for row in group:
+            if row and row["chunk_id"] not in seen:
+                seen.add(row["chunk_id"])
+                yield row
+    yield from (row for row in rows if row["chunk_id"] not in seen)
+
 
 def _aligned(parsed, text):
     if (
@@ -108,7 +128,7 @@ def infer_topic(root, source_root, output, budget, *, snapshot=None):
     if budget < 1:
         raise ValueError("Inference budget must be positive")
     windows = output / "topic_extraction_windows.jsonl"
-    rows = read_jsonl(windows)
+    rows = list(prioritized_rows(read_jsonl(windows)))
     config = yaml.safe_load((root / "configs/corpus_model.yaml").read_text(encoding="utf-8"))
     target = output / "topic_inference"
     with (
@@ -125,6 +145,8 @@ def infer_topic(root, source_root, output, budget, *, snapshot=None):
             "options": model.options,
             "prompt": PROMPT,
             "schema": SCHEMA,
+            "selection": "three_missing_categories_round_robin",
+            "snapshot": sha256((snapshot or output / "snapshots/G2") / "manifest.json"),
         }
         manifest = target / "identity.json"
         if manifest.exists() and read_json(manifest) != identity:

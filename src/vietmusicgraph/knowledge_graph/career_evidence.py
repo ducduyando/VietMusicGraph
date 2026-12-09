@@ -15,7 +15,7 @@ DUET = re.compile(r"\b(?:song ca|hát đôi|biểu diễn cùng|trình diễn c�
 GROUP = re.compile(r"\b(?:cùng thành lập|đồng sáng lập)\s+(?:nhóm nhạc|ban nhạc)\b")
 AFFILIATION = re.compile(
     r"(?P<phrase>ký hợp đồng quản lý với|chấm dứt hợp đồng quản lý với|"
-    r"thanh lý hợp đồng quản lý với|được quản lý bởi|trực thuộc công ty quản lý|"
+    r"thanh lý hợp đồng quản lý với|(?:xác nhận )?rời công ty|được quản lý bởi|trực thuộc công ty quản lý|"
     r"đầu quân (?:về |cho )?(?:công ty giải trí|công ty quản lý))"
     r"\s+(?:(?:công ty giải trí|công ty quản lý|công ty)\s+)?"
     r"(?P<name>(?:[A-ZÀ-ỸĐ0-9][\w.&-]*)(?:\s+[A-ZÀ-ỸĐ0-9][\w.&-]*){0,5})"
@@ -106,19 +106,23 @@ def management_mentions(sentence, artists):
             if phrase.startswith(("chấm", "thanh"))
             else "signing"
             if phrase.startswith("ký")
+            else "departure"
+            if "rời công ty" in phrase
             else "affiliation"
         )
         years = set(YEAR.findall(sentence))
         year = next(iter(years)) if len(years) == 1 else None
         yield (
             actor["entity_id"],
-            match["name"],
+            match["name"].rstrip(".,"),
             {
                 "event_type": event,
                 "event_year": year,
                 "date_precision": "year" if year else None,
-                "contract_status": "terminated" if event == "termination" else "unknown",
+                "contract_status": {"termination": "terminated", "departure": "historical"}.get(
+                    event, "unknown"
+                ),
                 "start_date": year if event == "signing" else None,
-                "end_date": year if event == "termination" else None,
+                "end_date": year if event in {"termination", "departure"} else None,
             },
         )

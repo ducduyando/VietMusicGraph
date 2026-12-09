@@ -1,0 +1,68 @@
+# Factual summaries only. No newspaper text, screenshots or excerpts.
+- source_url: https://vi.wikipedia.org/w/index.php?oldid=75876105
+  publisher: Wikipedia tiếng Việt
+  origin: wikipedia
+  subject: Han Sara
+  predicate: MANAGED_BY
+  object: 6th Sense Entertainment
+  scope: exclusive-signing-after-the-voice
+  event_type: signing
+  document_id: viwiki:20023961:75876105
+  offsets: [813, 926]
+  evidence_sha256: 8d22ff0b2b9de7361bfd8231639b6ff993461c52be5979865ac1b2f3a8f404ca
+  note: Sau Giọng hát Việt, Han Sara ký hợp đồng độc quyền với công ty giải trí 6th Sense Entertainment.
+- source_url: https://thanhnien.vn/tang-phuc-ket-hop-vuong-anh-tu-trong-mv-moi-1851521361.htm
+  publisher: Thanh Niên
+  publication_date: '2022-11-14'
+  origin: news
+  subject: Vương Anh Tú
+  predicate: WROTE_EXCLUSIVELY_FOR
+  object: Tăng Phúc
+  scope: Thay tâm đổi lòng
+  note: Theo lời Tăng Phúc được báo dẫn lại, Vương Anh Tú viết riêng Thay tâm đổi lòng cho anh.
+- source_url: https://znews.vn/kay-tran-roi-khoi-cong-ty-cua-son-tung-m-tp-post1359644.html
+  publisher: Znews
+  publication_date: '2022-09-27'
+  origin: news
+  subject: Kay Trần
+  predicate: MANAGED_BY
+  object: M-TP Talent
+  scope: expiration-2022-09-27
+  end_date: '2022-09-27'
+  event_type: expiration
+  note: Bài báo dẫn thông báo của công ty xác nhận hợp đồng độc quyền giữa M-TP Talent và Kay Trần hết hạn ngày 27/09/2022.
+- source_url: https://thanhnien.vn/han-sara-choi-lay-dien-nhu-that-lua-liz-nguy-thuy-linh-lip-b-mot-vo-dau-1851258787.htm
+  publisher: Thanh Niên
+  origin: news
+  subject: Han Sara
+  predicate: MANAGED_BY
+  object: 6th Sense Entertainment
+  scope: affiliation
+  event_type: affiliation
+  note: Bài báo xác định Han Sara là nghệ sĩ thuộc 6th Sense Entertainment sau khi tham gia The Voice 2017.
+- source_url: https://vtv.vn/van-hoa-giai-tri/seachains-chien-thang-rap-viet-mua-2-20220127074522056.htm
+  publisher: VTV
+  publication_date: '2022-01-27'
+  origin: news
+  subject: Seachains
+  predicate: COACHED_BY
+  object: Karik
+  competition: wikidata:competition:Q108889865
+  note: VTV ghi nhận Seachains thuộc đội Karik và thắng cuộc thi Rap Việt mùa 2.
+- source_url: https://vtv.vn/van-hoa-giai-tri/coldzy-bung-tinh-voi-bao-thuc-cung-fan-quay-tung-school-fest-20240526161438342.htm
+  publisher: VTV
+  publication_date: '2024-05-26'
+  origin: news
+  subject: Coldzy
+  predicate: COACHED_BY
+  object: Karik
+  competition: wikidata:competition:Q108889865
+  note: Bài báo nhận diện Coldzy là thí sinh đội Karik tại Rap Việt mùa 2.
+- source_url: https://vieon.vn/playlist-rap-viet-mua-2--eps-mv-lyrics-cam-nhan-seachains.html
+  publisher: VieON
+  origin: official
+  subject: Seachains
+  predicate: CONTESTANT_IN
+  object: Rap Việt mùa 2
+  competition: wikidata:competition:Q108889865
+  note: Danh mục Rap Việt mùa 2 của nền tảng chương trình ghi tiết mục Cảm Nhận của Seachains trong mùa thi.
