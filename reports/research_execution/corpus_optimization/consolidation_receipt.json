@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "sources": [
+    {
+      "source": "results/corpus-enrichment-final/extraction_validated",
+      "sha256": {
+        "extraction_summary.json": "35e04fa3c450563836a44ccd0aa80f2a38da84b0d4063f9dfe3e503e04b9bba2",
+        "candidate_relations.jsonl": "da5651316da46416787c5f7f8737b6c05b942fdb003beb1281c848b5b828109a",
+        "entity_predictions.jsonl": "7f8970a0d6ca9a7d8998b844bf12a4dcb3d38cba306c1c17b1502d2d30323575"
+      },
+      "returned_windows": 96,
+      "valid_windows": 96
+    },
+    {
+      "source": "results/explicit-credit-verification/extraction_validated",
+      "sha256": {
+        "extraction_summary.json": "3fb801c726ea0d9675607526966016f173c3696cbeb7e476916d1350fe83e446",
+        "candidate_relations.jsonl": "f21af006260c31ddb797bef7925a69199290055a8f1fdba89706ed131ff29cd6",
+        "entity_predictions.jsonl": "4ed933636d027fdec5437550b58bf0d5c23e8fa2d9f18b5e72f547b15ce7748c"
+      },
+      "returned_windows": 18,
+      "valid_windows": 18
+    }
+  ],
+  "corpus_manifest_sha256": "c84ed00639f02bcdbaf7bd8b5bff2ff9b114b944807b6df07915f4cd4853699e",
+  "model_windows_returned": 114,
+  "candidate_evidence_rows": 148,
+  "entity_mentions": 31103
+}

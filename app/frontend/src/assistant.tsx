@@ -4,8 +4,8 @@ import { number, query, receive, relationNames, useResource } from "./api";
 import type { ArtistScore, Evidence, GraphData, NodeRow, Scope } from "./api";
 
 type NetworkMetrics = { community?: number; member_count?: number; max_core?: number; representative?: string; results?: ArtistScore[] };
-type Answer = { answer?: string; abstained: boolean; abstention_reason?: string; evidence_status: string; execution_mode: "slm_graph_grounded" | "slm_verified_verbalization" | "deterministic_fallback" | "insufficient_evidence"; graph: GraphData; sources: { url?: string; source_url?: string; type?: string; reference?: string; artifact?: string }[]; facts: { id: string; source_name: string; target_name: string; relation: string; validation_status: string; evidence: Evidence[] }[]; paths: { entity_ids: string[]; relationship_ids: string[] }[]; latency_ms?: number; numeric_answer?: number; network_metrics?: NetworkMetrics; context?: { text_chunks?: { text: string; document_id: string; source_url?: string }[] }; plan?: { intent: string; entity_queries: string[]; candidates?: { name: string; id: string }[] }; model?: { model?: string }; uncertain?: boolean };
-const executionLabels = { slm_verified_verbalization: "M? h?nh di?n ??t k?t qu? ?? th? ?? ki?m ch?ng", slm_graph_grounded: "Mô hình trả lời dựa trên đồ thị", deterministic_fallback: "Trả lời bằng truy vấn xác định", insufficient_evidence: "Thiếu bằng chứng" };
+type Answer = { answer?: string; abstained: boolean; abstention_reason?: string; evidence_status: string; execution_mode: "slm_graph_grounded" | "slm_verified_verbalization" | "deterministic_fallback" | "insufficient_evidence"; graph: GraphData; sources: { url?: string; source_url?: string; type?: string; reference?: string; artifact?: string }[]; facts: { id: string; source_name: string; target_name: string; relation: string; validation_status: string; evidence: Evidence[] }[]; paths: { entity_ids: string[]; relationship_ids: string[] }[]; latency_ms?: number; numeric_answer?: number; network_metrics?: NetworkMetrics; context?: { text_chunks?: { text: string; document_id: string; source_url?: string }[] }; plan?: { intent: string; entity_queries: string[]; candidates?: { name: string; id: string }[] }; model?: { model?: string }; planning?: { mode: string }; uncertain?: boolean };
+const executionLabels = { slm_verified_verbalization: "Mô hình diễn đạt kết quả đồ thị đã kiểm chứng", slm_graph_grounded: "Mô hình trả lời dựa trên đồ thị", deterministic_fallback: "Trả lời bằng truy vấn xác định", insufficient_evidence: "Thiếu bằng chứng" };
 
 function sourceUrl(value?: string) {
   try { return value && ["http:", "https:"].includes(new URL(value).protocol) ? value : null; }
@@ -55,7 +55,7 @@ export function AssistantScreen({ scope, onArtist }: { scope: Scope; onArtist: (
           {!answer.abstained && <Badge status={answer.evidence_status} />}
           {answer.model?.model && <small> {answer.model.model}</small>}
           {answer.uncertain && <small> · Mô hình báo còn mơ hồ</small>}
-          {answer.plan && <details><summary>Kế hoạch truy vấn</summary><p>{answer.plan.intent}{answer.plan.entity_queries.length ? ` · ${answer.plan.entity_queries.join(", ")}` : ""}</p></details>}
+          {answer.plan && <details><summary>Kế hoạch truy vấn</summary><p>{answer.planning?.mode === "slm_plan" ? "Mô hình chọn ý định" : "Định tuyến theo quy tắc"} · {answer.plan.intent}{answer.plan.entity_queries.length ? ` · ${answer.plan.entity_queries.join(", ")}` : ""}</p></details>}
           {answer.plan?.candidates?.length ? <ul className="simple-list">{answer.plan.candidates.map((row) => <li key={row.id}>{row.name}</li>)}</ul> : null}</div>
       </Panel>
       <div className="fill-grid overview-grid">

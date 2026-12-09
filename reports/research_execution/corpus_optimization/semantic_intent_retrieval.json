@@ -1,0 +1,12 @@
+{
+  "n": 9,
+  "metric": "intent match on newly written answerable questions",
+  "frozen_question_sha256": "515ad72075eb58940300ba4f6484a543a226b49b279a8b7451b18e44fc6ebf6b",
+  "reference_sha256": "acd312e3fd348d9ccec316eb3a44655195c18d142b3dadc4655a1188cac9da3f",
+  "model_sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+  "matches": {
+    "keyword_top1": 2,
+    "embedding_top1": 7,
+    "embedding_top4": 8
+  }
+}

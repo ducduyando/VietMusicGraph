@@ -1,0 +1,7 @@
+type,method,count
+Artist,new_candidate,13
+Collective,ambiguous,1
+Genre,fuzzy_review,2
+Song,ambiguous,3629
+Song,new_candidate,1
+,cross_type_ambiguity,594

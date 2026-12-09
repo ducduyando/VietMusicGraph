@@ -68,12 +68,29 @@ def _strings(value, cap):
 
 def _response(model, prompt, schema):
     record = model.generate(prompt, schema)
+    if record.get("finish_reason") == "length":
+        raise ValueError("Truncated structured response")
     if not isinstance(record.get("text"), str) or len(record["text"]) > 24000:
         raise ValueError("Invalid model response")
     parsed = json.loads(record["text"])
     if not isinstance(parsed, dict) or parsed.keys() != schema["properties"].keys():
         raise ValueError("Unexpected response fields")
     return parsed, record
+
+
+GENERATION_FAILURES = {
+    "Truncated structured response": "truncated",
+    "Invalid model response": "invalid_response",
+    "Unexpected response fields": "schema_fields",
+    "Model abstention or invalid flags": "abstention_or_flags",
+    "Invalid answer or citation lists": "schema_lists",
+    "Numeric claim differs from graph calculation": "numeric_mismatch",
+    "Answer entities differ from graph evidence": "entity_set_mismatch",
+    "Answer contains unvalidated text": "noncanonical_answer_text",
+    "Citation does not belong to a retrieved fact": "invalid_citation_id",
+    "Each cited fact needs corresponding evidence": "missing_fact_evidence",
+    "Citations do not cover the reasoning paths": "incomplete_path_citations",
+}
 
 
 def model_plan(service, model, question, *, max_hops=4, intent_candidates=()):
@@ -277,6 +294,7 @@ def grounded_generation(service, model, question, base, *, fallback=True):
             ),
             "execution_mode": "deterministic_fallback" if fallback else "insufficient_evidence",
             "generation_status": type(exc).__name__,
+            "generation_failure": GENERATION_FAILURES.get(str(exc), type(exc).__name__),
             "generation_ms": (perf_counter() - started) * 1000,
             "context_characters": len(serialized),
         }

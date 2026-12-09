@@ -16,9 +16,12 @@ while ($true) {
     $task = (Get-Content $state -Raw | ConvertFrom-Json).model_extraction
     if ($task.status -eq 'PASS') { break }
     if ($task.status -ne 'PARTIAL') { throw "Extraction stopped at $($task.status): $($task.reason)" }
+    if ($task.metrics.model_windows_remaining -le $task.metrics.model_terminal_transport_failures) { break }
     $after = @(Get-ChildItem $predictions -File -Filter '*.json' -ErrorAction SilentlyContinue).Count
     if ($after -le $before) { $stalled++ } else { $stalled = 0 }
     if ($stalled -ge 3) { throw 'Extraction made no checkpoint progress across three batches.' }
 }
-& $cli research run --config configs/corpus_experiments.yaml --run-id $runId --task graph_enrichment --task network_g2 --task network_projection_sensitivity --task enrichment_path_challenge --resume
+if ($task.status -eq 'PASS') {
+    & $cli research run --config configs/corpus_experiments.yaml --run-id $runId --task graph_enrichment --task network_g2 --task network_projection_sensitivity --task enrichment_path_challenge --resume
+}
 exit $LASTEXITCODE

@@ -353,8 +353,7 @@ class Research:
                     if baseline
                     or (
                         metrics["model_schema_valid_chunks"]
-                        and metrics.get("model_windows_returned", 0)
-                        == metrics.get("model_windows_planned", 0)
+                        and metrics.get("model_valid_windows", 0) == metrics.get("model_windows_planned", 0)
                     )
                     else "PARTIAL",
                 }, [
