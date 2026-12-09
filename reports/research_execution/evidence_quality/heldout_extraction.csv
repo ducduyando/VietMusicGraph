@@ -1,0 +1,5 @@
+method,n,entity_reference,entity_matches,entity_positive_coverage,relation_reference,relation_matches,relation_positive_coverage,link_matches,link_comparable,link_agreement,span_valid_fraction,valid_spans,evidence_guard_fraction,accepted_relation_predictions
+dictionary_and_rules,16,19,19,1.0,1,1,1.0,19,19,1.0,1.0,33,1.0,1
+slm_zero_shot,16,19,3,0.15789473684210525,1,0,0.0,3,3,1.0,1.0,30,0.0,0
+slm_few_shot,16,19,3,0.15789473684210525,1,0,0.0,3,3,1.0,1.0,28,,0
+slm_context_conditioned,16,19,7,0.3684210526315789,1,1,1.0,7,7,1.0,0.9743589743589743,38,0.09090909090909091,1

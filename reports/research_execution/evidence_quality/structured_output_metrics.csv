@@ -1,0 +1,4 @@
+model,span_valid_fraction,evidence_guard_fraction,attempted,returned,valid_json,valid_schema,truncated,failures
+qwen2.5:1.5b-instruct-q4_K_M,0.9310344827586207,0.0,60,60,59,59,1,0
+qwen2.5:3b-instruct-q4_K_M,0.859375,0.0,60,60,54,54,6,0
+qwen3.5:4b,0.9607843137254902,,60,60,60,60,0,0

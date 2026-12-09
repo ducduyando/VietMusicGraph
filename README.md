@@ -90,7 +90,7 @@ Mở `http://127.0.0.1:8000`. Ứng dụng gồm tổng quan mạng, Artist 360,
 ## Kiểm thử
 
 ```text
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,analytics,visualization]"
 python -m ruff check src tests scripts app
 python -m ruff format --check src tests scripts app
 python -m unittest discover -s tests -v

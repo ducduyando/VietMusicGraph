@@ -590,3 +590,75 @@ def benchmark_extraction_protocols(root, output, config_path, model, *, limit=16
     write_table(output / "protocol_comparison.csv", comparison)
     atomic_json(output / "protocol_manifest.json", summary)
     return summary
+
+
+def compare_heldout_checkpoints(root, output):
+    """Stratify silver agreement on the identical completed items across extraction methods."""
+    methods = ("slm_zero_shot", "slm_few_shot", "slm_context_conditioned")
+    checkpoints = {
+        method: {path.stem: path for path in (output / "predictions" / method).glob("*.json")}
+        for method in methods
+    }
+    common = set.intersection(*(set(paths) for paths in checkpoints.values()))
+    if not common:
+        return {"completed_common_samples": 0}
+    candidates = {
+        row["sample_id"]: row for row in read_jsonl(root / "data/annotations/ner_annotation_candidates.jsonl")
+    }
+    ent = {
+        row["sample_id"]: row["entities"]
+        for row in read_jsonl(output / "silver/silver_entity_annotations.jsonl")
+    }
+    rel = {
+        row["sample_id"]: row["relations"]
+        for row in read_jsonl(output / "silver/silver_relation_annotations.jsonl")
+    }
+    if any(candidates[key]["split"] != "test" for key in common):
+        raise ValueError("Held-out checkpoint contains a development sample")
+    dictionary = Dictionary(read_json(root / "data/snapshots/G0/preview.json"))
+    rows, entities, relations = [], [], []
+    expected = {key: {"entities": ent[key], "relations": rel[key]} for key in common}
+    for method in ("dictionary_and_rules", *methods):
+        predictions = {}
+        for key in sorted(common):
+            if method == "dictionary_and_rules":
+                text = candidates[key]["text"]
+                spans = dictionary.spans(text)
+                predictions[key] = {"spans": spans, "relations": rule_relations(text, spans)}
+            else:
+                predictions[key] = read_json(checkpoints[method][key])
+        rows.append({"method": method, "n": len(common), **measure(predictions, expected)})
+        for kind in NODE_TYPES:
+            totals = [
+                {"entities": [m for m in ent[key] if m["type"] == kind], "relations": []}
+                for key in predictions
+            ]
+            by_type = measure(predictions, dict(zip(predictions, totals, strict=True)))
+            entities.append(
+                {
+                    "method": method,
+                    "entity_type": kind,
+                    **{k: v for k, v in by_type.items() if k.startswith(("entity_", "link_"))},
+                }
+            )
+        for predicate in SEMANTIC:
+            totals = [
+                {"entities": [], "relations": [r for r in rel[key] if r["predicate"] == predicate]}
+                for key in predictions
+            ]
+            by_relation = measure(predictions, dict(zip(predictions, totals, strict=True)))
+            relations.append(
+                {
+                    "method": method,
+                    "predicate": predicate,
+                    **{k: v for k, v in by_relation.items() if k.startswith("relation_")},
+                }
+            )
+    write_table(output / "heldout_common_comparison.csv", rows)
+    write_table(output / "ner_metrics_by_entity_type.csv", entities)
+    write_table(output / "relation_metrics_by_type.csv", relations)
+    write_table(
+        output / "entity_linking_comparison.csv",
+        [{k: v for k, v in row.items() if k in {"method", "n"} or k.startswith("link_")} for row in rows],
+    )
+    return {"completed_common_samples": len(common)}

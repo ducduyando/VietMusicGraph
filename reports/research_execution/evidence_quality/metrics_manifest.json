@@ -1,0 +1,279 @@
+{
+  "scope": "reviewed aggregate research metrics",
+  "runs": {
+    "grounded-music-evidence": {
+      "code_commit_before_run": "94a8a6a03901fd6ede8807086f691f96c76ba26b",
+      "config_sha256": "cb9764a07b4818abaa3000d81569c1c2e69977447ab7eaafe640e59515a10659",
+      "seed": 20261209,
+      "task_status": {
+        "preflight": "PASS",
+        "model_benchmark": "PASS",
+        "extraction_protocol_benchmark": "PARTIAL",
+        "model_extraction": "PARTIAL",
+        "graph_enrichment": "PASS",
+        "network_g0": "PASS",
+        "network_g2": "PASS",
+        "network_projection_sensitivity": "PASS",
+        "enrichment_qa_benchmark": "PARTIAL",
+        "graphrag_benchmark": "PARTIAL",
+        "heldout_extraction_benchmark": "PARTIAL"
+      }
+    },
+    "explicit-credit-verification": {
+      "code_commit_before_run": "357639f54c0f00aa3cfdd46fcb29065e53ee91fd",
+      "config_sha256": "07ebd7875515a35bc8568c7f876a717a0a047f43bf42d73e19ffb252370d34ed",
+      "seed": 20261209,
+      "task_status": {
+        "preflight": "PASS",
+        "revalidate_extraction": "PASS",
+        "graph_enrichment": "PASS",
+        "network_projection_sensitivity": "PASS",
+        "enrichment_qa_benchmark": "PARTIAL",
+        "network_g0": "PASS",
+        "network_g2": "PASS",
+        "enrichment_path_challenge": "PARTIAL"
+      }
+    },
+    "human-annotation-queue": {
+      "code_commit_before_run": "94a8a6a03901fd6ede8807086f691f96c76ba26b",
+      "config_sha256": "cb9764a07b4818abaa3000d81569c1c2e69977447ab7eaafe640e59515a10659",
+      "seed": 20261209,
+      "task_status": {
+        "preflight": "PASS",
+        "annotation_preparation": "PASS"
+      }
+    },
+    "portable-application-demo": {
+      "code_commit_before_run": "94a8a6a03901fd6ede8807086f691f96c76ba26b",
+      "config_sha256": "cb9764a07b4818abaa3000d81569c1c2e69977447ab7eaafe640e59515a10659",
+      "seed": 20261209,
+      "task_status": {
+        "application_demo": "PASS"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "file": "model_comparison.csv",
+      "source": "results/grounded-music-evidence/model_benchmark/model_comparison.csv",
+      "sha256": "aea95d26a55a10db4661a203c54738b0a56a18b5b804740e61aa5de2ababdf09",
+      "source_sha256": "aea95d26a55a10db4661a203c54738b0a56a18b5b804740e61aa5de2ababdf09"
+    },
+    {
+      "file": "runtime_metrics.csv",
+      "source": "results/grounded-music-evidence/model_benchmark/runtime_metrics.csv",
+      "sha256": "2ad003f2ea35516f0d2516fceac60ebaf7f6f4fccfe03e6b06bdcc97cda6e1a1",
+      "source_sha256": "2ad003f2ea35516f0d2516fceac60ebaf7f6f4fccfe03e6b06bdcc97cda6e1a1"
+    },
+    {
+      "file": "structured_output_metrics.csv",
+      "source": "results/grounded-music-evidence/model_benchmark/structured_output_metrics.csv",
+      "sha256": "5bda2b8390b324f771d215334c470015c05b24791d7c2523a50c096be9ada1e1",
+      "source_sha256": "5bda2b8390b324f771d215334c470015c05b24791d7c2523a50c096be9ada1e1"
+    },
+    {
+      "file": "reference_annotation_coverage.csv",
+      "source": "results/grounded-music-evidence/model_benchmark/reference_annotation_coverage.csv",
+      "sha256": "3a2d899fa50c5a5100cd766d13b464ecd3cdb0f06fd4199ee3fc34f873a6d7f9",
+      "source_sha256": "3a2d899fa50c5a5100cd766d13b464ecd3cdb0f06fd4199ee3fc34f873a6d7f9"
+    },
+    {
+      "file": "selected_model.json",
+      "source": "results/grounded-music-evidence/model_benchmark/selected_model.json",
+      "sha256": "dc4e1a78707fb5b620becdead2c96d62e8c35be53084dea9414a659cb9299748",
+      "source_sha256": "43134548eae3cb931409a6c4e9abd6597716e1c1158ac301485c96eed7642407"
+    },
+    {
+      "file": "protocol_comparison.csv",
+      "source": "results/grounded-music-evidence/extraction_protocol_benchmark/protocol_comparison.csv",
+      "sha256": "4b5afdfdc72c2baa3688f891a21328506c1870e953dd8b8813f5335f4fc6a60c",
+      "source_sha256": "4b5afdfdc72c2baa3688f891a21328506c1870e953dd8b8813f5335f4fc6a60c"
+    },
+    {
+      "file": "protocol_manifest.json",
+      "source": "results/grounded-music-evidence/extraction_protocol_benchmark/protocol_manifest.json",
+      "sha256": "539951c103d0955053c442415b77ddccf0b26f3628eb00f923b38a30d5824ab2",
+      "source_sha256": "4face72900ef04e83f0fe21c9a8495c7c30a3fa6a0b7818ed499714c3e85ab27"
+    },
+    {
+      "file": "extraction_coverage.json",
+      "source": "results/explicit-credit-verification/extraction_validated/extraction_summary.json",
+      "sha256": "3fb801c726ea0d9675607526966016f173c3696cbeb7e476916d1350fe83e446",
+      "source_sha256": "3fb801c726ea0d9675607526966016f173c3696cbeb7e476916d1350fe83e446"
+    },
+    {
+      "file": "initial_semantic_graph_comparison.csv",
+      "source": "results/grounded-music-evidence/graph_enrichment/graph_comparison.csv",
+      "sha256": "dae4d824805db448cbe8c13045028b917b39633be156d28241d1eb321160891d",
+      "source_sha256": "dae4d824805db448cbe8c13045028b917b39633be156d28241d1eb321160891d"
+    },
+    {
+      "file": "graph_comparison.csv",
+      "source": "results/explicit-credit-verification/graph_enrichment/graph_comparison.csv",
+      "sha256": "7b46b9ba119261a4725f1044ab2c2117f012d4bde7535342186552a8b74f9e2f",
+      "source_sha256": "7b46b9ba119261a4725f1044ab2c2117f012d4bde7535342186552a8b74f9e2f"
+    },
+    {
+      "file": "graph_validation_summary.json",
+      "source": "results/explicit-credit-verification/graph_enrichment/graph_quality_metrics.json",
+      "sha256": "dd359cf65b4ca1e94aa979851d36e646a18ca3095402c37de8c50fc7d4ac3a24",
+      "source_sha256": "04befa39cdd9514db3452b475ef093c5038f3d725b290c5f20f4fb3e148d81e6"
+    },
+    {
+      "file": "projection_manifest.json",
+      "source": "results/explicit-credit-verification/network_projection_sensitivity/analysis_manifest.json",
+      "sha256": "798c6e02237a4a08c3b0e4915945a6d0874d3f17772b5ee69119d91fb818c859",
+      "source_sha256": "798c6e02237a4a08c3b0e4915945a6d0874d3f17772b5ee69119d91fb818c859"
+    },
+    {
+      "file": "projection_sensitivity.csv",
+      "source": "results/explicit-credit-verification/network_projection_sensitivity/projection_sensitivity.csv",
+      "sha256": "a4b9784fefe89292427a74ceeaa2486d219f6056c686e604a424abc5780b0b12",
+      "source_sha256": "a4b9784fefe89292427a74ceeaa2486d219f6056c686e604a424abc5780b0b12"
+    },
+    {
+      "file": "network_enrichment_impact.csv",
+      "source": "results/explicit-credit-verification/network_projection_sensitivity/network_enrichment_impact.csv",
+      "sha256": "ac8f85d7f7c289525fd8c6b4dedb63e4c9512e3bf24c95153f1a83ab06679a22",
+      "source_sha256": "ac8f85d7f7c289525fd8c6b4dedb63e4c9512e3bf24c95153f1a83ab06679a22"
+    },
+    {
+      "file": "enrichment_answerability.csv",
+      "source": "results/explicit-credit-verification/enrichment_qa_benchmark/enrichment_answerability.csv",
+      "sha256": "8cc0de2c6ab121cfba315038a5f1de6ddbabbcf241ec0efbfcf1134ade1a9956",
+      "source_sha256": "8cc0de2c6ab121cfba315038a5f1de6ddbabbcf241ec0efbfcf1134ade1a9956"
+    },
+    {
+      "file": "enrichment_qa_manifest.json",
+      "source": "results/explicit-credit-verification/enrichment_qa_benchmark/benchmark_manifest.json",
+      "sha256": "6009f1ed9e2ba6ca21d421c03b06945b4d43926a5268dffee3698efe1db4b1d2",
+      "source_sha256": "6009f1ed9e2ba6ca21d421c03b06945b4d43926a5268dffee3698efe1db4b1d2"
+    },
+    {
+      "file": "annotation_queue_summary.json",
+      "source": "results/human-annotation-queue/annotation_preparation/annotation_manifest.json",
+      "sha256": "1b0fad3fc4f65e5b83eaffaa2e44682f3fd246461b80d2031d2e687bcd84a595",
+      "source_sha256": "1b0fad3fc4f65e5b83eaffaa2e44682f3fd246461b80d2031d2e687bcd84a595"
+    },
+    {
+      "file": "browser_verification.json",
+      "source": "results/evidence-browser-verification/browser_evidence.json",
+      "sha256": "93f5e0b4234fff3942e6aad560c7052d73f1667733270e27400312ce9fd24ecc",
+      "source_sha256": "badb9d6150c6e02f7e74ae7af393ef43e479010f6a55906832adae1a826367b3"
+    },
+    {
+      "file": "heldout_extraction.csv",
+      "source": "results/grounded-music-evidence/heldout_extraction_benchmark/heldout_common_comparison.csv",
+      "sha256": "8d871e795af889182c2fee901ac83d28d3d84853b4fd15c4e3c2d56855d0f93c",
+      "source_sha256": "8d871e795af889182c2fee901ac83d28d3d84853b4fd15c4e3c2d56855d0f93c"
+    },
+    {
+      "file": "heldout_execution.csv",
+      "source": "results/grounded-music-evidence/heldout_extraction_benchmark/method_comparison.csv",
+      "sha256": "1d54f6f974e18327ee55b66783498787d063f5c67cd7cc9173f3a43bbd6eb5c4",
+      "source_sha256": "1d54f6f974e18327ee55b66783498787d063f5c67cd7cc9173f3a43bbd6eb5c4"
+    },
+    {
+      "file": "ner_metrics_by_entity_type.csv",
+      "source": "results/grounded-music-evidence/heldout_extraction_benchmark/ner_metrics_by_entity_type.csv",
+      "sha256": "79df4d77505319831cb6cee38f0775c28ea7c7fa4fc56aae9455ea7e8307fa0b",
+      "source_sha256": "79df4d77505319831cb6cee38f0775c28ea7c7fa4fc56aae9455ea7e8307fa0b"
+    },
+    {
+      "file": "relation_metrics_by_type.csv",
+      "source": "results/grounded-music-evidence/heldout_extraction_benchmark/relation_metrics_by_type.csv",
+      "sha256": "ba0c6dc998af95b7105d98abf6b4ecead821b2f85b44939b6b5c6892db02ca32",
+      "source_sha256": "ba0c6dc998af95b7105d98abf6b4ecead821b2f85b44939b6b5c6892db02ca32"
+    },
+    {
+      "file": "entity_linking_comparison.csv",
+      "source": "results/grounded-music-evidence/heldout_extraction_benchmark/entity_linking_comparison.csv",
+      "sha256": "e11da39e03b349f47f887d83c09513b668244efb4658ef131f71bf6c32a0b04d",
+      "source_sha256": "e11da39e03b349f47f887d83c09513b668244efb4658ef131f71bf6c32a0b04d"
+    },
+    {
+      "file": "enrichment_path_answerability.csv",
+      "source": "results/explicit-credit-verification/enrichment_path_challenge/enrichment_answerability.csv",
+      "sha256": "d4c358b040f8ff51c70e30cd14598535625c54b0b4ba7ebe953a0a4e5c1edf9f",
+      "source_sha256": "d4c358b040f8ff51c70e30cd14598535625c54b0b4ba7ebe953a0a4e5c1edf9f"
+    },
+    {
+      "file": "enrichment_path_manifest.json",
+      "source": "results/explicit-credit-verification/enrichment_path_challenge/benchmark_manifest.json",
+      "sha256": "a42bc50f5a70ca6f7550f3309e6eef281855b25bf1297756c0132b946de6d7ce",
+      "source_sha256": "a42bc50f5a70ca6f7550f3309e6eef281855b25bf1297756c0132b946de6d7ce"
+    },
+    {
+      "file": "qa_identity.json",
+      "source": "results/grounded-music-evidence/graphrag_benchmark/benchmark_identity.json",
+      "sha256": "b54712b7e43d5ae72112c1fe4a8427f320717dada484a035151854a67e6eff26",
+      "source_sha256": "d730cc2ce619a967613bd6d75c1e238196a59ade0481c718939ef4cfeb92b48d"
+    },
+    {
+      "file": "qa_coverage.json",
+      "source": "results/grounded-music-evidence/graphrag_benchmark/benchmark_summary.json",
+      "sha256": "6c63952661ca63dd55dc4fdfc7489509639e0b8a636f9d1485941d887125e330",
+      "source_sha256": "6c63952661ca63dd55dc4fdfc7489509639e0b8a636f9d1485941d887125e330"
+    },
+    {
+      "file": "graphrag_method_comparison.csv",
+      "source": "results/grounded-music-evidence/graphrag_benchmark/graphrag_method_comparison.csv",
+      "sha256": "ee95fbd67937a7c0baa01a281557372b3ed6cf8d120f6b5faee80ae0715fdc60",
+      "source_sha256": "ee95fbd67937a7c0baa01a281557372b3ed6cf8d120f6b5faee80ae0715fdc60"
+    },
+    {
+      "file": "graphrag_metrics_by_hop.csv",
+      "source": "results/grounded-music-evidence/graphrag_benchmark/graphrag_metrics_by_hop.csv",
+      "sha256": "22f58a3396d114919106a18d7d0ec04cc01d3fea35df1eb65f4c95cb06a99633",
+      "source_sha256": "22f58a3396d114919106a18d7d0ec04cc01d3fea35df1eb65f4c95cb06a99633"
+    },
+    {
+      "file": "graphrag_metrics_by_question_type.csv",
+      "source": "results/grounded-music-evidence/graphrag_benchmark/graphrag_metrics_by_question_type.csv",
+      "sha256": "b70d546cf96557040872d0193a490480ffa45fea0085539d79ec912037d75cb1",
+      "source_sha256": "b70d546cf96557040872d0193a490480ffa45fea0085539d79ec912037d75cb1"
+    },
+    {
+      "file": "ablation_results.csv",
+      "source": "results/grounded-music-evidence/graphrag_benchmark/ablation_results.csv",
+      "sha256": "cab9ba22ed340d25a607f3b21f968fb1972c8f40a4264f635304d2c87dd70cbc",
+      "source_sha256": "cab9ba22ed340d25a607f3b21f968fb1972c8f40a4264f635304d2c87dd70cbc"
+    },
+    {
+      "file": "paired_bootstrap.csv",
+      "source": "results/grounded-music-evidence/graphrag_benchmark/paired_bootstrap.csv",
+      "sha256": "e226ac91e0c3135ebc3acccef25995ab3d738cb41b21fb3302e76c68c193bb5d",
+      "source_sha256": "e226ac91e0c3135ebc3acccef25995ab3d738cb41b21fb3302e76c68c193bb5d"
+    },
+    {
+      "file": "query_planning_metrics.csv",
+      "source": "results/grounded-music-evidence/graphrag_benchmark/query_planning_metrics.csv",
+      "sha256": "94d851d7a2b85de541ff562725cb5a9fd65545c2c2e5aa25f353ef7bf01cc144",
+      "source_sha256": "94d851d7a2b85de541ff562725cb5a9fd65545c2c2e5aa25f353ef7bf01cc144"
+    },
+    {
+      "file": "throughput_model.json",
+      "source": "results/verified-corpus-throughput/model_benchmark/selected_model.json",
+      "sha256": "5adf596973d5d266c1491f40a871d574cae3b177ba5d8cfa7f570ac7c9ec3881",
+      "source_sha256": "bd8c408bf6eb55bedf55c4d94fd9156bf87774f3b5aa549191b38a52222d1f57"
+    },
+    {
+      "file": "validated_network_statistics.csv",
+      "source": "results/explicit-credit-verification/network_analysis/g2/graph_statistics.csv",
+      "sha256": "730cbc7304fc59d733e7488ca9f03806a48a0a7b8317e5c4a92e9d436161c3ca",
+      "source_sha256": "730cbc7304fc59d733e7488ca9f03806a48a0a7b8317e5c4a92e9d436161c3ca"
+    },
+    {
+      "file": "validated_small_world_comparison.csv",
+      "source": "results/explicit-credit-verification/network_analysis/g2/small_world_comparison.csv",
+      "sha256": "a9ca13f4306464b971e9e4d00b8ea62b91c014627256e43a6c61532112d14f75",
+      "source_sha256": "a9ca13f4306464b971e9e4d00b8ea62b91c014627256e43a6c61532112d14f75"
+    },
+    {
+      "file": "relation_candidate_sources.csv",
+      "source": "results/explicit-credit-verification/extraction_validated/extraction_summary.json",
+      "sha256": "ac0a854222642294ae4e2e70163b69fe7afb10c6aa2fecb3bbe3d11a63064c05",
+      "source_sha256": "3fb801c726ea0d9675607526966016f173c3696cbeb7e476916d1350fe83e446"
+    }
+  ]
+}

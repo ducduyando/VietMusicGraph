@@ -1,0 +1,36 @@
+{
+  "version": "grounded-v1",
+  "reference_sha256": "acd312e3fd348d9ccec316eb3a44655195c18d142b3dadc4655a1188cac9da3f",
+  "config_sha256": "68d0aebcf52ea3dad27e821382caf56a61c6c87bfe2947c35848d7d07032ce6e",
+  "snapshot_sha256": "c0ce677c719cfc02ecd87ab1680087be1e089a51709276c5a76cddd196c8e937",
+  "prompt_sha256": "b212696e4dad18e98de8755d3b3324e2590cf184640a47cd6175cf199adceebc",
+  "methods": [
+    "vanilla_slm",
+    "lexical_rag",
+    "vector_rag",
+    "graph_rag",
+    "hybrid_graphrag",
+    "hybrid_graphrag_sna",
+    "deterministic_graph_qa"
+  ],
+  "model": {
+    "model": "qwen3.5:4b",
+    "revision": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "parameters": 4205751296,
+    "quantization": "Q4_K_M",
+    "architecture": "qwen35",
+    "weight_bytes": 3324173934,
+    "runtime": "Ollama",
+    "license": "Apache-2.0",
+    "runtime_version": "0.40.19"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 20261209,
+    "num_ctx": 2048,
+    "num_predict": 448
+  },
+  "thinking": false,
+  "retrieval_limit": 6,
+  "planned_ids": 44
+}

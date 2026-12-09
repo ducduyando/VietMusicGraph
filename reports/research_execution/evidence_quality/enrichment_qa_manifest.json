@@ -1,0 +1,15 @@
+{
+  "status": "PARTIAL",
+  "question_count": 4,
+  "relation_distribution": {
+    "FEATURED_ON": 1,
+    "PERFORMED": 2,
+    "SONGWRITER_OF": 1
+  },
+  "scope": "answerability against graph-derived references",
+  "snapshot_sha256": {
+    "g0": "ba828bf0ab072f1a6d9e37d4e44b013d225f7081435f05c3ca2d2282fb1e093b",
+    "previous_g2": "e6500d7e3c5a119fa1c2abb0b58d313da2ccf2f69e487cad1a7e70a704442737",
+    "improved_g2": "f7e166a1d5354512fc0f2df66546b8bf4b356f402f271841eb34014a259acfb7"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "reference_type": "unreviewed_review_queue",
+  "gold_records": 0,
+  "passages": 80,
+  "split_counts": {
+    "development": 44,
+    "test": 36
+  },
+  "strata": {
+    "COACH_IN": 1,
+    "CONTAINS": 5,
+    "CONTESTANT_IN": 2,
+    "FEATURED_ON": 2,
+    "HAS_GENRE": 2,
+    "PERFORMED": 13,
+    "PRODUCED": 6,
+    "RELEASED": 13,
+    "SONGWRITER_OF": 12,
+    "ambiguous": 12,
+    "no_rule_proposal": 12
+  },
+  "seed": 20261209,
+  "corpus_manifest_sha256": "c84ed00639f02bcdbaf7bd8b5bff2ff9b114b944807b6df07915f4cd4853699e",
+  "entity_types": [
+    "Artist",
+    "Song",
+    "Album",
+    "Collective",
+    "Competition",
+    "Genre"
+  ],
+  "relations": [
+    "PERFORMED",
+    "PRODUCED",
+    "FEATURED_ON",
+    "SONGWRITER_OF",
+    "CONTAINS",
+    "RELEASED",
+    "AFFILIATED_WITH",
+    "CONTESTANT_IN",
+    "COACH_IN",
+    "JUDGE_IN",
+    "COACHED_BY",
+    "STAGE_OF",
+    "HAS_GENRE"
+  ]
+}

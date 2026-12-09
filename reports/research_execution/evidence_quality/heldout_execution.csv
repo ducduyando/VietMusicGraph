@@ -1,0 +1,5 @@
+method,attempted,entity_reference,entity_matches,entity_positive_coverage,relation_reference,relation_matches,relation_positive_coverage,link_matches,link_comparable,link_agreement,span_valid_fraction,valid_spans,evidence_guard_fraction,accepted_relation_predictions,scheduled,returned,valid_json,valid_schema,truncated,failures,unattempted,median_latency_seconds,mean_latency_seconds,decode_tokens_per_second,max_reported_model_vram_bytes,max_reported_model_resident_bytes
+dictionary_and_rules,40,62,62,1.0,1,1,1.0,62,62,1.0,1.0,98,1.0,1,,,,,,,,,,,,
+slm_zero_shot,16,19,3,0.15789473684210525,1,0,0.0,3,3,1.0,1.0,30,0.0,0,40,16,16,16,0,0,24,8.21918739999819,9.27770022499817,9.492525902219846,1909037463,3671033114
+slm_few_shot,16,19,3,0.15789473684210525,1,0,0.0,3,3,1.0,1.0,28,,0,40,16,16,16,0,0,24,5.266895649998332,7.786556681250659,9.827046829391623,1909037463,3671033114
+slm_context_conditioned,16,19,7,0.3684210526315789,1,1,1.0,7,7,1.0,0.9743589743589743,38,0.09090909090909091,1,40,16,16,16,0,0,24,7.947413199995935,12.357617043749542,8.92575641439495,1909037463,3671033114

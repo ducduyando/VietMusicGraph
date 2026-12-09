@@ -1,0 +1,5 @@
+method,value
+dictionary and rules,1.0
+slm zero shot,0.0
+slm few shot,0.0
+slm context conditioned,1.0

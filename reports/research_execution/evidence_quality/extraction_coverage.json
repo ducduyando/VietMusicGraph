@@ -1,0 +1,70 @@
+{
+  "chunks_total": 1570,
+  "dictionary_chunks_processed": 1570,
+  "model_chunks_attempted": 60,
+  "model_schema_valid_chunks": 10,
+  "model_windows_planned": 178,
+  "model_windows_returned": 18,
+  "model_valid_windows": 18,
+  "model_documents_returned": 10,
+  "model_partially_or_fully_processed_chunks": 10,
+  "model_fully_processed_chunks": 2,
+  "model_unique_characters_returned": 7430,
+  "model_unique_characters_schema_valid": 7430,
+  "corpus_unique_characters": 1783786,
+  "model_protocol": "candidate_assisted",
+  "slm_coverage_unit": "sentence windows with source offsets",
+  "model_raw_aligned_spans": 76,
+  "model_errors": {
+    "ReadTimeout": 12
+  },
+  "model_span_rejections": {
+    "absent_or_multiple_span": 23
+  },
+  "entities": 31069,
+  "entity_types": {
+    "Song": 14117,
+    "Album": 4378,
+    "Artist": 11680,
+    "Competition": 45,
+    "unresolved": 594,
+    "Genre": 254,
+    "Collective": 1
+  },
+  "entity_linking": {
+    "linked": 26805,
+    "ambiguous": 4240,
+    "new_candidate": 24
+  },
+  "validated_relation_evidence_rows": 110,
+  "relationship_triples": 100,
+  "relation_types": {
+    "PERFORMED": 25,
+    "PRODUCED": 6,
+    "SONGWRITER_OF": 42,
+    "RELEASED": 23,
+    "COACH_IN": 1,
+    "CONTESTANT_IN": 2,
+    "FEATURED_ON": 2,
+    "HAS_GENRE": 2,
+    "CONTAINS": 5
+  },
+  "relation_origins": {
+    "rule_supported": 108,
+    "slm_discovered": 2
+  },
+  "rejected_relations": {
+    "unlinked_or_ambiguous": 14,
+    "missing_endpoint_span": 16,
+    "unsupported_relation_semantics": 8,
+    "evidence_quote": 2,
+    "direction_or_type": 4
+  },
+  "gold_available": false,
+  "status": "PASS",
+  "additional_validated_rows": 2,
+  "replay_source": "results/grounded-music-evidence/extraction_validated",
+  "source_summary_sha256": "ac380a77d9578ca2939c3e1e4230740f4dfc8175d9a945e70abbcd9887d19264",
+  "checkpoint_count": 18,
+  "corpus_manifest_sha256": "c84ed00639f02bcdbaf7bd8b5bff2ff9b114b944807b6df07915f4cd4853699e"
+}

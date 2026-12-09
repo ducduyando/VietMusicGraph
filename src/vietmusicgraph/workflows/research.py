@@ -38,6 +38,7 @@ EVIDENCE_TASKS = {
     "network_projection_sensitivity": ("graph_enrichment",),
     "graphrag_benchmark": ("model_benchmark",),
     "enrichment_qa_benchmark": ("graph_enrichment",),
+    "enrichment_path_challenge": ("graph_enrichment",),
 }
 
 
@@ -143,6 +144,18 @@ class Research:
     def output(self, key, name):
         return self.out / key / name
 
+    def analytics_directory(self, stage):
+        own = self.out / "network_analysis" / stage.lower()
+        retained = self.root / self.cfg["results_dir"] / "network_analysis/g0"
+        if (
+            stage == "G0"
+            and self.cfg.get("evidence_research")
+            and not (own / "analysis_manifest.json").is_file()
+        ):
+            if (retained / "analysis_manifest.json").is_file():
+                return retained
+        return own
+
     def _selection(self):
         path = self.output("model_benchmark", "selected_model.json")
         return read_json(path) if path.is_file() else {"selected": None}
@@ -165,13 +178,23 @@ class Research:
         from vietmusicgraph.analytics.network_analysis import run_network_analysis
 
         path = self.out / "network_analysis" / result_dir
+        candidate = self.analytics_directory(stage)
+        if candidate != path:
+            try:
+                metrics = run_network_analysis(
+                    self.snapshot(stage), candidate, self.metadata("network_analysis")
+                )
+            except (OSError, ValueError):
+                pass
+            else:
+                return metrics, [candidate / "analysis_summary.json", candidate / "analysis_manifest.json"]
         report_path = self.root / "reports/network_analysis" if self.legacy_layout else path / "reports"
         return run_network_analysis(
             self.snapshot(stage),
             path,
             self.metadata("network_analysis"),
             reports_dir=report_path if stage == "G0" else None,
-            comparison_dir=self.out / "network_analysis/g0" if stage == "G2" else None,
+            comparison_dir=self.analytics_directory("G0") if stage == "G2" else None,
         ), [path / "analysis_summary.json", path / "analysis_manifest.json"]
 
     def execute(self, task):
@@ -221,7 +244,11 @@ class Research:
                 return metrics, [manifest, table]
             case "heldout_extraction_benchmark":
                 from vietmusicgraph.enrichment.music_extraction import Dictionary
-                from vietmusicgraph.evaluation.extraction_benchmark import build_silver, heldout_variants
+                from vietmusicgraph.evaluation.extraction_benchmark import (
+                    build_silver,
+                    compare_heldout_checkpoints,
+                    heldout_variants,
+                )
                 from vietmusicgraph.core.tables import write_table
 
                 model = self._model()
@@ -248,6 +275,7 @@ class Research:
                     else "PARTIAL",
                     "scope": "positive_silver",
                     "methods": rows,
+                    **compare_heldout_checkpoints(self.root, where),
                 }
                 atomic_json(where / "evaluation_summary.json", metrics)
                 return metrics, [where / "method_comparison.csv", where / "evaluation_summary.json"]
@@ -363,7 +391,7 @@ class Research:
                 out = self.out / "annotation_preparation"
                 metrics = prepare_annotations(self.root, out, seed=self.cfg["seed"])
                 return metrics, [out / "annotation_manifest.json", out / "review_queue.csv"]
-            case "network_projection_sensitivity" | "enrichment_qa_benchmark":
+            case "network_projection_sensitivity" | "enrichment_qa_benchmark" | "enrichment_path_challenge":
                 snapshots = {
                     "g0": self.snapshot("G0"),
                     "previous_g2": self.root / "data/snapshots/G2",
@@ -377,7 +405,9 @@ class Research:
                     return metrics, [out / "analysis_manifest.json", out / "projection_sensitivity.csv"]
                 from vietmusicgraph.evaluation.enrichment_questions import enrichment_questions
 
-                metrics = enrichment_questions(snapshots, out)
+                metrics = enrichment_questions(
+                    snapshots, out, include_multi_hop=task == "enrichment_path_challenge"
+                )
                 return metrics, [out / "benchmark_manifest.json", out / "enrichment_answerability.csv"]
             case "graphrag_benchmark":
                 from vietmusicgraph.evaluation.fair_graphrag import run_fair_qa
@@ -418,7 +448,7 @@ class Research:
                 value = run_qa_benchmark(
                     self.root,
                     directory,
-                    analytics_dir=self.out / ("network_analysis/g2" if enriched else "network_analysis/g0"),
+                    analytics_dir=self.analytics_directory("G2" if enriched else "G0"),
                     snapshot=self.snapshot("G2") if enriched else None,
                     reference_file=self.out / "graphrag/benchmark_questions.jsonl" if enriched else None,
                     seed=self.cfg["seed"],

@@ -1,0 +1,5 @@
+method,n,link_matches,link_comparable,link_agreement
+dictionary_and_rules,16,19,19,1.0
+slm_zero_shot,16,3,3,1.0
+slm_few_shot,16,3,3,1.0
+slm_context_conditioned,16,7,7,1.0

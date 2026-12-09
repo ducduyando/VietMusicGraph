@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "health_overview_pagerank_small_world_and_snapshot_policies",
+    "artist_search_profile_and_network",
+    "missing_artist_and_empty_search",
+    "graph_explorer_relationship_filter_expansion_and_two_hop_evidence",
+    "communities_core_and_bridges",
+    "assistant_citations_four_hop_producer_analytics_and_abstention",
+    "api_contract_and_cross_origin_guard",
+    "mobile_width_and_canvas"
+  ],
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "browser": "Chromium",
+  "snapshots": {
+    "G0": "phase01-001-g0",
+    "G2": "complete-research-001-g2",
+    "G2_IMPROVED": null
+  },
+  "g0_working_relationships": 9694,
+  "g0_strict_relationships": 4813,
+  "g2_working_relationships": 9775,
+  "g2_strict_relationships": 4894,
+  "page_errors": 0,
+  "local_screenshots": 6
+}

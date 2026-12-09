@@ -1,0 +1,37 @@
+{
+  "existing_data_offline_suite": {
+    "discovered": 87,
+    "passed": 85,
+    "skipped": 2,
+    "skip_scope": "opt-in live integration"
+  },
+  "fresh_checkout_at_8a22328": {
+    "discovered": 86,
+    "passed": 75,
+    "skipped": 11,
+    "synthetic_application_demo": "PASS",
+    "synthetic_frontend_and_graph_api": "PASS",
+    "registry_audit_files": 18
+  },
+  "frontend_production_build": "PASS",
+  "chromium": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "verified_existing_screens": 5,
+    "page_errors": 0,
+    "improved_snapshot_selectable": "explicit-credit-verification-g2"
+  },
+  "app_model_request": {
+    "snapshot": "phase01-001-g0",
+    "model": "qwen3.5:4b",
+    "execution_mode": "slm_graph_grounded",
+    "generation_status": "verified",
+    "planning_mode": "deterministic_fallback"
+  }
+}

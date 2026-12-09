@@ -1,0 +1,15 @@
+{
+  "status": "PARTIAL",
+  "planned": 44,
+  "paired_complete": 7,
+  "method_counts": {
+    "vanilla_slm": 8,
+    "lexical_rag": 7,
+    "vector_rag": 8,
+    "graph_rag": 8,
+    "hybrid_graphrag": 8,
+    "hybrid_graphrag_sna": 8,
+    "deterministic_graph_qa": 44
+  },
+  "reference_scope": "graph_derived"
+}

@@ -16,7 +16,7 @@ vietmusicgraph research run --config configs/evidence_experiments.yaml --run-id 
 
 `baseline-data recover` extracts the source archive. To reconstruct a snapshot and a corpus using only records available in that archive, run `vietmusicgraph prepare run --config configs/dataset_preparation.yaml --run-id archive-replay --source recovered` in the fresh checkout. This replay has its own lineage and corpus coverage. The frozen benchmark additionally requires the matching, authorized private workspace artifacts under `data/snapshots/G0`, `data/canonical/corpus`, `data/benchmarks`, and `data/annotations`. The original 85-question QA test set is read from `results/graphrag/benchmark_questions.jsonl`. Read the baseline ID and checksums before attaching any private copy. The pinned E5 setup is documented separately. [Dataset preparation](../reports/dataset_preparation/reproduction_commands.md) · [Embedding setup](../reports/research_execution/reproduction_commands.md).
 
-Ollama listens locally at `127.0.0.1:11434`. The model comparison checks installed tags, their revision, quantization and parameter count. It runs the baseline and stronger candidates serially. Compare extraction agreement before structure and latency. [Qwen2.5-3B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) · [Qwen3.5-4B model card](https://huggingface.co/Qwen/Qwen3.5-4B).
+Ollama listens locally at `127.0.0.1:11434`. The model comparison checks installed tags, their revision, quantization and parameter count. It runs the baseline and stronger candidates serially. Compare extraction agreement before structure and latency. The separate `configs/throughput_experiments.yaml` configuration tests shorter windows with the faster Qwen2.5 candidates on the 4 GB GPU. [Qwen2.5-3B-Instruct model card](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) · [Qwen3.5-4B model card](https://huggingface.co/Qwen/Qwen3.5-4B).
 
 ## Run and resume
 
@@ -38,4 +38,4 @@ Use `--task annotation_preparation` with a separate run ID for the local review 
 
 Projection sensitivity compares song counts, fractional weights of `1/(n-1)` per credit pair, and exclusion of the three largest song cliques. Unweighted hop distances in the first two projections use the same topology. Rank and community calculations use each projection's weights. [Newman, 2001](https://doi.org/10.1103/PhysRevE.64.016132).
 
-The application accepts the improved G2 alongside the original snapshots. It also has a synthetic demo for fresh environments that lack private source artifacts and model weights. [Application setup](../app/README.md).
+The application accepts the improved G2 alongside the original snapshots. It also has a synthetic demo for fresh environments that lack private source artifacts and model weights. [Application setup](../app/README.md) · [Reviewed aggregate results](../reports/research_execution/evidence_quality/).

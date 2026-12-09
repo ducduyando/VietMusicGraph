@@ -6,7 +6,7 @@ from vietmusicgraph.core.io import atomic_json, sha256
 from vietmusicgraph.core.tables import write_table
 from vietmusicgraph.enrichment.corpus_builder import jsonl
 from vietmusicgraph.enrichment.music_extraction import identifier
-from vietmusicgraph.graphrag.service import GraphQA
+from vietmusicgraph.graphrag.service import CREDITS, PERFORM, GraphQA
 
 QUESTIONS = {
     "PERFORMED": 'Ai trình bày "{name}"?',
@@ -17,7 +17,32 @@ QUESTIONS = {
 }
 
 
-def enrichment_questions(snapshots, output, *, limit=40):
+def _queries(graph, edge, include_multi_hop):
+    predicate = edge["relation"]
+    target = edge["source"] if predicate == "CONTAINS" else edge["target"]
+    yield QUESTIONS[predicate].format(name=graph.nodes[target]["name"])
+    if not include_multi_hop or predicate not in CREDITS:
+        return
+    artist, song = edge["source"], edge["target"]
+    for credit in graph.neighbors(song, CREDITS, limit=8):
+        if credit["source"] != artist:
+            first, second = sorted((graph.nodes[artist]["name"], graph.nodes[credit["source"]]["name"]))
+            yield f'"{first}" và "{second}" có bài hát chung nào?'
+    if predicate not in PERFORM:
+        return
+    for credit in graph.neighbors(song, {"PRODUCED"}, limit=3):
+        for other in graph.neighbors(credit["source"], {"PRODUCED"}, limit=5):
+            if other["target"] == song:
+                continue
+            for performer in graph.neighbors(other["target"], PERFORM, limit=3):
+                if performer["source"] != artist:
+                    first, second = sorted(
+                        (graph.nodes[artist]["name"], graph.nodes[performer["source"]]["name"])
+                    )
+                    yield f'"{first}" và "{second}" có nhà sản xuất chung nào?'
+
+
+def enrichment_questions(snapshots, output, *, limit=40, include_multi_hop=False):
     services = {name: GraphQA.from_paths(path, eligibility="working") for name, path in snapshots.items()}
     before, improved = services["g0"], services["improved_g2"]
     signatures = {(e["source"], e["relation"], e["target"]) for e in before.repository.edges.values()}
@@ -28,14 +53,22 @@ def enrichment_questions(snapshots, output, *, limit=40):
     ]
     questions, comparisons, seen = [], [], set()
     by_relation = Counter()
-    for edge in sorted(candidates, key=lambda item: (item["relation"], item["id"])):
+    previous = {
+        (e["source"], e["relation"], e["target"]) for e in services["previous_g2"].repository.edges.values()
+    }
+    ordered = sorted(
+        candidates,
+        key=lambda e: ((e["source"], e["relation"], e["target"]) in previous, e["relation"], e["id"]),
+    )
+    remaining = (
+        (edge, question)
+        for edge in ordered
+        for question in _queries(improved.repository, edge, include_multi_hop)
+    )
+    for edge, query in remaining:
         predicate = edge["relation"]
-        target = edge["source"] if predicate == "CONTAINS" else edge["target"]
-        name = improved.repository.nodes[target]["name"]
-        query = QUESTIONS[predicate].format(name=name)
         if query in seen or by_relation[predicate] >= 14:
             continue
-        seen.add(query)
         answers = {
             version: service.answer(query, method="deterministic") for version, service in services.items()
         }
@@ -44,7 +77,16 @@ def enrichment_questions(snapshots, output, *, limit=40):
             continue
         if set(reference["answer_entities"]) == set(answers["g0"]["answer_entities"]):
             continue
-        key = identifier(query, predicate, target)
+        seen.add(query)
+        hops = min(
+            (
+                len(path["relationship_ids"])
+                for path in reference["paths"]
+                if edge["id"] in path["relationship_ids"]
+            ),
+            default=0,
+        )
+        key = identifier(query, predicate, edge["id"])
         by_relation[predicate] += 1
         questions.append(
             {
@@ -52,6 +94,8 @@ def enrichment_questions(snapshots, output, *, limit=40):
                 "question": query,
                 "added_relationship": edge["id"],
                 "relation": predicate,
+                "required_hops": hops,
+                "new_relative_to_previous_g2": (edge["source"], predicate, edge["target"]) not in previous,
                 "answers": reference["answer_entities"],
                 "paths": reference["paths"],
                 "evidence": reference["sources"],
@@ -97,6 +141,8 @@ def enrichment_questions(snapshots, output, *, limit=40):
         "status": "PASS" if len(questions) >= 30 else "PARTIAL",
         "question_count": len(questions),
         "relation_distribution": dict(by_relation),
+        "hop_distribution": dict(Counter(row["required_hops"] for row in questions)),
+        "distinct_added_credits": len({row["added_relationship"] for row in questions}),
         "scope": "answerability against graph-derived references",
         "snapshot_sha256": {name: sha256(path / "manifest.json") for name, path in snapshots.items()},
     }

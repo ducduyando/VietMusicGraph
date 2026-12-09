@@ -1,0 +1,4 @@
+snapshot,questions,answerable,newly_answerable_vs_g0,common_answerable,common_match_improved_reference
+g0,4,2,0,2,0
+previous_g2,4,3,1,2,1
+improved_g2,4,4,2,2,2

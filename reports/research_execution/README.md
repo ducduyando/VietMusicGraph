@@ -2,6 +2,8 @@
 
 Các bảng trong Git lấy từ lượt đo `complete-research-001`. Báo cáo giải thích phương pháp, mẫu số và giới hạn của từng phép đo. [Tổng kết nghiên cứu](final_research_report.md) · [Danh sách thí nghiệm](experiment_inventory.csv) · [Nguồn và checksum](deliverable_manifest.json).
 
+Các lượt đo kiểm chứng ngữ nghĩa có bộ kết quả riêng gồm chọn mô hình, độ phủ cửa sổ, thay đổi G1/G2, độ nhạy phép chiếu, QA ghép cặp và hình tái lập. [Bảng và hình kiểm chứng ngữ nghĩa](evidence_quality/) · [Lệnh chạy](../../docs/EVIDENCE_EXPERIMENTS.md).
+
 | Nhóm | Bảng và báo cáo đã đưa vào Git |
 | --- | --- |
 | G0 và corpus | [Chất lượng đồ thị cơ sở](../baseline_graph/graph_statistics.json), [thống kê corpus](../text_corpus/corpus_statistics.json) và [chuẩn bị dữ liệu](../dataset_preparation/dataset_preparation_report.md) |

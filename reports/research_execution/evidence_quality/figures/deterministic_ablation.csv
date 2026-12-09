@@ -1,0 +1,7 @@
+method,value
+deterministic with slm plan,1.0
+without entity linking,1.0
+without evidence validation,1.0
+without multi hop,0.42857142857142855
+without network statistics,0.7142857142857143
+without schema constraints,0.9285714285714286

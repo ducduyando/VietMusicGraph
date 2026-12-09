@@ -1,0 +1,5 @@
+snapshot,nodes,semantic_edges,discovery_edges,isolated,weak_components,schema,missing_evidence,largest_component_ratio
+G0,5667,9694,0,0,3,pass,0,0.9975295570848773
+G1,5667,9776,0,0,2,pass,0,0.9991176989588848
+G2,5667,9698,0,0,2,pass,0,0.9991176989588848
+previous_G2,5667,9775,0,0,2,pass,0,0.9991176989588848

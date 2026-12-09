@@ -1,0 +1,8 @@
+method,value
+deterministic graph qa,1.0
+graph rag,0.2857142857142857
+hybrid graphrag,0.2857142857142857
+hybrid graphrag sna,0.2857142857142857
+lexical rag,0.14285714285714285
+vanilla slm,0.14285714285714285
+vector rag,0.14285714285714285
