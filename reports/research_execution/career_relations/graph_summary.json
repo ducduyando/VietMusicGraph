@@ -1,0 +1,66 @@
+{
+  "snapshot": "career-relations-final-g2",
+  "baseline": {
+    "baseline_sha256": "ba828bf0ab072f1a6d9e37d4e44b013d225f7081435f05c3ca2d2282fb1e093b",
+    "corpus_sha256": "c84ed00639f02bcdbaf7bd8b5bff2ff9b114b944807b6df07915f4cd4853699e",
+    "seed": 20261210
+  },
+  "articles": 125,
+  "artist_pages_resolved": 86,
+  "matched_cached_html": 125,
+  "artist_infobox_pages_with_fields": 86,
+  "infobox_fields": {
+    "occupation": 179,
+    "genre": 252,
+    "label": 39,
+    "group": 2
+  },
+  "career_pages": 109,
+  "career_sections": 394,
+  "career_characters": 626752,
+  "article_characters": 1783786,
+  "topic_windows": 3906,
+  "candidate_rejections": {
+    "trigger_without_supported_binding": 339
+  },
+  "graph": {
+    "nodes": 5738,
+    "relationships": 9996,
+    "nodes_by_type": {
+      "Competition": 10,
+      "Artist": 344,
+      "Collective": 74,
+      "Album": 354,
+      "Song": 4876,
+      "Genre": 46,
+      "Organization": 34
+    }
+  },
+  "topic_edges": {
+    "WROTE_EXCLUSIVELY_FOR": 1,
+    "PERFORMED_WITH": 6,
+    "CO_FOUNDED_GROUP_WITH": 0,
+    "MEMBER_OF": 2,
+    "MANAGED_BY": 2,
+    "SIGNED_TO_LABEL": 39,
+    "COACHED_BY": 131
+  },
+  "genres": 1039,
+  "evidence_origins": {
+    "inherited": 131,
+    "infobox": 41,
+    "article_text": 7,
+    "career_text": 2
+  },
+  "contract_events": {
+    "listed_affiliation": 39,
+    "affiliation": 2
+  },
+  "temporal_topic_edges": 12,
+  "organization_roles": {
+    "record_label": 33,
+    "artist_management": 1
+  },
+  "scoped_mentorship": 131,
+  "topic_slm_windows": 0
+}

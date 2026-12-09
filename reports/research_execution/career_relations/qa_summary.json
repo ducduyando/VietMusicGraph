@@ -1,0 +1,13 @@
+{
+  "snapshot": "career-relations-final-g2",
+  "reference_scope": "graph_derived",
+  "questions": 54,
+  "exact_matches": 54,
+  "intent_matches": 54,
+  "entity_matches": 54,
+  "macro_f1": 1.0,
+  "cross_relation_reference_hops": {
+    "3": 4,
+    "4": 4
+  }
+}

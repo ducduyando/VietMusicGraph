@@ -1,6 +1,7 @@
 import unittest
 
 from vietmusicgraph.graphrag.career_reasoning import topic_intent
+from vietmusicgraph.ingestion.adapters.career_citations import canonical_url, related_citations
 from vietmusicgraph.ingestion.adapters.wikipedia_infobox import artist_infobox
 from vietmusicgraph.knowledge_graph.career_evidence import artist_relations, management_mentions
 from vietmusicgraph.knowledge_graph.schema import relationship_id
@@ -9,6 +10,17 @@ from vietmusicgraph.preprocessing.text import article_text
 
 
 class CareerRelationsTests(unittest.TestCase):
+    def test_citation_urls_deduplicate_tracking_without_fetching_content(self):
+        html = (
+            "<h2>Sự nghiệp âm nhạc</h2><p>Ca sĩ song ca cùng bạn "
+            '<sup class="reference"><a href="#cite_note-1">1</a></sup></p>'
+            '<ol><li id="cite_note-1"><a href="https://www.vtv.vn/a?utm_source=test#x">Nguồn</a></li></ol>'
+        )
+        records = list(related_citations(html))
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["url"], canonical_url("https://vtv.vn/a"))
+        self.assertEqual(records[0]["section_kind"], "career")
+
     def test_infobox_labels_do_not_imply_management(self):
         html = '<table class="infobox"><tr><th>Dòng nhạc</th><td>Pop<br>Rock</td></tr><tr><th>Hãng đĩa</th><td><a href="/wiki/Nhãn_A">Nhãn A</a><sup>[1]</sup></td></tr></table><p>Tiểu sử.</p><h2>Sự nghiệp âm nhạc</h2><p>Đoạn đầu.</p><h3>Sáng tác</h3><p>Đoạn sau.</p>'
         fields = list(artist_infobox(html))

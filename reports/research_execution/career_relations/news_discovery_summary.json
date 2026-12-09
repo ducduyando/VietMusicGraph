@@ -1,0 +1,25 @@
+{
+  "matched_wikipedia_revisions": 125,
+  "unique_urls": 222,
+  "sources": {
+    "vnexpress.net": 35,
+    "vietnamnet.vn": 24,
+    "znews.vn": 21,
+    "tuoitre.vn": 30,
+    "thanhnien.vn": 51,
+    "nld.com.vn": 13,
+    "vtv.vn": 19,
+    "dantri.com.vn": 19,
+    "thethaovanhoa.vn": 10
+  },
+  "categories": {
+    "performance": 65,
+    "management": 100,
+    "mentorship": 66,
+    "exclusive_songwriting": 6
+  },
+  "official_rss": "ok",
+  "rss_matched_urls": 0,
+  "article_bodies_downloaded": 0,
+  "ner_re_ready_articles": 0
+}

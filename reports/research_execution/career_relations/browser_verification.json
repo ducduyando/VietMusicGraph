@@ -1,0 +1,11 @@
+{
+  "browser": "Chromium",
+  "checks": [
+    "four_artist_sections_and_source_backed_songwriting",
+    "layer_filter",
+    "deterministic_topic_qa_cited_path",
+    "mobile_width"
+  ],
+  "page_errors": 0,
+  "snapshot": "career-relations-final-g2"
+}
