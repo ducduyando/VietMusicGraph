@@ -1,0 +1,90 @@
+{
+  "snapshot": "career-relations-expanded-history-g2",
+  "baseline": {
+    "baseline_sha256": "ba828bf0ab072f1a6d9e37d4e44b013d225f7081435f05c3ca2d2282fb1e093b",
+    "corpus_sha256": "c84ed00639f02bcdbaf7bd8b5bff2ff9b114b944807b6df07915f4cd4853699e",
+    "seed": 20261210,
+    "supplement_sha256": "49a1948bd4a10aad40ec4689dd1a1ea25a8a4916ea844fb87c628df36d7764e2",
+    "wikidata_genres.jsonl": "dd714a87ebc25a0a4903c7a564475e194f1ea8faafa66c6ceca787549be2cb60",
+    "musicbrainz_identities.jsonl": "17da9d7e6f2f84738657d6610eb7ada729f37bb2c2cf28279ad927b7a4145a24",
+    "fact_notes_sha256": "3c1a4da33863a19750d07415b013efaa8e81559e83b9230f8acc331f7b329001"
+  },
+  "articles": 132,
+  "additional_articles": 7,
+  "factual_note_contributions": {
+    "wikipedia_notes": 1,
+    "wikipedia_new_edges": 1,
+    "news_notes": 5,
+    "news_new_edges": 3,
+    "news_additional_evidence": 2,
+    "cross_publisher_observations": 3,
+    "official_notes": 1,
+    "official_additional_evidence": 1
+  },
+  "structured_contributions": {
+    "wikidata_genre_assertions": 82,
+    "wikidata_new_genre_edges": 39,
+    "musicbrainz_linked_artists": 30
+  },
+  "artist_pages_resolved": 93,
+  "matched_cached_html": 132,
+  "artist_infobox_pages_with_fields": 92,
+  "infobox_fields": {
+    "occupation": 197,
+    "genre": 267,
+    "label": 60,
+    "group": 2
+  },
+  "career_pages": 116,
+  "career_sections": 419,
+  "career_characters": 656394,
+  "article_characters": 1848957,
+  "topic_windows": 4063,
+  "candidate_rejections": {
+    "trigger_without_supported_binding": 377
+  },
+  "graph": {
+    "nodes": 5771,
+    "relationships": 10076,
+    "nodes_by_type": {
+      "Competition": 10,
+      "Artist": 345,
+      "Collective": 74,
+      "Album": 354,
+      "Song": 4876,
+      "Genre": 57,
+      "Organization": 55
+    }
+  },
+  "topic_edges": {
+    "WROTE_EXCLUSIVELY_FOR": 2,
+    "PERFORMED_WITH": 6,
+    "CO_FOUNDED_GROUP_WITH": 0,
+    "MEMBER_OF": 2,
+    "MANAGED_BY": 6,
+    "SIGNED_TO_LABEL": 60,
+    "COACHED_BY": 131
+  },
+  "genres": 1093,
+  "evidence_origins": {
+    "inherited": 131,
+    "infobox": 62,
+    "article_text": 7,
+    "career_text": 4,
+    "news": 3
+  },
+  "contract_events": {
+    "listed_affiliation": 60,
+    "departure": 1,
+    "affiliation": 3,
+    "signing": 1,
+    "expiration": 1
+  },
+  "temporal_topic_edges": 14,
+  "organization_roles": {
+    "record_label": 52,
+    "artist_management": 3
+  },
+  "scoped_mentorship": 131,
+  "topic_slm_windows": 0
+}

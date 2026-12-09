@@ -17,7 +17,9 @@ QUESTIONS = {
     "group_cofounders": '"{}" từng cùng thành lập nhóm với ai?',
     "group_membership": '"{}" từng thuộc nhóm nhạc nào?',
     "artist_management_history": '"{}" từng thuộc công ty quản lý nào?',
-    "former_management": '"{}" đã chấm dứt hợp đồng với công ty nào?',
+    "former_management": 'Công ty quản lý cũ của "{}" là đơn vị nào?',
+    "terminated_management": '"{}" đã chấm dứt hợp đồng với công ty nào?',
+    "expired_management": '"{}" có hợp đồng hết hạn với công ty nào?',
     "current_management": 'Công ty nào đang quản lý "{}"?',
     "record_labels": 'Hãng đĩa nào từng gắn với "{}"?',
     "mentors": '"{}" từng là học trò của ai?',
@@ -40,6 +42,10 @@ def evaluate_career_qa(snapshot, output):
                 continue
             if intent == "current_management" and edge.get("contract_status") != "active":
                 continue
+            if intent == "terminated_management" and edge.get("event_type") != "termination":
+                continue
+            if intent == "expired_management" and edge.get("event_type") != "expiration":
+                continue
             if intent == "former_management" and edge.get("contract_status") not in {
                 "terminated",
                 "historical",
@@ -52,7 +58,12 @@ def evaluate_career_qa(snapshot, output):
             )
             for one, two in pairs:
                 references[one].add(two)
-        if not references and intent in {"current_management", "former_management"}:
+        if not references and intent in {
+            "current_management",
+            "former_management",
+            "terminated_management",
+            "expired_management",
+        }:
             for row in rows:
                 if row["relation"] == "MANAGED_BY":
                     references[row["source"]] = set()

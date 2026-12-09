@@ -13,6 +13,8 @@ SPECS = {
     "artist_management_history": ({"MANAGED_BY"}, "out", 1),
     "current_management": ({"MANAGED_BY"}, "out", 1),
     "former_management": ({"MANAGED_BY"}, "out", 1),
+    "terminated_management": ({"MANAGED_BY"}, "out", 1),
+    "expired_management": ({"MANAGED_BY"}, "out", 1),
     "record_labels": ({"SIGNED_TO_LABEL"}, "out", 1),
     "mentors": ({"COACHED_BY"}, "out", 1),
     "students": ({"COACHED_BY"}, "in", 1),
@@ -38,7 +40,9 @@ PHRASES = (
     ("shared_management", ("cung cong ty quan ly", "chung cong ty quan ly")),
     ("shared_record_label", ("cung hang dia", "chung hang dia")),
     ("shared_coach", ("cung huan luyen vien", "chung huan luyen vien")),
-    ("former_management", ("cham dut hop dong", "thanh ly hop dong", "cong ty quan ly cu")),
+    ("terminated_management", ("cham dut hop dong", "thanh ly hop dong")),
+    ("expired_management", ("hop dong het han", "het han hop dong", "het hop dong")),
+    ("former_management", ("cong ty quan ly cu", "tung roi cong ty")),
     ("current_management", ("cong ty nao dang quan ly", "hien do cong ty nao quan ly")),
     ("artist_management_history", ("cong ty quan ly nao", "lich su quan ly", "tung thuoc cong ty quan ly")),
     ("record_labels", ("hang dia nao", "hang thu am nao")),
@@ -96,6 +100,10 @@ def topic_paths(repository, plan, limit):
             if intent == "duet_partners" and edge.get("performance_kind") != "duet":
                 continue
             if intent == "current_management" and edge.get("contract_status") != "active":
+                continue
+            if intent == "terminated_management" and edge.get("event_type") != "termination":
+                continue
+            if intent == "expired_management" and edge.get("event_type") != "expiration":
                 continue
             if intent == "former_management" and edge.get("contract_status") not in {
                 "terminated",

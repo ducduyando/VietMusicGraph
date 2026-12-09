@@ -1,0 +1,87 @@
+{
+  "observed_at": "2026-12-09T19:44:59.628711+00:00",
+  "publishers": [
+    {
+      "publisher": "dantri.com.vn",
+      "discovered_urls": 19,
+      "configured_access": "metadata_and_fact_notes",
+      "policy_url": "https://dantri.com.vn/rss.htm",
+      "robots": "http_200",
+      "policy": "http_200",
+      "article_body_permission": "not_established"
+    },
+    {
+      "publisher": "nld.com.vn",
+      "discovered_urls": 13,
+      "configured_access": "metadata_only",
+      "policy_url": null,
+      "robots": "http_301",
+      "policy": "unconfigured",
+      "article_body_permission": "not_established"
+    },
+    {
+      "publisher": "thanhnien.vn",
+      "discovered_urls": 51,
+      "configured_access": "metadata_and_fact_notes",
+      "policy_url": "https://thanhnien.vn/user/policy.html",
+      "robots": "http_200",
+      "policy": "http_200",
+      "article_body_permission": "not_established"
+    },
+    {
+      "publisher": "thethaovanhoa.vn",
+      "discovered_urls": 10,
+      "configured_access": "metadata_and_fact_notes",
+      "policy_url": null,
+      "robots": "http_200",
+      "policy": "unconfigured",
+      "article_body_permission": "not_established"
+    },
+    {
+      "publisher": "tuoitre.vn",
+      "discovered_urls": 30,
+      "configured_access": "metadata_and_fact_notes",
+      "policy_url": "https://tuoitre.vn/rss.htm",
+      "robots": "http_200",
+      "policy": "http_200",
+      "article_body_permission": "not_established"
+    },
+    {
+      "publisher": "vietnamnet.vn",
+      "discovered_urls": 24,
+      "configured_access": "metadata_and_fact_notes",
+      "policy_url": "https://account.vietnamnet.vn/terms",
+      "robots": "http_200",
+      "policy": "http_200",
+      "article_body_permission": "not_established"
+    },
+    {
+      "publisher": "vnexpress.net",
+      "discovered_urls": 35,
+      "configured_access": "metadata_and_fact_notes",
+      "policy_url": "https://vnexpress.net/dieu-khoan-su-dung",
+      "robots": "http_200",
+      "policy": "http_200",
+      "article_body_permission": "not_established"
+    },
+    {
+      "publisher": "vtv.vn",
+      "discovered_urls": 19,
+      "configured_access": "metadata_and_fact_notes",
+      "policy_url": "https://vtv.vn/rss.htm",
+      "robots": "http_200",
+      "policy": "http_200",
+      "article_body_permission": "not_established"
+    },
+    {
+      "publisher": "znews.vn",
+      "discovered_urls": 21,
+      "configured_access": "metadata_and_fact_notes",
+      "policy_url": null,
+      "robots": "http_200",
+      "policy": "unconfigured",
+      "article_body_permission": "not_established"
+    }
+  ],
+  "article_bodies_downloaded": 0
+}

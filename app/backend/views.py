@@ -20,7 +20,14 @@ from vietmusicgraph.preprocessing.normalize import accentless_candidate_key, mat
 ROOT = Path(__file__).resolve().parents[2]
 POLICIES = {"strict": {"strict"}, "working": {"strict", "working_only"}}
 SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC")
-EXPANDED_TOPIC_RUN = ROOT / "results/career-relations-expanded"
+EXPANDED_TOPIC_RUN = next(
+    (
+        ROOT / "results" / name
+        for name in ("career-relations-expanded-history", "career-relations-expanded")
+        if (ROOT / "results" / name / "analysis/layer_summary.json").is_file()
+    ),
+    ROOT / "results/career-relations-expanded",
+)
 TOPIC_RUN = Path(
     os.getenv("VMG_APP_CAREER_RUN")
     or (

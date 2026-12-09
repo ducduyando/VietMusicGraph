@@ -1,0 +1,18 @@
+{
+  "requests": {
+    "requests": 307,
+    "successful_http": 303,
+    "rate_limits": 0,
+    "retries": 4
+  },
+  "artist_status": {
+    "no_page": 189,
+    "identity_unconfirmed": 38,
+    "retained": 7,
+    "existing_revision_topic": 7
+  },
+  "retained_documents": 7,
+  "wikidata_records": 14,
+  "musicbrainz_core_records": 8,
+  "request_errors": {}
+}

@@ -45,6 +45,7 @@ TRIGGERS = (
     "thành lập nhóm",
     "quản lý",
     "hợp đồng",
+    "rời công ty",
     "đầu quân",
     "học trò",
     "huấn luyện",

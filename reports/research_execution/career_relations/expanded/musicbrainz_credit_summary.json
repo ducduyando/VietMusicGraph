@@ -1,0 +1,16 @@
+{
+  "anchored_artists": 32,
+  "co_credit_recordings": 48,
+  "paired_vocal_recordings": 0,
+  "requests": {
+    "requests": 95,
+    "successful_http": 59,
+    "rate_limits": 0,
+    "retries": 23
+  },
+  "statuses": {
+    "artists_browsed": 25,
+    "server_error": 13,
+    "pilot_request_budget_exhausted": 8
+  }
+}

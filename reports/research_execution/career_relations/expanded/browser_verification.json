@@ -1,0 +1,12 @@
+{
+  "browser": "Chromium",
+  "checks": [
+    "four_artist_sections_and_source_backed_songwriting",
+    "layer_filter",
+    "deterministic_topic_qa_cited_path",
+    "separate_expiration_and_termination",
+    "mobile_width"
+  ],
+  "page_errors": 0,
+  "snapshot": "career-relations-expanded-history-g2"
+}

@@ -1,0 +1,12 @@
+{
+  "wikipedia_identity_links": 76,
+  "wikidata_entities": 76,
+  "wikidata_genre_assertions": 82,
+  "musicbrainz_core_identities": 32,
+  "http": {
+    "requests": 66,
+    "successful_http": 39,
+    "rate_limits": 0,
+    "retries": 23
+  }
+}

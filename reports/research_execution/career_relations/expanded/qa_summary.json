@@ -1,0 +1,13 @@
+{
+  "snapshot": "career-relations-expanded-history-g2",
+  "reference_scope": "graph_derived",
+  "questions": 62,
+  "exact_matches": 62,
+  "intent_matches": 62,
+  "entity_matches": 62,
+  "macro_f1": 1.0,
+  "cross_relation_reference_hops": {
+    "3": 4,
+    "4": 4
+  }
+}

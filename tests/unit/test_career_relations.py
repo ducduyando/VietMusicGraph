@@ -33,6 +33,10 @@ class CareerRelationsTests(unittest.TestCase):
         self.assertEqual(name, "M-TP Entertainment")
         self.assertEqual((event["event_type"], event["contract_status"]), ("departure", "historical"))
 
+    def test_contract_queries_preserve_event_type(self):
+        self.assertEqual(topic_intent('"Nghệ sĩ A" có hợp đồng hết hạn ở đâu?'), "expired_management")
+        self.assertEqual(topic_intent('"Nghệ sĩ A" đã chấm dứt hợp đồng với ai?'), "terminated_management")
+
     def test_citation_urls_deduplicate_tracking_without_fetching_content(self):
         html = (
             "<h2>Sự nghiệp âm nhạc</h2><p>Ca sĩ song ca cùng bạn "

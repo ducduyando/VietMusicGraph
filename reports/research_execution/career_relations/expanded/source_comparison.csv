@@ -1,0 +1,7 @@
+configuration,source_increment,nodes,edges,connected_components,news_evidence,official_evidence,WROTE_EXCLUSIVELY_FOR,PERFORMED_WITH,CO_FOUNDED_GROUP_WITH,MEMBER_OF,MANAGED_BY,SIGNED_TO_LABEL,COACHED_BY
+E0,G0,5667,9694,3,0,0,0,0,0,0,0,0,131
+E1,infobox,5755,10023,3,0,0,0,0,0,2,0,60,131
+E2,career_text,5759,10034,4,0,0,1,6,0,2,4,60,131
+E2+CC0,wikidata,5769,10073,4,0,0,1,6,0,2,4,60,131
+E3,news,5771,10076,4,5,0,2,6,0,2,6,60,131
+E4,official,5771,10076,4,5,1,2,6,0,2,6,60,131
