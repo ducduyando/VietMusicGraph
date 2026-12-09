@@ -337,7 +337,7 @@ def run_extraction(
             root, output / "silver_reference", read_json(root / "data/snapshots/G0/preview.json"), dictionary
         )
         variants = heldout_variants(root, output / "heldout_predictions", config, model, dictionary, refs)
-    if model:
+    if model and not config.get("keep_resident"):
         try:
             model.unload()
         except requests.RequestException:

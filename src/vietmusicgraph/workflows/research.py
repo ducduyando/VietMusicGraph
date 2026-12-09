@@ -219,13 +219,26 @@ class Research:
             case "network_g2":
                 return self.network("G2", "g2")
             case "model_benchmark":
-                from vietmusicgraph.evaluation.extraction_benchmark import run_model_benchmark
+                from vietmusicgraph.evaluation.extraction_benchmark import (
+                    inference_settings,
+                    run_model_benchmark,
+                )
 
                 checkpoint = self.output("model_benchmark", "selected_model.json")
                 table = self.output("model_benchmark", "model_comparison.csv")
                 if checkpoint.is_file() and table.is_file() and read_json(checkpoint)["selected"]:
                     result = read_json(checkpoint)
                 else:
+                    config = yaml.safe_load(self.metadata("model_benchmark").read_text(encoding="utf-8"))
+                    if primary := config.get("primary_model"):
+                        model = inference_settings(
+                            self.root, primary, self.root / "data/cache/model_responses", config
+                        )
+                        if model.metadata["revision"] != config["primary_revision"]:
+                            raise ValueError("Installed revision differs from pinned primary model")
+                        result = {"status": "PASS", "selected": model.metadata, "selection": "pinned"}
+                        atomic_json(checkpoint, result)
+                        return result, [checkpoint]
                     result = run_model_benchmark(
                         self.root, checkpoint.parent, self.metadata("model_benchmark")
                     )
@@ -235,6 +248,11 @@ class Research:
 
                 out = self.out / task
                 manifest, table = out / "protocol_manifest.json", out / "protocol_comparison.csv"
+                config = yaml.safe_load(self.metadata("model_benchmark").read_text(encoding="utf-8"))
+                if pinned := config.get("extraction_protocol"):
+                    result = {"status": "PASS", "selected_protocol": pinned, "selection": "pinned"}
+                    atomic_json(manifest, result)
+                    return result, [manifest]
                 if manifest.is_file() and table.is_file() and task not in self.explicit_tasks:
                     return read_json(manifest), [manifest, table]
                 model = self._model()
