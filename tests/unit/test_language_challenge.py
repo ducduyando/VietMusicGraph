@@ -1,6 +1,15 @@
+import csv
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import Mock
 
-from vietmusicgraph.evaluation.language_challenge import challenge_records
+from tests.unit.test_graph_schema import sample_preview
+from vietmusicgraph.enrichment.corpus_builder import jsonl
+from vietmusicgraph.evaluation.language_challenge import challenge_records, run_language_challenge
+from vietmusicgraph.graphrag.repository import LocalGraphRepository
+from vietmusicgraph.graphrag.service import GraphQA
 
 
 class LanguageChallengeTests(unittest.TestCase):
@@ -40,3 +49,43 @@ class LanguageChallengeTests(unittest.TestCase):
         row.update(category="multi_relation", reference_id="frozen")
         with self.assertRaisesRegex(ValueError, "multi-hop"):
             list(challenge_records([row], [self.reference]))
+
+    def test_model_plans_and_fallbacks_are_reported_separately(self):
+        service = GraphQA(LocalGraphRepository(sample_preview()))
+        reference = {
+            **self.reference,
+            "intent": "credits",
+            "question_type": "single_hop",
+            "target_entities": [item["id"] for item in service.repository.lookup("Bài thử")],
+            "reference_entities": [item["id"] for item in service.repository.lookup("Nghệ sĩ A")],
+            "reference_number": None,
+            "reference_edge_ids": list(service.repository.edges),
+            "reference_source_urls": [],
+        }
+        model = Mock(metadata={"model": "fixture"}, options={})
+        proposal = {"intent": "credits", "entities": ["Bài thử"], "required_relations": [], "max_hops": 1}
+        model.generate.side_effect = [
+            {"text": json.dumps(proposal), "latency_seconds": 0.01},
+            {"text": "{}", "latency_seconds": 0.01},
+        ]
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            challenge, benchmark = folder / "challenge.jsonl", folder / "reference.jsonl"
+            jsonl(benchmark, [reference])
+            jsonl(
+                challenge,
+                [
+                    {
+                        "id": "a",
+                        "category": "paraphrase",
+                        "reference_id": "frozen",
+                        "question": "Bài thử do ai hát?",
+                    },
+                    {"id": "b", "category": "unsupported", "question": "Trời mưa lúc thu âm bao nhiêu phút?"},
+                ],
+            )
+            run_language_challenge(service, challenge, benchmark, benchmark, benchmark, folder, model=model)
+            with (folder / "language_planning_metrics.csv").open(encoding="utf-8", newline="") as stream:
+                by_mode = {row["mode"]: row for row in csv.DictReader(stream)}
+        self.assertEqual(by_mode["slm_plan"]["intent_correct"], "1.0")
+        self.assertEqual(by_mode["deterministic_fallback"]["abstention_correct"], "1.0")
