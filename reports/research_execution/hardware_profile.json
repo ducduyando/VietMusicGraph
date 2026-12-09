@@ -1,0 +1,14 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "logical_cpus": 12,
+  "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "ram_total_bytes": 34093072384,
+  "ram_available_bytes": 18874253312,
+  "project_disk_free_bytes": 215606120448,
+  "nvidia": "Quadro T1000, 4096 MiB, 610.60",
+  "python": "3.12.10",
+  "node": "v26.7.0",
+  "ollama_installed": true,
+  "neo4j": "local snapshot backend used",
+  "frontend_toolchain": "Node + npm"
+}

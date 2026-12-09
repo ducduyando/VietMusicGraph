@@ -1,0 +1,165 @@
+{
+  "snapshot_id": "phase01-001-g0",
+  "policies": {
+    "strict": {
+      "statistics": {
+        "nodes": 342,
+        "edges": 280,
+        "isolates": 280,
+        "components": 285,
+        "density": 0.00480183841813723,
+        "mean_degree": 1.6374269005847952,
+        "clustering": 0.1608535837896003,
+        "transitivity": 0.7647902474005019,
+        "lcc_nodes": 31,
+        "lcc_edges": 173,
+        "lcc_ratio": 0.09064327485380116,
+        "lcc_transitivity": 0.6936011209715086,
+        "lcc_clustering": 0.7745782469691388,
+        "mean_path_length": 1.843010752688172,
+        "diameter": 4,
+        "global_efficiency": 0.007036979872293963,
+        "unique_shared_songs": 37,
+        "max_edge_weight": 5,
+        "modularity": 0.58132554230369,
+        "community_count": 286,
+        "non_singleton_communities": 6,
+        "max_core": 12
+      },
+      "null_comparison": [
+        {
+          "model": "erdos_renyi_gnm",
+          "replicates": 100,
+          "valid_replicates": 100,
+          "observed_lcc_ratio": 0.09064327485380116,
+          "mean_null_lcc_ratio": 0.6668128654970761,
+          "observed_transitivity": 0.6936011209715086,
+          "observed_mean_path_length": 1.843010752688172,
+          "mean_null_transitivity": 0.004020079947515851,
+          "sd_null_transitivity": 0.0046828810393108955,
+          "mean_null_path_length": 9.157642111213486,
+          "sd_null_path_length": 0.8695528664457012,
+          "sigma": 857.2961911699945,
+          "sigma_bootstrap_low": 680.8907247877644,
+          "sigma_bootstrap_high": 1099.2567555351893,
+          "valid_bootstrap_samples": 1000,
+          "min_successful_swaps": null,
+          "median_successful_swaps": null
+        },
+        {
+          "model": "degree_preserving",
+          "replicates": 100,
+          "valid_replicates": 100,
+          "observed_lcc_ratio": 0.09064327485380116,
+          "mean_null_lcc_ratio": 0.09064327485380116,
+          "observed_transitivity": 0.6936011209715086,
+          "observed_mean_path_length": 1.843010752688172,
+          "mean_null_transitivity": 0.49338159738439985,
+          "sd_null_transitivity": 0.010884587272816621,
+          "mean_null_path_length": 1.7035698924731182,
+          "sd_null_path_length": 0.011947205385069418,
+          "sigma": 1.2994480648367979,
+          "sigma_bootstrap_low": 1.2944464415826984,
+          "sigma_bootstrap_high": 1.304463125383837,
+          "valid_bootstrap_samples": 1000,
+          "min_successful_swaps": 353,
+          "median_successful_swaps": 406.0
+        }
+      ],
+      "ari_active_primary_resolution": {
+        "louvain": 0.9403020413639609,
+        "leiden": 0.9104530620459416
+      },
+      "community_runs": 30,
+      "max_core_size": 13,
+      "bridge_artists": 20
+    },
+    "working": {
+      "statistics": {
+        "nodes": 342,
+        "edges": 455,
+        "isolates": 155,
+        "components": 161,
+        "density": 0.007802987429472998,
+        "mean_degree": 2.6608187134502925,
+        "clustering": 0.27414435743899107,
+        "transitivity": 0.6117615028586986,
+        "lcc_nodes": 154,
+        "lcc_edges": 347,
+        "lcc_ratio": 0.4502923976608187,
+        "lcc_transitivity": 0.528595041322314,
+        "lcc_clustering": 0.4075153911956815,
+        "mean_path_length": 4.729055258467024,
+        "diameter": 9,
+        "global_efficiency": 0.054217369752174505,
+        "unique_shared_songs": 226,
+        "max_edge_weight": 10,
+        "modularity": 0.750511042480042,
+        "community_count": 169,
+        "non_singleton_communities": 14,
+        "max_core": 12
+      },
+      "null_comparison": [
+        {
+          "model": "erdos_renyi_gnm",
+          "replicates": 100,
+          "valid_replicates": 100,
+          "observed_lcc_ratio": 0.4502923976608187,
+          "mean_null_lcc_ratio": 0.9156725146198831,
+          "observed_transitivity": 0.528595041322314,
+          "observed_mean_path_length": 4.729055258467024,
+          "mean_null_transitivity": 0.007997602673574876,
+          "sd_null_transitivity": 0.004791751845214848,
+          "mean_null_path_length": 5.783135524017654,
+          "sd_null_path_length": 0.12394174404759872,
+          "sigma": 80.82621496702437,
+          "sigma_bootstrap_low": 72.96608356301934,
+          "sigma_bootstrap_high": 91.70648207694153,
+          "valid_bootstrap_samples": 1000,
+          "min_successful_swaps": null,
+          "median_successful_swaps": null
+        },
+        {
+          "model": "degree_preserving",
+          "replicates": 100,
+          "valid_replicates": 100,
+          "observed_lcc_ratio": 0.4502923976608187,
+          "mean_null_lcc_ratio": 0.45029239766081874,
+          "observed_transitivity": 0.528595041322314,
+          "observed_mean_path_length": 4.729055258467024,
+          "mean_null_transitivity": 0.10454876033057853,
+          "sd_null_transitivity": 0.008723743110669346,
+          "mean_null_path_length": 3.292484508955097,
+          "sd_null_path_length": 0.0496229898939931,
+          "sigma": 3.52008822705048,
+          "sigma_bootstrap_low": 3.4637584290097774,
+          "sigma_bootstrap_high": 3.5724528770330757,
+          "valid_bootstrap_samples": 1000,
+          "min_successful_swaps": 2198,
+          "median_successful_swaps": 2279.5
+        }
+      ],
+      "ari_active_primary_resolution": {
+        "louvain": 0.9879356445836898,
+        "leiden": 1.0
+      },
+      "community_runs": 30,
+      "max_core_size": 13,
+      "bridge_artists": 44
+    }
+  },
+  "rank_sensitivity": [
+    {
+      "comparison": "strict_to_working",
+      "metric_left": "pagerank",
+      "metric_right": "pagerank",
+      "common_artists": 342,
+      "paired_scores": 342,
+      "spearman": 0.5301630153469143,
+      "top10_overlap": 0,
+      "top20_overlap": 2
+    }
+  ],
+  "unavailable_methods": [],
+  "comparison_snapshot": null
+}

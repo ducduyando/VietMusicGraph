@@ -1,0 +1,10 @@
+source,target
+Source archive,G0 snapshot
+G0 snapshot,G1 / G2 evidence
+G1 / G2 evidence,Network analysis
+Wikimedia corpus,NER / linking / RE
+NER / linking / RE,G1 / G2 evidence
+Wikimedia corpus,Graph and text QA
+G1 / G2 evidence,Graph and text QA
+Graph and text QA,Intelligence UI
+Network analysis,Intelligence UI

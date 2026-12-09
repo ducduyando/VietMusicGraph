@@ -1,0 +1,12 @@
+\section{Methodology}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/research_architecture.pdf}
+\caption{Stored data, extraction, derived snapshots, network analysis and application. Each transformation consumes checksum-bound inputs.}
+\end{figure}
+
+The rule baseline matches graph names and aliases to Unicode token spans. Exact identity candidates are constrained by type and distinct ambiguous candidates are retained when evidence is insufficient. Context resolution requires uniquely stronger supporting graph neighbors. Fuzzy matches remain proposals. For relations, adjacent linked mentions are examined for predicate-specific Vietnamese triggers and admissible subject--object types. Negation, uncertainty and unaligned quotes are excluded. An SLM supplement uses zero-shot, few-shot and entity-conditioned structured prompts. A model relation must pass source-span, type and independent evidence checks.
+
+An enrichment operation adds a distinct semantic edge or attaches a stable evidence record to an existing edge. G1 contains candidate additions and G2 passes structural and provenance validation. The status of any inherited relation is preserved. This workflow keeps textual support distinct from reviewer verification.
+
+The query service uses lexical and multilingual vector retrieval with a bounded local graph search. Typed templates cover shared products, producers, album membership, affiliation and network statistics when evidence exists. Answers return facts, paths and source URLs. Unsupported questions yield abstention. The application reads local snapshots and network results.

@@ -2,15 +2,15 @@
 
 VietMusicGraph là dự án nghiên cứu đại học về đồ thị tri thức âm nhạc Việt Nam. Dự án kết hợp dữ liệu có cấu trúc, văn bản tiếng Việt, phân tích mạng cộng tác nghệ sĩ và trả lời câu hỏi có trích nguồn.
 
-## Phase 0 và Phase 1
+## Khôi phục đồ thị và chuẩn bị corpus
 
-Đã khôi phục G0 từ archive nghiên cứu trên `origin/main` và tạo corpus tiếng Việt. Các dataset nằm ở `data/snapshots/G0/`, `data/canonical/corpus/` và `data/annotations/` trong môi trường cục bộ. Xem [Báo cáo Phase 0 và Phase 1](reports/phase01/PHASE01_FINAL_REPORT.md).
+Đã khôi phục G0 từ archive nghiên cứu trên `origin/main` và tạo corpus tiếng Việt. Các dataset nằm ở `data/snapshots/G0/`, `data/canonical/corpus/` và `data/annotations/` trong môi trường cục bộ. Xem [báo cáo chuẩn bị dữ liệu](reports/dataset_preparation/dataset_preparation_report.md).
 
 ```text
 git fetch origin main
 python -m pip install -e ".[dev,visualization]"
-vietmusicgraph phase01 run --config configs/phase01.yaml --run-id phase01-001
-vietmusicgraph phase01 run --config configs/phase01.yaml --run-id phase01-001 --resume
+vietmusicgraph prepare run --config configs/dataset_preparation.yaml --run-id phase01-001
+vietmusicgraph prepare run --config configs/dataset_preparation.yaml --run-id phase01-001 --resume
 vietmusicgraph inspect data/snapshots/G0
 ```
 
@@ -58,15 +58,28 @@ vietmusicgraph baseline --input data/runs/vmg-rebuild-v1-002/preview.json
 
 G0 là đồ thị cơ sở, G1 là đồ thị bổ sung từ văn bản, G2 là đồ thị đã xác thực, và G3 là projection cộng tác nghệ sĩ. Phase −1 tạm chọn `vmg-rebuild-v1-002` theo báo cáo lịch sử. Phase 0 đã đo lại và chọn `vmg-v1.4-competition-006` từ archive khôi phục. Các cạnh suy ra, cạnh có nguồn và credit được người rà soát mang trạng thái riêng. Xem [Kiến trúc](docs/ARCHITECTURE.md), [Nguồn gốc dữ liệu](docs/DATA_PROVENANCE.md) và [Schema](docs/GRAPH_SCHEMA.md).
 
-## Kiểm thử và những giai đoạn tiếp theo
+## Chạy thí nghiệm và ứng dụng
+
+```powershell
+python -m pip install -e ".[dev,analytics,leiden,graphrag,app,visualization]"
+vietmusicgraph research run --run-id research-local-001 --dry-run
+vietmusicgraph research run --run-id research-local-001
+vietmusicgraph research run --run-id research-local-001 --resume
+```
+
+Dùng `--task` với `model_benchmark`, `model_extraction`, `graph_enrichment`, `network_g0`, `network_g2`, `qa_benchmark`, `qa_model_comparison` hoặc `qa_enrichment_sensitivity` để chạy một mục cùng các phụ thuộc. Cấu hình và cách chuẩn bị Ollama, mô hình dense, snapshot và corpus có trong [lệnh tái lập](reports/research_execution/reproduction_commands.md). Kết quả chạy đã đo và giới hạn được ghi trong [báo cáo cuối](reports/research_execution/final_research_report.md).
+
+Ứng dụng tiếng Việt gồm tổng quan mạng, Artist 360, cộng đồng, trình khám phá đồ thị và trợ lý GraphRAG. Xem [hướng dẫn khởi động](app/README.md), [bài báo LaTeX](paper/README.md) và [kịch bản demo](presentation/demo_guide.md).
+
+## Kiểm thử
 
 ```text
 python -m pip install -e ".[dev]"
-python -m ruff check src tests
-python -m ruff format --check src tests
+python -m ruff check src tests scripts app
+python -m ruff format --check src tests scripts app
 python -m unittest discover -s tests -v
 ```
 
 Suite mặc định chạy offline. Đặt `VMG_LIVE_INTEGRATION=1` chỉ khi chủ động kiểm tra API trên một môi trường được phép. Kiểm tra phụ thuộc dữ liệu lịch sử sẽ báo skip nếu thiếu artifact cục bộ. Xem [Kết quả Phase −1](docs/REFACTOR_REPORT.md).
 
-Đề tài yêu cầu NER và trích xuất quan hệ có precision/recall/F1, liên kết thực thể có độ chính xác đo được, mô hình ngôn ngữ tối đa 9 tỷ tham số, phân tích small-world và cộng đồng, GraphRAG nhiều bước có trích dẫn và từ chối trả lời khi thiếu chứng cứ. So sánh vanilla SLM, Vector RAG và GraphRAG trên cùng benchmark, kèm ablation và báo cáo khoa học. Ứng dụng dự kiến có Network Overview, Artist 360, Graph Explorer và Music Graph AI Assistant. Kiến trúc Phase −1 cung cấp giao diện cho các phần này. Xem [Lộ trình](docs/ROADMAP.md).
+Các nhãn NER và quan hệ hiện là nhãn bạc dương. Bảng kết quả nêu độ bao phủ trên nhãn hiện có. QA dùng câu hỏi có tham chiếu từ đồ thị và số liệu mạng. Xem [đánh giá hệ thống](reports/system_evaluation/system_evaluation_report.md) để biết mẫu, thước đo và đối chứng.

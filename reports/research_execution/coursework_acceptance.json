@@ -1,0 +1,174 @@
+{
+  "rubric_criteria": [
+    {
+      "rubric_group": "Knowledge enrichment",
+      "requirement": "Text corpus collection",
+      "status": "PASS",
+      "implementation": "src/vietmusicgraph/workflows/dataset_preparation.py",
+      "execution_evidence": "125 documents, 1570 chunks",
+      "result_file": "reports/text_corpus/corpus_statistics.json",
+      "figure": "reports/text_corpus/figures/processing_funnel.svg",
+      "limitation": "Coverage concentrated in Wikimedia pages"
+    },
+    {
+      "rubric_group": "Knowledge enrichment",
+      "requirement": "Entity recognition and linking",
+      "status": "PARTIAL",
+      "implementation": "src/vietmusicgraph/enrichment/music_extraction.py",
+      "execution_evidence": "Corpus rules plus SLM windows and 12 held-out silver samples",
+      "result_file": "reports/knowledge_enrichment/entity_extraction_report.md",
+      "figure": null,
+      "limitation": "No independent gold labels"
+    },
+    {
+      "rubric_group": "Knowledge enrichment",
+      "requirement": "Relation extraction",
+      "status": "PARTIAL",
+      "implementation": "src/vietmusicgraph/enrichment/extraction_workflow.py",
+      "execution_evidence": "108 evidence rows on 100 triples, one silver test relation in the evaluated subset",
+      "result_file": "reports/knowledge_enrichment/relation_extraction_report.md",
+      "figure": null,
+      "limitation": "No independent gold labels"
+    },
+    {
+      "rubric_group": "Knowledge enrichment",
+      "requirement": "Knowledge graph quality",
+      "status": "PASS",
+      "implementation": "src/vietmusicgraph/enrichment/graph_integration.py",
+      "execution_evidence": "G0/G1/G2 checks and 81 additional candidate edges",
+      "result_file": "results/graph_enrichment/graph_quality_metrics.json",
+      "figure": "paper/figures/graph_enrichment_operations.svg",
+      "limitation": "Automated checks and candidate evidence"
+    },
+    {
+      "rubric_group": "Social network analysis",
+      "requirement": "Small-world analysis",
+      "status": "PASS",
+      "implementation": "src/vietmusicgraph/analytics/network_metrics.py",
+      "execution_evidence": "100 null replicas per model, snapshot and policy",
+      "result_file": "reports/network_analysis/social_network_analysis_report.md",
+      "figure": "paper/figures/network_eligibility_comparison.svg",
+      "limitation": "Projection cliques and source coverage"
+    },
+    {
+      "rubric_group": "Social network analysis",
+      "requirement": "PageRank",
+      "status": "PASS",
+      "implementation": "src/vietmusicgraph/analytics/network_analysis.py",
+      "execution_evidence": "Weighted PageRank on both snapshots and policies",
+      "result_file": "results/network_analysis/g0/pagerank.csv",
+      "figure": "results/network_analysis/g0/figures/",
+      "limitation": "Ranks depend on snapshot and evidence policy"
+    },
+    {
+      "rubric_group": "Social network analysis",
+      "requirement": "Community and nucleus",
+      "status": "PASS",
+      "implementation": "src/vietmusicgraph/analytics/network_analysis.py",
+      "execution_evidence": "Louvain, Leiden, k-core and stability across seeds",
+      "result_file": "reports/network_analysis/social_network_analysis_enriched_report.md",
+      "figure": "results/network_analysis/g2/figures/",
+      "limitation": "Cores derive from the projected network"
+    },
+    {
+      "rubric_group": "Application",
+      "requirement": "Language model up to 9B parameters",
+      "status": "PASS",
+      "implementation": "src/vietmusicgraph/models/ollama_runtime.py",
+      "execution_evidence": "1.544B parameters and measured model benchmark",
+      "result_file": "reports/model_selection/model_selection_report.md",
+      "figure": "paper/figures/model_selection_schema_validity.svg",
+      "limitation": "Low silver extraction agreement and limited generation sample"
+    },
+    {
+      "rubric_group": "Application",
+      "requirement": "Knowledge graph and RAG",
+      "status": "PASS",
+      "implementation": "src/vietmusicgraph/graphrag/service.py",
+      "execution_evidence": "140 QA entries, 1570 dense vectors, snapshot-matched sources",
+      "result_file": "reports/graphrag/graphrag_report.md",
+      "figure": "paper/figures/research_architecture.svg",
+      "limitation": "References derived from graph and network artifacts"
+    },
+    {
+      "rubric_group": "Application",
+      "requirement": "Multi-hop reasoning",
+      "status": "PASS",
+      "implementation": "src/vietmusicgraph/graphrag/repository.py",
+      "execution_evidence": "Benchmarked 14 two-hop, 2 three-hop and 13 four-hop test questions",
+      "result_file": "results/graphrag/metrics_by_hop.csv",
+      "figure": "paper/figures/qa_graph_methods.svg",
+      "limitation": "Bounded templates and graph-derived references"
+    },
+    {
+      "rubric_group": "Application",
+      "requirement": "Artist 360 and GraphRAG",
+      "status": "PASS",
+      "implementation": "app/frontend/src/screens.tsx",
+      "execution_evidence": "Chromium desktop and mobile with real G0 and G2",
+      "result_file": "reports/application/application_report.md",
+      "figure": "results/application/artist.png",
+      "limitation": "Local application"
+    },
+    {
+      "rubric_group": "Application",
+      "requirement": "Network visualization",
+      "status": "PASS",
+      "implementation": "app/frontend/src/components.tsx",
+      "execution_evidence": "Overview, community visualization, filtered graph exploration",
+      "result_file": "results/application/browser_evidence.json",
+      "figure": "results/application/overview.png",
+      "limitation": "Tested in Chromium"
+    },
+    {
+      "rubric_group": "Presentation and report",
+      "requirement": "Scientific presentation",
+      "status": "PASS",
+      "implementation": "presentation/research_talk.tex",
+      "execution_evidence": "Tectonic build and 15 frames in source",
+      "result_file": "results/manuscript/research_talk.pdf",
+      "figure": "paper/figures/qa_graph_methods.pdf",
+      "limitation": "Team placeholder"
+    },
+    {
+      "rubric_group": "Presentation and report",
+      "requirement": "Presentation script",
+      "status": "PASS",
+      "implementation": "presentation/presentation_script.md",
+      "execution_evidence": "Script matches the slide sequence",
+      "result_file": "presentation/presentation_script.md",
+      "figure": null,
+      "limitation": "Delivery timing has not been measured"
+    },
+    {
+      "rubric_group": "Presentation and report",
+      "requirement": "Scientific paper",
+      "status": "PASS",
+      "implementation": "paper/main.tex",
+      "execution_evidence": "Tectonic build and citations",
+      "result_file": "results/manuscript/main.pdf",
+      "figure": "paper/figures/research_architecture.pdf",
+      "limitation": "Author and affiliation placeholders"
+    },
+    {
+      "rubric_group": "Presentation and report",
+      "requirement": "Demo",
+      "status": "PASS",
+      "implementation": "scripts/select_demo_examples.py",
+      "execution_evidence": "Four example types selected and browser flows exercised",
+      "result_file": "presentation/demo_guide.md",
+      "figure": "results/application/assistant.png",
+      "limitation": "Live demonstration guide and screenshots"
+    },
+    {
+      "rubric_group": "Presentation and report",
+      "requirement": "Defense questions",
+      "status": "PASS",
+      "implementation": "presentation/defense_questions.md",
+      "execution_evidence": "Written defense questions and answers",
+      "result_file": "presentation/defense_questions.md",
+      "figure": null,
+      "limitation": "Written preparation"
+    }
+  ]
+}

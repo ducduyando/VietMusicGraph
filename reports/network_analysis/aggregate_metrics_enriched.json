@@ -1,0 +1,190 @@
+{
+  "snapshot_id": "complete-research-001-g2",
+  "policies": {
+    "strict": {
+      "statistics": {
+        "nodes": 342,
+        "edges": 544,
+        "isolates": 259,
+        "components": 262,
+        "density": 0.009329286069523761,
+        "mean_degree": 3.181286549707602,
+        "clustering": 0.19840055566123502,
+        "transitivity": 0.7587772397094431,
+        "lcc_nodes": 73,
+        "lcc_edges": 515,
+        "lcc_ratio": 0.2134502923976608,
+        "lcc_transitivity": 0.7546182266009852,
+        "lcc_clustering": 0.8199039730978406,
+        "mean_path_length": 2.44558599695586,
+        "diameter": 5,
+        "global_efficiency": 0.023466127031492055,
+        "unique_shared_songs": 43,
+        "max_edge_weight": 5,
+        "modularity": 0.4983439745903601,
+        "community_count": 266,
+        "non_singleton_communities": 7,
+        "max_core": 22
+      },
+      "null_comparison": [
+        {
+          "model": "erdos_renyi_gnm",
+          "replicates": 100,
+          "valid_replicates": 100,
+          "observed_lcc_ratio": 0.2134502923976608,
+          "mean_null_lcc_ratio": 0.9517836257309942,
+          "observed_transitivity": 0.7546182266009852,
+          "observed_mean_path_length": 2.44558599695586,
+          "mean_null_transitivity": 0.008704631389680051,
+          "sd_null_transitivity": 0.0035098928909262704,
+          "mean_null_path_length": 5.020003581645468,
+          "sd_null_path_length": 0.07804736856982669,
+          "sigma": 177.95000053864692,
+          "sigma_bootstrap_low": 164.60130963009004,
+          "sigma_bootstrap_high": 192.11148152312927,
+          "valid_bootstrap_samples": 1000,
+          "min_successful_swaps": null,
+          "median_successful_swaps": null
+        },
+        {
+          "model": "degree_preserving",
+          "replicates": 100,
+          "valid_replicates": 100,
+          "observed_lcc_ratio": 0.2134502923976608,
+          "mean_null_lcc_ratio": 0.2134502923976608,
+          "observed_transitivity": 0.7546182266009852,
+          "observed_mean_path_length": 2.44558599695586,
+          "mean_null_transitivity": 0.33875307881773403,
+          "sd_null_transitivity": 0.008077068666764392,
+          "mean_null_path_length": 1.9311415525114155,
+          "sd_null_path_length": 0.010467102487705332,
+          "sigma": 1.7590379505544478,
+          "sigma_bootstrap_low": 1.7519212771953836,
+          "sigma_bootstrap_high": 1.7666022275574316,
+          "valid_bootstrap_samples": 1000,
+          "min_successful_swaps": 1916,
+          "median_successful_swaps": 2021.0
+        }
+      ],
+      "ari_active_primary_resolution": {
+        "louvain": 0.877445634659642,
+        "leiden": 0.9321485479181684
+      },
+      "community_runs": 30,
+      "max_core_size": 23,
+      "bridge_artists": 57
+    },
+    "working": {
+      "statistics": {
+        "nodes": 342,
+        "edges": 761,
+        "isolates": 136,
+        "components": 138,
+        "density": 0.013050710843580114,
+        "mean_degree": 4.450292397660819,
+        "clustering": 0.30457768835548865,
+        "transitivity": 0.6851371085510304,
+        "lcc_nodes": 198,
+        "lcc_edges": 733,
+        "lcc_ratio": 0.5789473684210527,
+        "lcc_transitivity": 0.6807863135384109,
+        "lcc_clustering": 0.4856846940281673,
+        "mean_path_length": 4.055991385940625,
+        "diameter": 9,
+        "global_efficiency": 0.10078253769538434,
+        "unique_shared_songs": 248,
+        "max_edge_weight": 10,
+        "modularity": 0.6107376458227476,
+        "community_count": 148,
+        "non_singleton_communities": 12,
+        "max_core": 23
+      },
+      "null_comparison": [
+        {
+          "model": "erdos_renyi_gnm",
+          "replicates": 100,
+          "valid_replicates": 100,
+          "observed_lcc_ratio": 0.5789473684210527,
+          "mean_null_lcc_ratio": 0.9886842105263157,
+          "observed_transitivity": 0.6807863135384109,
+          "observed_mean_path_length": 4.055991385940625,
+          "mean_null_transitivity": 0.01303708694242248,
+          "sd_null_transitivity": 0.003494510781117711,
+          "mean_null_path_length": 4.046026937569653,
+          "sd_null_path_length": 0.02803604070415902,
+          "sigma": 52.09091670306919,
+          "sigma_bootstrap_low": 49.54711306394652,
+          "sigma_bootstrap_high": 54.935816260862595,
+          "valid_bootstrap_samples": 1000,
+          "min_successful_swaps": null,
+          "median_successful_swaps": null
+        },
+        {
+          "model": "degree_preserving",
+          "replicates": 100,
+          "valid_replicates": 100,
+          "observed_lcc_ratio": 0.5789473684210527,
+          "mean_null_lcc_ratio": 0.5789473684210527,
+          "observed_transitivity": 0.6807863135384109,
+          "observed_mean_path_length": 4.055991385940625,
+          "mean_null_transitivity": 0.17041618687284094,
+          "sd_null_transitivity": 0.006777778946475987,
+          "mean_null_path_length": 2.870073834794647,
+          "sd_null_path_length": 0.025303983074679622,
+          "sigma": 2.8268060883701573,
+          "sigma_bootstrap_low": 2.808623247119353,
+          "sigma_bootstrap_high": 2.847185580615831,
+          "valid_bootstrap_samples": 1000,
+          "min_successful_swaps": 4247,
+          "median_successful_swaps": 4414.5
+        }
+      ],
+      "ari_active_primary_resolution": {
+        "louvain": 0.9412501392525577,
+        "leiden": 0.8581146679617403
+      },
+      "community_runs": 30,
+      "max_core_size": 24,
+      "bridge_artists": 92
+    }
+  },
+  "rank_sensitivity": [
+    {
+      "snapshot_id": "complete-research-001-g2",
+      "comparison": "strict_to_working",
+      "metric_left": "pagerank",
+      "metric_right": "pagerank",
+      "common_artists": 342,
+      "paired_scores": 342,
+      "spearman": 0.6338298117046306,
+      "top10_overlap": 4,
+      "top20_overlap": 7
+    },
+    {
+      "snapshot_id": "complete-research-001-g2",
+      "policy": "strict",
+      "comparison": "phase01-001-g0_to_complete-research-001-g2_strict",
+      "metric_left": "pagerank",
+      "metric_right": "pagerank",
+      "common_artists": 342,
+      "paired_scores": 342,
+      "spearman": 0.8300695062101622,
+      "top10_overlap": 4,
+      "top20_overlap": 12
+    },
+    {
+      "snapshot_id": "complete-research-001-g2",
+      "policy": "working",
+      "comparison": "phase01-001-g0_to_complete-research-001-g2_working",
+      "metric_left": "pagerank",
+      "metric_right": "pagerank",
+      "common_artists": 342,
+      "paired_scores": 342,
+      "spearman": 0.8766241373900424,
+      "top10_overlap": 6,
+      "top20_overlap": 14
+    }
+  ],
+  "unavailable_methods": [],
+  "comparison_snapshot": "phase01-001-g0"
+}

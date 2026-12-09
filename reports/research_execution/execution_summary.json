@@ -1,0 +1,155 @@
+{
+  "research_run": "complete-research-001",
+  "branch": "research/vietmusicgraph-final",
+  "seed": 20261209,
+  "base_revision": "8168943c812f167144bcf5f5a530f334a45ffcb1",
+  "implementation_revision": "711847ece191614d3162846bf82bb31ca49d6647",
+  "code_state": "measured from the research worktree before final commits",
+  "task_status": {
+    "preflight": "PASS",
+    "network_g0": "PASS",
+    "full_corpus_rules": "PASS",
+    "graph_enrichment": "PASS",
+    "network_g2": "PASS",
+    "qa_benchmark": "PASS",
+    "qa_enrichment_sensitivity": "PASS",
+    "model_benchmark": "PASS",
+    "model_extraction": "PASS",
+    "qa_model_comparison": "PASS"
+  },
+  "inputs": {
+    "snapshot": "phase01-001-g0",
+    "manifest_sha256": "ba828bf0ab072f1a6d9e37d4e44b013d225f7081435f05c3ca2d2282fb1e093b",
+    "nodes": 5667,
+    "edges": 9694,
+    "corpus_sha256": "c84ed00639f02bcdbaf7bd8b5bff2ff9b114b944807b6df07915f4cd4853699e",
+    "corpus_version": "vmg-corpus-1",
+    "documents": 125,
+    "chunks": 1570,
+    "development_documents": 100,
+    "test_documents": 25,
+    "annotation_candidates": {
+      "ner": 300,
+      "re": 300
+    }
+  },
+  "model": {
+    "model": "qwen2.5:1.5b-instruct-q4_K_M",
+    "revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "parameters": 1543714304
+  },
+  "extraction": {
+    "dictionary_chunks_processed": 1570,
+    "model_chunks_attempted": 30,
+    "model_schema_valid_chunks": 23,
+    "entity_linking": {
+      "linked": 26805,
+      "ambiguous": 4240,
+      "new_candidate": 8
+    },
+    "validated_relation_evidence_rows": 108,
+    "relationship_triples": 100,
+    "gold_available": false
+  },
+  "enrichment": {
+    "snapshot_ids": [
+      "phase01-001-g0",
+      "complete-research-001-g1",
+      "complete-research-001-g2"
+    ],
+    "operations": {
+      "new_relationship": 81,
+      "additional_evidence": 27
+    },
+    "new_entities": 0,
+    "rejected_candidates": 0,
+    "comparison": [
+      {
+        "snapshot": "G0",
+        "nodes": 5667,
+        "semantic_edges": 9694,
+        "discovery_edges": 0,
+        "isolated": 0,
+        "weak_components": 3,
+        "schema": "pass",
+        "missing_evidence": 0
+      },
+      {
+        "snapshot": "G1",
+        "nodes": 5667,
+        "semantic_edges": 9775,
+        "discovery_edges": 0,
+        "isolated": 0,
+        "weak_components": 2,
+        "schema": "pass",
+        "missing_evidence": 0
+      },
+      {
+        "snapshot": "G2",
+        "nodes": 5667,
+        "semantic_edges": 9775,
+        "discovery_edges": 0,
+        "isolated": 0,
+        "weak_components": 2,
+        "schema": "pass",
+        "missing_evidence": 0
+      }
+    ],
+    "g2_validation": "Automated schema and exact source-span checks, with all eligible candidate edges retained"
+  },
+  "qa": {
+    "scope": "graph_derived_reference",
+    "questions": 140,
+    "test_questions": 85,
+    "m7_f1": 0.8941176470588236,
+    "m7_abstention_correct": 0.9411764705882353,
+    "generation_methods": [
+      {
+        "method": "M0",
+        "status": "PARTIAL",
+        "questions": 6,
+        "generations": 6,
+        "reason": "generation measured on matched test subset"
+      },
+      {
+        "method": "M1",
+        "status": "PARTIAL",
+        "questions": 140,
+        "generations": 6,
+        "reason": "generation measured on matched test subset"
+      },
+      {
+        "method": "M2",
+        "status": "PARTIAL",
+        "questions": 140,
+        "generations": 6,
+        "reason": "generation measured on matched test subset"
+      }
+    ],
+    "snapshot_sensitivity": {
+      "method": "M7",
+      "metric": "f1",
+      "question_pairs": "70",
+      "draws": "1000",
+      "seed": "20261209",
+      "difference": "0.0",
+      "ci95_low": "0.0",
+      "ci95_high": "0.0",
+      "g0_f1": "0.9285714285714286",
+      "g2_f1": "0.9285714285714286"
+    }
+  },
+  "application": {
+    "browser_groups": 8,
+    "browser_page_errors": 0,
+    "snapshot_ids": {
+      "G0": "phase01-001-g0",
+      "G2": "complete-research-001-g2"
+    }
+  },
+  "git_publication": {
+    "mode": "local commits",
+    "archive_recovery_revision": "22a53b6f28e9eb066bf04a80aa1d6f91d9187cca",
+    "archive_sha256": "28019c7389a3cd2c59acfeca979e6849700ed68e9d18abbb89c78650b0bf1c26"
+  }
+}
