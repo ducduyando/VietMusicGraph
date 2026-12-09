@@ -1,0 +1,3 @@
+method,comparison,metric,question_pairs,draws,seed,difference,ci95_low,ci95_high
+production_hybrid,deterministic_graph_qa,f1,8,1000,20261209,0.0,0.0,0.0
+graph_rag,deterministic_graph_qa,f1,8,1000,20261209,-0.75,-1.0,-0.375

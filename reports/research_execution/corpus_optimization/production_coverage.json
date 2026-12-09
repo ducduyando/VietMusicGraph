@@ -1,0 +1,17 @@
+{
+  "status": "PARTIAL",
+  "planned": 85,
+  "paired_complete": 8,
+  "dense": {
+    "status": "available",
+    "model_id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "model_sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+    "tokenizer_sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "index_cache_key": "da19d733960d54fc1e043706a6f2bb19304eb22823307a3c746b14c5040652c6",
+    "vectors": 1570,
+    "dimensions": 384,
+    "load_or_build_time_s": 0.05388269999821205
+  },
+  "reference_scope": "graph_derived"
+}

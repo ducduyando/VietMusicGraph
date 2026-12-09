@@ -1,0 +1,6 @@
+method,execution_mode,count
+deterministic_graph_qa,deterministic,8
+production_hybrid,insufficient_evidence,1
+production_hybrid,slm_verified_verbalization,7
+verified_graph_qa_with_slm_verbalization,insufficient_evidence,1
+verified_graph_qa_with_slm_verbalization,slm_verified_verbalization,7

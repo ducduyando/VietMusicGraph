@@ -1,0 +1,9 @@
+method,n,exact_match,exact_match_n,f1,f1_n,numeric_correct,numeric_correct_n,abstention_correct,abstention_correct_n,path_validity,path_validity_n,citation_validity,citation_validity_n,unsupported_answer,unsupported_answer_n,accepted_model_responses_or_verbalizations
+deterministic_graph_qa,8,1.0,8,1.0,8,1.0,1,1.0,8,1.0,5,1.0,7,0.0,7,0
+graph_rag,8,0.25,8,0.25,8,0.0,1,0.25,8,1.0,5,1.0,5,0.0,1,1
+hybrid_graphrag,8,0.25,8,0.25,8,0.0,1,0.25,8,1.0,5,1.0,5,0.0,1,1
+hybrid_graphrag_sna,8,0.25,8,0.25,8,0.0,1,0.25,8,1.0,5,1.0,7,0.0,1,1
+production_hybrid,8,1.0,8,1.0,8,1.0,1,1.0,8,1.0,5,1.0,7,0.0,7,7
+vanilla_slm,8,0.0,8,0.0,8,0.0,1,0.5,8,,0,,0,1.0,5,5
+vector_rag,8,0.125,8,0.125,8,0.0,1,0.875,8,,0,1.0,6,0.0,6,6
+verified_graph_qa_with_slm_verbalization,8,1.0,8,1.0,8,1.0,1,1.0,8,1.0,5,1.0,7,0.0,7,7
