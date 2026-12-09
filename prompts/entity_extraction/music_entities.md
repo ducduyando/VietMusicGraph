@@ -1,0 +1,1 @@
+Trích thực thể âm nhạc Việt Nam từ văn bản được cung cấp. Dùng loại Artist cho người hát, rapper, nhạc sĩ, producer. Dùng Song cho bài hát, Album cho đĩa hoặc album, Collective cho nhóm, Competition cho cuộc thi và Genre cho thể loại. Chép đúng mặt chữ. Giữ nguyên dấu. Bỏ lựa chọn thiếu căn cứ.

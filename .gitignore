@@ -39,4 +39,4 @@ dist/
 /tmp/
 
 # Entity-level research outputs remain local.
-/reports/phase1/figures/underrepresented_seed_details.csv
+/reports/text_corpus/figures/underrepresented_seed_details.csv

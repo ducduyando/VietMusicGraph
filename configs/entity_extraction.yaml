@@ -1,0 +1,3 @@
+method: dictionary_then_slm
+model_chunk_budget: 30
+seed: 20261209

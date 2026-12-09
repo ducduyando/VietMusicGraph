@@ -1,42 +1,71 @@
 {
-  "id": "vmg-rebuild-v1-002",
+  "id": "phase01-001-g0",
   "lifecycle": "G0",
-  "status": "provisional",
-  "availability": "historical_report_only",
-  "expected_local_path": "data/runs/vmg-rebuild-v1-002/preview.json",
-  "parent_snapshot": null,
-  "schema_version": "historical Fresh Rebuild V1 (six node types, thirteen relationship types)",
-  "created_at": null,
-  "report_date": "2026-11-09",
-  "evidence_document": "reports/historical/vmg-rebuild-v1-002-detailed-vi.md",
-  "configuration_reference": "configs/artist_seeds.csv; configs/competition_seeds.csv; configs/role_overrides.csv",
-  "code_commit": null,
-  "migration_source_commit": "fdc9040b57fe1f2ef71d8ca1375de4b88c7660cf",
+  "parent_snapshot": "vmg-v1.4-competition-006",
+  "schema_version": "vmg-kg-1",
+  "created_at": "2026-12-08T17:31:07.571372+00:00",
   "source_references": [
-    "v5-preview-001 retained iTunes source checkpoint",
-    "retained MediaWiki revisions"
+    "data/runs/vmg-v1.4-competition-006/preview.json"
   ],
-  "reported_metrics": {
-    "nodes": 4688,
-    "relationships": 5383,
-    "source_supported_candidate": 771,
-    "inferred_candidate": 4612,
-    "human_verified": 0,
-    "isolated_nodes": 0,
-    "duplicate_node_ids": 0,
-    "duplicate_relationships": 0,
-    "dangling_endpoints": 0,
-    "relationship_types_present": 11,
-    "weak_components": null,
-    "largest_weak_component": null,
-    "duplicate_entity_rate": null,
-    "relationship_evidence": "source URL, source record and evidence reported on every edge; payload unavailable",
-    "itunes_pending_rights_relationships": 5047,
-    "wikipedia_attribution_required_relationships": 336
+  "configuration": {
+    "archive_sha256": "28019c7389a3cd2c59acfeca979e6849700ed68e9d18abbb89c78650b0bf1c26",
+    "source_sha256": "a480b18da4e10f43820510e444da77ce75a87eb520684c15ab2767fd51c41234",
+    "configuration_path": "phase01.yaml",
+    "configuration_sha256": "139b4ca21d5a4414ab47b3332ff83b7f28dded51ddca7faf542fbb108319c00a",
+    "seed": 20261209
   },
-  "checksums": null,
-  "reported_import_dataset_hash": "527cc428848cf75b09c884f49b4167279cbcb9c944898d6174463bd8d1f953e2",
-  "validation_status": "historical candidate; no artifact, current readback or manual precision validation",
-  "source_rights_status": "mixed; iTunes durable storage and redistribution pending; MediaWiki attribution and share-alike scope review required",
-  "evidence_level": "documentary; no independent recomputation"
+  "code_commit": "bd68ec43d569a844df7bcee868b518f2d3b0389d",
+  "record_counts": {
+    "nodes": 5667,
+    "relationships": 9694,
+    "nodes_by_type": {
+      "Competition": 10,
+      "Artist": 342,
+      "Collective": 72,
+      "Album": 354,
+      "Song": 4876,
+      "Genre": 13
+    },
+    "relationships_by_type": {
+      "COACH_IN": 16,
+      "JUDGE_IN": 7,
+      "CONTESTANT_IN": 225,
+      "COACHED_BY": 131,
+      "AFFILIATED_WITH": 296,
+      "STAGE_OF": 23,
+      "CONTAINS": 2695,
+      "PERFORMED": 4733,
+      "FEATURED_ON": 220,
+      "RELEASED": 331,
+      "PRODUCED": 230,
+      "HAS_GENRE": 787
+    },
+    "relationships_by_status": {
+      "source_supported_candidate": 4813,
+      "inferred_candidate": 4881
+    },
+    "relationships_by_rights": {
+      "CC-BY-SA_attribution_required": 1177,
+      "pending": 8517
+    },
+    "relationships_with_evidence": 9694,
+    "isolated_nodes": 0,
+    "weak_components": 3,
+    "largest_weak_component": 5653,
+    "duplicate_external_id_occurrences": 0
+  },
+  "checksums": {
+    "preview.json": "c0ce677c719cfc02ecd87ab1680087be1e089a51709276c5a76cddd196c8e937",
+    "nodes.csv": "0a2c710f8996027283d576cc617ea3778e903027bdafc2c389ff0a0882ca70c7",
+    "edges.csv": "1e0d9a108f27a5de5842f98dc4638cf8dfbeeca50201b086debc2dd1b33676ea",
+    "metrics.json": "109ffc5d124a1ba5e8e8ad988bfd304c195b9409369d72d0a9e5d8dea8852453",
+    "evidence.jsonl": "a17bb8dfa3e0f148a4427f2f73d6f13bab2df7784a1bda20497e97291690229d",
+    "schema.json": "2e561ef08445474907c5a6abb0e13b9955fcf259d92234ee282c3d40e60c8c9b",
+    "README.md": "0bcfbeeef2c62e9e4f3725a765e0f624d4fe6f5bbfc0f6fd38456e6393d7fc9d"
+  },
+  "validation_status": "schema_valid_candidate_preview",
+  "source_rights_status": "Private working baseline. Pending iTunes rights and Wikimedia attribution retained.",
+  "availability": "local_research_artifact",
+  "expected_local_path": "data/snapshots/G0/preview.json",
+  "historical_manifest": "docs/historical_baseline_manifest.json"
 }

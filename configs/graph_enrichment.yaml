@@ -1,0 +1,4 @@
+source_snapshot: data/snapshots/G0
+candidate_snapshot: data/snapshots/G1
+validated_snapshot: data/snapshots/G2
+seed: 20261209

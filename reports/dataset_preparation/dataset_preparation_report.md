@@ -8,11 +8,11 @@
 
 Strategy A sử dụng `vmg-v1.4-competition-006` để xuất `phase01-001-g0`. Đã so sánh 33 export, với 17 snapshot tương thích schema. Có 4.813 cạnh ứng viên có nguồn hỗ trợ, 4.881 cạnh suy ra và 0 cạnh xác nhận thủ công. Graph có 3 thành phần liên thông yếu, thành phần lớn nhất 5.653 nút và 0 nút cô lập. Kiểm tra cấu trúc không phát hiện lỗi theo các tiêu chí đã chạy.
 
-Mạng artist strict có 280 cặp, working có 455 cặp. 175 cặp bổ sung chỉ xuất hiện khi chấp nhận ứng viên suy ra. Bản dẫn xuất Wikimedia sau lọc quyền có 489 nút và 1.019 cạnh. Các snapshot và corpus có manifest checksum. [Phase 0](../phase0/PHASE0_REPORT.md)
+Mạng artist strict có 280 cặp, working có 455 cặp. 175 cặp bổ sung chỉ xuất hiện khi chấp nhận ứng viên suy ra. Bản dẫn xuất Wikimedia sau lọc quyền có 489 nút và 1.019 cạnh. Các snapshot và corpus có manifest checksum. [Phase 0](../baseline_graph/baseline_graph_report.md)
 
 ## C. Corpus
 
-Run ghi nhận 558 URL, 125 tài liệu thu thập và giữ lại, 16 mục không được giữ trong số đã xử lý, và 417 URL ngoài mục tiêu hiện tại. Sáu văn bản được tái sử dụng từ archive. Có 4 URL trùng revision và 0 trường hợp trùng hoặc gần trùng cấp văn bản theo phép đo đã cấu hình. 125 tài liệu là Wikipedia tiếng Việt và giữ URL revision cùng trang lịch sử để ghi công. Có tài liệu theo chủ đề cho 105/117 seed nghệ sĩ, tương ứng 105/342 nghệ sĩ G0. Bộ corpus chứa 358.525 token từ theo regex và 1.570 chunk có offset chính xác. [Phase 1](../phase1/PHASE1_REPORT.md)
+Run ghi nhận 558 URL, 125 tài liệu thu thập và giữ lại, 16 mục không được giữ trong số đã xử lý, và 417 URL ngoài mục tiêu hiện tại. Sáu văn bản được tái sử dụng từ archive. Có 4 URL trùng revision và 0 trường hợp trùng hoặc gần trùng cấp văn bản theo phép đo đã cấu hình. 125 tài liệu là Wikipedia tiếng Việt và giữ URL revision cùng trang lịch sử để ghi công. Có tài liệu theo chủ đề cho 105/117 seed nghệ sĩ, tương ứng 105/342 nghệ sĩ G0. Bộ corpus chứa 358.525 token từ theo regex và 1.570 chunk có offset chính xác. [Phase 1](../text_corpus/text_corpus_report.md)
 
 ## D. Chú thích và benchmark
 
@@ -20,7 +20,7 @@ Run ghi nhận 558 URL, 125 tài liệu thu thập và giữ lại, 16 mục kh�
 
 ## E. Hình
 
-Đã xuất 7 bộ hình G0 và 10 bộ hình corpus. Mỗi bộ có SVG, PNG 300 DPI và CSV gốc. [Hình G0](../phase0/figure_inventory.json) · [Hình corpus](../phase1/figure_inventory.json)
+Đã xuất 7 bộ hình G0 và 10 bộ hình corpus. Mỗi bộ có SVG, PNG 300 DPI và CSV gốc. [Hình G0](../baseline_graph/figure_inventory.json) · [Hình corpus](../text_corpus/figure_inventory.json)
 
 ## F. Kiểm thử
 
@@ -36,7 +36,7 @@ Neo4j chưa có cấu hình kết nối. Metadata iTunes đang chờ quyền, c�
 
 ## I. Phase 2
 
-Có thể đọc `data/canonical/corpus/chunks.jsonl` và split đã đóng băng để chuẩn bị benchmark SLM ≤9B. Chỉ số supervised cần bản gán gold. [Đầu vào Phase 2](NEXT_PHASE_INPUTS.md) · [Lệnh tái hiện](reproduction_commands.md)
+Có thể đọc `data/canonical/corpus/chunks.jsonl` và split đã đóng băng để chuẩn bị benchmark SLM ≤9B. Chỉ số supervised cần bản gán gold. [Đầu vào Phase 2](research_input_manifest.md) · [Lệnh tái hiện](reproduction_commands.md)
 
 ## J. Git
 

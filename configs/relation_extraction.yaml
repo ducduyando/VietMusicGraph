@@ -1,0 +1,3 @@
+allow_reviewer_promotion: false
+evidence: aligned_quote_and_explicit_relation
+maximum_evidence_chars: 380

@@ -6,28 +6,35 @@ import re
 
 import yaml
 
-from .core.io import atomic_json, file_lock, read_csv, read_json, sha256
-from .core.recovery import recover_archive
-from .core.tables import write_table
-from .enrichment.corpus_builder import collect, collection_summary, recovered_pages, seed_registry
-from .evaluation.corpus_quality import export_corpus, verify_corpus
-from .ingestion.pipeline import _commit
-from .knowledge_graph.baseline import run_baseline
-from .knowledge_graph.snapshot import read_preview, verify_run
-from .visualization.phase_figures import corpus_figures, graph_figures
+from vietmusicgraph.core.io import atomic_json, file_lock, read_csv, read_json, sha256
+from vietmusicgraph.core.recovery import recover_archive
+from vietmusicgraph.core.tables import write_table
+from vietmusicgraph.enrichment.corpus_builder import (
+    collect,
+    collection_summary,
+    recovered_pages,
+    seed_registry,
+)
+from vietmusicgraph.evaluation.corpus_quality import export_corpus, verify_corpus
+from vietmusicgraph.ingestion.pipeline import _commit
+from vietmusicgraph.knowledge_graph.baseline import run_baseline
+from vietmusicgraph.knowledge_graph.snapshot import read_preview, verify_run
+from vietmusicgraph.visualization.dataset_figures import corpus_figures, graph_figures
 
 LOG = logging.getLogger(__name__)
 
 
 def add_commands(commands):
     for command, actions in (
-        ("phase0", ("recover", "audit", "build", "run")),
+        ("baseline-data", ("recover", "audit", "build", "run")),
         ("corpus", ("discover", "collect", "preprocess", "evaluate", "run")),
-        ("phase01", ("run",)),
+        ("prepare", ("run",)),
     ):
-        parser = commands.add_parser(command)
+        legacy = {"baseline-data": ["phase0"], "prepare": ["phase01"]}
+        parser = commands.add_parser(command, aliases=legacy.get(command, []))
+        parser.set_defaults(preparation_command=command)
         parser.add_argument("action", choices=actions)
-        parser.add_argument("--config", type=Path, default=Path("configs/phase01.yaml"))
+        parser.add_argument("--config", type=Path, default=Path("configs/dataset_preparation.yaml"))
         parser.add_argument("--run-id", required=True)
         parser.add_argument("--output-dir", type=Path, default=Path("data/runs"))
         parser.add_argument("--source", choices=("wikipedia", "recovered"), default="wikipedia")
@@ -73,7 +80,8 @@ def _progress(run, *, phase, graph=None, corpus=None, task=None, blockers=()):
     )
 
 
-def run_phase(root, args):
+def run_preparation(root, args):
+    args.command = args.preparation_command
     config_path = root / args.config
     cfg = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     run_id = args.run_id
@@ -121,13 +129,13 @@ def run_phase(root, args):
 
 
 def _execute(root, args, run, recovery, cfg, config_path, options, first_commit, manifest_path):
-    reports0 = root / "reports/phase0"
-    reports1 = root / "reports/phase1"
+    reports0 = root / "reports/baseline_graph"
+    reports1 = root / "reports/text_corpus"
     reports1.mkdir(parents=True, exist_ok=True)
     seed = options["seed"]
     graph_result = corpus_result = None
     blockers = []
-    if args.command in {"phase0", "phase01"}:
+    if args.command in {"baseline-data", "prepare"}:
         _progress(run, phase=0, task="recover_and_audit")
         try:
             extraction = recover_archive(root, recovery, cfg["archive"])
@@ -154,14 +162,14 @@ def _execute(root, args, run, recovery, cfg, config_path, options, first_commit,
             blockers.append(f"phase0: {exc}")
             if not graph_result:
                 graph_result = {"status": "blocked", "reason": str(exc)}
-    if args.command in {"corpus", "phase01"}:
+    if args.command in {"corpus", "prepare"}:
         _progress(run, phase=1, graph=graph_result, task="corpus", blockers=blockers)
         graph_path = root / "data/snapshots/G0/preview.json"
         graph = read_preview(graph_path) if graph_path.exists() else None
         seeds = seed_registry(root, graph)
         write_table(root / "data/processed/corpus_seed_registry.csv", seeds)
         if args.source == "wikipedia" and args.action in {"discover", "run"}:
-            from .ingestion.adapters.news_discovery import discover_feeds
+            from vietmusicgraph.ingestion.adapters.news_discovery import discover_feeds
 
             survey_path = reports1 / "external_source_discovery.csv"
             if not survey_path.exists():

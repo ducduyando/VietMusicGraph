@@ -1,4 +1,4 @@
-"""Command-line entry points for Phase -1 research operations."""
+"""Command-line entry points for VietMusicGraph research operations."""
 
 import argparse
 import json
@@ -56,9 +56,12 @@ def _parser():
     storage.add_argument("--input", type=Path)
     storage.add_argument("--rights", type=Path, default=Path("configs/source_rights.yaml"))
     storage.add_argument("--database")
-    from .phase01 import add_commands
+    from .workflows.dataset_preparation import add_commands
 
     add_commands(commands)
+    from .workflows.research import add_command
+
+    add_command(commands)
     return parser
 
 
@@ -120,7 +123,10 @@ def main(argv=None):
                 if args.input or candidate.is_file():
                     preview = read_preview(candidate)
                     if preview["run_id"] != result["id"]:
-                        raise ValueError("Input does not match the recorded provisional run ID")
+                        arch = read_json(root / result["historical_manifest"])
+                        if preview["run_id"] != arch["id"]:
+                            raise ValueError("Input does not match the current or historical baseline run ID")
+                        result = arch
                     result["observed_metrics"] = summarize(preview)
             case "inspect":
                 target = path(args.input)
@@ -135,10 +141,14 @@ def main(argv=None):
                     result = create_review(preview, path(args.output_dir), seed=args.seed)
                 else:
                     result = evaluate_review(preview, path(args.output_dir))
-            case "phase0" | "corpus" | "phase01":
-                from .phase01 import run_phase
+            case "baseline-data" | "phase0" | "corpus" | "prepare" | "phase01":
+                from .workflows.dataset_preparation import run_preparation
 
-                result = run_phase(root, args)
+                result = run_preparation(root, args)
+            case "research":
+                from .workflows.research import run_research
+
+                result = run_research(root, args)
             case "neo4j":
                 result = _neo4j(args, root)
     except (OSError, ValueError, TypeError, KeyError, APIError, UsageBlocked) as exc:

@@ -1,0 +1,10 @@
+seed: 20261209
+null_realizations: 100
+degree_swap_attempts_per_edge: 10
+bootstrap_samples: 1000
+pagerank_damping: 0.85
+community_resolutions: [0.75, 1.0, 1.25]
+community_seeds: [20261209, 23, 71, 127, 241]
+primary_community_method: louvain
+primary_community_resolution: 1.0
+community_methods: [louvain, leiden]

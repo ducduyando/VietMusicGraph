@@ -13,8 +13,10 @@ dependencies = ["beautifulsoup4>=4.12,<5", "PyYAML>=6,<7", "requests>=2.32,<3"]
 dev = ["ruff>=0.15,<1"]
 neo4j = ["neo4j>=5.28,<7", "python-dotenv>=1,<2"]
 nlp = []
-analytics = []
-app = []
+analytics = ["networkx>=3.4,<4", "scipy>=1.12,<2"]
+leiden = ["igraph>=0.11,<2", "leidenalg>=0.10,<1"]
+graphrag = ["onnxruntime>=1.21,<2", "tokenizers>=0.21,<1", "numpy>=1.26,<3"]
+app = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
 visualization = ["matplotlib>=3.9,<4"]
 
 [project.scripts]
@@ -26,7 +28,7 @@ packages = [
     "vietmusicgraph.core", "vietmusicgraph.enrichment", "vietmusicgraph.evaluation",
     "vietmusicgraph.graphrag", "vietmusicgraph.ingestion", "vietmusicgraph.ingestion.adapters",
     "vietmusicgraph.knowledge_graph", "vietmusicgraph.models", "vietmusicgraph.preprocessing",
-    "vietmusicgraph.visualization",
+    "vietmusicgraph.visualization", "vietmusicgraph.workflows",
 ]
 package-dir = {"" = "src", "vietmusicgraph.configs" = "configs"}
 

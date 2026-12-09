@@ -1,0 +1,15 @@
+old,current,compatibility
+configs/phase01.yaml,configs/dataset_preparation.yaml,original Git path recoverable
+src/vietmusicgraph/phase01.py,src/vietmusicgraph/workflows/dataset_preparation.py,original Git path recoverable
+src/vietmusicgraph/visualization/phase_figures.py,src/vietmusicgraph/visualization/dataset_figures.py,original Git path recoverable
+reports/phase0,reports/baseline_graph,original Git path recoverable
+reports/phase1,reports/text_corpus,original Git path recoverable
+reports/phase01,reports/dataset_preparation,original Git path recoverable
+tests/unit/test_phase01.py,tests/unit/test_dataset_preparation.py,original Git path recoverable
+reports/baseline_graph/PHASE0_REPORT.md,reports/baseline_graph/baseline_graph_report.md,original Git path recoverable
+reports/text_corpus/PHASE1_REPORT.md,reports/text_corpus/text_corpus_report.md,original Git path recoverable
+reports/dataset_preparation/PHASE01_FINAL_REPORT.md,reports/dataset_preparation/dataset_preparation_report.md,original Git path recoverable
+reports/dataset_preparation/NEXT_PHASE_INPUTS.md,reports/dataset_preparation/research_input_manifest.md,original Git path recoverable
+phase0,baseline-data,legacy CLI alias
+phase01,prepare,legacy CLI alias
+phase01-001,phase01-001,immutable historical run identifier

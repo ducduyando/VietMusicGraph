@@ -1,0 +1,16 @@
+snapshot: data/snapshots/G0
+corpus: data/canonical/corpus
+network_analysis: results/network_analysis
+eligibility: working
+max_results: 12
+max_hops: 4
+seed: 20261209
+bootstrap_draws: 1000
+generation_examples_per_stratum: 1
+dense:
+  model_id: intfloat/multilingual-e5-small
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  model_directory: data/cache/embeddings/multilingual-e5-small
+  cache_directory: data/cache/embeddings/vietmusicgraph
+  threads: 3
+  batch_size: 12

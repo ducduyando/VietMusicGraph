@@ -1,0 +1,1 @@
+Trích quan hệ được diễn đạt trực tiếp trong văn bản. Các quan hệ có hướng từ chủ thể đến đối tượng. Mỗi cạnh cần câu dẫn trích nguyên văn. Chỉ cùng xuất hiện hoặc cùng tham gia chương trình không chứng minh cộng tác. Không chuyển lời phủ định, tin đồn hay dự đoán thành khẳng định. Trả danh sách rỗng nếu thiếu bằng chứng.

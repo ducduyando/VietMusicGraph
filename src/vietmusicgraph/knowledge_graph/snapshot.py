@@ -175,6 +175,7 @@ def export_run(
     code_commit: str | None,
     rights: str,
     extra_files: tuple[str, ...] = (),
+    lifecycle: str = "G0",
 ) -> dict:
     """Call under the run lock. A completed manifest makes the run immutable."""
     manifest_path = directory / "manifest.json"
@@ -196,7 +197,7 @@ def export_run(
         filenames += ("discovery_audit.json",)
     manifest = {
         "id": preview["run_id"],
-        "lifecycle": "G0",
+        "lifecycle": lifecycle,
         "parent_snapshot": preview.get("baseline_run_id"),
         "schema_version": SCHEMA_VERSION,
         "created_at": datetime.now(UTC).isoformat(),

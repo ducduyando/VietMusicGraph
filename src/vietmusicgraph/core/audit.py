@@ -30,6 +30,6 @@ def audit_checkout(root: Path) -> dict:
     return {
         "audited_legacy_paths": len(inventory),
         "verified_registry_files": verified,
-        "provisional_run": baseline["id"],
+        "baseline_run": baseline["id"],
         "snapshot_available": candidate.is_file(),
     }

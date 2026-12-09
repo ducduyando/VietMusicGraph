@@ -82,4 +82,4 @@ class FoundationIntegrationTests(unittest.TestCase):
 
     def test_packaged_import_and_audit(self):
         self.assertEqual(self.cli("audit")["verified_registry_files"], 18)
-        self.assertEqual(self.cli("baseline")["availability"], "historical_report_only")
+        self.assertEqual(self.cli("baseline")["availability"], "local_research_artifact")
