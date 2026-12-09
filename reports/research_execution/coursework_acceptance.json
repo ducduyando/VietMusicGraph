@@ -36,8 +36,8 @@
       "status": "PASS",
       "implementation": "src/vietmusicgraph/enrichment/graph_integration.py",
       "execution_evidence": "G0/G1/G2 checks and 81 additional candidate edges",
-      "result_file": "results/graph_enrichment/graph_quality_metrics.json",
-      "figure": "paper/figures/graph_enrichment_operations.svg",
+      "result_file": "reports/knowledge_enrichment/metrics/graph_enrichment_summary.json",
+      "figure": "reports/research_execution/figures/graph_enrichment_operations.svg",
       "limitation": "Automated checks and candidate evidence"
     },
     {
@@ -47,7 +47,7 @@
       "implementation": "src/vietmusicgraph/analytics/network_metrics.py",
       "execution_evidence": "100 null replicas per model, snapshot and policy",
       "result_file": "reports/network_analysis/social_network_analysis_report.md",
-      "figure": "paper/figures/network_eligibility_comparison.svg",
+      "figure": "reports/research_execution/figures/network_eligibility_comparison.svg",
       "limitation": "Projection cliques and source coverage"
     },
     {
@@ -77,7 +77,7 @@
       "implementation": "src/vietmusicgraph/models/ollama_runtime.py",
       "execution_evidence": "1.544B parameters and measured model benchmark",
       "result_file": "reports/model_selection/model_selection_report.md",
-      "figure": "paper/figures/model_selection_schema_validity.svg",
+      "figure": "reports/research_execution/figures/model_selection_schema_validity.svg",
       "limitation": "Low silver extraction agreement and limited generation sample"
     },
     {
@@ -87,7 +87,7 @@
       "implementation": "src/vietmusicgraph/graphrag/service.py",
       "execution_evidence": "140 QA entries, 1570 dense vectors, snapshot-matched sources",
       "result_file": "reports/graphrag/graphrag_report.md",
-      "figure": "paper/figures/research_architecture.svg",
+      "figure": "reports/research_execution/figures/research_architecture.svg",
       "limitation": "References derived from graph and network artifacts"
     },
     {
@@ -96,8 +96,8 @@
       "status": "PASS",
       "implementation": "src/vietmusicgraph/graphrag/repository.py",
       "execution_evidence": "Benchmarked 14 two-hop, 2 three-hop and 13 four-hop test questions",
-      "result_file": "results/graphrag/metrics_by_hop.csv",
-      "figure": "paper/figures/qa_graph_methods.svg",
+      "result_file": "reports/system_evaluation/metrics/g0/metrics_by_hop.csv",
+      "figure": "reports/research_execution/figures/qa_graph_methods.svg",
       "limitation": "Bounded templates and graph-derived references"
     },
     {
@@ -119,56 +119,6 @@
       "result_file": "results/application/browser_evidence.json",
       "figure": "results/application/overview.png",
       "limitation": "Tested in Chromium"
-    },
-    {
-      "rubric_group": "Presentation and report",
-      "requirement": "Scientific presentation",
-      "status": "PASS",
-      "implementation": "presentation/research_talk.tex",
-      "execution_evidence": "Tectonic build and 15 frames in source",
-      "result_file": "results/manuscript/research_talk.pdf",
-      "figure": "paper/figures/qa_graph_methods.pdf",
-      "limitation": "Team placeholder"
-    },
-    {
-      "rubric_group": "Presentation and report",
-      "requirement": "Presentation script",
-      "status": "PASS",
-      "implementation": "presentation/presentation_script.md",
-      "execution_evidence": "Script matches the slide sequence",
-      "result_file": "presentation/presentation_script.md",
-      "figure": null,
-      "limitation": "Delivery timing has not been measured"
-    },
-    {
-      "rubric_group": "Presentation and report",
-      "requirement": "Scientific paper",
-      "status": "PASS",
-      "implementation": "paper/main.tex",
-      "execution_evidence": "Tectonic build and citations",
-      "result_file": "results/manuscript/main.pdf",
-      "figure": "paper/figures/research_architecture.pdf",
-      "limitation": "Author and affiliation placeholders"
-    },
-    {
-      "rubric_group": "Presentation and report",
-      "requirement": "Demo",
-      "status": "PASS",
-      "implementation": "scripts/select_demo_examples.py",
-      "execution_evidence": "Four example types selected and browser flows exercised",
-      "result_file": "presentation/demo_guide.md",
-      "figure": "results/application/assistant.png",
-      "limitation": "Live demonstration guide and screenshots"
-    },
-    {
-      "rubric_group": "Presentation and report",
-      "requirement": "Defense questions",
-      "status": "PASS",
-      "implementation": "presentation/defense_questions.md",
-      "execution_evidence": "Written defense questions and answers",
-      "result_file": "presentation/defense_questions.md",
-      "figure": null,
-      "limitation": "Written preparation"
     }
   ]
 }

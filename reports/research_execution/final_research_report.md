@@ -39,16 +39,16 @@ GraphRAG liên kết thực thể rồi định tuyến sang tìm đường có 
 
 Trên 85 câu test dẫn xuất từ G0, F1 là 0,424 với đồ thị một bước, 0,765 với nhiều bước và 0,894 với cấu hình có thêm phân tích mạng. M7 đạt F1 1,000 trên các nhóm 2, 3 và 4 bước có tương ứng 14, 2 và 13 mẫu, và xử lý đúng trạng thái từ chối ở 80/85 câu. Bỏ ràng buộc schema đưa F1 từ 0,894 xuống 0,831. So G0 với G2 trên cùng 70 câu test, F1 M7 giữ ở 0,929. Thêm cạnh đã thay đổi mạng cộng tác, còn đối chứng này đo câu hỏi tạo theo G0. M0–M2 sinh trên cùng sáu câu, đạt F1 lần lượt 0,000, 0,167 và 0,167. M4–M7 đạt 0,833 trên chính sáu câu đó. [Kiến trúc GraphRAG](../graphrag/graphrag_report.md) và [đánh giá](../system_evaluation/system_evaluation_report.md).
 
-## Ứng dụng, bài báo và trình bày
+## Ứng dụng và hình khoa học
 
 Ứng dụng gồm tổng quan, Artist 360, cộng đồng, trình khám phá và trợ lý. Chromium đã kiểm tra G0/G2, hai chính sách, một truy vấn nhà sản xuất chung bốn cạnh, số liệu PageRank/cộng đồng/lõi, thiếu bằng chứng, hợp đồng API và mobile 390 px. Ứng dụng cục bộ đã trả kết quả PageRank với chế độ truy xuất lexical+dense. [Báo cáo ứng dụng](../application/application_report.md).
 
-Bài báo tiếng Anh ở [paper/main.tex](../../paper/main.tex). Tectonic đã tạo PDF bài báo và slide tại `results/manuscript/`. Slide, kịch bản thuyết trình, hướng dẫn demo và câu hỏi bảo vệ nằm trong [presentation](../../presentation). Tác giả và đơn vị là trường chờ điền. Hình vector và bảng tổng hợp dùng trong tài liệu ở `paper/figures/`.
+Các hình và CSV tổng hợp được lưu cùng báo cáo nghiên cứu. Script tạo hình dùng lại số liệu của run đã đo. [Hình khoa học](figures/) · [Mục lục kết quả](README.md).
 
 ## Kiểm thử và nghiệm thu
 
-Ruff, định dạng Python, unittest, bản dựng frontend, Chromium, Tectonic và kiểm tra tiếp tục một run preflight có bằng chứng trong [test_results.json](test_results.json). Hai kiểm tra mặc định phụ thuộc API live được bỏ qua. [Ánh xạ nghiệm thu](coursework_acceptance.json) liên kết từng mục với mã, phép đo, artifact và phần còn thiếu. [Bảng thí nghiệm](experiment_inventory.csv) và [manifest](deliverable_manifest.json) cung cấp nguồn gốc các nhóm kết quả.
+Ruff, định dạng Python, unittest, bản dựng frontend, Chromium và kiểm tra tiếp tục một run preflight có bằng chứng trong [test_results.json](test_results.json). Hai kiểm tra mặc định phụ thuộc API live được bỏ qua. [Ánh xạ nghiệm thu](coursework_acceptance.json) liên kết từng mục thuộc phạm vi nghiên cứu với mã, phép đo, artifact và phần còn thiếu. [Bảng thí nghiệm](experiment_inventory.csv) và [manifest](deliverable_manifest.json) ghi nguồn gốc các nhóm kết quả.
 
 ## Tái lập và phạm vi quyền
 
-Xem [lệnh tái lập](reproduction_commands.md) để chuẩn bị môi trường, dữ liệu, hai mô hình, chạy thí nghiệm và tái tạo tài liệu. Archive, snapshot chứa bản ghi nguồn, corpus, cache, weights, ảnh màn hình và dự đoán từng mục được giữ cục bộ. Các số liệu công khai trong repository là bảng tổng hợp và tài liệu phương pháp.
+Xem [lệnh tái lập](reproduction_commands.md) để chuẩn bị môi trường, dữ liệu, hai mô hình, chạy thí nghiệm và tái tạo hình khoa học. Archive, snapshot chứa bản ghi nguồn, corpus, cache, weights, ảnh màn hình và dự đoán từng mục được giữ cục bộ. Các số liệu trên Git là bảng tổng hợp và tài liệu phương pháp.

@@ -1,0 +1,37 @@
+{
+  "chunks_total": 1570,
+  "dictionary_chunks_processed": 1570,
+  "model_chunks_attempted": 0,
+  "model_schema_valid_chunks": 0,
+  "model_raw_aligned_spans": 0,
+  "model_span_rejections": {},
+  "entities": 31045,
+  "entity_types": {
+    "Song": 14109,
+    "Album": 4375,
+    "Artist": 11669,
+    "Competition": 44,
+    "unresolved": 594,
+    "Genre": 253,
+    "Collective": 1
+  },
+  "entity_linking": {
+    "linked": 26805,
+    "ambiguous": 4240
+  },
+  "validated_relation_evidence_rows": 108,
+  "relationship_triples": 100,
+  "relation_types": {
+    "PERFORMED": 25,
+    "PRODUCED": 6,
+    "SONGWRITER_OF": 42,
+    "RELEASED": 23,
+    "COACH_IN": 1,
+    "CONTESTANT_IN": 2,
+    "FEATURED_ON": 2,
+    "HAS_GENRE": 2,
+    "CONTAINS": 5
+  },
+  "rejected_relations": {},
+  "gold_available": false
+}

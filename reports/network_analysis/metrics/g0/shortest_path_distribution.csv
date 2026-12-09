@@ -1,0 +1,14 @@
+snapshot_id,policy,distance,pairs
+phase01-001-g0,strict,1,173
+phase01-001-g0,strict,2,204
+phase01-001-g0,strict,3,76
+phase01-001-g0,strict,4,12
+phase01-001-g0,working,1,347
+phase01-001-g0,working,2,933
+phase01-001-g0,working,3,1540
+phase01-001-g0,working,4,2453
+phase01-001-g0,working,5,2628
+phase01-001-g0,working,6,1892
+phase01-001-g0,working,7,1388
+phase01-001-g0,working,8,540
+phase01-001-g0,working,9,60

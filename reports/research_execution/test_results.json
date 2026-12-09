@@ -15,7 +15,7 @@
     "skipped": 2,
     "failures": 0,
     "archive_environment": "VMG_RECOVERED_ROOT=data/recovery/durable-2026-12-09/extracted",
-    "log": "results/manuscript/unittest_recovered.log"
+    "log": "results/verification/unittest_recovered.log"
   },
   "live": {
     "status": "SKIPPED",
@@ -46,13 +46,38 @@
     "chat_text_retrieval_confirmed": "lexical_and_dense",
     "evidence": "results/application/browser_evidence.json"
   },
-  "latex": {
-    "status": "PASS",
-    "engine": "Tectonic 0.17.0",
-    "paper": "results/manuscript/main.pdf",
-    "beamer": "results/manuscript/research_talk.pdf",
-    "warnings": [
-      "Windows Fontconfig fallback during compilation"
-    ]
+  "scope_verification": {
+    "lint": "PASS",
+    "format": {
+      "status": "PASS",
+      "files": 106
+    },
+    "offline_unittest": {
+      "ran": 77,
+      "passed": 75,
+      "skipped": 2,
+      "failures": 0,
+      "log": "results/verification/scope_cleanup_unittest.log"
+    },
+    "frontend_build": "PASS",
+    "workflow_dry_run": "PASS",
+    "snapshot_checksums": {
+      "G0": "PASS",
+      "G1": "PASS",
+      "G2": "PASS"
+    },
+    "corpus_and_annotation_preflight": "PASS",
+    "application_health": {
+      "status": "ok",
+      "snapshots": [
+        "G0",
+        "G2"
+      ]
+    },
+    "figure_export": {
+      "status": "PASS",
+      "matching_files": 20,
+      "inputs": "saved aggregate results"
+    }
   }
 }

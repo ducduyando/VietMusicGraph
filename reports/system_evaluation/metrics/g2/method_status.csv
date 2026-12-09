@@ -1,0 +1,12 @@
+method,status,reason,questions,generations
+M0,BLOCKED,no measured local SLM configured,,
+M1,PARTIAL,retrieval only,112,0
+M2,PARTIAL,retrieval only,112,0
+M3,PASS,,112,0
+M4,PASS,,112,0
+M5,PASS,,112,0
+M6,PASS,,112,0
+M7,PASS,,112,0
+without_entity_linking,PASS,,112,0
+without_schema_constraints,PASS,,112,0
+without_post_evidence_check,PASS,,112,0

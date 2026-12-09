@@ -1,0 +1,3 @@
+model,weight_bytes,median_latency_seconds,mean_latency_seconds,decode_tokens_per_second,max_reported_model_vram_bytes,max_reported_model_resident_bytes
+qwen2.5:0.5b-instruct-q4_K_M,397821319,1.7536120000004303,2.0635445074071024,114.4325101307153,456382217,456382217
+qwen2.5:1.5b-instruct-q4_K_M,986061892,1.1211586999997962,2.1496551366673278,79.16651342296018,1108565032,1108565032

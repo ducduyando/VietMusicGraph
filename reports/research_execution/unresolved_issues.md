@@ -10,5 +10,4 @@
 | Phân tích mạng | Có hai chính sách cạnh, null theo ER và bảo toàn bậc, nhiều seed/phân giải cộng đồng | Độ phủ nguồn ảnh hưởng kết quả. Chiếu credit thành clique có thể làm tăng clustering. Null ER có cấu trúc thành phần khác xa mạng thật |
 | Ứng dụng | Năm màn hình đã thử trên Chromium desktop/mobile và hai snapshot | Chưa có đánh giá người dùng hoặc đo tải nhiều phiên. Trả lời dùng phương pháp xác định cục bộ |
 | Neo4j và các API live | Ứng dụng và kết quả sử dụng snapshot local | Kiểm tra live Neo4j, iTunes và Wikimedia nằm ngoài lượt offline và không có cấu hình live trong lượt này |
-| Hồ sơ nộp | Bài báo và slide đã biên dịch, có kịch bản và bộ câu bảo vệ | Bản thảo còn placeholder tên và đơn vị nhóm do thông tin tác giả chưa được cung cấp. Kịch bản demo đã thử trong Chromium, chưa có video trình bày có giọng thuyết minh |
-| Công bố | Mã và số liệu tổng hợp đã chuẩn bị cho Git | Quyền phân phối archive, payload và dữ liệu cấp từng cạnh chưa được cấp. Bản thảo chưa nộp ra ngoài |
+| Phân phối dữ liệu | Mã, hình và số liệu tổng hợp đã rà soát có trên Git | Archive, payload và dữ liệu cấp từng cạnh cần quyền phân phối riêng |

@@ -1,6 +1,6 @@
 # Working on VietMusicGraph
 
-- Implement the current research phase and connect reusable code to the existing CLI. Keep source adapters under `ingestion/adapters`, normalize in `preprocessing` and keep graph types and evidence validation in `knowledge_graph`.
+- Implement research workflows and connect reusable code to the existing CLI. Keep source adapters under `ingestion/adapters`, normalize in `preprocessing` and keep graph types and evidence validation in `knowledge_graph`.
 - Use names that describe responsibilities. Keep historical versions in Git history and link their paths from the migration map. Place configuration under `configs/`, Cypher under `queries/cypher/`, exploration under `notebooks/` and reproducible code under `src/`.
 - Use Python 3.11+, UTF-8 and project-relative paths. Run Ruff and the offline unittest suite. Cover changed behaviors with synthetic fixtures. Live API or database checks require explicit configuration and are recorded separately.
 - Preserve raw inputs, manual identity locks, aliases and rejections. Treat name similarity as a candidate signal. Require verified source IDs or corroborating evidence before merging across sources.

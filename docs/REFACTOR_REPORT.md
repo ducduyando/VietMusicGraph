@@ -24,7 +24,7 @@ Giữ 18 tệp registry và cấu hình với checksum khớp. Giữ parser iTun
 
 `vmg-rebuild-v1-002` dùng schema Fresh Rebuild V1 với 6 loại thực thể và 13 loại quan hệ. Báo cáo lịch sử ghi 4.688 nút, 5.383 cạnh, 771 cạnh có nguồn hỗ trợ ở mức ứng viên, 4.612 cạnh ứng viên suy ra và 0 cạnh được người rà soát xác nhận. Có khai báo URL, bản ghi nguồn và evidence trên các cạnh. 5.047 cạnh có quyền lưu trữ iTunes đang chờ, 336 cạnh Wikimedia cần ghi công. Checkout hiện thiếu cả preview và nguồn để kiểm chứng lại. Chưa đo được số thành phần liên thông hoặc tỷ lệ trùng danh tính thực tế. [Căn cứ lựa chọn G0](DATA_PROVENANCE.md).
 
-## 7. Cấu trúc thực tế
+## 7. Cấu trúc tại thời điểm tái cấu trúc
 
 ```text
 .github/workflows/

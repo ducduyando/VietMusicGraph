@@ -41,7 +41,7 @@ python scripts/compare_qa_runs.py --results results/research-local-001
 
 Run mới ghi kết quả vào `results/research-local-001` và các snapshot dẫn xuất vào `data/runs/research-local-001/snapshots`. Run đo gốc `complete-research-001` dùng các đường dẫn lịch sử `results/` và `data/snapshots/G1`, `data/snapshots/G2`. Có thể kiểm lại checkpoint tương ứng bằng `vietmusicgraph research run --run-id complete-research-001 --resume`. Các tác vụ riêng nhận nhiều cờ `--task`. Tùy chọn dừng và tiếp tục dùng cùng seed và cấu hình.
 
-## Kiểm thử, ứng dụng và tài liệu
+## Kiểm thử, ứng dụng và hình khoa học
 
 ```powershell
 ruff check src tests scripts app
@@ -55,16 +55,6 @@ python -m playwright install chromium
 .\app\start.ps1 -SkipBuild
 ```
 
-Trong terminal khác, chạy `python app/browser_smoke.py`. Để thử kết quả của run riêng, đặt `VMG_APP_G2_SNAPSHOT` và `VMG_APP_G0_ANALYTICS`, `VMG_APP_G2_ANALYTICS` theo đường dẫn của run. Hình tổng hợp và các ví dụ demo gốc dùng `python scripts/export_research_figures.py` và `python scripts/select_demo_examples.py`. Với run riêng, các script nhận `--results results/research-local-001`.
+Trong terminal khác, chạy `python app/browser_smoke.py`. Để thử kết quả của run riêng, đặt `VMG_APP_G2_SNAPSHOT`, `VMG_APP_G0_ANALYTICS` và `VMG_APP_G2_ANALYTICS` theo đường dẫn của run.
 
-```powershell
-New-Item -ItemType Directory -Force results/manuscript | Out-Null
-Push-Location paper
-tectonic --outdir ../results/manuscript main.tex
-Pop-Location
-Push-Location presentation
-tectonic --outdir ../results/manuscript research_talk.tex
-Pop-Location
-```
-
-Bản build dùng Tectonic 0.17.0. Mẫu local đã tạo `results/manuscript/main.pdf` và `results/manuscript/research_talk.pdf`.
+Chạy `python scripts/export_research_figures.py` để tái tạo [hình khoa học](figures/) và CSV đi kèm từ số liệu đã lưu cục bộ. Có thể chọn run riêng bằng `--results results/research-local-001`. Các bảng đã rà soát có trong [mục lục kết quả](README.md).

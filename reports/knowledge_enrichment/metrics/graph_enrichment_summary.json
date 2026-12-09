@@ -1,0 +1,46 @@
+{
+  "snapshot_ids": [
+    "phase01-001-g0",
+    "complete-research-001-g1",
+    "complete-research-001-g2"
+  ],
+  "operations": {
+    "new_relationship": 81,
+    "additional_evidence": 27
+  },
+  "new_entities": 0,
+  "rejected_candidates": 0,
+  "comparison": [
+    {
+      "snapshot": "G0",
+      "nodes": 5667,
+      "semantic_edges": 9694,
+      "discovery_edges": 0,
+      "isolated": 0,
+      "weak_components": 3,
+      "schema": "pass",
+      "missing_evidence": 0
+    },
+    {
+      "snapshot": "G1",
+      "nodes": 5667,
+      "semantic_edges": 9775,
+      "discovery_edges": 0,
+      "isolated": 0,
+      "weak_components": 2,
+      "schema": "pass",
+      "missing_evidence": 0
+    },
+    {
+      "snapshot": "G2",
+      "nodes": 5667,
+      "semantic_edges": 9775,
+      "discovery_edges": 0,
+      "isolated": 0,
+      "weak_components": 2,
+      "schema": "pass",
+      "missing_evidence": 0
+    }
+  ],
+  "g2_validation": "Automated schema and exact source-span checks, with all eligible candidate edges retained"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "selected": {
+    "model": "qwen2.5:1.5b-instruct-q4_K_M",
+    "revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "parameters": 1543714304,
+    "quantization": "Q4_K_M",
+    "architecture": "qwen2",
+    "weight_bytes": 986061892,
+    "runtime": "Ollama",
+    "license": "Apache-2.0",
+    "runtime_version": "0.40.19"
+  },
+  "selection_rule": "most matched positive silver annotations, then schema-valid outputs, then median latency",
+  "development_sample_count": 30,
+  "prompt_sha256": "09572179700df8ed1b1c4f3ff5a78ea1a503f59bd56bd3269677e8847ad68696"
+}

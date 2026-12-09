@@ -18,3 +18,5 @@ Bootstrap ghép cặp 1.000 lần trên 85 câu cho chênh lệch F1 M4−M3 b�
 Thử độ nhạy G2 giữ lại 112 câu kiểm tra được trên G2, gồm 70 test, sau khi bỏ câu phụ thuộc thống kê G0 và các câu có tham chiếu mất hiệu lực. Ghép đúng ID trên 70 câu test, F1 M7 giữ ở 0,929 và chênh lệch ghép cặp bằng 0. Thiết kế dùng câu hỏi từ G0 nên chưa đo các câu dành riêng cho 81 cạnh mới. Xem [đối chứng G0–G2](matched_snapshot_qa.csv) và [bootstrap theo câu](paired_bootstrap.csv). Bảng thô ở `results/graphrag_g2/overall_metrics.csv` và `results/ablation/`.
 
 Tách latency theo biến thể trong `results/graphrag/latency_metrics.csv`. Thứ tự chạy và warm cache ảnh hưởng latency, nên các số đó dùng để tái kiểm tra trên cùng cấu hình phần cứng. Bảng lỗi và bằng chứng theo từng câu được lưu cục bộ.
+
+Các bảng tổng hợp trong Git bao gồm chất lượng câu trả lời, truy xuất, đường suy luận, bằng chứng, latency, phạm vi từng phương pháp và ablation. [G0](metrics/g0/) · [G0 có mô hình sinh](metrics/g0_generation/) · [G2](metrics/g2/).

@@ -1,0 +1,4 @@
+snapshot,nodes,semantic_edges,discovery_edges,isolated,weak_components,schema,missing_evidence
+G0,5667,9694,0,0,3,pass,0
+G1,5667,9775,0,0,2,pass,0
+G2,5667,9775,0,0,2,pass,0

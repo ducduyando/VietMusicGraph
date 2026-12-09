@@ -1,4 +1,4 @@
-"""Export reviewed aggregate graphics and LaTeX numbers from local research runs."""
+"""Export scientific figures and their aggregate data from local research runs."""
 
 from argparse import ArgumentParser
 import csv
@@ -12,7 +12,7 @@ from matplotlib import pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / "paper/figures"
+DEST = ROOT / "reports/research_execution/figures"
 BLUE, TEAL, ORANGE, INK = "#225a86", "#16817e", "#ad5b2c", "#142a3d"
 
 
@@ -152,7 +152,6 @@ def main():
         }
     )
     architecture()
-    corpus = data("reports/text_corpus/corpus_statistics.json")
     g = data(results / "graph_enrichment/graph_quality_metrics.json")["summary"]
     base = data(results / "network_analysis/g0/analysis_summary.json")["policies"]
     newer = data(results / "network_analysis/g2/analysis_summary.json")["policies"]
@@ -190,25 +189,6 @@ def main():
         [int(r["valid_schema"]) for r in models],
         xlabel="Valid structured responses (30 development trials)",
         limit=34,
-    )
-    stats = {
-        "VMGDocuments": corpus["documents_retained"],
-        "VMGChunks": corpus["chunks"],
-        "VMGBaseNodes": g["comparison"][0]["nodes"],
-        "VMGBaseEdges": g["comparison"][0]["semantic_edges"],
-        "VMGEnrichedEdges": g["comparison"][2]["semantic_edges"],
-        "VMGNewEdges": g["operations"]["new_relationship"],
-        "VMGExtraEvidence": g["operations"]["additional_evidence"],
-        "VMGQAItems": qa["M7"]["n"],
-        "VMGQAFOne": f"{float(qa['M7']['f1']):.3f}",
-        "VMGGraphFOne": f"{float(qa['M4']['f1']):.3f}",
-    }
-    target = ROOT / "paper/tables/measured_values.tex"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(
-        "".join("\\newcommand{\\" + k + "}{" + str(v) + "}\n" for k, v in stats.items()),
-        encoding="utf-8",
-        newline="\n",
     )
 
 

@@ -1,0 +1,12 @@
+method,status,questions,generations,reason
+M0,PARTIAL,6,6,generation measured on matched test subset
+M1,PARTIAL,140,6,generation measured on matched test subset
+M2,PARTIAL,140,6,generation measured on matched test subset
+M3,PASS,140,0,
+M4,PASS,140,0,
+M5,PASS,140,0,
+M6,PASS,140,0,
+M7,PASS,140,0,
+without_entity_linking,PASS,140,0,
+without_schema_constraints,PASS,140,0,
+without_post_evidence_check,PASS,140,0,

@@ -14,7 +14,7 @@ vietmusicgraph prepare run --config configs/dataset_preparation.yaml --run-id ph
 vietmusicgraph inspect data/snapshots/G0
 ```
 
-Kho dữ liệu thô và các dataset xuất có phạm vi quyền nguồn riêng. Git giữ mã và báo cáo tổng hợp. Có thể chạy thử độc lập bằng fixture theo hướng dẫn bên dưới.
+Kho dữ liệu thô và các dataset xuất có phạm vi quyền nguồn riêng. Snapshot G0, G1, G2, corpus, annotations, dự đoán và cache mô hình được dùng từ workspace cục bộ đã cấp quyền. Git lưu mã, hình khoa học và [bảng kết quả tổng hợp](reports/research_execution/README.md).
 
 ## Cài đặt và chạy
 
@@ -54,22 +54,36 @@ vietmusicgraph baseline --input data/runs/vmg-rebuild-v1-002/preview.json
 | `data/` | Quy ước lưu dữ liệu cục bộ và manifest đã rà soát |
 | `queries/cypher/` | Truy vấn snapshot và truy vấn của các schema cũ |
 | `tests/` | Unit, integration, regression và fixtures tổng hợp |
-| `docs/`, `reports/` | Kiến trúc, audit, migration, kết quả kiểm thử và báo cáo lịch sử |
+| `docs/`, `reports/` | Kiến trúc, báo cáo kỹ thuật, bảng kết quả thực nghiệm và hình khoa học |
 
-G0 là đồ thị cơ sở, G1 là đồ thị bổ sung từ văn bản, G2 là đồ thị đã xác thực, và G3 là projection cộng tác nghệ sĩ. Phase −1 tạm chọn `vmg-rebuild-v1-002` theo báo cáo lịch sử. Phase 0 đã đo lại và chọn `vmg-v1.4-competition-006` từ archive khôi phục. Các cạnh suy ra, cạnh có nguồn và credit được người rà soát mang trạng thái riêng. Xem [Kiến trúc](docs/ARCHITECTURE.md), [Nguồn gốc dữ liệu](docs/DATA_PROVENANCE.md) và [Schema](docs/GRAPH_SCHEMA.md).
+G0 là đồ thị cơ sở, khôi phục từ snapshot `vmg-v1.4-competition-006`. G1 bổ sung ứng viên từ văn bản, G2 áp dụng kiểm tra tự động với schema và span bằng chứng, còn G3 là phép chiếu mạng cộng tác nghệ sĩ. Các cạnh suy ra, cạnh có nguồn và credit được người rà soát mang trạng thái riêng. Xem [Kiến trúc](docs/ARCHITECTURE.md), [Nguồn gốc dữ liệu](docs/DATA_PROVENANCE.md) và [Schema](docs/GRAPH_SCHEMA.md).
 
-## Chạy thí nghiệm và ứng dụng
+## Chạy thí nghiệm
 
 ```powershell
 python -m pip install -e ".[dev,analytics,leiden,graphrag,app,visualization]"
 vietmusicgraph research run --run-id research-local-001 --dry-run
-vietmusicgraph research run --run-id research-local-001
+vietmusicgraph research run --run-id research-local-001 --task preflight
+```
+
+Để chạy toàn bộ sau khi preflight đạt và đã chuẩn bị Ollama cùng chỉ mục dense, tiếp tục với `--resume`. Nếu chưa tạo run, dùng lệnh dưới đây mà bỏ `--resume`.
+
+```powershell
 vietmusicgraph research run --run-id research-local-001 --resume
 ```
 
 Dùng `--task` với `model_benchmark`, `model_extraction`, `graph_enrichment`, `network_g0`, `network_g2`, `qa_benchmark`, `qa_model_comparison` hoặc `qa_enrichment_sensitivity` để chạy một mục cùng các phụ thuộc. Cấu hình và cách chuẩn bị Ollama, mô hình dense, snapshot và corpus có trong [lệnh tái lập](reports/research_execution/reproduction_commands.md). Kết quả chạy đã đo và giới hạn được ghi trong [báo cáo cuối](reports/research_execution/final_research_report.md).
 
-Ứng dụng tiếng Việt gồm tổng quan mạng, Artist 360, cộng đồng, trình khám phá đồ thị và trợ lý GraphRAG. Xem [hướng dẫn khởi động](app/README.md), [bài báo LaTeX](paper/README.md) và [kịch bản demo](presentation/demo_guide.md).
+## Khởi động ứng dụng
+
+Sau khi có snapshot và số liệu mạng cục bộ, dùng Node.js tương thích Vite và chạy từ PowerShell ở thư mục gốc. Lệnh khởi động cài gói frontend theo lockfile, build và phục vụ cả frontend lẫn API.
+
+```powershell
+.venv/Scripts/python.exe -m pip install -e ".[app,graphrag]"
+.\app\start.ps1
+```
+
+Mở `http://127.0.0.1:8000`. Ứng dụng gồm tổng quan mạng, Artist 360, cộng đồng, trình khám phá đồ thị và trợ lý GraphRAG. Xem cách chỉ định snapshot của run riêng và kiểm thử trình duyệt trong [hướng dẫn ứng dụng](app/README.md).
 
 ## Kiểm thử
 
@@ -80,6 +94,6 @@ python -m ruff format --check src tests scripts app
 python -m unittest discover -s tests -v
 ```
 
-Suite mặc định chạy offline. Đặt `VMG_LIVE_INTEGRATION=1` chỉ khi chủ động kiểm tra API trên một môi trường được phép. Kiểm tra phụ thuộc dữ liệu lịch sử sẽ báo skip nếu thiếu artifact cục bộ. Xem [Kết quả Phase −1](docs/REFACTOR_REPORT.md).
+Suite mặc định chạy offline. Đặt `VMG_LIVE_INTEGRATION=1` chỉ khi chủ động kiểm tra API trên một môi trường được phép. Kiểm tra phụ thuộc dữ liệu lịch sử sẽ báo skip nếu thiếu artifact cục bộ. Xem [báo cáo kiểm thử](reports/research_execution/test_results.json).
 
 Các nhãn NER và quan hệ hiện là nhãn bạc dương. Bảng kết quả nêu độ bao phủ trên nhãn hiện có. QA dùng câu hỏi có tham chiếu từ đồ thị và số liệu mạng. Xem [đánh giá hệ thống](reports/system_evaluation/system_evaluation_report.md) để biết mẫu, thước đo và đối chứng.
