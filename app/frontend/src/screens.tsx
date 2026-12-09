@@ -23,6 +23,8 @@ export function CommunityBars({ rows, onCommunity }: { rows: CommunityScore[]; o
 
 export function OverviewScreen({ scope, onArtist, onCommunity, onExplore }: { scope: Scope } & NavActions) {
   const result = useResource<Overview>(query("/analytics/overview", scope));
+  const career = useResource<{ layers: Record<string, { statistics: Record<string, number> }> }>(scope.snapshot === "G2_TOPIC" ? query("/analytics/career-layers", scope) : null);
+  const [layer, setLayer] = useState("combined");
   const g2 = useResource<Overview>(scope.snapshot === "G0" ? query("/analytics/overview", { ...scope, snapshot: "G2" }) : query("/analytics/overview", { ...scope, snapshot: "G0" }));
   const value = result.value;
   if (!value) return <Status loading={result.loading} error={result.error} />;
@@ -30,12 +32,17 @@ export function OverviewScreen({ scope, onArtist, onCommunity, onExplore }: { sc
   const n = value.network;
   const preview = value.preview;
   const lead = value.rankings[0];
+  const layerLabels: Record<string, string> = { exclusive_songwriting: "Sáng tác độc quyền", performance: "Hợp tác biểu diễn", management: "Trực thuộc quản lý", mentorship: "Thầy – Trò", combined: "Tổng hợp nghệ sĩ" };
+  const layerStats = career.value?.layers[layer]?.statistics;
   return <>
     <MetricGrid values={[
       { label: "Nút đồ thị", value: number(g.nodes) }, { label: "Quan hệ ngữ nghĩa", value: number(g.policy_relationships) },
       { label: "Nghệ sĩ", value: number(g.node_types.Artist) }, { label: "Bài hát", value: number(g.node_types.Song) },
       { label: "Album", value: number(g.node_types.Album) }, { label: "Cộng đồng", value: value.available ? number(value.communities.length) : "—" },
     ]} />
+    {scope.snapshot === "G2_TOPIC" && <Panel title="Mạng theo lớp quan hệ" action={<label>Lớp <select value={layer} onChange={(event) => setLayer(event.target.value)}>{Object.entries(layerLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>}>
+      {layerStats ? <MetricGrid values={[{label: "Cặp trong lớp", value: number(layerStats.edges)}, {label: "Nút cô lập", value: number(layerStats.isolates)}, {label: "Thành phần lớn nhất", value: number(layerStats.lcc_nodes)}, {label: "Hiệu suất toàn mạng", value: number(layerStats.global_efficiency, 4)}]} /> : <Status loading={career.loading} error={career.error} empty="Chưa có số đo của lớp đã chọn." />}
+    </Panel>}
     <div className="fill-grid overview-grid">
       <Panel className="feature-panel" title="Mạng cộng tác" note={lead ? `Lân cận của ${lead.name}, nghệ sĩ đứng đầu PageRank` : "Kết quả từ đồ thị chiếu nghệ sĩ"} action={lead && <button className="secondary" onClick={() => onExplore(lead)}>Mở đồ thị</button>}>
         {preview?.nodes.length ? <GraphCanvas graph={preview} root={lead?.id} onSelection={(item) => {
@@ -72,7 +79,12 @@ export function ArtistScreen({ scope, selected, setSelected, onArtist, onCommuni
   const metrics = useResource<{ metrics?: ArtistScore }>(path ? query(path + "/metrics", scope) : null);
   const net = useResource<{ available: boolean; graph?: GraphData; partners?: Partner[]; partner_count?: number }>(path ? query(path + "/network", scope) : null);
   const overview = useResource<Overview>(selected ? null : query("/analytics/overview", scope));
+  const layerMetrics = useResource<{ artist_metrics: { layer: string; pagerank: string; degree: string; core: string }[] }>(selected && scope.snapshot === "G2_TOPIC" ? query("/analytics/career-layers", { ...scope, artist: selected.id }) : null);
+  const [topicLayer, setTopicLayer] = useState("all");
   const p = person.value, m = metrics.value?.metrics, collaboration = net.value;
+  const topicLabels = { exclusive: "Sáng tác độc quyền", performance: "Hợp tác biểu diễn", management: "Trực thuộc quản lý", mentorship: "Thầy – Trò" };
+  const layerNames: Record<string, string> = { exclusive_songwriting: topicLabels.exclusive, performance: topicLabels.performance, management: topicLabels.management, mentorship: topicLabels.mentorship, combined: "Tổng hợp nghệ sĩ" };
+  const selectedRelations = p ? Object.entries(p.topic_groups || {}).filter(([key]) => topicLayer === "all" || key === topicLayer).flatMap(([, rows]) => rows).slice(0, 35) : [];
   return <>
     <SearchBox scope={scope} label="Tìm nghệ sĩ" kind="Artist" onPick={setSelected} />
     {!selected && <Panel title="Nghệ sĩ gợi ý" note="Xếp theo PageRank của snapshot"><RankingTable rows={overview.value?.rankings || []} onArtist={onArtist} /></Panel>}
@@ -88,6 +100,21 @@ export function ArtistScreen({ scope, selected, setSelected, onArtist, onCommuni
         { label: "PageRank", value: number(m?.pagerank, 5), note: m?.rank ? `Xếp hạng ${number(m.rank)}` : undefined },
         { label: "Bậc cộng tác", value: number(m?.degree) }, { label: "Betweenness", value: number(m?.betweenness, 4) }, { label: "Số lõi k", value: number(m?.core) },
       ]} />
+      <div className="fill-grid">
+        {Object.entries(topicLabels).map(([key, label]) => <Panel key={key} title={label}>
+          {p.topic_groups?.[key]?.length ? <ul className="simple-list">{p.topic_groups[key].map(({node, relation}) => <li key={relation.id}>
+            <button className="text-button" onClick={() => node.type === "Artist" ? onArtist(node) : onExplore(node)}>{node.name}</button>
+            <small>{relationNames[relation.relation] || relation.relation}{relation.source === p.artist.id ? " →" : " ←"}</small>
+            {relation.contract_status && <small>{({terminated: "Đã chấm dứt", historical: "Đã ghi nhận trong quá khứ", active: "Đang hiệu lực", unknown: "Chưa xác định hiệu lực"})[relation.contract_status] || relation.contract_status}{[relation.start_date, relation.end_date].filter(Boolean).join(" – ") ? ` · ${[relation.start_date, relation.end_date].filter(Boolean).join(" – ")}` : ""}</small>}
+            {relation.competition_id && <small>{p.groups.Competition?.find((row) => row.node.id === relation.competition_id)?.node.name || relation.competition_id}</small>}
+            <details><summary>Bằng chứng</summary><EvidenceList records={relation.evidence} /></details>
+          </li>)}</ul> : <Status empty="Chưa có bằng chứng theo ảnh chụp và chính sách đã chọn." />}
+        </Panel>)}
+      </div>
+      {scope.snapshot === "G2_TOPIC" && <Panel title="Mạng quan hệ của nghệ sĩ" action={<label>Lớp quan hệ <select value={topicLayer} onChange={(e) => setTopicLayer(e.target.value)}><option value="all">Tất cả</option>{Object.entries(topicLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>}>
+        {selectedRelations.length ? <GraphCanvas graph={{snapshot: scope.snapshot, nodes: [p.artist, ...Array.from(new Map(selectedRelations.map(({node}) => [node.id, node])).values())], edges: selectedRelations.map(({relation}) => relation)}} root={p.artist.id} onSelection={(item) => { const row = selectedRelations.find(({node}) => node.id === item.id); if (item.kind === "node" && row?.node.type === "Artist") onArtist(row.node); }} /> : <Status empty="Chưa có cạnh cho lớp này." />}
+        {!!layerMetrics.value?.artist_metrics.length && <ul className="simple-list">{layerMetrics.value.artist_metrics.map((row) => <li key={row.layer}>{layerNames[row.layer]} · PageRank {number(Number(row.pagerank), 5)} · Bậc {row.degree} · K-core {row.core}</li>)}</ul>}
+      </Panel>}
       <div className="fill-grid overview-grid">
         <Panel title="Mạng cộng tác cá nhân" note={collaboration?.available ? `${number(collaboration.partner_count)} cộng tác viên theo đồ thị chiếu` : "Đồ thị chiếu nghệ sĩ"} action={m?.community != null && <button className="secondary" onClick={() => onCommunity(m.community!)}>Cộng đồng {m.community}</button>}>
           {collaboration?.graph ? <GraphCanvas graph={collaboration.graph} root={p.artist.id} onSelection={(item) => { const node = collaboration.graph?.nodes.find((row) => row.id === item.id); if (item.kind === "node" && node && node.id !== p.artist.id) setSelected(node); }} /> : <Status loading={net.loading} error={net.error} empty="Chưa có mạng cá nhân theo chính sách này." />}

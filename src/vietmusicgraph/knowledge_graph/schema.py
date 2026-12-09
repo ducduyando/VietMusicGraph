@@ -13,6 +13,16 @@ SCHEMA_DOCUMENT = yaml.safe_load(
     files("vietmusicgraph.configs").joinpath("graph_schema.yaml").read_text(encoding="utf-8")
 )
 SCHEMA_VERSION = SCHEMA_DOCUMENT["version"]
+READABLE_SCHEMA_VERSIONS = {"vmg-kg-1", SCHEMA_VERSION}
+TOPIC_RELATIONS = {
+    "WROTE_EXCLUSIVELY_FOR",
+    "PERFORMED_WITH",
+    "MEMBER_OF",
+    "CO_FOUNDED_GROUP_WITH",
+    "MANAGED_BY",
+    "SIGNED_TO_LABEL",
+}
+SYMMETRIC_RELATIONS = {"PERFORMED_WITH", "CO_FOUNDED_GROUP_WITH"}
 NODE_TYPES = tuple(SCHEMA_DOCUMENT["entities"])
 SCHEMA = {
     relation: (tuple(source), target) for relation, (source, target) in SCHEMA_DOCUMENT["relations"].items()
@@ -20,11 +30,14 @@ SCHEMA = {
 
 
 def relationship_key(row):
+    ends = (row["source"], row["target"])
+    if row["relation"] in SYMMETRIC_RELATIONS:
+        ends = sorted(ends)
     return (
-        row["source"],
+        ends[0],
         row["relation"],
-        row["target"],
-        row.get("stage_scope") or row.get("competition_id") or "",
+        ends[1],
+        row.get("relationship_scope") or row.get("stage_scope") or row.get("competition_id") or "",
     )
 
 
@@ -52,7 +65,8 @@ def _direction(relation, source_kind, target_kind):
 
 
 def validate_preview(preview: dict) -> None:
-    if preview.get("schema_version", SCHEMA_VERSION) != SCHEMA_VERSION:
+    version = preview.get("schema_version", SCHEMA_VERSION)
+    if version not in READABLE_SCHEMA_VERSIONS:
         raise ValueError("Unsupported graph schema version")
     nodes, edges = preview["nodes"], preview["edges"]
     _unique(nodes, lambda node: node["id"])
@@ -64,6 +78,8 @@ def validate_preview(preview: dict) -> None:
             raise ValueError("Missing required entity property")
         if row["type"] not in NODE_TYPES:
             raise ValueError(f"Unknown entity type: {row['type']}")
+        if row["type"] == "Organization" and (version == "vmg-kg-1" or not row.get("organization_roles")):
+            raise ValueError("Organization requires functional roles in schema v2")
         if row.get("run_id") != preview["run_id"]:
             raise ValueError("Entity outside run namespace")
         kinds[row["id"]] = row["type"]
@@ -75,6 +91,10 @@ def validate_preview(preview: dict) -> None:
         if row["source"] not in kinds or row["target"] not in kinds:
             raise ValueError("Relationship has missing endpoint")
         _direction(row["relation"], kinds[row["source"]], kinds[row["target"]])
+        if row["relation"] in TOPIC_RELATIONS and version == "vmg-kg-1":
+            raise ValueError("Topic relation requires schema v2")
+        if row["relation"] in SYMMETRIC_RELATIONS and row["source"] >= row["target"]:
+            raise ValueError("Symmetric relationships require distinct canonical endpoint order")
         status = ValidationStatus(row["validation_status"])
         DataRightsStatus(row["storage_rights"])
         records = edge_evidence(row)
@@ -107,7 +127,7 @@ def validate_preview(preview: dict) -> None:
 
 
 def validate_snapshot(snapshot: GraphSnapshot) -> None:
-    if snapshot.schema_version != SCHEMA_VERSION:
+    if snapshot.schema_version not in READABLE_SCHEMA_VERSIONS:
         raise ValueError("Unsupported graph schema version")
     ids = _unique(snapshot.entities, lambda node: node.id)
     evidence = _unique(snapshot.evidence, lambda record: record.id)
@@ -115,11 +135,8 @@ def validate_snapshot(snapshot: GraphSnapshot) -> None:
     _unique(snapshot.relationships, lambda edge: edge.id)
     _unique(
         snapshot.relationships,
-        lambda edge: (
-            edge.source,
-            edge.type,
-            edge.target,
-            edge.properties.get("stage_scope") or edge.properties.get("competition_id") or "",
+        lambda edge: relationship_key(
+            {**edge.properties, "source": edge.source, "target": edge.target, "relation": edge.type}
         ),
     )
     kinds = {node.id: node.type for node in snapshot.entities}

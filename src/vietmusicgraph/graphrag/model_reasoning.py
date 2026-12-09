@@ -8,6 +8,7 @@ import requests
 
 from vietmusicgraph.preprocessing.normalize import match_key
 
+from .career_reasoning import SPECS
 from .service import _intent_relations, _targets
 
 INTENTS = {
@@ -30,6 +31,9 @@ INTENTS = {
     "core": (None, 0),
     "unknown": (None, 0),
 }
+INTENTS.update(
+    {intent: ("Artist", 4 if intent == "cross_relation_path" else spec[2]) for intent, spec in SPECS.items()}
+)
 
 
 def _object(fields):
@@ -116,6 +120,13 @@ def model_plan(service, model, question, *, max_hops=4, intent_candidates=()):
         ]
         prompt += "\nƯu tiên các ý định này hoặc chọn unknown: " + ", ".join(intent_candidates)
         prompt += "\nTên trong đồ thị: " + json.dumps(candidates, ensure_ascii=False)
+        if set(intent_candidates) & SPECS.keys():
+            prompt += (
+                "\nQuan hệ sự nghiệp: exclusive_songwriters là người viết riêng cho ca sĩ; "
+                "exclusive_songwriting_targets là ca sĩ nhận tác phẩm; duet_partners là bạn song ca; "
+                "artist_management_history, current_management, former_management phân biệt lịch sử, hiện tại và đã chấm dứt; "
+                "record_labels là hãng đĩa; mentors là thầy; students là học trò; shared_coach là cùng thầy cùng mùa."
+            )
     try:
         proposal, record = _response(model, prompt, PLAN_SCHEMA)
         intent = proposal["intent"]

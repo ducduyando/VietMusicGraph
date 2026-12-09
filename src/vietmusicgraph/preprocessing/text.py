@@ -35,6 +35,10 @@ def digest(text: str) -> str:
 
 
 def article_text(html: str) -> str:
+    return "\n\n".join(text for _, text in article_blocks(html))
+
+
+def article_blocks(html: str):
     soup = BeautifulSoup(html, "html.parser")
     for element in soup.select(
         "script, style, nav, footer, aside, .infobox, .navbox, .sidebar, .hatnote, "
@@ -42,7 +46,6 @@ def article_text(html: str) -> str:
     ):
         if element.parent:
             element.decompose()
-    blocks = []
     used = set()
     skip = False
     for element in soup.find_all(["h2", "h3", "h4", "p", "li", "tr"]):
@@ -57,8 +60,7 @@ def article_text(html: str) -> str:
             continue
         if element.name in {"p", "li", "tr"}:
             used.add(value)
-        blocks.append(value)
-    return "\n\n".join(blocks)
+        yield element.name, value
 
 
 def is_vietnamese(text: str) -> bool:

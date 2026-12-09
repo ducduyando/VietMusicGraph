@@ -19,7 +19,15 @@ from vietmusicgraph.preprocessing.normalize import accentless_candidate_key, mat
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICIES = {"strict": {"strict"}, "working": {"strict", "working_only"}}
-SNAPSHOTS = ("G0", "G2", "G2_IMPROVED")
+SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC")
+TOPIC_RUN = Path(os.getenv("VMG_APP_CAREER_RUN", str(ROOT / "results/career-relations-final")))
+CORPUS_PATH = Path(os.getenv("VMG_APP_CORPUS", str(ROOT / "data/canonical/corpus")))
+TOPIC_GROUPS = {
+    "exclusive": {"WROTE_EXCLUSIVELY_FOR"},
+    "performance": {"PERFORMED_WITH", "CO_FOUNDED_GROUP_WITH", "MEMBER_OF"},
+    "management": {"MANAGED_BY", "SIGNED_TO_LABEL"},
+    "mentorship": {"COACHED_BY"},
+}
 
 
 def _improved_run():
@@ -40,6 +48,8 @@ def snapshot_path(name):
         return Path(configured).resolve()
     if name == "G2_IMPROVED" and (run := _improved_run()):
         return ROOT / "data/runs" / run / "snapshots/G2"
+    if name == "G2_TOPIC":
+        return TOPIC_RUN / "snapshots/G2"
     return ROOT / "data" / "snapshots" / name
 
 
@@ -94,6 +104,20 @@ def _public_edge(row):
         "eligibility": eligibility(row),
         "source_rights": row.get("storage_rights"),
         "evidence": public_evidence(edge_evidence(row)),
+        **{
+            k: row[k]
+            for k in (
+                "event_type",
+                "event_year",
+                "contract_status",
+                "start_date",
+                "end_date",
+                "competition_id",
+                "stage_scope",
+                "supporting_edge_ids",
+            )
+            if k in row
+        },
     }
 
 
@@ -302,6 +326,14 @@ class SnapshotView:
             "credits": credits[:30],
             "sources": sources[:16],
             "biography": biography(node),
+            "topic_groups": {
+                group: [
+                    {"node": self.nodes[other(edge, identifier)], "relation": edge}
+                    for edge in self.incident[identifier]
+                    if edge["relation"] in relations and edge["eligibility"] in POLICIES[policy]
+                ][:40]
+                for group, relations in TOPIC_GROUPS.items()
+            },
         }
 
 
@@ -337,7 +369,7 @@ def biography(node):
     keys = {_article_key(url) for url in (node.get("wikipedia_url"), *node["sources"])} - {None}
     if not keys:
         return None
-    path = ROOT / "data" / "canonical" / "corpus"
+    path = CORPUS_PATH
     try:
         documents = _documents(path, (path / "manifest.json").stat().st_mtime_ns)
     except (OSError, ValueError):

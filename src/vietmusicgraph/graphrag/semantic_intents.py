@@ -23,6 +23,18 @@ EXAMPLES = {
     "pagerank_comparison": ("Điểm PageRank hai người chênh nhau ra sao?",),
     "ranking": ("Những ai đứng đầu bảng xếp hạng PageRank?",),
     "core": ("Ai nằm ở lõi chính của mạng cộng tác?",),
+    "exclusive_songwriters": ("Ai là người sáng tác riêng cho ca sĩ này?",),
+    "exclusive_songwriting_targets": ("Người viết này từng dành riêng tác phẩm cho ca sĩ nào?",),
+    "duet_partners": ("Hai giọng ca nào từng hát đôi với nhau?",),
+    "performance_partners": ("Người này từng cùng lên sân khấu biểu diễn với ai?",),
+    "group_membership": ("Nghệ sĩ này từng là thành viên ban nhạc nào?",),
+    "artist_management_history": ("Nghệ sĩ này từng trực thuộc đơn vị quản lý nào?",),
+    "current_management": ("Công ty nào đang chịu trách nhiệm quản lý nghệ sĩ này?",),
+    "former_management": ("Họ đã kết thúc hợp đồng với công ty nào?",),
+    "record_labels": ("Nhạc của ca sĩ này gắn với hãng thu âm nào?",),
+    "mentors": ("Họ từng được ai đào tạo ở cuộc thi?",),
+    "students": ("Ai từng được vị huấn luyện viên này dẫn dắt?",),
+    "shared_coach": ("Hai thí sinh này cùng về đội huấn luyện viên nào?",),
 }
 
 

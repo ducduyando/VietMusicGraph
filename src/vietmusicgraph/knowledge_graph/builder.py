@@ -1,7 +1,7 @@
 from collections import Counter
 
 from .evidence import add_evidence
-from .schema import NODE_TYPES, SCHEMA, relationship_key, validate_preview
+from .schema import NODE_TYPES, SCHEMA, SYMMETRIC_RELATIONS, relationship_key, validate_preview
 
 
 class RebuildGraph:
@@ -38,6 +38,8 @@ class RebuildGraph:
         storage_rights,
         **properties,
     ):
+        if relation in SYMMETRIC_RELATIONS:
+            source, target = sorted((source, target))
         if relation not in SCHEMA or source not in self.nodes or target not in self.nodes:
             raise ValueError("Invalid or dangling relationship")
         source_kinds, target_kind = SCHEMA[relation]

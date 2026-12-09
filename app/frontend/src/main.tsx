@@ -27,6 +27,7 @@ function App() {
   const activeSnapshot = snapshots.value?.find((entry) => entry.name === snapshot);
   const g2Ready = snapshots.value?.some((entry) => entry.name === "G2" && entry.available);
   const improvedReady = snapshots.value?.some((entry) => entry.name === "G2_IMPROVED" && entry.available);
+  const topicReady = snapshots.value?.some((entry) => entry.name === "G2_TOPIC" && entry.available);
   const current = pages.find((entry) => entry.id === page)!;
   const actions = {
     onArtist: (node: Pick<NodeRow, "id" | "name">) => { setArtist(node); setPage("artist"); window.scrollTo(0, 0); },
@@ -42,7 +43,7 @@ function App() {
     </aside>
     <main id="main">
       <header className="workspace-head"><div><h1>{current.title}</h1><p>{current.info}</p></div>
-      <div className="scope"><label>Snapshot<select value={snapshot} onChange={(event) => { setSnapshot(event.target.value as Snapshot); setArtist(null); setEntity(null); setCommunity(null); }}><option value="G0">G0 · Cơ sở</option><option value="G2" disabled={!g2Ready}>G2 · {g2Ready ? "Làm giàu trước đó" : "Chưa có"}</option>{improvedReady && <option value="G2_IMPROVED">G2 · Kiểm chứng ngữ nghĩa</option>}</select></label>
+      <div className="scope"><label>Snapshot<select value={snapshot} onChange={(event) => { setSnapshot(event.target.value as Snapshot); setArtist(null); setEntity(null); setCommunity(null); }}><option value="G0">G0 · Cơ sở</option><option value="G2" disabled={!g2Ready}>G2 · {g2Ready ? "Làm giàu trước đó" : "Chưa có"}</option>{improvedReady && <option value="G2_IMPROVED">G2 · Kiểm chứng ngữ nghĩa</option>}{topicReady && <option value="G2_TOPIC">G2 · Quan hệ sự nghiệp</option>}</select></label>
       <label>Bằng chứng<select value={policy} onChange={(event) => { setPolicy(event.target.value as Policy); setCommunity(null); }}><option value="working">Working</option><option value="strict">Strict</option></select></label></div></header>
       <div className="scope-description"><span className="dot live" />{activeSnapshot?.id || snapshot}<span>{activeSnapshot?.rights?.startsWith("Synthetic") ? "Dữ liệu minh họa tổng hợp" : policy === "working" ? "Gồm ứng viên có nguồn và ứng viên suy ra" : "Chỉ giữ quan hệ có nguồn hoặc đã xác minh"}</span></div>
       <div className="screen-stack">

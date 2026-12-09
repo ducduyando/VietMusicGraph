@@ -35,6 +35,10 @@ class PlannedQuestion:
 
 
 def _intent(question):
+    from .career_reasoning import SPECS, topic_intent
+
+    if official := topic_intent(question):
+        return official, "Artist", 4 if official == "cross_relation_path" else SPECS[official][2]
     key = accentless_candidate_key(question)
     if any(text in key for text in ("loi mang", "hat nhan", "k-core", "k core")):
         return "core", None, 0
@@ -147,6 +151,10 @@ def _intent(question):
 
 
 def _intent_relations(intent):
+    from .career_reasoning import SPECS
+
+    if intent in SPECS:
+        return SPECS[intent][0]
     return {
         "artist_profile": PROFILE_RELATIONS,
         "shared_products": CREDITS,
@@ -165,6 +173,10 @@ def _intent_relations(intent):
 
 
 def _targets(intent):
+    from .career_reasoning import SPECS
+
+    if intent in SPECS:
+        return SPECS[intent][2]
     if intent in {
         "shared_products",
         "shared_producers",
@@ -570,7 +582,7 @@ class GraphQA:
             text = f"Đồ thị ghi nhận {numeric} ca khúc khác nhau cho thực thể được chọn."
         elif plan.intent == "comparison":
             text = f"Đồ thị ghi nhận số ca khúc theo thứ tự hỏi là {numeric[0]} và {numeric[1]}."
-        elif plan.intent == "path":
+        elif plan.intent in {"path", "cross_relation_path"}:
             text = (
                 "Đường đi theo các sản phẩm hoặc quan hệ hợp lệ: "
                 + " → ".join(self.repository.nodes[item]["name"] for item in records[0]["entity_ids"])
@@ -593,6 +605,10 @@ class GraphQA:
         return conclude()
 
     def _reason(self, plan, limit, schema_constraints):
+        from .career_reasoning import SPECS, topic_paths
+
+        if plan.intent in SPECS:
+            return topic_paths(self.repository, plan, limit), None
         one, *remaining = plan.selected_entities
         hop = plan.max_hops
         allowed = set(plan.allowed_relationships)

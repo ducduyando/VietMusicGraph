@@ -17,7 +17,9 @@ from vietmusicgraph.core.io import file_lock
 
 from .views import (
     ROOT,
+    CORPUS_PATH,
     SNAPSHOTS,
+    TOPIC_RUN,
     artist_network,
     collaboration_graph,
     csv_artifact,
@@ -28,7 +30,7 @@ from .views import (
     snapshot_path,
 )
 
-Snapshot = Literal["G0", "G2", "G2_IMPROVED"]
+Snapshot = Literal["G0", "G2", "G2_IMPROVED", "G2_TOPIC"]
 Policy = Literal["strict", "working"]
 Identifier = Annotated[str, Query(min_length=1, max_length=180)]
 router = APIRouter()
@@ -221,6 +223,28 @@ def artist(id: str, snapshot: Snapshot = "G0", policy: Policy = "working"):
     return view.artist(id, policy)
 
 
+@router.get("/analytics/career-layers")
+def career_layers(snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", artist: str | None = None):
+    from vietmusicgraph.core.io import read_csv, read_json
+
+    view = _view(snapshot)
+    summary = TOPIC_RUN / "analysis/layer_summary.json"
+    if snapshot != "G2_TOPIC" or not summary.is_file():
+        return {"available": False, "layers": {}, "artist_metrics": []}
+    data = read_json(summary)
+    if data["snapshot"] != view.manifest["id"]:
+        return {"available": False, "layers": {}, "artist_metrics": []}
+    matches = []
+    if artist:
+        _node(view, artist, "Artist")
+        matches = [
+            row
+            for row in read_csv(summary.with_name("layer_node_metrics.csv"))
+            if row["policy"] == policy and row["entity_id"] == artist
+        ]
+    return {"available": True, "layers": data["policies"][policy], "artist_metrics": matches}
+
+
 @router.get("/artists/{id}/metrics")
 def metrics(id: str, snapshot: Snapshot = "G0", policy: Policy = "working"):
     view = _view(snapshot)
@@ -407,7 +431,7 @@ def chat(body: ChatRequest):
         raise HTTPException(422, "Câu hỏi cần ít nhất ba ký tự.")
     _, result_path = network_rows(view, body.policy)
     snapshot = snapshot_path(body.snapshot)
-    corpus = ROOT / "data" / "canonical" / "corpus"
+    corpus = CORPUS_PATH
     analytics = result_path / "artist_metrics.json"
     tracked_files = (snapshot / "manifest.json", corpus / "manifest.json", analytics)
     try:

@@ -19,7 +19,13 @@ from .contracts import (
     ValidationStatus,
 )
 from .evidence import edge_evidence
-from .schema import SCHEMA_VERSION, relationship_id, validate_preview, validate_snapshot
+from .schema import (
+    READABLE_SCHEMA_VERSIONS,
+    SCHEMA_VERSION,
+    relationship_id,
+    validate_preview,
+    validate_snapshot,
+)
 
 
 def _digest(*parts):
@@ -103,7 +109,7 @@ def to_snapshot(preview: dict) -> GraphSnapshot:
         )
     snapshot = GraphSnapshot(
         preview["run_id"],
-        SCHEMA_VERSION,
+        preview.get("schema_version", SCHEMA_VERSION),
         tuple(nodes),
         tuple(edges),
         tuple(evidence.values()),
@@ -217,7 +223,7 @@ def verify_run(directory: Path) -> dict:
     manifest = read_json(directory / "manifest.json")
     expected = {"preview.json", "nodes.csv", "edges.csv", "metrics.json"}
     names = set(manifest["checksums"])
-    if manifest["schema_version"] != SCHEMA_VERSION or not expected <= names <= expected | {
+    if manifest["schema_version"] not in READABLE_SCHEMA_VERSIONS or not expected <= names <= expected | {
         "discovery_audit.json",
         "evidence.jsonl",
         "schema.json",
@@ -228,6 +234,10 @@ def verify_run(directory: Path) -> dict:
         if sha256(directory / name) != expected_digest:
             raise ValueError(f"Checksum mismatch: {name}")
     preview = read_preview(directory / "preview.json")
-    if manifest["id"] != preview["run_id"] or manifest["record_counts"] != summarize(preview):
+    if (
+        manifest["id"] != preview["run_id"]
+        or manifest["schema_version"] != preview.get("schema_version", "vmg-kg-1")
+        or manifest["record_counts"] != summarize(preview)
+    ):
         raise ValueError("Manifest does not describe its graph")
     return manifest

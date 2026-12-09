@@ -225,6 +225,20 @@ class LocalGraphRepository:
             "eligibility": edge["eligibility"],
             "evidence": evidence,
             "evidence_refs": [row["id"] for row in evidence],
+            **{
+                field: edge[field]
+                for field in (
+                    "event_type",
+                    "event_year",
+                    "contract_status",
+                    "start_date",
+                    "end_date",
+                    "competition_id",
+                    "stage_scope",
+                    "supporting_edge_ids",
+                )
+                if field in edge
+            },
         }
 
     def path_record(self, route: tuple[str, ...], edge_ids: tuple[str, ...]) -> dict:

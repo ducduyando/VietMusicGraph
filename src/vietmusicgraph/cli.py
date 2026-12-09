@@ -46,6 +46,28 @@ def _parser():
     )
     inspect.add_argument("input", type=Path)
     commands.add_parser("audit", help="verify the recorded file decisions and migrated registry checksums")
+    topic = commands.add_parser(
+        "career-relations", help="build and evaluate the official music relationship layers"
+    )
+    topic.add_argument(
+        "--source-root", type=Path, required=True, help="read-only workspace with the frozen corpus"
+    )
+    topic.add_argument("--output", type=Path, required=True, help="new local research output directory")
+    news = commands.add_parser(
+        "career-news", help="discover bibliography through Wikipedia references and Python RSS"
+    )
+    news.add_argument("--source-root", type=Path, required=True)
+    news.add_argument("--output", type=Path, required=True)
+    news.add_argument("--rss", action="store_true", help="also request the configured free official RSS feed")
+    news.add_argument("--licensed-input", type=Path, help="local JSONL of explicitly authorized text or HTML")
+    news.add_argument(
+        "--infer-budget", type=int, help="process this many prepared windows with the local model"
+    )
+    news.add_argument("--topic-snapshot", type=Path, help="verified G2 snapshot for artist hints")
+    topic.add_argument("--evaluate", action="store_true", help="evaluate a completed topic snapshot on CPU")
+    topic.add_argument(
+        "--infer-budget", type=int, help="run the pinned local topic model for this many new windows"
+    )
     review = commands.add_parser("review", help="create or evaluate an evidence-locked manual sample")
     review.add_argument("action", choices=("create", "evaluate"))
     review.add_argument("--input", type=Path, required=True)
@@ -133,6 +155,51 @@ def main(argv=None):
                 result = verify_run(target) if target.is_dir() else summarize(read_preview(target))
             case "audit":
                 result = audit_checkout(root)
+            case "career-news":
+                from .workflows.news_discovery import collect
+
+                if args.infer_budget is not None:
+                    from .workflows.career_inference import infer_topic
+
+                    if args.topic_snapshot is None:
+                        raise ValueError("Supply --topic-snapshot for news inference")
+                    verify_run(path(args.topic_snapshot))
+                    result = infer_topic(
+                        root,
+                        path(args.source_root),
+                        path(args.output),
+                        args.infer_budget,
+                        snapshot=path(args.topic_snapshot),
+                    )
+                else:
+                    result = collect(
+                        root,
+                        path(args.source_root),
+                        path(args.output),
+                        online=args.rss,
+                        licensed_input=path(args.licensed_input),
+                    )
+            case "career-relations":
+                from .ingestion.pipeline import _commit
+                from .workflows.career_relations import run_topic
+
+                if args.infer_budget is not None:
+                    from .workflows.career_inference import infer_topic
+
+                    result = infer_topic(root, path(args.source_root), path(args.output), args.infer_budget)
+                elif args.evaluate:
+                    from .analytics.career_networks import measure_layers
+                    from .evaluation.career_qa import evaluate_career_qa
+
+                    out = path(args.output)
+                    snapshot = out / "snapshots/G2"
+                    verify_run(snapshot)
+                    result = {
+                        "layers": measure_layers(read_preview(snapshot / "preview.json"), out / "analysis"),
+                        "qa": evaluate_career_qa(snapshot, out / "qa"),
+                    }
+                else:
+                    result = run_topic(path(args.source_root), path(args.output), code_commit=_commit(root))
             case "review":
                 from .evaluation.review import create_review, evaluate_review
 

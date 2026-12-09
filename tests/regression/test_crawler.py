@@ -154,8 +154,10 @@ class RebuildTests(unittest.TestCase):
         self.assertTrue(self.graph.validate())
 
     def test_schema_exact(self):
-        self.assertEqual(len(NODE_TYPES), 6)
-        self.assertEqual(len(SCHEMA), 14)
+        self.assertEqual(
+            set(NODE_TYPES), {"Artist", "Song", "Album", "Collective", "Competition", "Genre", "Organization"}
+        )
+        self.assertEqual(len(SCHEMA), 20)
         self.assertNotIn("Event", NODE_TYPES)
         self.assertNotIn("VMGCatalogLink", SCHEMA)
 

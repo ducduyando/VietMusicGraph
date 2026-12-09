@@ -77,7 +77,7 @@ export function GraphCanvas({ graph, root, highlights = [], onSelection, showLab
         extent: 18 + Math.min(36, metric === "degree" ? (degree.get(node.id) || 0) * 3 : Math.sqrt((node.centrality || 0) * 8000)),
         root: Number(node.id === root) }, classes: node.id === root ? "root" : "" })),
       ...edges.map((edge) => ({ data: { ...edge, strength: Math.min(5, edge.weight || 1), caption: relationNames[edge.relation] || edge.relation },
-        classes: [edge.eligibility === "working_only" && "inferred", highlights.includes(edge.id) && "highlight"].filter(Boolean).join(" ") })),
+        classes: [edge.eligibility === "working_only" && "inferred", highlights.includes(edge.id) && "highlight", edge.relation === "WROTE_EXCLUSIVELY_FOR" && "exclusive", ["PERFORMED_WITH", "MEMBER_OF", "CO_FOUNDED_GROUP_WITH"].includes(edge.relation) && "performance", ["MANAGED_BY", "SIGNED_TO_LABEL"].includes(edge.relation) && "management", edge.relation === "COACHED_BY" && "mentorship"].filter(Boolean).join(" ") })),
     ];
     const cy = cytoscape({ container: div.current, elements, wheelSensitivity: 0.22, maxZoom: 2.4, minZoom: 0.22,
       style: [
@@ -86,6 +86,10 @@ export function GraphCanvas({ graph, root, highlights = [], onSelection, showLab
         { selector: "node:selected", style: { "border-width": 3, "border-color": "#ffffff" } },
         { selector: "edge", style: { width: "data(strength)", "line-color": "#536d88", "curve-style": "bezier", opacity: 0.68 } },
         { selector: "edge.inferred", style: { "line-style": "dashed", "line-color": "#9e826f" } },
+        { selector: "edge.exclusive", style: { "line-color": "#e9ae69", "target-arrow-shape": "triangle", "target-arrow-color": "#e9ae69" } },
+        { selector: "edge.performance", style: { "line-color": "#65bfb0" } },
+        { selector: "edge.management", style: { "line-color": "#b098e2", "target-arrow-shape": "triangle", "target-arrow-color": "#b098e2" } },
+        { selector: "edge.mentorship", style: { "line-color": "#71a9e4", "target-arrow-shape": "triangle", "target-arrow-color": "#71a9e4" } },
         { selector: "edge.highlight, edge:selected", style: { width: 3.5, opacity: 1, "line-color": "#f4b46f" } },
       ],
       layout: graph.nodes.length > 2 ? { name: "cose", animate: false, fit: true, randomize: true, nodeDimensionsIncludeLabels: true, idealEdgeLength: 90, nodeRepulsion: 14000, padding: 36 } : { name: "circle", padding: 44 },

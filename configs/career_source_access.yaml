@@ -1,0 +1,15 @@
+publishers:
+  vnexpress.net: {kind: news, access: metadata_and_fact_notes, policy_url: 'https://vnexpress.net/dieu-khoan-su-dung'}
+  thanhnien.vn: {kind: news, access: metadata_and_fact_notes, policy_url: 'https://thanhnien.vn/user/policy.html'}
+  tuoitre.vn: {kind: news, access: metadata_and_fact_notes, policy_url: 'https://tuoitre.vn/rss.htm'}
+  vietnamnet.vn: {kind: news, access: metadata_and_fact_notes, policy_url: 'https://account.vietnamnet.vn/terms'}
+  dantri.com.vn: {kind: news, access: metadata_and_fact_notes, policy_url: 'https://dantri.com.vn/rss.htm'}
+  nld.com.vn: {kind: news, access: metadata_only, policy_url: null}
+  vtv.vn: {kind: news, access: metadata_and_fact_notes, policy_url: 'https://vtv.vn/rss.htm'}
+  znews.vn: {kind: news, access: metadata_and_fact_notes, policy_url: null}
+  thethaovanhoa.vn: {kind: news, access: metadata_and_fact_notes, policy_url: null}
+  vieon.vn: {kind: official, access: metadata_and_fact_notes, policy_url: 'https://vieon.vn/'}
+  wmg.com: {kind: official, access: metadata_and_fact_notes, policy_url: 'https://www.wmg.com/faq'}
+  wikidata.org: {kind: structured, access: cc0_structured, policy_url: 'https://www.wikidata.org/wiki/Wikidata:Licensing'}
+  musicbrainz.org: {kind: structured, access: core_cc0_only, policy_url: 'https://musicbrainz.org/doc/About/Data_License'}
+rights_model: No news article body or excerpt is downloaded or cached by this workflow. Imported notes are original factual summaries with bibliographic provenance.

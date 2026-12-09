@@ -1,5 +1,5 @@
-version: vmg-kg-1
-entities: [Artist, Song, Album, Collective, Competition, Genre]
+version: vmg-kg-2
+entities: [Artist, Song, Album, Collective, Competition, Genre, Organization]
 entity_required: [id, type, name]
 relationship_required: [source, relation, target, source_url, source_record, evidence, attribution_method, validation_status, storage_rights]
 relations:
@@ -17,3 +17,9 @@ relations:
   STAGE_OF: [[Album], Competition]
   HAS_GENRE: [[Artist, Song, Album], Genre]
   CATALOG_ASSOCIATION: [[Artist], Song]
+  WROTE_EXCLUSIVELY_FOR: [[Artist], Artist]
+  PERFORMED_WITH: [[Artist], Artist]
+  MEMBER_OF: [[Artist], Collective]
+  CO_FOUNDED_GROUP_WITH: [[Artist], Artist]
+  MANAGED_BY: [[Artist], Organization]
+  SIGNED_TO_LABEL: [[Artist], Organization]
