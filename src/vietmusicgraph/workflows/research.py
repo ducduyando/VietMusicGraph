@@ -37,6 +37,7 @@ EVIDENCE_TASKS = {
     "heldout_extraction_benchmark": ("extraction_protocol_benchmark",),
     "network_projection_sensitivity": ("graph_enrichment",),
     "graphrag_benchmark": ("model_benchmark",),
+    "graphrag_language_challenge": ("network_g0",),
     "enrichment_qa_benchmark": ("graph_enrichment",),
     "enrichment_path_challenge": ("graph_enrichment",),
 }
@@ -409,6 +410,21 @@ class Research:
                     snapshots, out, include_multi_hop=task == "enrichment_path_challenge"
                 )
                 return metrics, [out / "benchmark_manifest.json", out / "enrichment_answerability.csv"]
+            case "graphrag_language_challenge":
+                from vietmusicgraph.evaluation.language_challenge import run_language_challenge
+                from vietmusicgraph.graphrag.service import GraphQA
+
+                snapshot, analytics = self.snapshot("G0"), self.analytics_directory("G0")
+                out = self.out / task
+                metrics = run_language_challenge(
+                    GraphQA.from_paths(snapshot, analytics_dir=analytics),
+                    self.root / "data/benchmarks/graphrag_language_challenge.jsonl",
+                    self.root / self.cfg["results_dir"] / "graphrag/benchmark_questions.jsonl",
+                    snapshot / "manifest.json",
+                    analytics / "analysis_manifest.json",
+                    out,
+                )
+                return metrics, [out / "benchmark_manifest.json", out / "language_challenge_comparison.csv"]
             case "graphrag_benchmark":
                 from vietmusicgraph.evaluation.fair_graphrag import run_fair_qa
 
@@ -505,6 +521,8 @@ def run_research(root, args):
             ("revalidate_extraction",) if config.get("replay_extraction") else ("model_extraction",)
         )
         dependencies.update(EVIDENCE_TASKS)
+        if not args.task and not (root / "data/benchmarks/graphrag_language_challenge.jsonl").is_file():
+            del dependencies["graphrag_language_challenge"]
     elif args.task and any(task in EVIDENCE_TASKS for task in args.task):
         raise ValueError("Use configs/evidence_experiments.yaml for the evidence research tasks")
     plan = _plan(args.task, dependencies)
@@ -547,6 +565,15 @@ def run_research(root, args):
             task_inputs = inputs + [
                 out for parent in dependencies[task] for out in state.get(parent, {}).get("outputs", [])
             ]
+            if task == "graphrag_language_challenge":
+                task_inputs += [
+                    _artifact(root, path)
+                    for path in (
+                        root / "data/benchmarks/graphrag_language_challenge.jsonl",
+                        root / config["results_dir"] / "graphrag/benchmark_questions.jsonl",
+                    )
+                    if path.is_file()
+                ]
             if (
                 task != "preflight"
                 and previous.get("status") == "PASS"
