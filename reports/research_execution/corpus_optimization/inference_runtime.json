@@ -1,0 +1,26 @@
+{
+  "new_requests": {
+    "n": 154,
+    "schema_valid": 148,
+    "median_original_latency_seconds": 6.4023151000073995,
+    "median_prompt_tokens": 476.0,
+    "decode_tokens_per_second": 51.594721149669354,
+    "last_reason_counts": {
+      "stop": 148,
+      "length": 6
+    }
+  },
+  "reused_responses_original_timings": {
+    "n": 97,
+    "schema_valid": 97,
+    "median_original_latency_seconds": 6.871482300004573,
+    "median_prompt_tokens": 492,
+    "decode_tokens_per_second": 52.72304807821266,
+    "last_reason_counts": {
+      "stop": 97
+    }
+  },
+  "source_run": "corpus-enrichment-final",
+  "context_tokens": 2048,
+  "generation_tokens": 448
+}

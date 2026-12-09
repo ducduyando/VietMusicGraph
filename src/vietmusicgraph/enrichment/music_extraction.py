@@ -205,7 +205,7 @@ class Dictionary:
                     span.update(entity_id=linked, linking_method=method, status="linked")
         return spans
 
-    def model_spans(self, text, rows, context=()):
+    def model_spans(self, text, rows, context=(), *, source_quotes=()):
         results, errors = [], Counter()
         seen = set()
         for row in rows:
@@ -214,6 +214,24 @@ class Dictionary:
                 errors["bad_label_or_empty"] += 1
                 continue
             occurrences = list(re.finditer(r"(?<!\w)" + re.escape(surface) + r"(?!\w)", text, flags=re.I))
+            if len(occurrences) > 1 and source_quotes:
+                anchored = set()
+                for proposal in source_quotes:
+                    quote = proposal.get("evidence")
+                    if not quote or key(surface) not in {
+                        key(proposal.get(role, "")) for role in ("subject", "object")
+                    }:
+                        continue
+                    start = text.find(quote)
+                    if start < 0 or text.find(quote, start + 1) >= 0:
+                        continue
+                    anchored.update(
+                        match
+                        for match in occurrences
+                        if start <= match.start() and match.end() <= start + len(quote)
+                    )
+                if len(anchored) == 1:
+                    occurrences = list(anchored)
             if len(occurrences) != 1:
                 errors["absent_or_multiple_span"] += 1
                 continue

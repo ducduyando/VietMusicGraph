@@ -423,7 +423,9 @@ class Research:
                     return {"status": "BLOCKED", "reason": "Configure a frozen extraction run to replay"}, []
                 original = self.out.parent / source_run / "extraction_validated"
                 out = self.out / "extraction_validated"
-                value = replay_evidence(self.root, original, out)
+                value = replay_evidence(
+                    self.root, original, out, recover_spans=self.cfg.get("quote_anchored_span_replay", False)
+                )
                 return value, [
                     out / "extraction_summary.json",
                     out / "entity_extraction/entity_predictions.jsonl",
@@ -689,7 +691,7 @@ def run_research(root, args):
             else:
                 try:
                     guard = (
-                        file_lock(root / "data/cache/ollama-inference.lock", timeout=300)
+                        file_lock(root / "data/cache/ollama-inference.lock", timeout=3600)
                         if task in MODEL_TASKS
                         else nullcontext()
                     )

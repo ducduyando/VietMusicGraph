@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 from tests.unit.test_graph_schema import sample_preview
+from vietmusicgraph.enrichment.music_extraction import Dictionary
 from vietmusicgraph.evaluation.review import create_review, evaluate_review
 from vietmusicgraph.ingestion.adapters.wikidata import WikipediaWikidataAdapter
 from vietmusicgraph.knowledge_graph.identity_resolution import CandidateRegistry
@@ -13,6 +14,16 @@ from vietmusicgraph.preprocessing.normalize import match_key
 
 
 class ResearchContractsTests(unittest.TestCase):
+    def test_repeated_span_needs_one_exact_source_quote(self):
+        dictionary = Dictionary(sample_preview())
+        text = "Nghệ sĩ A sinh năm 1990. Nghệ sĩ A trình bày Bài thử."
+        mentions = [{"surface": "Nghệ sĩ A", "type": "Artist"}]
+        quote = {"subject": "Nghệ sĩ A", "object": "Bài thử", "evidence": "Nghệ sĩ A trình bày Bài thử."}
+        self.assertEqual(dictionary.model_spans(text, mentions)[0], [])
+        single, _ = dictionary.model_spans(text, mentions, source_quotes=[quote])
+        self.assertEqual([row["start"] for row in single], [text.rindex("Nghệ sĩ A")])
+        self.assertEqual(dictionary.model_spans(text + " " + text, mentions, source_quotes=[quote])[0], [])
+
     def test_model_cap_and_structured_output(self):
         registry = ModelRegistry()
         model = ModelConfig("fixture", "rev", MAX_PARAMETERS, ("vi",))

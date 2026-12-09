@@ -2,6 +2,7 @@
 
 from collections import Counter
 import logging
+import json
 from random import Random
 
 import requests
@@ -13,6 +14,7 @@ from vietmusicgraph.enrichment.corpus_builder import jsonl
 from vietmusicgraph.enrichment.music_extraction import (
     Dictionary,
     assess_model_relations,
+    candidate_entity_id,
     identifier,
     rule_relations,
 )
@@ -423,7 +425,7 @@ def run_extraction(
     return stats
 
 
-def replay_evidence(root, source, output):
+def replay_evidence(root, source, output, *, recover_spans=False):
     """Revalidate a completed window subset without calling or rewriting the model."""
     original = read_json(source / "extraction_summary.json")
     corpus = root / "data/canonical/corpus"
@@ -433,6 +435,8 @@ def replay_evidence(root, source, output):
     originals = read_jsonl(source / "relation_extraction/candidate_relations.jsonl")
     proposals = {row["candidate_id"]: row for row in originals}
     mentions = read_jsonl(source / "entity_extraction/entity_predictions.jsonl")
+    mention_ids = {row["mention_id"] for row in mentions}
+    aligned = 0
     added = set()
     checkpoints = sorted((source / "model_corpus_predictions").glob("*.json"))
     if len(checkpoints) != original["model_windows_returned"]:
@@ -451,7 +455,31 @@ def replay_evidence(root, source, output):
         if text != chunk["text"][left:right]:
             raise ValueError("Checkpoint window offsets do not match the frozen corpus")
         known = dictionary.spans(text)
-        union = {(row["start"], row["end"], row["type"]): row for row in (*known, *prediction["spans"])}
+        aligned_spans = prediction["spans"]
+        if recover_spans:
+            retained = {(row["start"], row["end"], row["type"]) for row in aligned_spans}
+            linked = [row["entity_id"] for row in known if row["entity_id"]]
+            candidates, _ = dictionary.model_spans(
+                text,
+                json.loads(prediction["text"])["entities"],
+                linked,
+                source_quotes=prediction.get("raw_relations", ()),
+            )
+            recovered = [row for row in candidates if (row["start"], row["end"], row["type"]) not in retained]
+            for row in recovered:
+                if row["status"] == "new_candidate":
+                    row["candidate_entity_id"] = candidate_entity_id(
+                        chunk["document_id"], row["type"], row["surface"]
+                    )
+            for item in _mentions(
+                recovered, {**chunk, "start": start}, "slm_quote_aligned_replay", prediction.get("model")
+            ):
+                if item["mention_id"] not in mention_ids:
+                    mention_ids.add(item["mention_id"])
+                    mentions.append(item)
+                    aligned += 1
+            aligned_spans = [*aligned_spans, *recovered]
+        union = {(row["start"], row["end"], row["type"]): row for row in (*known, *aligned_spans)}
         validated, _ = assess_model_relations(
             text, prediction.get("raw_relations", ()), union.values(), rule_relations(text, known)
         )
@@ -474,6 +502,8 @@ def replay_evidence(root, source, output):
         "checkpoint_count": len(checkpoints),
         "corpus_manifest_sha256": sha256(corpus / "manifest.json"),
     }
+    if recover_spans:
+        result["new_quote_anchored_mentions"] = aligned
     atomic_json(output / "extraction_summary.json", result)
     return result
 
