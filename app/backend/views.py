@@ -19,7 +19,7 @@ from vietmusicgraph.preprocessing.normalize import accentless_candidate_key, mat
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICIES = {"strict": {"strict"}, "working": {"strict", "working_only"}}
-SNAPSHOTS = ("G0", "G2")
+SNAPSHOTS = ("G0", "G2", "G2_IMPROVED")
 
 
 def snapshot_path(name):

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export type Snapshot = "G0" | "G2";
+export type Snapshot = "G0" | "G2" | "G2_IMPROVED";
 export type Policy = "working" | "strict";
 export type Scope = { snapshot: Snapshot; policy: Policy };
 export type NodeRow = { id: string; name: string; type: string; aliases: string[]; sources: string[]; primary_role?: string; secondary_roles?: string[]; centrality?: number; community?: number };

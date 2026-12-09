@@ -14,6 +14,7 @@ from vietmusicgraph.core.tables import write_table
 from vietmusicgraph.enrichment.corpus_builder import jsonl
 from vietmusicgraph.enrichment.music_extraction import (
     Dictionary,
+    candidate_entity_id,
     SEMANTIC,
     assess_model_relations,
     rule_relations,
@@ -49,6 +50,8 @@ OUTPUT = _object(
         "relations": {"type": "array", "items": RELATION_SCHEMA, "maxItems": 6},
     }
 )
+ENTITY_OUTPUT = _object({"entities": OUTPUT["properties"]["entities"]})
+RELATION_OUTPUT = _object({"relations": OUTPUT["properties"]["relations"]})
 
 
 def _valid(value, schema):
@@ -85,6 +88,7 @@ def inference_settings(root, model, cache, config):
         context=config["context_tokens"],
         tokens=config["generation_tokens"],
         timeout=config["timeout_seconds"],
+        thinking=False if model in config.get("disable_thinking", ()) else None,
     )
 
 
@@ -100,9 +104,55 @@ def prompt_for(instructions, text, *, examples=(), hints=()):
     return f"{instructions}\nQuan hệ hợp lệ theo schema: {shapes}.\nTrả đúng dạng JSON entities (surface,type), relations (subject,predicate,object,evidence).\n{payload}"
 
 
-def run_inference(model, dictionary, instructions, text, *, examples=(), hints=()):
-    prompt = prompt_for(instructions, text, examples=examples, hints=hints)
-    response = model.generate(prompt, OUTPUT)
+def _protocol_response(model, instructions, text, protocol, examples, hints):
+    if protocol == "separate_ner_re":
+        first = model.generate(
+            "Liệt kê tên thực thể tiếng Việt đúng nguyên văn, phân loại người, bài hát, album, nhóm, cuộc thi hoặc thể loại.\n"
+            + text,
+            ENTITY_OUTPUT,
+        )
+        try:
+            entities = json.loads(first["text"])
+        except (ValueError, TypeError):
+            return first
+        if not _valid(entities, ENTITY_OUTPUT):
+            return first
+        second = model.generate(
+            prompt_for(
+                "Chỉ tìm quan hệ được câu văn khẳng định rõ. Chép nguyên văn câu bằng chứng.",
+                text,
+                hints=entities["entities"],
+            ),
+            RELATION_OUTPUT,
+        )
+        try:
+            relations = json.loads(second["text"])
+        except (ValueError, TypeError):
+            relations = {}
+        return {
+            **second,
+            "text": json.dumps(
+                {**entities, **(relations if isinstance(relations, dict) else {})}, ensure_ascii=False
+            ),
+            "latency_seconds": first["latency_seconds"] + second["latency_seconds"],
+            "decode_seconds": first["decode_seconds"] + second["decode_seconds"],
+            "output_tokens": (first["output_tokens"] or 0) + (second["output_tokens"] or 0),
+            "finish_reason": "length"
+            if "length" in (first["finish_reason"], second["finish_reason"])
+            else second["finish_reason"],
+        }
+    if protocol == "candidate_assisted":
+        instructions = (
+            "Tìm tên thực thể xuất hiện đúng nguyên văn, kể cả tên ngoài danh sách gợi ý. Trích tối đa ba quan hệ "
+            "được câu văn khẳng định và ghi nguyên văn bằng chứng. Không suy đoán từ việc hai tên đứng gần nhau."
+        )
+    return model.generate(prompt_for(instructions, text, examples=examples, hints=hints), OUTPUT)
+
+
+def run_inference(
+    model, dictionary, instructions, text, *, examples=(), hints=(), document_id=None, protocol="joint"
+):
+    response = _protocol_response(model, instructions, text, protocol, examples, hints)
     try:
         parsed = json.loads(response["text"])
     except (ValueError, TypeError):
@@ -112,8 +162,14 @@ def run_inference(model, dictionary, instructions, text, *, examples=(), hints=(
     raw_mentions = dictionary.spans(text)
     context = [m["entity_id"] for m in raw_mentions if m["entity_id"]]
     spans, errors = dictionary.model_spans(text, parsed["entities"], context)
+    if document_id:
+        for mention in spans:
+            if mention["status"] == "new_candidate":
+                mention["candidate_entity_id"] = candidate_entity_id(
+                    document_id, mention["type"], mention["surface"]
+                )
     union = sorted(
-        {(m["start"], m["end"], m["type"]): m for m in spans + raw_mentions}.values(),
+        {(m["start"], m["end"], m["type"]): m for m in raw_mentions + spans}.values(),
         key=lambda m: m["start"],
     )
     rule_rows = rule_relations(text, raw_mentions)
@@ -284,16 +340,33 @@ def choose_samples(references, split, limit, seed):
 
 
 def _evaluate_model(
-    model, refs, rows, dictionary, instructions, directory, *, examples=(), conditioned=False
+    model,
+    refs,
+    rows,
+    dictionary,
+    instructions,
+    directory,
+    *,
+    examples=(),
+    conditioned=False,
+    protocol="joint",
+    new_sample_budget=None,
 ):
     directory.mkdir(parents=True, exist_ok=True)
     predictions = {}
+    consecutive_failures = 0
+    newly_attempted = 0
     for row in rows:
         index = row["sample_id"]
         target = directory / f"{index}.json"
         if target.exists():
             result = read_json(target)
         else:
+            if consecutive_failures >= 3:
+                break
+            if new_sample_budget is not None and newly_attempted >= new_sample_budget:
+                continue
+            newly_attempted += 1
             hints = (
                 [
                     {key: m[key] for key in ("surface", "type")}
@@ -305,24 +378,35 @@ def _evaluate_model(
             )
             try:
                 result = run_inference(
-                    model, dictionary, instructions, row["text"], examples=examples, hints=hints
+                    model,
+                    dictionary,
+                    instructions,
+                    row["text"],
+                    examples=examples,
+                    hints=hints,
+                    protocol=protocol,
                 )
             except (requests.RequestException, ValueError) as exc:
                 result = {"error": type(exc).__name__, "spans": [], "relations": []}
+                consecutive_failures += 1
             if "error" not in result:
                 atomic_json(target, result)
+        if "error" not in result:
+            consecutive_failures = 0
         predictions[index] = result
     returned = [row for row in predictions.values() if "error" not in row]
     latencies = [row["latency_seconds"] for row in returned]
     decode = sum(row["decode_seconds"] for row in returned)
     return {
         **measure(predictions, refs),
-        "attempted": len(rows),
+        "scheduled": len(rows),
+        "attempted": len(predictions),
         "returned": len(returned),
         "valid_json": sum(row["json_valid"] for row in returned),
         "valid_schema": sum(row["schema_valid"] for row in returned),
         "truncated": sum(row["finish_reason"] == "length" for row in returned),
-        "failures": len(rows) - len(returned),
+        "failures": len(predictions) - len(returned),
+        "unattempted": len(rows) - len(predictions),
         "median_latency_seconds": median(latencies) if latencies else None,
         "mean_latency_seconds": mean(latencies) if latencies else None,
         "decode_tokens_per_second": sum(row["output_tokens"] or 0 for row in returned) / decode
@@ -359,7 +443,7 @@ def run_model_benchmark(root, output, config_path, *, model_names=None, max_samp
             {**model.metadata, "status": "PASS" if result["returned"] == len(rows) else "PARTIAL", **result}
         )
         rank = (
-            result["entity_matches"] + result["relation_matches"],
+            (result["entity_positive_coverage"] or 0) + (result["relation_positive_coverage"] or 0),
             result["valid_schema"],
             -(result["median_latency_seconds"] or 0),
         )
@@ -373,7 +457,7 @@ def run_model_benchmark(root, output, config_path, *, model_names=None, max_samp
     selected = {
         "status": "PASS" if best[1] else "BLOCKED",
         "selected": best[1],
-        "selection_rule": "most matched positive silver annotations, then schema-valid outputs, then median latency",
+        "selection_rule": "equal-weight positive silver span and relation coverage, then schema validity, then median latency",
         "development_sample_count": len(rows),
         "prompt_sha256": sha256(instructions.encode()).hexdigest(),
         "frozen_sample_ids": [row["sample_id"] for row in rows],
@@ -414,7 +498,7 @@ def run_model_benchmark(root, output, config_path, *, model_names=None, max_samp
     return selected
 
 
-def heldout_variants(root, directory, config, model, dictionary, refs):
+def heldout_variants(root, directory, config, model, dictionary, refs, *, new_sample_budget=None):
     seed = config["seed"]
     instructions = development_examples(root)
     rows = choose_samples(refs, "test", config["evaluation_samples"], seed)
@@ -432,10 +516,15 @@ def heldout_variants(root, directory, config, model, dictionary, refs):
         rule_predictions[row["sample_id"]] = {"spans": spans, "relations": rule_relations(row["text"], spans)}
     data = [{"method": "dictionary_and_rules", "attempted": len(rows), **measure(rule_predictions, refs)}]
     if model:
-        for name, examples, conditioned in (
-            ("slm_zero_shot", (), False),
-            ("slm_few_shot", demos, False),
-            ("slm_context_conditioned", (), True),
+        for name, examples, conditioned, protocol in (
+            ("slm_zero_shot", (), False, "joint"),
+            ("slm_few_shot", demos, False, "joint"),
+            (
+                "slm_context_conditioned",
+                (),
+                True,
+                "candidate_assisted" if "window_chars" in config else "joint",
+            ),
         ):
             data.append(
                 {
@@ -449,7 +538,55 @@ def heldout_variants(root, directory, config, model, dictionary, refs):
                         directory / name,
                         examples=examples,
                         conditioned=conditioned,
+                        protocol=protocol,
+                        new_sample_budget=new_sample_budget,
                     ),
                 }
             )
     return data
+
+
+def benchmark_extraction_protocols(root, output, config_path, model, *, limit=16):
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    graph = read_json(root / "data/snapshots/G0/preview.json")
+    dictionary = Dictionary(graph)
+    refs, _ = build_silver(root, output / "silver", graph, dictionary)
+    rows = choose_samples(refs, "development", limit, config["seed"])
+    selected_ids = {row["sample_id"] for row in rows}
+    comparison = []
+    for protocol in ("joint", "separate_ner_re", "candidate_assisted"):
+        comparison.append(
+            {
+                "protocol": protocol,
+                **_evaluate_model(
+                    model,
+                    {key: refs[key] for key in selected_ids},
+                    rows,
+                    dictionary,
+                    development_examples(root),
+                    output / "predictions" / protocol,
+                    conditioned=protocol == "candidate_assisted",
+                    protocol=protocol,
+                ),
+            }
+        )
+    best = max(
+        comparison,
+        key=lambda p: (
+            (p["entity_positive_coverage"] or 0) + (p["relation_positive_coverage"] or 0),
+            p["valid_schema"],
+            -(p["median_latency_seconds"] or 0),
+        ),
+    )
+    summary = {
+        "status": "PASS" if all(p["returned"] == len(rows) for p in comparison) else "PARTIAL",
+        "selection_scope": "development_positive_silver",
+        "selected_protocol": best["protocol"],
+        "samples": len(rows),
+        "model": model.metadata,
+        "options": model.options,
+        "sample_ids": [row["sample_id"] for row in rows],
+    }
+    write_table(output / "protocol_comparison.csv", comparison)
+    atomic_json(output / "protocol_manifest.json", summary)
+    return summary

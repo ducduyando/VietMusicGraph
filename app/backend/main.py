@@ -2,12 +2,15 @@
 
 from functools import lru_cache
 import logging
+import os
+from threading import Lock
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+import requests
 
 from vietmusicgraph.knowledge_graph.schema import NODE_TYPES, SCHEMA
 
@@ -24,11 +27,12 @@ from .views import (
     snapshot_path,
 )
 
-Snapshot = Literal["G0", "G2"]
+Snapshot = Literal["G0", "G2", "G2_IMPROVED"]
 Policy = Literal["strict", "working"]
 Identifier = Annotated[str, Query(min_length=1, max_length=180)]
 router = APIRouter()
 LOGGER = logging.getLogger(__name__)
+INFERENCE_LOCK = Lock()
 
 
 class GraphNode(BaseModel):
@@ -378,6 +382,22 @@ def _qa_engine(snapshot, corpus, analytics, policy, _artifact_stamps):
     return engine
 
 
+@lru_cache(maxsize=2)
+def _qa_model(tag):
+    from vietmusicgraph.models.ollama_runtime import LocalModel
+
+    return LocalModel(
+        "http://127.0.0.1:11434",
+        tag,
+        ROOT / "data/cache/model_responses",
+        seed=20261209,
+        context=2048,
+        tokens=448,
+        timeout=35,
+        thinking=False if tag.startswith(("qwen3:", "qwen3.5:")) else None,
+    )
+
+
 @router.post("/chat/query")
 def chat(body: ChatRequest):
     view = _view(body.snapshot)
@@ -390,10 +410,27 @@ def chat(body: ChatRequest):
     tracked_files = (snapshot / "manifest.json", corpus / "manifest.json", analytics)
     try:
         stamps = tuple(path.stat().st_mtime_ns if path.is_file() else None for path in tracked_files)
+        synthetic = view.manifest.get("source_rights_status", "").startswith("Synthetic")
         engine = _qa_engine(
-            snapshot, corpus if stamps[1] else None, analytics if stamps[2] else None, body.policy, stamps
+            snapshot,
+            corpus if stamps[1] and not synthetic else None,
+            analytics if stamps[2] else None,
+            body.policy,
+            stamps,
         )
-        result = engine.answer(body.question.strip(), method="hybrid_sna", max_hops=body.max_hops, limit=12)
+        from vietmusicgraph.graphrag.model_reasoning import answer_with_model
+
+        tag = os.getenv("VMG_APP_MODEL")
+        if tag:
+            with INFERENCE_LOCK:
+                try:
+                    model = _qa_model(tag)
+                except (ValueError, KeyError, requests.RequestException):
+                    LOGGER.warning("Configured local QA model is unavailable")
+                    model = None
+                result = answer_with_model(engine, model, body.question.strip(), max_hops=body.max_hops)
+        else:
+            result = answer_with_model(engine, None, body.question.strip(), max_hops=body.max_hops)
     except (ImportError, OSError, ValueError, KeyError, TypeError) as error:
         raise HTTPException(503, "Không thể truy xuất đủ dữ liệu từ bộ chỉ mục cục bộ.") from error
     for item in result.get("sources", []):
@@ -424,7 +461,7 @@ def chat(body: ChatRequest):
     ids.update(edge[key] for edge in edges for key in ("source", "target"))
     return {
         **result,
-        "mode": "deterministic_graph_and_text_retrieval",
+        "mode": result["execution_mode"],
         "text_retrieval": "lexical_and_dense" if engine.dense else "lexical" if engine.text_index else None,
         "graph": score_graph(view, body.policy, view.graph_for(sorted(ids), edges)),
     }

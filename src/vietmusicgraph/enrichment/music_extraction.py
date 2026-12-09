@@ -6,7 +6,7 @@ from hashlib import sha256
 import re
 
 from vietmusicgraph.knowledge_graph.schema import NODE_TYPES, SCHEMA
-from vietmusicgraph.preprocessing.normalize import match_key
+from vietmusicgraph.preprocessing.normalize import accentless_candidate_key, match_key
 
 TOKEN = re.compile(r"\w+|[^\w\s]", re.UNICODE)
 SENTENCE = re.compile(r"[^.!?\n]+(?:[.!?]+|$)")
@@ -55,6 +55,7 @@ class Dictionary:
     def __init__(self, graph):
         self.nodes = {n["id"]: n for n in graph["nodes"]}
         self.names = defaultdict(set)
+        self.unaccented = defaultdict(set)
         self.forms = {}
         for node in self.nodes.values():
             aliases = node.get("aliases") or ()
@@ -64,6 +65,7 @@ class Dictionary:
                 normalized = key(form)
                 if normalized and len(normalized) >= 3:
                     self.names[normalized].add(node["id"])
+                    self.unaccented[accentless_candidate_key(form)].add(node["id"])
                     self.forms[normalized] = tuple(TOKEN.findall(normalized))
         self.prefixes = defaultdict(lambda: defaultdict(list))
         for normalized, words in self.forms.items():
@@ -117,6 +119,13 @@ class Dictionary:
                 return scores[0][1], candidates, "two_context_neighbors"
         if candidates:
             return None, candidates, "ambiguous"
+        normalized_options = sorted(
+            identifier
+            for identifier in self.unaccented.get(accentless_candidate_key(surface), ())
+            if not kind or self.nodes[identifier]["type"] == kind
+        )
+        if normalized_options:
+            return None, normalized_options, "diacritic_variant_review"
         if fuzzy and len(k) >= 5:
             options = get_close_matches(k, self.names, n=3, cutoff=0.91)
             proposed = sorted(
@@ -297,45 +306,78 @@ def silver_relations(text, spans, supported):
     return list(found.values())
 
 
+def candidate_entity_id(document_id, kind, surface):
+    return f"text:{kind.lower()}:{identifier(document_id, kind, key(surface))}"
+
+
 def assess_model_relations(text, rows, mentions, rules):
+    from vietmusicgraph.knowledge_graph.semantic_evidence import enclosing_clause, semantic_issue
+
     accepted, rejected = [], []
-    mapping = {key(m["surface"]): m for m in mentions if m["entity_id"]}
+    mapping = defaultdict(dict)
+    for mention in mentions:
+        endpoint = mention.get("entity_id") or mention.get("candidate_entity_id")
+        if endpoint:
+            mapping[key(mention["surface"])][endpoint] = mention
     rule_ids = {(r["subject_id"], r["predicate"], r["object_id"]) for r in rules}
     for row in rows:
-        left, right = mapping.get(key(row["subject"])), mapping.get(key(row["object"]))
+        subject, obj = mapping[key(row["subject"])], mapping[key(row["object"])]
         relation, quote = row["predicate"], row["evidence"].strip()
         start = text.find(quote)
         category = None
         if relation not in SEMANTIC:
             category = "label"
-        elif not left or not right:
-            category = "unlinked_or_ambiguous"
-        elif left["type"] not in SCHEMA[relation][0] or right["type"] != SCHEMA[relation][1]:
-            category = "direction_or_type"
-        elif (
-            start < 0
-            or not quote
-            or NEGATION.search(quote)
-            or key(row["subject"]) not in key(quote)
-            or key(row["object"]) not in key(quote)
-        ):
+        elif not quote or start < 0 or text.find(quote, start + 1) != -1:
             category = "evidence_quote"
-        elif (left["entity_id"], relation, right["entity_id"]) not in rule_ids:
-            category = "requires_independent_evidence_review"
-        if category:
-            rejected.append({**row, "reason": category})
         else:
-            accepted.append(
-                {
-                    "subject_id": left["entity_id"],
+            sources, target = SCHEMA[relation]
+            compatible_left = [(i, m) for i, m in subject.items() if m["type"] in sources]
+            compatible_right = [(i, m) for i, m in obj.items() if m["type"] == target]
+            if not subject or not obj or len(compatible_left) > 1 or len(compatible_right) > 1:
+                category = "unlinked_or_ambiguous"
+            elif not compatible_left or not compatible_right:
+                category = "direction_or_type"
+            else:
+                subject_id, left = compatible_left[0]
+                object_id, right = compatible_right[0]
+                if subject_id == object_id:
+                    category = "direction_or_type"
+                else:
+                    clause = enclosing_clause(text, start, start + len(quote))
+                    category = semantic_issue(
+                        quote, left["surface"], relation, right["surface"], clause=clause
+                    )
+        if category:
+            rejection = {**row, "reason": category}
+            if category in {"unsupported_relation_semantics", "negated_or_uncertain_evidence"}:
+                rejection["proposal"] = {
+                    "subject_id": subject_id,
                     "predicate": relation,
-                    "object_id": right["entity_id"],
+                    "object_id": object_id,
                     "subject": left["surface"],
                     "object": right["surface"],
                     "evidence": quote,
                     "start": start,
                     "end": start + len(quote),
-                    "method": "model_and_explicit_pattern",
+                    "method": "model_unverified_source_span",
+                    "candidate_origin": "uncertain",
+                    "semantic_reason": category,
+                }
+            rejected.append(rejection)
+        else:
+            shared = (subject_id, relation, object_id) in rule_ids
+            accepted.append(
+                {
+                    "subject_id": subject_id,
+                    "predicate": relation,
+                    "object_id": object_id,
+                    "subject": left["surface"],
+                    "object": right["surface"],
+                    "evidence": quote,
+                    "start": start,
+                    "end": start + len(quote),
+                    "method": "model_and_explicit_pattern" if shared else "model_verified_source_span",
+                    "candidate_origin": "corroborated" if shared else "slm_discovered",
                 }
             )
     return accepted, rejected

@@ -18,6 +18,7 @@ from vietmusicgraph.evaluation.extraction_benchmark import (
     inference_settings,
     run_inference,
 )
+from vietmusicgraph.preprocessing.extraction_windows import covered_characters, extraction_windows
 from vietmusicgraph.workflows.research_inputs import read_jsonl
 
 LOG = logging.getLogger(__name__)
@@ -43,6 +44,7 @@ def _mentions(mentions, chunk, method, model=None):
                 "method": method,
                 "model": model,
                 "source_url": chunk["source_url"],
+                "source_rights": chunk["source_rights"],
             }
         )
     return result
@@ -75,6 +77,30 @@ def _relations(rows, chunk, model=None):
     return result
 
 
+def _fragments(chunks, rule_rows, config):
+    seen = set()
+    for chunk in chunks:
+        if "window_chars" in config:
+            candidates = extraction_windows(
+                chunk, max_chars=config["window_chars"], overlap=config["window_overlap"]
+            )
+        else:
+            evidence = next(
+                (row for row in rule_rows[chunk["chunk_id"]] if row["end"] - row["start"] <= 340), None
+            )
+            left = evidence["start"] if evidence else 0
+            right = evidence["end"] if evidence else min(300, len(chunk["text"]))
+            if not evidence and right < len(chunk["text"]):
+                space = chunk["text"].rfind(" ", left, right)
+                right = space if space > left else right
+            candidates = ({**chunk, "text": chunk["text"][left:right], "start": chunk["start"] + left},)
+        for fragment in candidates:
+            marker = (fragment["document_id"], fragment["start"], len(fragment["text"]))
+            if marker not in seen:
+                seen.add(marker)
+                yield fragment
+
+
 def _write_outputs(out, spans, relations, rejected, stats, variants):
     entities, triples = out / "entity_extraction", out / "relation_extraction"
     jsonl(entities / "entity_predictions.jsonl", spans)
@@ -98,8 +124,14 @@ def _write_outputs(out, spans, relations, rejected, stats, variants):
             "source_url",
             "method",
             "model",
+            "candidate_entity_id",
+            "source_rights",
         )
-        write_table(entities / filename, (r for r in spans if r["status"] == label), fields=columns)
+        write_table(
+            entities / filename,
+            ({key: r.get(key) for key in columns} for r in spans if r["status"] == label),
+            fields=columns,
+        )
     write_table(
         entities / "entity_type_distribution.csv",
         [{"type": key, "count": count} for key, count in stats["entity_types"].items()],
@@ -117,15 +149,21 @@ def _write_outputs(out, spans, relations, rejected, stats, variants):
     atomic_json(entities / "evaluation_metrics.json", {"coverage": stats, "heldout": variants})
     jsonl(triples / "extracted_relations.jsonl", relations)
     write_table(triples / "accepted_relation_candidates.csv", relations)
+    rejection_columns = ("subject", "predicate", "object", "evidence", "reason", "chunk_id")
+    rejected_rows = [{key: row.get(key) for key in rejection_columns} for row in rejected]
     write_table(
         triples / "rejected_relations.csv",
-        rejected,
-        fields=("subject", "predicate", "object", "evidence", "reason", "chunk_id"),
+        rejected_rows,
+        fields=rejection_columns,
     )
     write_table(
         triples / "unresolved_relations.csv",
-        (r for r in rejected if r["reason"] == "unlinked_or_ambiguous"),
-        fields=("subject", "predicate", "object", "evidence", "reason", "chunk_id"),
+        (
+            r
+            for r in rejected_rows
+            if r["reason"] in {"unlinked_or_ambiguous", "unsupported_relation_semantics"}
+        ),
+        fields=rejection_columns,
     )
     write_table(
         triples / "evidence_validation.csv",
@@ -154,11 +192,21 @@ def _write_outputs(out, spans, relations, rejected, stats, variants):
     atomic_json(triples / "evaluation_metrics.json", {"coverage": stats, "heldout": variants})
 
 
-def run_extraction(root, output, model_config, *, selection=None, model_chunks=None, heldout=True):
+def run_extraction(
+    root,
+    output,
+    model_config,
+    *,
+    selection=None,
+    model_chunks=None,
+    heldout=True,
+    protocol="joint",
+    new_window_budget=None,
+):
     corpus = root / "data/canonical/corpus"
     raw = read_jsonl(corpus / "chunks.jsonl")
     dictionary = Dictionary(read_json(root / "data/snapshots/G0/preview.json"))
-    spans, relations, rejected = {}, {}, []
+    spans, relations, uncertain, rejected = {}, {}, {}, []
     rule_spans, rule_rows = {}, {}
     for chunk in raw:
         keys = dictionary.spans(chunk["text"])
@@ -193,37 +241,66 @@ def run_extraction(root, output, model_config, *, selection=None, model_chunks=N
         )
     )
     limit = config["corpus_model_chunks"] if model_chunks is None else model_chunks
-    attempted = [] if not model else eligible[:limit]
+    selected = [] if not model else eligible[:limit]
+    fragments = list(_fragments(selected, rule_rows, config))
+    originals = {chunk["chunk_id"]: chunk for chunk in selected}
     valid_records = 0
     model_positive = 0
     span_errors = Counter()
-    for chunk in attempted:
-        evidence = next(
-            (row for row in rule_rows[chunk["chunk_id"]] if row["end"] - row["start"] <= 340), None
-        )
-        left = evidence["start"] if evidence else 0
-        right = evidence["end"] if evidence else min(300, len(chunk["text"]))
-        if not evidence and right < len(chunk["text"]):
-            space = chunk["text"].rfind(" ", left, right)
-            right = space if space > left else right
-        fragment = {**chunk, "text": chunk["text"][left:right], "start": chunk["start"] + left}
+    valid_fragments, returned_fragments = [], []
+    new_calls = 0
+    for fragment in fragments:
+        chunk = originals[fragment["chunk_id"]]
+        left = fragment["start"] - chunk["start"]
+        right = left + len(fragment["text"])
         hints = [
             {k: m[k] for k in ("surface", "type")}
             for m in rule_spans[chunk["chunk_id"]]
             if m["entity_id"] and left <= m["start"] < m["end"] <= right
         ][:8]
-        try:
-            result = run_inference(model, dictionary, instructions, fragment["text"], hints=hints)
-        except (requests.RequestException, ValueError) as exc:
-            model_errors[type(exc).__name__] += 1
-            continue
-        record = {
-            **result,
-            "chunk_id": chunk["chunk_id"],
-            "window_start": fragment["start"],
-            "window_chars": len(fragment["text"]),
-        }
-        atomic_json(output / "model_corpus_predictions" / f"{chunk['chunk_id']}.json", record)
+        window_id = identifier(
+            model.metadata["revision"],
+            model.options,
+            instructions,
+            fragment["text"],
+            fragment["document_id"],
+            fragment["start"],
+            hints,
+            protocol,
+            "window-evidence-v1",
+        )
+        checkpoint = output / "model_corpus_predictions" / f"{window_id}.json"
+        if checkpoint.is_file():
+            result = read_json(checkpoint)
+        else:
+            if new_calls >= (new_window_budget or config.get("new_windows_per_run", len(fragments))):
+                continue
+            new_calls += 1
+            try:
+                result = run_inference(
+                    model,
+                    dictionary,
+                    instructions,
+                    fragment["text"],
+                    hints=hints,
+                    document_id=fragment["document_id"],
+                    protocol=protocol,
+                )
+            except (requests.RequestException, ValueError) as exc:
+                model_errors[type(exc).__name__] += 1
+                continue
+            atomic_json(
+                checkpoint,
+                {
+                    **result,
+                    "chunk_id": fragment["chunk_id"],
+                    "window_start": fragment["start"],
+                    "window_chars": len(fragment["text"]),
+                },
+            )
+        returned_fragments.append(fragment)
+        if result["schema_valid"]:
+            valid_fragments.append(fragment)
         valid_records += int(result["schema_valid"])
         model_positive += len(result["spans"])
         span_errors.update(result.get("span_errors", {}))
@@ -239,6 +316,13 @@ def run_extraction(root, output, model_config, *, selection=None, model_chunks=N
                 previous["confirmed_by_model"] = model.metadata
             else:
                 relations[item["candidate_id"]] = item
+        proposals = (row["proposal"] for row in result.get("relation_rejections", []) if row.get("proposal"))
+        for item in _relations(proposals, fragment, model.metadata):
+            uncertain[item["candidate_id"]] = {
+                **item,
+                "validation_status": "inferred_candidate",
+                "experimental_eligibility": "working_only",
+            }
         rejected.extend(
             {**row, "chunk_id": chunk["chunk_id"]} for row in result.get("relation_rejections", [])
         )
@@ -258,9 +342,31 @@ def run_extraction(root, output, model_config, *, selection=None, model_chunks=N
     stats = {
         "chunks_total": len(raw),
         "dictionary_chunks_processed": len(raw),
-        "model_chunks_attempted": len(attempted),
-        "model_schema_valid_chunks": valid_records,
-        "slm_coverage_unit": "one evidence window of at most 340 characters per selected chunk",
+        "model_chunks_attempted": len(selected),
+        "model_schema_valid_chunks": len({row["chunk_id"] for row in valid_fragments}),
+        "model_windows_planned": len(fragments),
+        "model_windows_returned": len(returned_fragments),
+        "model_valid_windows": valid_records,
+        "model_documents_returned": len({row["document_id"] for row in returned_fragments}),
+        "model_partially_or_fully_processed_chunks": len({row["chunk_id"] for row in returned_fragments}),
+        "model_fully_processed_chunks": len(
+            {
+                chunk["chunk_id"]
+                for chunk in selected
+                if any(row["chunk_id"] == chunk["chunk_id"] for row in returned_fragments)
+                and covered_characters(
+                    [row for row in returned_fragments if row["chunk_id"] == chunk["chunk_id"]]
+                )
+                == len(chunk["text"])
+            }
+        ),
+        "model_unique_characters_returned": covered_characters(returned_fragments),
+        "model_unique_characters_schema_valid": covered_characters(valid_fragments),
+        "corpus_unique_characters": covered_characters(raw),
+        "model_protocol": protocol if model else None,
+        "slm_coverage_unit": "sentence windows with source offsets"
+        if "window_chars" in config
+        else "legacy single window",
         "model_raw_aligned_spans": model_positive,
         "model_errors": dict(model_errors),
         "model_span_rejections": dict(span_errors),
@@ -272,9 +378,22 @@ def run_extraction(root, output, model_config, *, selection=None, model_chunks=N
             {(r["subject_id"], r["predicate"], r["object_id"]) for r in unique_relations}
         ),
         "relation_types": dict(Counter(r["predicate"] for r in unique_relations)),
+        "relation_origins": dict(
+            Counter(
+                "corroborated" if r.get("confirmed_by_model") else r.get("candidate_origin", "rule_supported")
+                for r in unique_relations
+            )
+        ),
         "rejected_relations": dict(Counter(r["reason"] for r in rejected)),
         "gold_available": False,
     }
     _write_outputs(output, unique_spans, unique_relations, rejected, stats, variants)
+    jsonl(
+        output / "relation_extraction/candidate_relations.jsonl",
+        (
+            *unique_relations,
+            *(r for key, r in uncertain.items() if key not in relations),
+        ),
+    )
     atomic_json(output / "extraction_summary.json", stats)
     return stats

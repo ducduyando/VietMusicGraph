@@ -29,6 +29,15 @@ DEPENDENCIES = {
     "qa_model_comparison": ("qa_benchmark", "model_benchmark"),
     "qa_enrichment_sensitivity": ("qa_benchmark", "network_g2"),
 }
+EVIDENCE_TASKS = {
+    "application_demo": (),
+    "annotation_preparation": ("preflight",),
+    "extraction_protocol_benchmark": ("model_benchmark",),
+    "heldout_extraction_benchmark": ("extraction_protocol_benchmark",),
+    "network_projection_sensitivity": ("graph_enrichment",),
+    "graphrag_benchmark": ("model_benchmark",),
+    "enrichment_qa_benchmark": ("graph_enrichment",),
+}
 
 
 def add_command(commands):
@@ -38,9 +47,17 @@ def add_command(commands):
     parser.add_argument("action", choices=("run",))
     parser.add_argument("--config", type=Path, default=Path("configs/experiments.yaml"))
     parser.add_argument("--run-id", required=True)
-    parser.add_argument("--task", choices=tuple(DEPENDENCIES), action="append")
+    parser.add_argument("--task", choices=tuple(DEPENDENCIES | EVIDENCE_TASKS), action="append")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--inference-budget", type=int, help="Maximum new window or QA method attempts in this invocation"
+    )
+    parser.add_argument(
+        "--freeze-partial-extraction",
+        action="store_true",
+        help="Freeze a new G1/G2 lineage from completed windows",
+    )
 
 
 def _query_process(args):
@@ -96,12 +113,25 @@ def _artifact(root, path):
 
 
 class Research:
-    def __init__(self, root, run, cfg, previous_manifest):
+    def __init__(
+        self,
+        root,
+        run,
+        cfg,
+        previous_manifest,
+        *,
+        inference_budget=None,
+        freeze_partial=False,
+        explicit_tasks=(),
+    ):
         self.root, self.run, self.cfg = root, run, cfg
         results = root / cfg["results_dir"]
         self.legacy_layout = bool(previous_manifest and "results_path" not in previous_manifest)
         self.out = results if self.legacy_layout else results / run.name
         self.snapshots = root / "data/snapshots" if self.legacy_layout else run / "snapshots"
+        self.inference_budget = inference_budget
+        self.freeze_partial = freeze_partial
+        self.explicit_tasks = explicit_tasks
 
     def snapshot(self, name):
         return (self.root / "data/snapshots" if name == "G0" else self.snapshots) / name
@@ -145,6 +175,17 @@ class Research:
 
     def execute(self, task):
         match task:
+            case "application_demo":
+                from vietmusicgraph.workflows.demo_data import prepare_demo
+
+                out = self.out / "application_demo"
+                return prepare_demo(
+                    self.root,
+                    self.run,
+                    out,
+                    self.metadata("network_analysis"),
+                    code_commit=_commit(self.root),
+                ), [out / "demo_manifest.json"]
             case "preflight":
                 return preflight(self.root, self.run), [self.run / "input_preflight.json"]
             case "network_g0":
@@ -163,6 +204,52 @@ class Research:
                         self.root, checkpoint.parent, self.metadata("model_benchmark")
                     )
                 return result, [checkpoint, table]
+            case "extraction_protocol_benchmark":
+                from vietmusicgraph.evaluation.extraction_benchmark import benchmark_extraction_protocols
+
+                out = self.out / task
+                manifest, table = out / "protocol_manifest.json", out / "protocol_comparison.csv"
+                if manifest.is_file() and table.is_file() and task not in self.explicit_tasks:
+                    return read_json(manifest), [manifest, table]
+                model = self._model()
+                if not model:
+                    return {"status": "BLOCKED", "reason": "No measured model selection"}, []
+                metrics = benchmark_extraction_protocols(
+                    self.root, out, self.metadata("model_benchmark"), model
+                )
+                return metrics, [manifest, table]
+            case "heldout_extraction_benchmark":
+                from vietmusicgraph.enrichment.music_extraction import Dictionary
+                from vietmusicgraph.evaluation.extraction_benchmark import build_silver, heldout_variants
+                from vietmusicgraph.core.tables import write_table
+
+                model = self._model()
+                if not model:
+                    return {"status": "BLOCKED", "reason": "No measured model selection"}, []
+                where = self.out / task
+                graph = read_json(self.snapshot("G0") / "preview.json")
+                dictionary = Dictionary(graph)
+                refs, _ = build_silver(self.root, where / "silver", graph, dictionary)
+                config = yaml.safe_load(self.metadata("model_benchmark").read_text(encoding="utf-8"))
+                rows = heldout_variants(
+                    self.root,
+                    where / "predictions",
+                    config,
+                    model,
+                    dictionary,
+                    refs,
+                    new_sample_budget=max(1, self.inference_budget // 3) if self.inference_budget else None,
+                )
+                write_table(where / "method_comparison.csv", rows)
+                metrics = {
+                    "status": "PASS"
+                    if all(row.get("returned", row["attempted"]) == rows[0]["attempted"] for row in rows)
+                    else "PARTIAL",
+                    "scope": "positive_silver",
+                    "methods": rows,
+                }
+                atomic_json(where / "evaluation_summary.json", metrics)
+                return metrics, [where / "method_comparison.csv", where / "evaluation_summary.json"]
             case "full_corpus_rules" | "model_extraction":
                 from vietmusicgraph.enrichment.extraction_workflow import run_extraction
 
@@ -170,32 +257,76 @@ class Research:
                 where = self.out / ("initial_extraction" if baseline else "extraction_validated")
                 summary = where / "extraction_summary.json"
                 selection = self._selection()
+                protocol_file = self.out / "extraction_protocol_benchmark/protocol_manifest.json"
+                protocol = (
+                    read_json(protocol_file)["selected_protocol"] if protocol_file.is_file() else "joint"
+                )
                 metrics = read_json(summary) if summary.is_file() else {}
+                sealed_slice = (
+                    self.freeze_partial
+                    and task not in self.explicit_tasks
+                    and metrics.get("model_windows_returned")
+                )
                 if not metrics or (
                     not baseline
+                    and not sealed_slice
                     and selection.get("selected")
-                    and not metrics.get("model_schema_valid_chunks")
+                    and (
+                        not metrics.get("model_schema_valid_chunks")
+                        or metrics.get("model_windows_returned", 0) < metrics.get("model_windows_planned", 0)
+                    )
                 ):
                     metrics = run_extraction(
                         self.root,
                         where,
                         self.metadata("model_benchmark"),
                         selection=None if baseline else selection,
-                        heldout=not baseline,
+                        heldout=not baseline and not self.cfg.get("evidence_research"),
+                        protocol=protocol,
+                        new_window_budget=self.inference_budget,
                     )
                 return {
                     **metrics,
-                    "status": "PASS" if baseline or metrics["model_schema_valid_chunks"] else "PARTIAL",
+                    "status": "PASS"
+                    if baseline
+                    or (
+                        metrics["model_schema_valid_chunks"]
+                        and metrics.get("model_windows_returned", 0)
+                        == metrics.get("model_windows_planned", 0)
+                    )
+                    else "PARTIAL",
                 }, [
                     summary,
                     where / "entity_extraction/evaluation_metrics.json",
                     where / "relation_extraction/extracted_relations.jsonl",
+                    *(
+                        p
+                        for p in (
+                            where / "relation_extraction/candidate_relations.jsonl",
+                            where / "entity_extraction/entity_predictions.jsonl",
+                        )
+                        if p.is_file()
+                    ),
                 ]
             case "graph_enrichment":
                 from vietmusicgraph.enrichment.graph_integration import run_enrichment
 
                 path = self.out / "graph_enrichment"
                 source = self.out / "initial_extraction/relation_extraction/extracted_relations.jsonl"
+                entities = None
+                if self.cfg.get("evidence_research"):
+                    directory = self.out / "extraction_validated"
+                    summary = read_json(directory / "extraction_summary.json")
+                    if not summary["model_windows_returned"] or (
+                        not self.freeze_partial
+                        and summary["model_windows_returned"] < summary["model_windows_planned"]
+                    ):
+                        return {
+                            "status": "BLOCKED",
+                            "reason": "Finish the planned inference windows before freezing derived snapshots",
+                        }, []
+                    source = directory / "relation_extraction/candidate_relations.jsonl"
+                    entities = directory / "entity_extraction/entity_predictions.jsonl"
                 value = run_enrichment(
                     self.root,
                     path,
@@ -204,10 +335,56 @@ class Research:
                     self.run.name,
                     code_commit=_commit(self.root),
                     snapshot_dir=None if self.legacy_layout else self.snapshots,
+                    entities_path=entities,
                 )
                 return value, [
                     path / "graph_quality_metrics.json",
                     self.snapshot("G2") / "manifest.json",
+                ]
+            case "annotation_preparation":
+                from vietmusicgraph.evaluation.annotation_queue import prepare_annotations
+
+                out = self.out / "annotation_preparation"
+                metrics = prepare_annotations(self.root, out, seed=self.cfg["seed"])
+                return metrics, [out / "annotation_manifest.json", out / "review_queue.csv"]
+            case "network_projection_sensitivity" | "enrichment_qa_benchmark":
+                snapshots = {
+                    "g0": self.snapshot("G0"),
+                    "previous_g2": self.root / "data/snapshots/G2",
+                    "improved_g2": self.snapshot("G2"),
+                }
+                out = self.out / task
+                if task == "network_projection_sensitivity":
+                    from vietmusicgraph.analytics.projection_sensitivity import run_projection_sensitivity
+
+                    metrics = run_projection_sensitivity(snapshots, out, seed=self.cfg["seed"])
+                    return metrics, [out / "analysis_manifest.json", out / "projection_sensitivity.csv"]
+                from vietmusicgraph.evaluation.enrichment_questions import enrichment_questions
+
+                metrics = enrichment_questions(snapshots, out)
+                return metrics, [out / "benchmark_manifest.json", out / "enrichment_answerability.csv"]
+            case "graphrag_benchmark":
+                from vietmusicgraph.evaluation.fair_graphrag import run_fair_qa
+
+                model = self._model()
+                if not model:
+                    return {"status": "BLOCKED", "reason": "No measured model selection"}, []
+                out = self.out / task
+                root_results = self.root / self.cfg["results_dir"]
+                metrics = run_fair_qa(
+                    self.root,
+                    out,
+                    self.metadata("graphrag"),
+                    model,
+                    root_results / "network_analysis/g0",
+                    root_results / "graphrag/benchmark_questions.jsonl",
+                    limit=self.cfg.get("fair_qa_questions", 44),
+                    calls=self.inference_budget or self.cfg.get("fair_qa_calls_per_run", 0),
+                )
+                return metrics, [
+                    p
+                    for p in (out / "benchmark_summary.json", out / "graphrag_method_comparison.csv")
+                    if p.is_file()
                 ]
             case "qa_benchmark" | "qa_model_comparison" | "qa_enrichment_sensitivity":
                 from vietmusicgraph.evaluation.qa_benchmark import run_qa_benchmark
@@ -248,17 +425,23 @@ class Research:
         raise ValueError(f"Unknown task {task}")
 
 
-def _plan(selected):
-    tasks = set(selected or DEPENDENCIES)
+def _plan(selected, dependencies):
+    requested = set(selected or dependencies)
+    ordered = []
+    visited = set()
 
     def expand(task):
-        for requirement in DEPENDENCIES[task]:
-            tasks.add(requirement)
+        if task in visited:
+            return
+        for requirement in dependencies[task]:
             expand(requirement)
+        visited.add(task)
+        ordered.append(task)
 
-    for task in tuple(tasks):
-        expand(task)
-    return [task for task in DEPENDENCIES if task in tasks]
+    for task in dependencies:
+        if task in requested:
+            expand(task)
+    return ordered
 
 
 def run_research(root, args):
@@ -266,11 +449,24 @@ def run_research(root, args):
         raise ValueError("Invalid research run ID")
     config_path = root / args.config
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    if args.inference_budget is not None and args.inference_budget < 1:
+        raise ValueError("Inference budget must be positive")
     run = root / "data/runs" / args.run_id
-    plan = _plan(args.task)
+    dependencies = dict(DEPENDENCIES)
+    if config.get("evidence_research"):
+        dependencies["model_extraction"] = ("preflight", "extraction_protocol_benchmark")
+        dependencies["graph_enrichment"] = ("model_extraction",)
+        dependencies.update(EVIDENCE_TASKS)
+    elif args.task and any(task in EVIDENCE_TASKS for task in args.task):
+        raise ValueError("Use configs/evidence_experiments.yaml for the evidence research tasks")
+    plan = _plan(args.task, dependencies)
     repro = f"vietmusicgraph research run --config {args.config.as_posix()} --run-id {args.run_id}"
+    if args.inference_budget:
+        repro += f" --inference-budget {args.inference_budget}"
+    if args.freeze_partial_extraction:
+        repro += " --freeze-partial-extraction"
     if args.dry_run:
-        return {"status": "dry_run", "tasks": plan, "dependencies": DEPENDENCIES, "command": repro}
+        return {"status": "dry_run", "tasks": plan, "dependencies": dependencies, "command": repro}
     state_path = run / "task_status.json"
     with file_lock(run / ".research.lock"):
         if state_path.exists() and not args.resume:
@@ -281,10 +477,18 @@ def run_research(root, args):
         previous_manifest = read_json(manifest_path) if manifest_path.exists() else {}
         if previous_manifest and previous_manifest["config_sha256"] != config_sha:
             raise ValueError("Existing research run uses another experiment config")
-        atomic_json(run / "execution_plan.json", {"tasks": plan, "dependencies": DEPENDENCIES})
+        atomic_json(run / "execution_plan.json", {"tasks": plan, "dependencies": dependencies})
         profile = hardware(root)
         atomic_json(run / "hardware_profile.json", profile)
-        workflow = Research(root, run, config, previous_manifest)
+        workflow = Research(
+            root,
+            run,
+            config,
+            previous_manifest,
+            inference_budget=args.inference_budget,
+            freeze_partial=args.freeze_partial_extraction,
+            explicit_tasks=tuple(args.task or ()),
+        )
         inputs = [_artifact(root, config_path)]
         inputs.extend(
             _artifact(root, root / config[key])
@@ -293,7 +497,7 @@ def run_research(root, args):
         for task in plan:
             previous = state.get(task, {})
             task_inputs = inputs + [
-                out for parent in DEPENDENCIES[task] for out in state.get(parent, {}).get("outputs", [])
+                out for parent in dependencies[task] for out in state.get(parent, {}).get("outputs", [])
             ]
             if (
                 task != "preflight"
@@ -307,7 +511,7 @@ def run_research(root, args):
                 continue
             missing = [
                 key
-                for key in DEPENDENCIES[task]
+                for key in dependencies[task]
                 if state.get(key, {}).get("status") not in {"PASS", "PARTIAL"}
             ]
             entry = {

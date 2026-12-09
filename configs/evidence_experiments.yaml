@@ -1,0 +1,8 @@
+seed: 20261209
+model_benchmark: configs/evidence_model_benchmark.yaml
+graph_enrichment: configs/graph_enrichment.yaml
+network_analysis: configs/network_analysis.yaml
+graphrag: configs/graphrag.yaml
+results_dir: results
+generation_baselines: true
+evidence_research: true

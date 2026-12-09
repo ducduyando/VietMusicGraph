@@ -4,7 +4,8 @@ import { number, query, receive, relationNames, useResource } from "./api";
 import type { ArtistScore, Evidence, GraphData, NodeRow, Scope } from "./api";
 
 type NetworkMetrics = { community?: number; member_count?: number; max_core?: number; representative?: string; results?: ArtistScore[] };
-type Answer = { answer?: string; abstained: boolean; abstention_reason?: string; evidence_status: string; graph: GraphData; sources: { url?: string; source_url?: string; type?: string; reference?: string; artifact?: string }[]; facts: { id: string; source_name: string; target_name: string; relation: string; validation_status: string; evidence: Evidence[] }[]; paths: { entity_ids: string[]; relationship_ids: string[] }[]; latency_ms?: number; numeric_answer?: number; network_metrics?: NetworkMetrics; context?: { text_chunks?: { text: string; document_id: string; source_url?: string }[] }; plan?: { candidates?: { name: string; id: string }[] } };
+type Answer = { answer?: string; abstained: boolean; abstention_reason?: string; evidence_status: string; execution_mode: "slm_graph_grounded" | "deterministic_fallback" | "insufficient_evidence"; graph: GraphData; sources: { url?: string; source_url?: string; type?: string; reference?: string; artifact?: string }[]; facts: { id: string; source_name: string; target_name: string; relation: string; validation_status: string; evidence: Evidence[] }[]; paths: { entity_ids: string[]; relationship_ids: string[] }[]; latency_ms?: number; numeric_answer?: number; network_metrics?: NetworkMetrics; context?: { text_chunks?: { text: string; document_id: string; source_url?: string }[] }; plan?: { intent: string; entity_queries: string[]; candidates?: { name: string; id: string }[] }; model?: { model?: string }; uncertain?: boolean };
+const executionLabels = { slm_graph_grounded: "Mô hình trả lời dựa trên đồ thị", deterministic_fallback: "Trả lời bằng truy vấn xác định", insufficient_evidence: "Thiếu bằng chứng" };
 
 function sourceUrl(value?: string) {
   try { return value && ["http:", "https:"].includes(new URL(value).protocol) ? value : null; }
@@ -41,7 +42,7 @@ export function AssistantScreen({ scope, onArtist }: { scope: Scope; onArtist: (
     { label: "Số lõi k lớn nhất", value: network?.max_core },
   ].flatMap(({ label, value }) => value == null ? [] : [{ label, value: number(value) }]);
   return <>
-    <Panel className="assistant-composer" title="Đặt câu hỏi từ đồ thị" note="Chế độ truy vấn xác định · câu trả lời dựa trên truy xuất đồ thị, văn bản và kết quả mạng.">
+    <Panel className="assistant-composer" title="Đặt câu hỏi từ đồ thị">
       <form onSubmit={(event) => { event.preventDefault(); void ask(question); }}><label htmlFor="question">Câu hỏi bằng tiếng Việt</label>
         <div><textarea id="question" rows={3} maxLength={350} placeholder="Hai nghệ sĩ này từng góp mặt trên bài hát nào?" value={question} onChange={(e) => setQuestion(e.target.value)} />
         <button className="primary" type="submit" disabled={question.trim().length < 3 || loading}>Truy xuất</button></div></form>
@@ -49,15 +50,18 @@ export function AssistantScreen({ scope, onArtist }: { scope: Scope; onArtist: (
     </Panel>
     <Status loading={loading} error={error} />
     {answer && <>
-      <Panel title={answer.abstained ? "Chưa đủ bằng chứng" : "Kết quả truy xuất"} note={answer.latency_ms != null ? `Thời gian truy xuất ${number(answer.latency_ms, 1)} ms` : undefined}>
+      <Panel title={answer.abstained ? "Chưa đủ bằng chứng" : "Kết quả truy xuất"} note={[executionLabels[answer.execution_mode], answer.latency_ms != null ? `${number(answer.latency_ms, 1)} ms` : null].filter(Boolean).join(" · ")}>
         <div className={answer.abstained ? "answer abstain" : "answer"}><p>{answer.abstained ? answer.abstention_reason : answer.answer}</p>
           {!answer.abstained && <Badge status={answer.evidence_status} />}
+          {answer.model?.model && <small> {answer.model.model}</small>}
+          {answer.uncertain && <small> · Mô hình báo còn mơ hồ</small>}
+          {answer.plan && <details><summary>Kế hoạch truy vấn</summary><p>{answer.plan.intent}{answer.plan.entity_queries.length ? ` · ${answer.plan.entity_queries.join(", ")}` : ""}</p></details>}
           {answer.plan?.candidates?.length ? <ul className="simple-list">{answer.plan.candidates.map((row) => <li key={row.id}>{row.name}</li>)}</ul> : null}</div>
       </Panel>
       <div className="fill-grid overview-grid">
         <Panel title="Đường đi và đồ thị truy xuất" note="Cạnh trên đường đi đã chọn có màu hổ phách.">
           {answer.graph.nodes.length ? <GraphCanvas graph={answer.graph} highlights={highlighted} onSelection={(item) => { const node = answer.graph.nodes.find((row) => row.id === item.id); if (item.kind === "node" && node?.type === "Artist") onArtist(node); }} /> : <Status empty="Câu hỏi này chưa có đường đi đồ thị để hiển thị." />}
-          {answer.paths.length > 0 && <div className="question-pills">{answer.paths.slice(0, 6).map((path, index) => <button key={index} aria-pressed={activePath === index} onClick={() => setActivePath(index)}>{path.entity_ids.map((id) => names.get(id) ?? id).join(" → ")}</button>)}</div>}
+          {answer.paths.length > 0 && <div className="question-pills">{answer.paths.slice(0, 6).map((path, index) => <button key={index} aria-pressed={activePath === index} onClick={() => setActivePath(index)}>{path.entity_ids.map((id) => names.get(id) ?? id).join(" → ")} · {path.relationship_ids.length} bước</button>)}</div>}
         </Panel>
         <Panel title="Bằng chứng và nguồn">
           {answer.sources.length > 0 && <ul className="source-list">{answer.sources.slice(0, 12).map((source, index) => {

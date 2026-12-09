@@ -1,0 +1,15 @@
+endpoint: http://127.0.0.1:11434
+models:
+  - qwen2.5:1.5b-instruct-q4_K_M
+  - qwen2.5:3b-instruct-q4_K_M
+  - qwen3.5:4b
+disable_thinking: [qwen3.5:4b]
+seed: 20261209
+development_samples: 60
+evaluation_samples: 40
+corpus_model_chunks: 60
+window_chars: 680
+window_overlap: 100
+context_tokens: 2048
+generation_tokens: 448
+timeout_seconds: 35

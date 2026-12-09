@@ -212,11 +212,19 @@ class GraphQA:
                         break
         return cls(repository, index, stats_data, path, dense)
 
-    def plan(self, question: str, *, max_hops: int = 4, entity_linking: bool = True) -> PlannedQuestion:
-        intent, entity_type, required = _intent(question)
+    def plan(
+        self,
+        question: str,
+        *,
+        max_hops: int = 4,
+        entity_linking: bool = True,
+        intent_spec=None,
+        surfaces=None,
+    ) -> PlannedQuestion:
+        intent, entity_type, required = intent_spec or _intent(question)
         targets = _targets(intent)
         entities, ambiguous, queries = [], [], []
-        quoted = QUOTED.findall(question)
+        quoted = surfaces if surfaces is not None else QUOTED.findall(question)
         if not targets:
             mentions = []
         elif quoted:
@@ -455,6 +463,7 @@ class GraphQA:
         entity_linking=True,
         validate_evidence=True,
         schema_constraints=True,
+        planned=None,
     ) -> dict:
         started = perf_counter()
         if method not in {
@@ -472,7 +481,7 @@ class GraphQA:
         limit = max(1, min(int(limit), 25))
         if method == "one_hop":
             max_hops = min(max_hops, 1)
-        plan = self.plan(question, max_hops=max_hops, entity_linking=entity_linking)
+        plan = planned or self.plan(question, max_hops=max_hops, entity_linking=entity_linking)
         retrieved = self._chunks(question, plan, method, min(limit, 6))
         result = {
             "question": question,

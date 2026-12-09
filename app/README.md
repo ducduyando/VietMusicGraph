@@ -16,7 +16,23 @@ Open `http://127.0.0.1:8000`. After the frontend has been built, `.\app\start.ps
 
 The backend reads verified snapshot directories at `data/snapshots/G0` and `data/snapshots/G2`, and optionally uses the verified corpus in `data/canonical/corpus`. It reads snapshot-matched analytics from `results/network_analysis/{g0,g2}` or the matching immutable run in `data/runs/`. Override paths using `VMG_APP_G0_SNAPSHOT`, `VMG_APP_G2_SNAPSHOT`, `VMG_APP_G0_ANALYTICS` or `VMG_APP_G2_ANALYTICS`. A missing snapshot or missing matching analytics is shown as an unavailable state.
 
-The assistant runs deterministic graph and lexical retrieval with network analytics. Installing the `graphrag` extra and preparing the local E5 assets enables dense retrieval alongside lexical retrieval. See the [reproduction commands](../reports/research_execution/reproduction_commands.md) for asset paths. The interface presents retrieved paths, validation labels, citations and abstentions. The local application runs independently of Neo4j and model servers.
+The assistant uses bounded graph retrieval and network analytics. Installing the `graphrag` extra and preparing the local E5 assets enables dense retrieval alongside lexical retrieval. To enable local model planning and answer generation, set `VMG_APP_MODEL` to an installed Ollama tag of at most 9B parameters before startup. The API distinguishes verified model answers, deterministic fallback and insufficient evidence. The interface shows query intent, reasoning paths, citations and validation status. See the [reproduction commands](../reports/research_execution/reproduction_commands.md).
+
+Use `VMG_APP_G2_IMPROVED_SNAPSHOT` and `VMG_APP_G2_IMPROVED_ANALYTICS` to add the improved snapshot alongside G0 and historical G2. Each analytics directory must match the snapshot's manifest.
+
+## Offline demo without private inputs
+
+The demo creates authored synthetic fixtures and computes analytics from them. It runs without a corpus, a model, or access to the archive. Its output is for application verification.
+
+```powershell
+python -m pip install -e ".[app,analytics,visualization]"
+vietmusicgraph research run --config configs/evidence_experiments.yaml --run-id app-demo --task application_demo
+$env:VMG_APP_G0_SNAPSHOT='data/runs/app-demo/demo_snapshots/G0'
+$env:VMG_APP_G2_SNAPSHOT='data/runs/app-demo/demo_snapshots/G2'
+$env:VMG_APP_G0_ANALYTICS='results/app-demo/application_demo/demo_network/g0'
+$env:VMG_APP_G2_ANALYTICS='results/app-demo/application_demo/demo_network/g2'
+.\app\start.ps1
+```
 
 ## Browser check
 

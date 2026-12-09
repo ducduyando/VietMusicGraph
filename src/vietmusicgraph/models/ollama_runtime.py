@@ -15,7 +15,17 @@ from . import ModelConfig, ModelRegistry
 
 class LocalModel:
     def __init__(
-        self, endpoint: str, model: str, cache: Path, *, seed: int, context: int, tokens: int, timeout: float
+        self,
+        endpoint: str,
+        model: str,
+        cache: Path,
+        *,
+        seed: int,
+        context: int,
+        tokens: int,
+        timeout: float,
+        thinking: bool | None = None,
+        keep_alive: str = "2m",
     ):
         url = urlsplit(endpoint)
         if (
@@ -30,6 +40,8 @@ class LocalModel:
         self.timeout = timeout
         self.model = model
         self.cache = cache
+        self.thinking = thinking
+        self.keep_alive = keep_alive
         self.options = {"temperature": 0, "seed": seed, "num_ctx": context, "num_predict": tokens}
         listed = self._get("/api/tags")["models"]
         registered = next((row for row in listed if row["name"] == model), None)
@@ -54,9 +66,17 @@ class LocalModel:
             "architecture": details.get("family"),
             "weight_bytes": registered["size"],
             "runtime": "Ollama",
-            "license": "Apache-2.0",
+            "license": self._license(shown.get("license", "")),
             "runtime_version": self._get("/api/version")["version"],
         }
+
+    @staticmethod
+    def _license(value):
+        if "qwen" in value.lower() and "research" in value.lower():
+            return "Qwen Research License"
+        if "Apache License" in value and "2.0" in value:
+            return "Apache-2.0"
+        return value.splitlines()[0].strip() if value.strip() else None
 
     def _get(self, route):
         response = self.session.get(self.url + route, timeout=(4, self.timeout))
@@ -74,8 +94,10 @@ class LocalModel:
             "messages": [{"role": "user", "content": prompt}],
             "stream": False,
             "options": self.options,
-            "keep_alive": "2m",
+            "keep_alive": self.keep_alive,
         }
+        if self.thinking is not None:
+            message["think"] = self.thinking
         if schema is not None:
             message["format"] = schema
         identity = {**self.metadata, "request": message}
@@ -86,9 +108,12 @@ class LocalModel:
         started = perf_counter()
         response = self._post("/api/chat", message)
         latency = perf_counter() - started
-        model_process = next(
-            (p for p in self._get("/api/ps").get("models", []) if p.get("name") == self.model), {}
-        )
+        try:
+            model_process = next(
+                (p for p in self._get("/api/ps").get("models", []) if p.get("name") == self.model), {}
+            )
+        except requests.RequestException:
+            model_process = {}
         output = {
             "text": response["message"]["content"],
             "latency_seconds": latency,

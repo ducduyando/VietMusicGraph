@@ -74,6 +74,8 @@ vietmusicgraph research run --run-id research-local-001 --resume
 
 Dùng `--task` với `model_benchmark`, `model_extraction`, `graph_enrichment`, `network_g0`, `network_g2`, `qa_benchmark`, `qa_model_comparison` hoặc `qa_enrichment_sensitivity` để chạy một mục cùng các phụ thuộc. Cấu hình và cách chuẩn bị Ollama, mô hình dense, snapshot và corpus có trong [lệnh tái lập](reports/research_execution/reproduction_commands.md). Kết quả chạy đã đo và giới hạn được ghi trong [báo cáo cuối](reports/research_execution/final_research_report.md).
 
+Bộ thí nghiệm kiểm chứng ngữ nghĩa nằm trong `configs/evidence_experiments.yaml`. Bộ này bổ sung cửa sổ văn bản theo câu, kiểm chứng vị từ độc lập, phân tích độ nhạy phép chiếu mạng và so sánh GraphRAG trên cùng ID câu hỏi. Đầu ra được ghi theo run ID. [Cách chạy và tiếp tục từ checkpoint](docs/EVIDENCE_EXPERIMENTS.md).
+
 ## Khởi động ứng dụng
 
 Sau khi có snapshot và số liệu mạng cục bộ, dùng Node.js tương thích Vite và chạy từ PowerShell ở thư mục gốc. Lệnh khởi động cài gói frontend theo lockfile, build và phục vụ cả frontend lẫn API.
