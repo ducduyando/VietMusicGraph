@@ -1,0 +1,11 @@
+seed: 20261209
+model_benchmark: configs/corpus_model.yaml
+graph_enrichment: configs/graph_enrichment.yaml
+network_analysis: configs/network_analysis.yaml
+graphrag: configs/graphrag.yaml
+results_dir: results
+generation_baselines: true
+evidence_research: true
+consolidation_extractions:
+  - results/corpus-enrichment-final/extraction_validated
+  - results/explicit-credit-verification/extraction_validated

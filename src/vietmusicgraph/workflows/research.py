@@ -1,6 +1,7 @@
 """Dependency-aware local execution and checksum-verified stage checkpoints."""
 
 from argparse import ArgumentParser
+from contextlib import nullcontext
 from datetime import UTC, datetime
 import os
 from pathlib import Path
@@ -33,14 +34,26 @@ EVIDENCE_TASKS = {
     "application_demo": (),
     "annotation_preparation": ("preflight",),
     "revalidate_extraction": ("preflight",),
+    "consolidate_extraction": ("preflight",),
     "extraction_protocol_benchmark": ("model_benchmark",),
     "heldout_extraction_benchmark": ("extraction_protocol_benchmark",),
     "network_projection_sensitivity": ("graph_enrichment",),
     "graphrag_benchmark": ("model_benchmark",),
+    "production_graphrag_benchmark": ("model_benchmark", "network_g0"),
     "graphrag_language_challenge": ("network_g0",),
     "graphrag_model_language_challenge": ("network_g0", "model_benchmark"),
     "enrichment_qa_benchmark": ("graph_enrichment",),
     "enrichment_path_challenge": ("graph_enrichment",),
+}
+MODEL_TASKS = {
+    "model_benchmark",
+    "model_extraction",
+    "extraction_protocol_benchmark",
+    "heldout_extraction_benchmark",
+    "qa_model_comparison",
+    "graphrag_benchmark",
+    "production_graphrag_benchmark",
+    "graphrag_model_language_challenge",
 }
 
 
@@ -368,6 +381,7 @@ class Research:
                     summary = read_json(directory / "extraction_summary.json")
                     if not summary["model_windows_returned"] or (
                         not self.freeze_partial
+                        and not self.cfg.get("consolidation_extractions")
                         and not self.cfg.get("replay_extraction")
                         and summary["model_windows_returned"] < summary["model_windows_planned"]
                     ):
@@ -390,6 +404,17 @@ class Research:
                 return value, [
                     path / "graph_quality_metrics.json",
                     self.snapshot("G2") / "manifest.json",
+                ]
+            case "consolidate_extraction":
+                from vietmusicgraph.enrichment.extraction_workflow import consolidate_evidence
+
+                out = self.out / "extraction_validated"
+                sources = [self.root / path for path in self.cfg["consolidation_extractions"]]
+                value = consolidate_evidence(self.root, sources, out)
+                return value, [
+                    out / "extraction_summary.json",
+                    out / "relation_extraction/candidate_relations.jsonl",
+                    out / "entity_extraction/entity_predictions.jsonl",
                 ]
             case "revalidate_extraction":
                 from vietmusicgraph.enrichment.extraction_workflow import replay_evidence
@@ -452,6 +477,32 @@ class Research:
                 if use_model:
                     outputs.append(out / "language_planning_metrics.csv")
                 return metrics, outputs
+            case "production_graphrag_benchmark":
+                from vietmusicgraph.evaluation.production_graphrag import run_production_qa
+
+                model = self._model()
+                if model is None:
+                    return {"status": "BLOCKED", "reason": "No verified model selection"}, []
+                out = self.out / task
+                result = run_production_qa(
+                    self.root,
+                    out,
+                    self.metadata("graphrag"),
+                    model,
+                    self.analytics_directory("G0"),
+                    self.root / self.cfg["results_dir"] / "graphrag/benchmark_questions.jsonl",
+                    limit=self.cfg.get("fair_qa_questions", 85),
+                    budget=self.inference_budget,
+                )
+                return result, [
+                    out / name
+                    for name in (
+                        "summary.json",
+                        "method_comparison.csv",
+                        "execution_modes.csv",
+                        "paired_bootstrap.csv",
+                    )
+                ]
             case "graphrag_benchmark":
                 from vietmusicgraph.evaluation.fair_graphrag import run_fair_qa
 
@@ -545,9 +596,17 @@ def run_research(root, args):
     if config.get("evidence_research"):
         dependencies["model_extraction"] = ("preflight", "extraction_protocol_benchmark")
         dependencies["graph_enrichment"] = (
-            ("revalidate_extraction",) if config.get("replay_extraction") else ("model_extraction",)
+            ("consolidate_extraction",)
+            if config.get("consolidation_extractions")
+            else ("revalidate_extraction",)
+            if config.get("replay_extraction")
+            else ("model_extraction",)
         )
         dependencies.update(EVIDENCE_TASKS)
+        if not config.get("consolidation_extractions"):
+            if args.task and "consolidate_extraction" in args.task:
+                raise ValueError("Configure extraction sources for consolidation")
+            del dependencies["consolidate_extraction"]
         if not args.task:
             del dependencies["graphrag_model_language_challenge"]
             if not (root / "data/benchmarks/graphrag_language_challenge.jsonl").is_file():
@@ -630,7 +689,13 @@ def run_research(root, args):
                 entry.update(status="BLOCKED", reason=f"Missing prerequisites: {', '.join(missing)}")
             else:
                 try:
-                    metrics, paths = workflow.execute(task)
+                    guard = (
+                        file_lock(root / "data/cache/ollama-inference.lock", timeout=300)
+                        if task in MODEL_TASKS
+                        else nullcontext()
+                    )
+                    with guard:
+                        metrics, paths = workflow.execute(task)
                     status = metrics.get("status", "PASS")
                     if status not in {"PASS", "FAIL", "PARTIAL", "SKIPPED", "BLOCKED"}:
                         status = "PASS"

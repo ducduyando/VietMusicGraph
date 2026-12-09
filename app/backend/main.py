@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 import requests
 
 from vietmusicgraph.knowledge_graph.schema import NODE_TYPES, SCHEMA
+from vietmusicgraph.core.io import file_lock
 
 from .views import (
     ROOT,
@@ -384,18 +385,19 @@ def _qa_engine(snapshot, corpus, analytics, policy, _artifact_stamps):
 
 @lru_cache(maxsize=2)
 def _qa_model(tag):
-    from vietmusicgraph.models.ollama_runtime import LocalModel
+    import yaml
 
-    return LocalModel(
-        "http://127.0.0.1:11434",
-        tag,
-        ROOT / "data/cache/model_responses",
-        seed=20261209,
-        context=2048,
-        tokens=448,
-        timeout=35,
-        thinking=False if tag.startswith(("qwen3:", "qwen3.5:")) else None,
-    )
+    from vietmusicgraph.evaluation.extraction_benchmark import inference_settings
+
+    config = yaml.safe_load((ROOT / "configs/corpus_model.yaml").read_text(encoding="utf-8"))
+    if tag == "auto":
+        tag = config["primary_model"]
+    if tag.startswith(("qwen3:", "qwen3.5:")):
+        config["disable_thinking"] = (tag,)
+    model = inference_settings(ROOT, tag, ROOT / "data/cache/model_responses", config)
+    if tag == config["primary_model"] and model.metadata["revision"] != config["primary_revision"]:
+        raise ValueError("Configured primary Ollama revision differs from research configuration")
+    return model
 
 
 @router.post("/chat/query")
@@ -418,19 +420,21 @@ def chat(body: ChatRequest):
             body.policy,
             stamps,
         )
-        from vietmusicgraph.graphrag.model_reasoning import answer_with_model
+        from vietmusicgraph.graphrag.model_reasoning import production_answer
 
         tag = os.getenv("VMG_APP_MODEL")
-        if tag:
-            with INFERENCE_LOCK:
-                try:
-                    model = _qa_model(tag)
-                except (ValueError, KeyError, requests.RequestException):
-                    LOGGER.warning("Configured local QA model is unavailable")
-                    model = None
-                result = answer_with_model(engine, model, body.question.strip(), max_hops=body.max_hops)
-        else:
-            result = answer_with_model(engine, None, body.question.strip(), max_hops=body.max_hops)
+        question = body.question.strip()
+        result = None
+        if tag and INFERENCE_LOCK.acquire(blocking=False):
+            try:
+                with file_lock(ROOT / "data/cache/ollama-inference.lock", timeout=0):
+                    result = production_answer(engine, _qa_model(tag), question, max_hops=body.max_hops)
+            except (ValueError, KeyError, TimeoutError, requests.RequestException):
+                LOGGER.info("Using deterministic QA while the local model is busy or unavailable")
+            finally:
+                INFERENCE_LOCK.release()
+        if result is None:
+            result = production_answer(engine, None, question, max_hops=body.max_hops)
     except (ImportError, OSError, ValueError, KeyError, TypeError) as error:
         raise HTTPException(503, "Không thể truy xuất đủ dữ liệu từ bộ chỉ mục cục bộ.") from error
     for item in result.get("sources", []):

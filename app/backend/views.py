@@ -22,9 +22,25 @@ POLICIES = {"strict": {"strict"}, "working": {"strict", "working_only"}}
 SNAPSHOTS = ("G0", "G2", "G2_IMPROVED")
 
 
+def _improved_run():
+    for run in (
+        "consolidated-corpus",
+        "consolidated-corpus-partial",
+        "consolidated-corpus-review",
+        "explicit-credit-verification",
+    ):
+        if (ROOT / "data/runs" / run / "snapshots/G2/manifest.json").is_file():
+            return run
+    return None
+
+
 def snapshot_path(name):
     configured = os.getenv(f"VMG_APP_{name}_SNAPSHOT")
-    return Path(configured).resolve() if configured else ROOT / "data" / "snapshots" / name
+    if configured:
+        return Path(configured).resolve()
+    if name == "G2_IMPROVED" and (run := _improved_run()):
+        return ROOT / "data/runs" / run / "snapshots/G2"
+    return ROOT / "data" / "snapshots" / name
 
 
 def _aliases(value):
@@ -343,6 +359,8 @@ def analytics_path(name):
     specific = os.getenv(f"VMG_APP_{name}_ANALYTICS")
     if specific:
         return Path(specific).resolve()
+    if name == "G2_IMPROVED" and (run := _improved_run()):
+        return ROOT / "results" / run / "network_analysis/g2"
     candidates = [ROOT / "results" / "network_analysis" / name.lower()]
     candidates.extend(
         sorted((ROOT / "data" / "runs").glob(f"*/network_analysis/{name.lower()}"), reverse=True)

@@ -17,7 +17,7 @@ def smoke(url, output):
             page.set_default_timeout(10000)
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
-            page.goto(url, wait_until="networkidle")
+            page.goto(url, wait_until="domcontentloaded", timeout=30000)
             expect(page.get_by_role("heading", name="Tổng quan mạng", exact=True)).to_be_visible()
             expect(page.locator(".overview-grid .graph-canvas").first.locator("canvas").first).to_be_visible()
             expect(page.get_by_role("heading", name="So sánh snapshot G0 và G2")).to_be_visible()

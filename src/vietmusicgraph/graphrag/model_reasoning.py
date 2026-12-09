@@ -76,7 +76,7 @@ def _response(model, prompt, schema):
     return parsed, record
 
 
-def model_plan(service, model, question, *, max_hops=4):
+def model_plan(service, model, question, *, max_hops=4, intent_candidates=()):
     fallback = service.plan(question, max_hops=max_hops)
     if model is None:
         return fallback, {"mode": "deterministic", "reason": "model_unavailable"}
@@ -92,11 +92,20 @@ def model_plan(service, model, question, *, max_hops=4):
         "required_relations có thể để rỗng để hệ thống áp dụng schema. Đặt max_hops từ 0 đến 4.\n"
         f"{descriptions}\nCâu hỏi: {question}"
     )
+    if intent_candidates:
+        candidates = [
+            {"surface": surface, "ids": list(ids)[:4]}
+            for surface, ids in service.repository.mentions(question)[:12]
+        ]
+        prompt += "\nƯu tiên các ý định này hoặc chọn unknown: " + ", ".join(intent_candidates)
+        prompt += "\nTên trong đồ thị: " + json.dumps(candidates, ensure_ascii=False)
     try:
         proposal, record = _response(model, prompt, PLAN_SCHEMA)
         intent = proposal["intent"]
         if not isinstance(intent, str) or intent not in INTENTS or intent == "unknown":
             raise ValueError("Unsupported model intent")
+        if intent_candidates and intent not in intent_candidates:
+            raise ValueError("Intent outside retrieved candidates")
         kind, hops = INTENTS[intent]
         surfaces = proposal["entities"]
         relations = proposal["required_relations"]
@@ -278,4 +287,63 @@ def answer_with_model(service, model, question, *, method="hybrid_sna", max_hops
     plan, planning = model_plan(service, model, question, max_hops=max_hops)
     base = service.answer(question, method=method, max_hops=max_hops, limit=limit, planned=plan)
     result = grounded_generation(service, model, question, base)
+    return {**result, "planning": planning, "latency_ms": (perf_counter() - started) * 1000}
+
+
+VERBALIZATION = {
+    "direct": "",
+    "snapshot": "Theo ảnh chụp đồ thị đang chọn. ",
+    "evidence": "Dựa trên dữ liệu và nguồn được liệt kê. ",
+}
+VERBALIZATION_SCHEMA = _object({"presentation": {"type": "string", "enum": list(VERBALIZATION)}})
+
+
+def verbalize_verified_answer(model, question, base):
+    """Let the model choose a presentation while rendering every factual field verbatim."""
+    if base["abstained"]:
+        return {**base, "execution_mode": "insufficient_evidence", "generation_status": "not_answerable"}
+    if model is None:
+        return {**base, "execution_mode": "deterministic_fallback", "generation_status": "model_unavailable"}
+    started = perf_counter()
+    try:
+        context = {"question": question, "answer": base["answer"], "intent": base["intent"]}
+        choice, raw = _response(
+            model,
+            "Chọn cách dẫn câu trả lời tiếng Việt: direct (ngắn), snapshot (theo ảnh chụp), "
+            "evidence (theo nguồn). Chỉ chọn cách trình bày. " + json.dumps(context, ensure_ascii=False),
+            VERBALIZATION_SCHEMA,
+        )
+        prefix = VERBALIZATION[choice["presentation"]]
+        return {
+            **base,
+            "answer": prefix + base["answer"],
+            "execution_mode": "slm_verified_verbalization",
+            "generation_status": "verified_verbalization",
+            "generation_ms": (perf_counter() - started) * 1000,
+            "model": raw.get("model"),
+        }
+    except (ValueError, TypeError, KeyError, requests.RequestException) as exc:
+        return {
+            **base,
+            "execution_mode": "deterministic_fallback",
+            "generation_status": type(exc).__name__,
+            "generation_ms": (perf_counter() - started) * 1000,
+        }
+
+
+def production_answer(service, model, question, *, max_hops=4, limit=12):
+    from .semantic_intents import retrieve_intents
+
+    started = perf_counter()
+    plan = service.plan(question, max_hops=max_hops)
+    planning = {"mode": "deterministic"}
+    if (
+        model is not None
+        and not plan.candidates
+        and (plan.intent == "unknown" or len(plan.selected_entities) < plan.filters["required_entities"])
+    ):
+        candidates = retrieve_intents(service.dense, question)
+        plan, planning = model_plan(service, model, question, max_hops=max_hops, intent_candidates=candidates)
+    base = service.answer(question, method="deterministic", max_hops=max_hops, limit=limit, planned=plan)
+    result = verbalize_verified_answer(model, question, base)
     return {**result, "planning": planning, "latency_ms": (perf_counter() - started) * 1000}

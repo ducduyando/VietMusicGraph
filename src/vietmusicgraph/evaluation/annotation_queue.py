@@ -60,6 +60,7 @@ def prepare_annotations(root, output, *, seed, limit=80):
                     "passage": chunk["text"][left:right],
                     "reviewer": "",
                     "review_date": "",
+                    "decision": "",
                     "gold_entities": "",
                     "gold_relations": "",
                     "notes": "",
@@ -78,6 +79,10 @@ def prepare_annotations(root, output, *, seed, limit=80):
                 }
             )
     write_table(output / "review_queue.csv", rows)
+    write_table(
+        output / "blind_review.csv",
+        [{k: v for k, v in row.items() if k != "selection_stratum"} for row in rows],
+    )
     jsonl(output / "machine_suggestions.jsonl", suggestions)
     summary = {
         "status": "PASS",

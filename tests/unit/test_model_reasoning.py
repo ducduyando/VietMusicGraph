@@ -4,7 +4,13 @@ from unittest.mock import Mock
 
 from tests.unit.test_graph_schema import sample_preview
 from vietmusicgraph.evaluation.fair_graphrag import common_test_questions
-from vietmusicgraph.graphrag.model_reasoning import answer_with_model, grounded_generation, model_plan
+from vietmusicgraph.graphrag.model_reasoning import (
+    answer_with_model,
+    grounded_generation,
+    model_plan,
+    production_answer,
+    verbalize_verified_answer,
+)
 from vietmusicgraph.graphrag.repository import LocalGraphRepository
 from vietmusicgraph.graphrag.service import GraphQA
 
@@ -73,6 +79,21 @@ class ModelReasoningTests(unittest.TestCase):
         plan, state = model_plan(self.service, model, 'Ai trình bày "Tên chưa có"?')
         self.assertEqual(state["mode"], "deterministic_fallback")
         self.assertFalse(plan.selected_entities)
+
+    def test_production_verbalization_preserves_numbers_paths_and_citations(self):
+        question = '"Nghệ sĩ A" có bao nhiêu bài hát?'
+        base = self.service.answer(question, method="deterministic")
+        model = Mock()
+        model.generate.return_value = _reply({"presentation": "snapshot"})
+        result = production_answer(self.service, model, question)
+        self.assertEqual(result["execution_mode"], "slm_verified_verbalization")
+        self.assertEqual(result["planning"]["mode"], "deterministic")
+        self.assertEqual(result["numeric_answer"], 1)
+        for field in ("facts", "sources", "paths", "answer_entities"):
+            self.assertEqual(result[field], base[field])
+        self.assertTrue(result["answer"].endswith(base["answer"]))
+        model.generate.return_value = _reply({"presentation": "invent a number"})
+        self.assertEqual(verbalize_verified_answer(model, question, base)["answer"], base["answer"])
 
     def test_benchmark_subset_shared_and_order_independent(self):
         source = [

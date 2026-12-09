@@ -1,5 +1,32 @@
 # Evidence verification experiments
 
+## Full corpus and production GraphRAG
+
+`configs/corpus_model.yaml` pins the installed Qwen2.5-3B Q4_K_M revision and uses the measured candidate-assisted 540-character protocol. The full-corpus run prioritizes explicit credits and then visits every chunk. Batches share the existing prompt cache and use a local lock to coordinate inference with the application. The worker publishes a new extraction summary after each batch and retains individual window checkpoints through interruptions.
+
+```powershell
+.\scripts\resume_corpus_extraction.ps1
+# After the corpus worker exits, build the consolidated graph and run both QA benchmarks.
+.\scripts\complete_corpus_research.ps1
+```
+
+To continue individual stages directly:
+
+```powershell
+vietmusicgraph research run --config configs/corpus_experiments.yaml --run-id corpus-enrichment-final --task model_extraction --inference-budget 96 --resume
+vietmusicgraph research run --config configs/corpus_experiments.yaml --run-id corpus-graphrag-evaluation --task production_graphrag_benchmark --task graphrag_benchmark --resume
+```
+
+The consolidated lineage starts at G0, preserves both candidate origin records and revalidates against source text. Give each material change in the extracted input a new graph run ID. The application launcher selects an available consolidated snapshot and uses the pinned model when idle. `-NoModel` starts deterministic QA. Production verbalization lets the model select a presentation for a fixed graph answer, and the pure generation experiment remains separate.
+
+## Gold labels
+
+Use the existing 80-passage queue and keep machine suggestions separate. For a fresh blank export, use the annotation preparation task and distribute only `blind_review.csv` to reviewers. Fill `reviewer`, ISO `review_date` and `decision=reviewed` after exhaustive annotation. Use `ambiguous` or `insufficient` for unresolved passages. `gold_entities` and `gold_relations` are JSON arrays. Use document-relative `start` and `end` offsets, `type` and optional `canonical_id` for entities. Each relation uses `predicate` plus `subject`, `object` and `evidence` span objects. Record `[]` when a reviewed passage contains no entities or relations of the specified kinds. Provide a separate predictions CSV with identical IDs and the same JSON column layout.
+
+```powershell
+python scripts/evaluate_gold_annotations.py reviewed.csv predictions.csv gold_metrics.json
+```
+
 The new configuration reads the frozen G0, corpus and document splits. It uses a separate result directory and a separate G1/G2 lineage for each run. The older `complete-research-001` artifacts remain a historical comparison. The archive, corpus, snapshots, item-level predictions and model cache remain in the authorized local workspace.
 
 ## Authorized recovery and prerequisites

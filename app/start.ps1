@@ -1,4 +1,4 @@
-param([int]$Port = 8000, [switch]$SkipBuild)
+param([int]$Port = 8000, [switch]$SkipBuild, [switch]$NoModel)
 $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
@@ -12,7 +12,12 @@ try {
         & npm.cmd --prefix app/frontend run build
         if ($LASTEXITCODE -ne 0) { throw 'Frontend build failed.' }
     }
-    & $vmgPython -m uvicorn app.backend.main:app --host 127.0.0.1 --port $Port
+    $previousModel = $env:VMG_APP_MODEL
+    try {
+        if ($NoModel) { $env:VMG_APP_MODEL = '' }
+        elseif (-not $env:VMG_APP_MODEL) { $env:VMG_APP_MODEL = 'auto' }
+        & $vmgPython -m uvicorn app.backend.main:app --host 127.0.0.1 --port $Port
+    } finally { $env:VMG_APP_MODEL = $previousModel }
     if ($LASTEXITCODE -ne 0) { throw 'Uvicorn failed.' }
 } finally {
     Pop-Location

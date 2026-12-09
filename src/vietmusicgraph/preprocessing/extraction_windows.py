@@ -24,14 +24,28 @@ def extraction_windows(chunk, *, max_chars, overlap):
         cursor = sentence_starts[0] if sentence_starts else next_start
 
 
-def covered_characters(windows):
+def covered_intervals(windows):
     intervals = defaultdict(list)
     for row in windows:
         intervals[row["document_id"]].append((row["start"], row["start"] + len(row["text"])))
-    total = 0
-    for pieces in intervals.values():
-        end = 0
+    merged = {}
+    for document, pieces in intervals.items():
+        spans = []
         for left, right in sorted(pieces):
-            total += max(0, right - max(left, end))
-            end = max(end, right)
-    return total
+            if spans and left <= spans[-1][1]:
+                spans[-1] = spans[-1][0], max(spans[-1][1], right)
+            else:
+                spans.append((left, right))
+        merged[document] = spans
+    return merged
+
+
+def covered_characters(windows):
+    return sum(right - left for spans in covered_intervals(windows).values() for left, right in spans)
+
+
+def fully_covered(record, intervals):
+    start, length = record["start"], len(record["text"])
+    return any(
+        left <= start and start + length <= right for left, right in intervals.get(record["document_id"], ())
+    )

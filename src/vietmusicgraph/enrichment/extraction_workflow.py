@@ -23,7 +23,12 @@ from vietmusicgraph.evaluation.extraction_benchmark import (
     inference_settings,
     run_inference,
 )
-from vietmusicgraph.preprocessing.extraction_windows import covered_characters, extraction_windows
+from vietmusicgraph.preprocessing.extraction_windows import (
+    covered_characters,
+    covered_intervals,
+    extraction_windows,
+    fully_covered,
+)
 from vietmusicgraph.workflows.research_inputs import read_jsonl
 
 LOG = logging.getLogger(__name__)
@@ -254,6 +259,8 @@ def run_extraction(
     span_errors = Counter()
     valid_fragments, returned_fragments = [], []
     new_calls = 0
+    retry_path = output / "window_retry_state.json"
+    failures = read_json(retry_path) if config.get("keep_resident") and retry_path.is_file() else {}
     for fragment in fragments:
         chunk = originals[fragment["chunk_id"]]
         left = fragment["start"] - chunk["start"]
@@ -278,7 +285,9 @@ def run_extraction(
         if checkpoint.is_file():
             result = read_json(checkpoint)
         else:
-            if new_calls >= (new_window_budget or config.get("new_windows_per_run", len(fragments))):
+            if failures.get(window_id, {}).get("attempts", 0) >= 3 or new_calls >= (
+                new_window_budget or config.get("new_windows_per_run", len(fragments))
+            ):
                 continue
             new_calls += 1
             try:
@@ -293,6 +302,10 @@ def run_extraction(
                 )
             except (requests.RequestException, ValueError) as exc:
                 model_errors[type(exc).__name__] += 1
+                if config.get("keep_resident"):
+                    attempts = failures.get(window_id, {}).get("attempts", 0)
+                    failures[window_id] = {"attempts": attempts + 1, "last_error": type(exc).__name__}
+                    atomic_json(retry_path, failures)
                 continue
             atomic_json(
                 checkpoint,
@@ -344,6 +357,9 @@ def run_extraction(
             pass
     unique_spans = list(spans.values())
     unique_relations = list(relations.values())
+    intervals = covered_intervals(valid_fragments)
+    original_characters = covered_characters(raw)
+    valid_characters = covered_characters(valid_fragments)
     stats = {
         "chunks_total": len(raw),
         "dictionary_chunks_processed": len(raw),
@@ -354,20 +370,23 @@ def run_extraction(
         "model_valid_windows": valid_records,
         "model_documents_returned": len({row["document_id"] for row in returned_fragments}),
         "model_partially_or_fully_processed_chunks": len({row["chunk_id"] for row in returned_fragments}),
-        "model_fully_processed_chunks": len(
-            {
-                chunk["chunk_id"]
-                for chunk in selected
-                if any(row["chunk_id"] == chunk["chunk_id"] for row in returned_fragments)
-                and covered_characters(
-                    [row for row in returned_fragments if row["chunk_id"] == chunk["chunk_id"]]
-                )
-                == len(chunk["text"])
-            }
+        "model_fully_processed_chunks": sum(fully_covered(chunk, intervals) for chunk in raw),
+        "model_fully_processed_documents": sum(
+            all(
+                any(left <= start and end <= right for left, right in intervals.get(document, ()))
+                for start, end in spans
+            )
+            for document, spans in covered_intervals(raw).items()
         ),
+        "model_windows_remaining": len(fragments) - len(returned_fragments),
+        "model_terminal_transport_failures": sum(row["attempts"] >= 3 for row in failures.values()),
+        "model_windows_with_transport_failures": len(failures),
+        "model_transport_retries": sum(row["attempts"] > 1 for row in failures.values()),
         "model_unique_characters_returned": covered_characters(returned_fragments),
-        "model_unique_characters_schema_valid": covered_characters(valid_fragments),
-        "corpus_unique_characters": covered_characters(raw),
+        "model_unique_characters_schema_valid": valid_characters,
+        "corpus_unique_characters": original_characters,
+        "eligible_unique_characters": covered_characters(selected),
+        "remaining_schema_valid_characters": original_characters - valid_characters,
         "model_protocol": protocol if model else None,
         "slm_coverage_unit": "sentence windows with source offsets"
         if "window_chars" in config
@@ -456,4 +475,63 @@ def replay_evidence(root, source, output):
         "corpus_manifest_sha256": sha256(corpus / "manifest.json"),
     }
     atomic_json(output / "extraction_summary.json", result)
+    return result
+
+
+def consolidate_evidence(root, sources, output):
+    """Freeze candidate inputs for the graph builder's independent source and semantic checks."""
+    candidates, mentions, receipts = {}, {}, []
+    corpus_hash = sha256(root / "data/canonical/corpus/manifest.json")
+    for source in sources:
+        summary = source / "extraction_summary.json"
+        relations = source / "relation_extraction/candidate_relations.jsonl"
+        entities = source / "entity_extraction/entity_predictions.jsonl"
+        paths = (summary, relations, entities)
+        before = [sha256(path) for path in paths]
+        metrics = read_json(summary)
+        if metrics.get("corpus_manifest_sha256", corpus_hash) != corpus_hash:
+            raise ValueError("Candidate inputs refer to a different corpus")
+        for row in read_jsonl(relations):
+            key = row["candidate_id"]
+            previous = candidates.get(key)
+            origins = ([] if previous is None else previous["extraction_origins"]) + [
+                {
+                    field: row.get(field)
+                    for field in ("method", "model", "confirmed_by_model", "candidate_origin")
+                }
+            ]
+            selected = (
+                row
+                if previous is None or previous.get("semantic_reason") and not row.get("semantic_reason")
+                else previous
+            )
+            candidates[key] = {**selected, "extraction_origins": origins}
+        for row in read_jsonl(entities):
+            mentions.setdefault(row["mention_id"], row)
+        if before != [sha256(path) for path in paths]:
+            raise ValueError(
+                "Extraction outputs changed during consolidation. Retry after the batch commits."
+            )
+        receipts.append(
+            {
+                "source": source.relative_to(root).as_posix(),
+                "sha256": dict(zip((p.name for p in paths), before, strict=True)),
+                "returned_windows": metrics["model_windows_returned"],
+                "valid_windows": metrics["model_valid_windows"],
+            }
+        )
+    result = {
+        "status": "PASS",
+        "sources": receipts,
+        "corpus_manifest_sha256": corpus_hash,
+        "model_windows_returned": sum(row["returned_windows"] for row in receipts),
+        "candidate_evidence_rows": len(candidates),
+        "entity_mentions": len(mentions),
+    }
+    manifest = output / "extraction_summary.json"
+    if manifest.exists() and read_json(manifest) != result:
+        raise ValueError("Consolidation inputs changed. Use a new immutable graph run ID.")
+    jsonl(output / "relation_extraction/candidate_relations.jsonl", candidates.values())
+    jsonl(output / "entity_extraction/entity_predictions.jsonl", mentions.values())
+    atomic_json(manifest, result)
     return result
