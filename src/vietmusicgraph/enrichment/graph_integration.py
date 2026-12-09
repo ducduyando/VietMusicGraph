@@ -290,7 +290,7 @@ def run_enrichment(
     if entities_path:
         fingerprint["entity_predictions_sha256"] = sha256(entities_path)
         fingerprint["corpus_manifest_sha256"] = sha256(root / "data/canonical/corpus/manifest.json")
-        fingerprint["semantic_gate"] = "explicit_directional_binding_v1"
+        fingerprint["semantic_gate"] = "explicit_directional_binding_v2"
     candidate = snapshot_dir / "G1" if snapshot_dir is not None else root / cfg["candidate_snapshot"]
     validated = snapshot_dir / "G2" if snapshot_dir is not None else root / cfg["validated_snapshot"]
     _write_snapshot(candidate, g1, fingerprint, rights, code_commit)

@@ -32,6 +32,8 @@ Use `--resume` on the first line if the run already exists. For extraction and Q
 
 Use `--freeze-partial-extraction` with `graph_enrichment` to make an explicit snapshot from the completed window subset. Record that subset's coverage when using its graph results. Keep the frozen snapshot even if later windows finish. Use a new run ID to build another graph lineage from expanded predictions.
 
+To retest amended credit checks on the original retained model outputs without inference, run `vietmusicgraph research run --config configs/credit_replay_experiments.yaml --run-id explicit-credit-verification --task graph_enrichment --task network_projection_sensitivity --task enrichment_qa_benchmark`. The replay verifies the stored window offsets and rebuilds only its own G1/G2 lineage.
+
 Use `--task annotation_preparation` with a separate run ID for the local review queue. Gold fields are blank and machine suggestions live in a separate file. Positive silver coverage is a diagnostic measure. Independent annotations are required for gold precision, recall and F1.
 
 Projection sensitivity compares song counts, fractional weights of `1/(n-1)` per credit pair, and exclusion of the three largest song cliques. Unweighted hop distances in the first two projections use the same topology. Rank and community calculations use each projection's weights. [Newman, 2001](https://doi.org/10.1103/PhysRevE.64.016132).

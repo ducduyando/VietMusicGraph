@@ -7,10 +7,15 @@ from random import Random
 import requests
 import yaml
 
-from vietmusicgraph.core.io import atomic_json, read_json
+from vietmusicgraph.core.io import atomic_json, read_json, sha256
 from vietmusicgraph.core.tables import write_table
 from vietmusicgraph.enrichment.corpus_builder import jsonl
-from vietmusicgraph.enrichment.music_extraction import Dictionary, identifier, rule_relations
+from vietmusicgraph.enrichment.music_extraction import (
+    Dictionary,
+    assess_model_relations,
+    identifier,
+    rule_relations,
+)
 from vietmusicgraph.evaluation.extraction_benchmark import (
     build_silver,
     development_examples,
@@ -397,3 +402,58 @@ def run_extraction(
     )
     atomic_json(output / "extraction_summary.json", stats)
     return stats
+
+
+def replay_evidence(root, source, output):
+    """Revalidate a completed window subset without calling or rewriting the model."""
+    original = read_json(source / "extraction_summary.json")
+    corpus = root / "data/canonical/corpus"
+    documents = {doc["document_id"]: doc for doc in read_jsonl(corpus / "documents.jsonl")}
+    chunks = {row["chunk_id"]: row for row in read_jsonl(corpus / "chunks.jsonl")}
+    dictionary = Dictionary(read_json(root / "data/snapshots/G0/preview.json"))
+    originals = read_jsonl(source / "relation_extraction/candidate_relations.jsonl")
+    proposals = {row["candidate_id"]: row for row in originals}
+    mentions = read_jsonl(source / "entity_extraction/entity_predictions.jsonl")
+    added = set()
+    checkpoints = sorted((source / "model_corpus_predictions").glob("*.json"))
+    if len(checkpoints) != original["model_windows_returned"]:
+        raise ValueError("Checkpoint count differs from the completed extraction summary")
+    for path in checkpoints:
+        prediction = read_json(path)
+        if not prediction["schema_valid"]:
+            continue
+        chunk = chunks[prediction["chunk_id"]]
+        start = prediction["window_start"]
+        end = start + prediction["window_chars"]
+        left, right = start - chunk["start"], end - chunk["start"]
+        if left < 0 or right > len(chunk["text"]):
+            raise ValueError("Window offsets do not belong to the checkpoint's original chunk")
+        text = documents[chunk["document_id"]]["text"][start:end]
+        if text != chunk["text"][left:right]:
+            raise ValueError("Checkpoint window offsets do not match the frozen corpus")
+        known = dictionary.spans(text)
+        union = {(row["start"], row["end"], row["type"]): row for row in (*known, *prediction["spans"])}
+        validated, _ = assess_model_relations(
+            text, prediction.get("raw_relations", ()), union.values(), rule_relations(text, known)
+        )
+        for row in _relations(validated, {**chunk, "start": start}, prediction.get("model")):
+            previous = proposals.get(row["candidate_id"])
+            if previous is None or previous.get("semantic_reason"):
+                added.add(row["candidate_id"])
+                proposals[row["candidate_id"]] = row
+    accepted = [r for r in proposals.values() if not r.get("semantic_reason")]
+    jsonl(output / "relation_extraction/candidate_relations.jsonl", proposals.values())
+    jsonl(output / "entity_extraction/entity_predictions.jsonl", mentions)
+    result = {
+        **original,
+        "status": "PASS",
+        "additional_validated_rows": len(added),
+        "validated_relation_evidence_rows": len(accepted),
+        "relation_origins": dict(Counter(row.get("candidate_origin", "rule_supported") for row in accepted)),
+        "replay_source": source.relative_to(root).as_posix(),
+        "source_summary_sha256": sha256(source / "extraction_summary.json"),
+        "checkpoint_count": len(checkpoints),
+        "corpus_manifest_sha256": sha256(corpus / "manifest.json"),
+    }
+    atomic_json(output / "extraction_summary.json", result)
+    return result

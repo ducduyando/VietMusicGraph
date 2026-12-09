@@ -32,6 +32,7 @@ DEPENDENCIES = {
 EVIDENCE_TASKS = {
     "application_demo": (),
     "annotation_preparation": ("preflight",),
+    "revalidate_extraction": ("preflight",),
     "extraction_protocol_benchmark": ("model_benchmark",),
     "heldout_extraction_benchmark": ("extraction_protocol_benchmark",),
     "network_projection_sensitivity": ("graph_enrichment",),
@@ -319,6 +320,7 @@ class Research:
                     summary = read_json(directory / "extraction_summary.json")
                     if not summary["model_windows_returned"] or (
                         not self.freeze_partial
+                        and not self.cfg.get("replay_extraction")
                         and summary["model_windows_returned"] < summary["model_windows_planned"]
                     ):
                         return {
@@ -340,6 +342,20 @@ class Research:
                 return value, [
                     path / "graph_quality_metrics.json",
                     self.snapshot("G2") / "manifest.json",
+                ]
+            case "revalidate_extraction":
+                from vietmusicgraph.enrichment.extraction_workflow import replay_evidence
+
+                source_run = self.cfg.get("replay_extraction")
+                if not source_run or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}", source_run):
+                    return {"status": "BLOCKED", "reason": "Configure a frozen extraction run to replay"}, []
+                original = self.out.parent / source_run / "extraction_validated"
+                out = self.out / "extraction_validated"
+                value = replay_evidence(self.root, original, out)
+                return value, [
+                    out / "extraction_summary.json",
+                    out / "entity_extraction/entity_predictions.jsonl",
+                    out / "relation_extraction/candidate_relations.jsonl",
                 ]
             case "annotation_preparation":
                 from vietmusicgraph.evaluation.annotation_queue import prepare_annotations
@@ -455,7 +471,9 @@ def run_research(root, args):
     dependencies = dict(DEPENDENCIES)
     if config.get("evidence_research"):
         dependencies["model_extraction"] = ("preflight", "extraction_protocol_benchmark")
-        dependencies["graph_enrichment"] = ("model_extraction",)
+        dependencies["graph_enrichment"] = (
+            ("revalidate_extraction",) if config.get("replay_extraction") else ("model_extraction",)
+        )
         dependencies.update(EVIDENCE_TASKS)
     elif args.task and any(task in EVIDENCE_TASKS for task in args.task):
         raise ValueError("Use configs/evidence_experiments.yaml for the evidence research tasks")

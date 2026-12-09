@@ -62,6 +62,12 @@ def semantic_issue(quote: str, subject: str, predicate: str, obj: str, *, clause
         return "missing_endpoint_span"
     if any(re.search(pattern.format(s=s, o=o), normalized) for pattern in PATTERNS.get(predicate, ())):
         return None
+    if predicate == "FEATURED_ON":
+        credit_list = re.search(rf"{o}\s*\(\s*(?:ft|feat)\.?\s+([^()]{{1,180}})\)", normalized)
+        if credit_list:
+            credited = re.split(r"\s*(?:,|&|\bvà\b)\s*", credit_list[1])
+            if names[0] in credited:
+                return None
     return "unsupported_relation_semantics"
 
 

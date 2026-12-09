@@ -135,3 +135,13 @@ class GroundedEnrichmentTests(unittest.TestCase):
         for item in windows:
             start = item["start"] - 17
             self.assertEqual(item["text"], text[start : start + len(item["text"])])
+
+    def test_guest_credit_list_binds_exact_names_to_the_song(self):
+        quote = "Trời Lam (ft. Mai Lan, Hà Thư)"
+        self.assertIsNone(semantic_issue(quote, "Mai Lan", "FEATURED_ON", "Trời Lam"))
+        self.assertIsNone(semantic_issue(quote, "Hà Thư", "FEATURED_ON", "Trời Lam"))
+        self.assertIsNotNone(semantic_issue(quote, "Mai", "FEATURED_ON", "Trời Lam"))
+        self.assertIsNotNone(semantic_issue(quote, "Mai Lan", "PRODUCED", "Trời Lam"))
+        self.assertIsNotNone(
+            semantic_issue("Trời Lam (gặp Mai Lan, Hà Thư)", "Mai Lan", "FEATURED_ON", "Trời Lam")
+        )
