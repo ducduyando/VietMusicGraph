@@ -1,0 +1,13 @@
+category,variant,n,exact_match,exact_match_n,f1,f1_n,abstention_correct,abstention_correct_n,entity_target_recall,entity_target_recall_n,required_hop_satisfaction,required_hop_satisfaction_n
+alias,challenge,2,0.0,2,0.0,2,0.0,2,0.0,2,0.0,2
+alias,original,2,1.0,2,1.0,2,1.0,2,1.0,2,1.0,2
+ambiguous_name,challenge,2,1.0,2,1.0,2,1.0,2,,0,,0
+graph_and_network,challenge,2,0.0,2,0.4,2,0.5,2,0.0,1,,0
+graph_and_network,original,2,1.0,2,1.0,2,1.0,2,1.0,1,,0
+implicit_reference,challenge,2,0.5,2,0.5,2,0.5,2,0.5,2,0.5,2
+implicit_reference,original,2,0.5,2,0.5,2,0.5,2,0.5,2,0.5,2
+multi_relation,challenge,3,0.0,3,0.0,3,0.0,3,0.0,3,0.0,3
+multi_relation,original,3,1.0,3,1.0,3,1.0,3,1.0,3,1.0,3
+paraphrase,challenge,2,0.0,2,0.0,2,0.0,2,0.0,2,0.0,2
+paraphrase,original,2,0.5,2,0.5,2,0.5,2,0.5,2,0.5,2
+unsupported,challenge,2,1.0,2,1.0,2,1.0,2,,0,,0

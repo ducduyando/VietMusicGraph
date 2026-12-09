@@ -1,0 +1,11 @@
+method,comparison,metric,question_pairs,draws,seed,difference,ci95_low,ci95_high
+hybrid_graphrag,graph_rag,f1,44,1000,20261209,-0.045454545454545456,-0.11363636363636363,0.0
+hybrid_graphrag_sna,hybrid_graphrag,f1,44,1000,20261209,0.0,0.0,0.0
+vector_rag,lexical_rag,f1,44,1000,20261209,0.05303030303030303,-0.022727272727272724,0.13636363636363635
+hybrid_graphrag_sna,deterministic_graph_qa,f1,44,1000,20261209,-0.6534090909090909,-0.7897727272727273,-0.5
+deterministic_graph_qa,deterministic_with_slm_plan,f1,44,1000,20261209,0.0,0.0,0.0
+deterministic_graph_qa,without_entity_linking,f1,44,1000,20261209,0.0,0.0,0.0
+deterministic_graph_qa,without_evidence_validation,f1,44,1000,20261209,0.0,0.0,0.0
+deterministic_graph_qa,without_multi_hop,f1,44,1000,20261209,0.4943181818181818,0.3409090909090909,0.6363636363636364
+deterministic_graph_qa,without_network_statistics,f1,44,1000,20261209,0.17613636363636365,0.06818181818181818,0.2897727272727273
+deterministic_graph_qa,without_schema_constraints,f1,44,1000,20261209,0.05509641873278237,0.013429752066115703,0.10433884297520661

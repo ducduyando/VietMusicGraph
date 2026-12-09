@@ -1,0 +1,8 @@
+source,target
+Vietnamese question,Constrained SLM plan
+Constrained SLM plan,Resolve IDs and validate intent
+Resolve IDs and validate intent,Bounded graph traversal
+Bounded graph traversal,Display answer or abstention
+Display answer or abstention,"Validate facts, citations and counts"
+"Validate facts, citations and counts",SLM answer schema
+SLM answer schema,"Graph, text and network evidence"

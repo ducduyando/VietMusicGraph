@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "seed": 20261209,
+  "largest_products_excluded": 3,
+  "snapshots": {
+    "g0": {
+      "id": "phase01-001-g0",
+      "manifest_sha256": "ba828bf0ab072f1a6d9e37d4e44b013d225f7081435f05c3ca2d2282fb1e093b"
+    },
+    "previous_g2": {
+      "id": "complete-research-001-g2",
+      "manifest_sha256": "e6500d7e3c5a119fa1c2abb0b58d313da2ccf2f69e487cad1a7e70a704442737"
+    },
+    "improved_g2": {
+      "id": "verified-corpus-throughput-g2",
+      "manifest_sha256": "3df27e680f0f94804219cc72d808e67f6c402ff125ce6a483293a60e54dff1ba"
+    }
+  },
+  "comparison_rows": 18,
+  "growth_attribution": "non-exclusive source product and credit supports"
+}

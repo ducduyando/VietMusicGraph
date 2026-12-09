@@ -1,0 +1,19 @@
+{
+  "status": "PARTIAL",
+  "question_count": 6,
+  "relation_distribution": {
+    "PERFORMED": 4,
+    "SONGWRITER_OF": 2
+  },
+  "hop_distribution": {
+    "1": 3,
+    "2": 3
+  },
+  "distinct_added_credits": 3,
+  "scope": "answerability against graph-derived references",
+  "snapshot_sha256": {
+    "g0": "ba828bf0ab072f1a6d9e37d4e44b013d225f7081435f05c3ca2d2282fb1e093b",
+    "previous_g2": "e6500d7e3c5a119fa1c2abb0b58d313da2ccf2f69e487cad1a7e70a704442737",
+    "improved_g2": "3df27e680f0f94804219cc72d808e67f6c402ff125ce6a483293a60e54dff1ba"
+  }
+}

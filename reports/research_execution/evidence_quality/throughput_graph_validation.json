@@ -1,0 +1,67 @@
+{
+  "snapshot_ids": [
+    "phase01-001-g0",
+    "verified-corpus-throughput-g1",
+    "verified-corpus-throughput-g2"
+  ],
+  "operations": {
+    "additional_evidence": 9,
+    "new_relationship": 4
+  },
+  "new_entities": 0,
+  "rejected_candidates": 129,
+  "comparison": [
+    {
+      "snapshot": "G0",
+      "nodes": 5667,
+      "semantic_edges": 9694,
+      "discovery_edges": 0,
+      "isolated": 0,
+      "weak_components": 3,
+      "schema": "pass",
+      "missing_evidence": 0,
+      "largest_component_ratio": 0.9975295570848773
+    },
+    {
+      "snapshot": "G1",
+      "nodes": 5667,
+      "semantic_edges": 9794,
+      "discovery_edges": 0,
+      "isolated": 0,
+      "weak_components": 2,
+      "schema": "pass",
+      "missing_evidence": 0,
+      "largest_component_ratio": 0.9991176989588848
+    },
+    {
+      "snapshot": "G2",
+      "nodes": 5667,
+      "semantic_edges": 9698,
+      "discovery_edges": 0,
+      "isolated": 0,
+      "weak_components": 2,
+      "schema": "pass",
+      "missing_evidence": 0,
+      "largest_component_ratio": 0.9991176989588848
+    },
+    {
+      "snapshot": "previous_G2",
+      "nodes": 5667,
+      "semantic_edges": 9775,
+      "discovery_edges": 0,
+      "isolated": 0,
+      "weak_components": 2,
+      "schema": "pass",
+      "missing_evidence": 0,
+      "largest_component_ratio": 0.9991176989588848
+    }
+  ],
+  "g2_validation": "Independent semantic verification",
+  "candidate_rows_structurally_valid": 135,
+  "candidate_rows_semantically_valid": 13,
+  "entity_candidate_decisions": {
+    "invalid_span_or_type": 1,
+    "integrated": 0,
+    "eligible_without_supported_edge": 35
+  }
+}

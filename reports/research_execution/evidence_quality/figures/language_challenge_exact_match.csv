@@ -1,0 +1,11 @@
+method,value
+alias · challenge (n=2),0.0
+alias · original (n=2),1.0
+graph and network · challenge (n=2),0.0
+graph and network · original (n=2),1.0
+implicit reference · challenge (n=2),0.5
+implicit reference · original (n=2),0.5
+multi relation · challenge (n=3),0.0
+multi relation · original (n=3),1.0
+paraphrase · challenge (n=2),0.0
+paraphrase · original (n=2),0.5

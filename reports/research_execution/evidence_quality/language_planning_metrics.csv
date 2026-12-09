@@ -1,0 +1,9 @@
+category,mode,n,intent_correct,intent_correct_n,entities_correct,entities_correct_n,exact_match,exact_match_n,abstention_correct,abstention_correct_n
+alias,slm_plan,2,0.5,2,1.0,2,0.5,2,0.5,2
+ambiguous_name,deterministic_fallback,2,,0,,0,1.0,2,1.0,2
+graph_and_network,deterministic_fallback,2,0.5,2,0.5,2,0.0,2,0.5,2
+implicit_reference,deterministic_fallback,2,0.5,2,0.5,2,0.5,2,0.5,2
+multi_relation,deterministic_fallback,3,0.0,3,0.0,3,0.0,3,0.0,3
+paraphrase,deterministic_fallback,1,0.0,1,0.0,1,0.0,1,0.0,1
+paraphrase,slm_plan,1,1.0,1,1.0,1,1.0,1,1.0,1
+unsupported,deterministic_fallback,2,,0,,0,1.0,2,1.0,2

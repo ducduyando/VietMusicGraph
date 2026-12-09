@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "planned": 44,
+  "paired_complete": 44,
+  "method_counts": {
+    "vanilla_slm": 44,
+    "lexical_rag": 44,
+    "vector_rag": 44,
+    "graph_rag": 44,
+    "hybrid_graphrag": 44,
+    "hybrid_graphrag_sna": 44,
+    "deterministic_graph_qa": 44
+  },
+  "reference_scope": "graph_derived"
+}

@@ -1,0 +1,11 @@
+{
+  "identity": {
+    "challenge_sha256": "08c85591d0e83409baf8331c48ae75f7d8d915c2cda68ab35d6c7ffd7185ebe7",
+    "reference_sha256": "acd312e3fd348d9ccec316eb3a44655195c18d142b3dadc4655a1188cac9da3f",
+    "snapshot_sha256": "ba828bf0ab072f1a6d9e37d4e44b013d225f7081435f05c3ca2d2282fb1e093b",
+    "analytics_sha256": "8f1597f1432bd1ed38d6b1c8a76b941d40367f80f579035ccac44263e615109c",
+    "reference_scope": "frozen graph-derived answers and authored abstention expectations"
+  },
+  "questions": 15,
+  "status": "PASS"
+}

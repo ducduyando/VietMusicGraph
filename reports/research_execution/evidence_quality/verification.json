@@ -1,7 +1,7 @@
 {
   "existing_data_offline_suite": {
-    "discovered": 87,
-    "passed": 85,
+    "discovered": 91,
+    "passed": 89,
     "skipped": 2,
     "skip_scope": "opt-in live integration"
   },
@@ -33,5 +33,65 @@
     "execution_mode": "slm_graph_grounded",
     "generation_status": "verified",
     "planning_mode": "deterministic_fallback"
+  },
+  "default_offline_suite": {
+    "discovered": 90,
+    "passed": 79,
+    "skipped": 11,
+    "skip_scope": "preserved regression fixtures and opt-in live integration"
+  },
+  "lint_and_format": "PASS",
+  "registry_audit_files": 18,
+  "archive_recovery": {
+    "commit": "22a53b6f28e9eb066bf04a80aa1d6f91d9187cca",
+    "path": "data/snapshots/VietMusicGraph-durable-data-2026-12-09.tar.gz",
+    "sha256": "28019c7389a3cd2c59acfeca979e6849700ed68e9d18abbb89c78650b0bf1c26",
+    "file_count": 690,
+    "uncompressed_bytes": 359944845,
+    "compressed_bytes": 32178053,
+    "path_preflight": "passed_regular_files_only"
+  },
+  "verified_snapshot_manifests": {
+    "phase01-001-g0": {
+      "sha256": "ba828bf0ab072f1a6d9e37d4e44b013d225f7081435f05c3ca2d2282fb1e093b",
+      "nodes": 5667,
+      "relationships": 9694
+    },
+    "complete-research-001-g2": {
+      "sha256": "e6500d7e3c5a119fa1c2abb0b58d313da2ccf2f69e487cad1a7e70a704442737",
+      "nodes": 5667,
+      "relationships": 9775
+    },
+    "explicit-credit-verification-g1": {
+      "sha256": "0d97a14c749bbc5223a7ecdbcdcbf0e3669094bfbb70ba5565feabed7b007896",
+      "nodes": 5668,
+      "relationships": 9778
+    },
+    "explicit-credit-verification-g2": {
+      "sha256": "f7e166a1d5354512fc0f2df66546b8bf4b356f402f271841eb34014a259acfb7",
+      "nodes": 5668,
+      "relationships": 9700
+    },
+    "verified-corpus-throughput-g1": {
+      "sha256": "336e7daeb078749e5740d2cf2c8abf81ac3203f1ab8095e62b7af837d0ec0f75",
+      "nodes": 5667,
+      "relationships": 9794
+    },
+    "verified-corpus-throughput-g2": {
+      "sha256": "3df27e680f0f94804219cc72d808e67f6c402ff125ce6a483293a60e54dff1ba",
+      "nodes": 5667,
+      "relationships": 9698
+    }
+  },
+  "fresh_checkout_at_905c970": {
+    "discovered": 91,
+    "passed": 80,
+    "skipped": 11,
+    "pip_check": "PASS",
+    "frontend_clean_install_and_build": "PASS",
+    "synthetic_application_demo": "PASS",
+    "synthetic_frontend_and_graph_api": "PASS",
+    "synthetic_songwriter_evidence": "PASS",
+    "registry_audit_files": 18
   }
 }

@@ -50,6 +50,42 @@
       "task_status": {
         "application_demo": "PASS"
       }
+    },
+    "verified-corpus-throughput": {
+      "code_commit_before_run": "0be896a53affeb7c93521fc90e592f2039bbb4c9",
+      "config_sha256": "763d27d83aa242793062e7916c7924258759c151306e5bd5f869296eb77dc9bf",
+      "seed": 20261209,
+      "task_status": {
+        "preflight": "PASS",
+        "model_benchmark": "PASS",
+        "extraction_protocol_benchmark": "PASS",
+        "model_extraction": "PASS",
+        "graph_enrichment": "PASS",
+        "network_projection_sensitivity": "PASS",
+        "enrichment_path_challenge": "PARTIAL",
+        "graphrag_benchmark": "PASS"
+      }
+    },
+    "vietnamese-qa-language-challenge": {
+      "code_commit_before_run": "3d1595eac3db5dfdf59717d0822aec10f1dc0930",
+      "config_sha256": "cb9764a07b4818abaa3000d81569c1c2e69977447ab7eaafe640e59515a10659",
+      "seed": 20261209,
+      "task_status": {
+        "preflight": "PASS",
+        "network_g0": "PASS",
+        "graphrag_language_challenge": "PASS"
+      }
+    },
+    "vietnamese-qa-model-planning": {
+      "code_commit_before_run": "905c9703089946d7787f82a89174a4da48872bc0",
+      "config_sha256": "763d27d83aa242793062e7916c7924258759c151306e5bd5f869296eb77dc9bf",
+      "seed": 20261209,
+      "task_status": {
+        "preflight": "PASS",
+        "network_g0": "PASS",
+        "model_benchmark": "PASS",
+        "graphrag_model_language_challenge": "PASS"
+      }
     }
   },
   "artifacts": [
@@ -252,10 +288,148 @@
       "source_sha256": "94d851d7a2b85de541ff562725cb5a9fd65545c2c2e5aa25f353ef7bf01cc144"
     },
     {
+      "file": "throughput_extraction_coverage.json",
+      "source": "results/verified-corpus-throughput/extraction_validated/extraction_summary.json",
+      "sha256": "da00e2709bc0ca087d54974d2adf2f83fb3009bc7cf10182500bf3cfb2cd2a18",
+      "source_sha256": "da00e2709bc0ca087d54974d2adf2f83fb3009bc7cf10182500bf3cfb2cd2a18"
+    },
+    {
       "file": "throughput_model.json",
       "source": "results/verified-corpus-throughput/model_benchmark/selected_model.json",
       "sha256": "5adf596973d5d266c1491f40a871d574cae3b177ba5d8cfa7f570ac7c9ec3881",
       "source_sha256": "bd8c408bf6eb55bedf55c4d94fd9156bf87774f3b5aa549191b38a52222d1f57"
+    },
+    {
+      "file": "throughput_protocol_comparison.csv",
+      "source": "results/verified-corpus-throughput/extraction_protocol_benchmark/protocol_comparison.csv",
+      "sha256": "2ffd83e7931eeb63454c03724ef8e865a2e949d2e9c521c1025fa0617bbc09a6",
+      "source_sha256": "2ffd83e7931eeb63454c03724ef8e865a2e949d2e9c521c1025fa0617bbc09a6"
+    },
+    {
+      "file": "throughput_protocol_manifest.json",
+      "source": "results/verified-corpus-throughput/extraction_protocol_benchmark/protocol_manifest.json",
+      "sha256": "7f7053b5cf3681355a6da98798562c3f79a022af85e8884ab4d0e821990cca6e",
+      "source_sha256": "5af64ebe0548d91f5569688d368dd836b961bb7d06592be75bf99fe24ae5ba8b"
+    },
+    {
+      "file": "throughput_graph_comparison.csv",
+      "source": "results/verified-corpus-throughput/graph_enrichment/graph_comparison.csv",
+      "sha256": "581726a8ae5246b3e46a57d0ee4b1261dc4fefff90b20a1c458dce3307261763",
+      "source_sha256": "581726a8ae5246b3e46a57d0ee4b1261dc4fefff90b20a1c458dce3307261763"
+    },
+    {
+      "file": "throughput_graph_validation.json",
+      "source": "results/verified-corpus-throughput/graph_enrichment/graph_quality_metrics.json",
+      "sha256": "f8576f107972c5607e49df3a98eea51b83ffe56a9fb03f3e13f76e0df26a5990",
+      "source_sha256": "3389632d1cda1a674e372c06d6a2bb724652b01692a5e3e6056c41108b19c254"
+    },
+    {
+      "file": "throughput_projection_manifest.json",
+      "source": "results/verified-corpus-throughput/network_projection_sensitivity/analysis_manifest.json",
+      "sha256": "81c30a73393aaca0aaebc1a0060da4b3e6117c836aa1ac4dc1d2c7c24a83702a",
+      "source_sha256": "81c30a73393aaca0aaebc1a0060da4b3e6117c836aa1ac4dc1d2c7c24a83702a"
+    },
+    {
+      "file": "throughput_projection_sensitivity.csv",
+      "source": "results/verified-corpus-throughput/network_projection_sensitivity/projection_sensitivity.csv",
+      "sha256": "4340fe44c111337d649bbd160bfb8c77f4e981312583f42765c408c3b669a3e3",
+      "source_sha256": "4340fe44c111337d649bbd160bfb8c77f4e981312583f42765c408c3b669a3e3"
+    },
+    {
+      "file": "throughput_network_enrichment_impact.csv",
+      "source": "results/verified-corpus-throughput/network_projection_sensitivity/network_enrichment_impact.csv",
+      "sha256": "18d1cf287822719caf0d3f765e6fc4ee39c27962ed646de2468774f74a4f8fcd",
+      "source_sha256": "18d1cf287822719caf0d3f765e6fc4ee39c27962ed646de2468774f74a4f8fcd"
+    },
+    {
+      "file": "throughput_enrichment_path_manifest.json",
+      "source": "results/verified-corpus-throughput/enrichment_path_challenge/benchmark_manifest.json",
+      "sha256": "7e0407823859d06f25520a6d590ccf8baa149edb3913cbacc2cb753b748b3edc",
+      "source_sha256": "7e0407823859d06f25520a6d590ccf8baa149edb3913cbacc2cb753b748b3edc"
+    },
+    {
+      "file": "throughput_enrichment_path_answerability.csv",
+      "source": "results/verified-corpus-throughput/enrichment_path_challenge/enrichment_answerability.csv",
+      "sha256": "a4cab11d8c3514077a91a23a2a83c218e0bbb849bd9bdc521e9427e27d7b3407",
+      "source_sha256": "a4cab11d8c3514077a91a23a2a83c218e0bbb849bd9bdc521e9427e27d7b3407"
+    },
+    {
+      "file": "throughput_qa_identity.json",
+      "source": "results/verified-corpus-throughput/graphrag_benchmark/benchmark_identity.json",
+      "sha256": "7f6a0516c450b6738f22f747e153aa0e9bf69deab48deacdda3ca39de7293c71",
+      "source_sha256": "7f74d9bfc6d0b29ee17da5e302437e27a0552f9342aa07b79eafc7a1c4695ff1"
+    },
+    {
+      "file": "throughput_qa_coverage.json",
+      "source": "results/verified-corpus-throughput/graphrag_benchmark/benchmark_summary.json",
+      "sha256": "9d1c1554c6e65b737f119ac90c49f22db28ad71c1fd0e4baa48e8c6b9613f64e",
+      "source_sha256": "9d1c1554c6e65b737f119ac90c49f22db28ad71c1fd0e4baa48e8c6b9613f64e"
+    },
+    {
+      "file": "throughput_graphrag_method_comparison.csv",
+      "source": "results/verified-corpus-throughput/graphrag_benchmark/graphrag_method_comparison.csv",
+      "sha256": "2080483129acc817e0d2b2f6625ca6c40ba6dcc2c1687fb5afff9426b90c0c20",
+      "source_sha256": "2080483129acc817e0d2b2f6625ca6c40ba6dcc2c1687fb5afff9426b90c0c20"
+    },
+    {
+      "file": "throughput_graphrag_metrics_by_hop.csv",
+      "source": "results/verified-corpus-throughput/graphrag_benchmark/graphrag_metrics_by_hop.csv",
+      "sha256": "7d7fad64708e1f46ea55773e035cb6a2397463f6d9ae564ceaa060c205ae35ea",
+      "source_sha256": "7d7fad64708e1f46ea55773e035cb6a2397463f6d9ae564ceaa060c205ae35ea"
+    },
+    {
+      "file": "throughput_graphrag_metrics_by_question_type.csv",
+      "source": "results/verified-corpus-throughput/graphrag_benchmark/graphrag_metrics_by_question_type.csv",
+      "sha256": "cd24837c6b83b1a02346577c345568f9a01ae3c0289abf4d08162401b5372d7a",
+      "source_sha256": "cd24837c6b83b1a02346577c345568f9a01ae3c0289abf4d08162401b5372d7a"
+    },
+    {
+      "file": "throughput_ablation_results.csv",
+      "source": "results/verified-corpus-throughput/graphrag_benchmark/ablation_results.csv",
+      "sha256": "5cebaf88adec1baf67c220a81ec3d59943e45355e77837b02560544a37855e74",
+      "source_sha256": "5cebaf88adec1baf67c220a81ec3d59943e45355e77837b02560544a37855e74"
+    },
+    {
+      "file": "throughput_paired_bootstrap.csv",
+      "source": "results/verified-corpus-throughput/graphrag_benchmark/paired_bootstrap.csv",
+      "sha256": "96be8e2a50131af230f50d9446d6c21222fbec5e443319959919af62c1f25943",
+      "source_sha256": "96be8e2a50131af230f50d9446d6c21222fbec5e443319959919af62c1f25943"
+    },
+    {
+      "file": "throughput_query_planning_metrics.csv",
+      "source": "results/verified-corpus-throughput/graphrag_benchmark/query_planning_metrics.csv",
+      "sha256": "fe1f6201636dd8163bd987a5b6b3a3655fabc82d4983f05c023f0c6cb9393602",
+      "source_sha256": "fe1f6201636dd8163bd987a5b6b3a3655fabc82d4983f05c023f0c6cb9393602"
+    },
+    {
+      "file": "language_challenge_comparison.csv",
+      "source": "results/vietnamese-qa-language-challenge/graphrag_language_challenge/language_challenge_comparison.csv",
+      "sha256": "8f25d32478658f536ccbc23c264aa79f109b64d5c2d553c774191f0524579b0e",
+      "source_sha256": "8f25d32478658f536ccbc23c264aa79f109b64d5c2d553c774191f0524579b0e"
+    },
+    {
+      "file": "language_challenge_manifest.json",
+      "source": "results/vietnamese-qa-language-challenge/graphrag_language_challenge/benchmark_manifest.json",
+      "sha256": "5c04fc1a1419e4f5b03c2ed3118e4657e5d9ac05cc7472b74402f8d25aa0495a",
+      "source_sha256": "5c04fc1a1419e4f5b03c2ed3118e4657e5d9ac05cc7472b74402f8d25aa0495a"
+    },
+    {
+      "file": "model_language_challenge_comparison.csv",
+      "source": "results/vietnamese-qa-model-planning/graphrag_model_language_challenge/language_challenge_comparison.csv",
+      "sha256": "f59b080d2317505c344a275b623ae908883b9f868808d770447d4cb5d13ce43b",
+      "source_sha256": "f59b080d2317505c344a275b623ae908883b9f868808d770447d4cb5d13ce43b"
+    },
+    {
+      "file": "language_planning_metrics.csv",
+      "source": "results/vietnamese-qa-model-planning/graphrag_model_language_challenge/language_planning_metrics.csv",
+      "sha256": "30a441096f6cbe5518504e14bcc735be15752baf041e9c73139184b4f380649e",
+      "source_sha256": "30a441096f6cbe5518504e14bcc735be15752baf041e9c73139184b4f380649e"
+    },
+    {
+      "file": "model_language_challenge_manifest.json",
+      "source": "results/vietnamese-qa-model-planning/graphrag_model_language_challenge/benchmark_manifest.json",
+      "sha256": "8239c40ea48f4e8691f448ad607576a40b1b8ae91f8785ff8c9c9ab5651fec43",
+      "source_sha256": "8239c40ea48f4e8691f448ad607576a40b1b8ae91f8785ff8c9c9ab5651fec43"
     },
     {
       "file": "validated_network_statistics.csv",

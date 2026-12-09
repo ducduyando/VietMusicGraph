@@ -1,0 +1,12 @@
+snapshot,policy,relation,supporting_added_pairs
+previous_g2,strict,SONGWRITER_OF,248
+previous_g2,strict,PERFORMED,16
+previous_g2,strict,FEATURED_ON,5
+previous_g2,strict,PRODUCED,7
+previous_g2,working,SONGWRITER_OF,283
+previous_g2,working,PERFORMED,20
+previous_g2,working,FEATURED_ON,6
+previous_g2,working,PRODUCED,12
+improved_g2,strict,PERFORMED,1
+improved_g2,working,SONGWRITER_OF,1
+improved_g2,working,PERFORMED,1

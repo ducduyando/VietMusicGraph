@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "selection_scope": "development_positive_silver",
+  "selected_protocol": "candidate_assisted",
+  "samples": 16,
+  "model": {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "parameters": 3085938688,
+    "quantization": "Q4_K_M",
+    "architecture": "qwen2",
+    "weight_bytes": 1929912432,
+    "runtime": "Ollama",
+    "license": "Qwen Research License",
+    "runtime_version": "0.40.19"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 20261209,
+    "num_ctx": 2048,
+    "num_predict": 448
+  }
+}
