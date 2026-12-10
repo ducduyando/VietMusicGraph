@@ -1,0 +1,103 @@
+{
+  "snapshot": "career-relations-credit-enrichment-g2",
+  "windows": 512,
+  "validation": {
+    "unsupported_semantics": 11,
+    "unlinked_or_ambiguous": 178,
+    "accepted_evidence": 3,
+    "requires_competition_scope": 3,
+    "same_entity": 2
+  },
+  "validation_by_relation": {
+    "COACHED_BY": {
+      "requires_competition_scope": 3
+    },
+    "CO_FOUNDED_GROUP_WITH": {
+      "identity:new_candidate:new_candidate": 1,
+      "identity:canonical_name:new_candidate": 1,
+      "unsupported_semantics": 1
+    },
+    "MANAGED_BY": {
+      "identity:new_candidate:canonical_name": 3,
+      "accepted_evidence": 2,
+      "unsupported_semantics": 2,
+      "identity:new_candidate:new_candidate": 1
+    },
+    "PERFORMED_WITH": {
+      "identity:canonical_name:new_candidate": 11,
+      "identity:new_candidate:new_candidate": 6,
+      "accepted_evidence": 1,
+      "same_entity": 1,
+      "unsupported_semantics": 3
+    },
+    "SIGNED_TO_LABEL": {
+      "unsupported_semantics": 4,
+      "identity:canonical_name:new_candidate": 119,
+      "identity:new_candidate:new_candidate": 29
+    },
+    "WROTE_EXCLUSIVELY_FOR": {
+      "identity:new_candidate:new_candidate": 3,
+      "identity:canonical_name:new_candidate": 4,
+      "unsupported_semantics": 1,
+      "same_entity": 1
+    }
+  },
+  "general_extraction": {
+    "counts": {
+      "validated_rows": 113,
+      "performance_credit_rows": 30,
+      "new_performance_edges": 4
+    },
+    "coverage": {
+      "model_windows_planned": 5167,
+      "model_windows_returned": 5167,
+      "model_valid_windows": 5039,
+      "model_unique_characters_schema_valid": 1747534,
+      "corpus_unique_characters": 1783786
+    },
+    "relation_input_sha256": "446abfaedae8fba315a7542a6e53590f8b8a3ae57ecb8ad9dea286e1d97379ba"
+  },
+  "new_edges": {
+    "MANAGED_BY": 2,
+    "PERFORMED_WITH": 1
+  },
+  "graph": {
+    "nodes": 5771,
+    "edges": 10083,
+    "nodes_by_type": {
+      "Competition": 10,
+      "Artist": 345,
+      "Collective": 74,
+      "Album": 354,
+      "Song": 4876,
+      "Genre": 57,
+      "Organization": 55
+    },
+    "edges_by_relation": {
+      "COACH_IN": 16,
+      "JUDGE_IN": 7,
+      "CONTESTANT_IN": 225,
+      "COACHED_BY": 131,
+      "AFFILIATED_WITH": 296,
+      "STAGE_OF": 23,
+      "CONTAINS": 2695,
+      "PERFORMED": 4733,
+      "FEATURED_ON": 220,
+      "RELEASED": 331,
+      "PRODUCED": 230,
+      "HAS_GENRE": 1093,
+      "SIGNED_TO_LABEL": 60,
+      "MEMBER_OF": 2,
+      "PERFORMED_WITH": 11,
+      "MANAGED_BY": 8,
+      "WROTE_EXCLUSIVELY_FOR": 2
+    },
+    "edges_by_status": {
+      "source_supported_candidate": 5202,
+      "inferred_candidate": 4881
+    },
+    "orphan_nodes": 0,
+    "duplicate_node_attempts": 0,
+    "duplicate_edge_attempts": 0
+  }
+}

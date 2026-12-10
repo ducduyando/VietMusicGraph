@@ -1,4 +1,13 @@
 {
+  "canonical_name_type_checks": {
+    "explicit_ambiguity_endpoint": 0,
+    "object_exact_name_other_type:Album": 2,
+    "object_exact_name_other_type:Artist": 34,
+    "object_exact_name_other_type:Organization": 1,
+    "object_exact_name_other_type:Song": 8,
+    "proposals_with_exact_name_wrong_type": 44,
+    "subject_exact_name_other_type:Organization": 1
+  },
   "checkpoint_windows": 480,
   "linker_status_by_predicate": {
     "CO_FOUNDED_GROUP_WITH": {

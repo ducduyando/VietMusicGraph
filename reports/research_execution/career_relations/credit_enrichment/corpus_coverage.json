@@ -1,0 +1,31 @@
+{
+  "source": {
+    "articles": 132,
+    "additional_articles": 7,
+    "career_pages": 116,
+    "career_sections": 419,
+    "career_characters": 656394,
+    "article_characters": 1848957
+  },
+  "topic": {
+    "planned_windows": 4063,
+    "attempted_windows": 512,
+    "returned_windows": 412,
+    "source_aligned_unreviewed_proposals": 197,
+    "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "statuses": {
+      "returned": 412,
+      "JSONDecodeError": 100
+    },
+    "documents_in_prepared_windows": 132,
+    "attempted_documents": 102,
+    "returned_documents": 95
+  },
+  "general": {
+    "model_windows_planned": 5167,
+    "model_windows_returned": 5167,
+    "model_valid_windows": 5039,
+    "model_unique_characters_schema_valid": 1747534,
+    "corpus_unique_characters": 1783786
+  }
+}
