@@ -14,11 +14,15 @@ AFTER_WRITER = re.compile(r"\s*(?:sáng tác|viết|chắp bút)(?: để)? (?:d
 DUET = re.compile(r"\b(?:song ca|hát đôi|biểu diễn cùng|trình diễn cùng|hát cùng)(?: (?:cùng|với)){0,2}\s*$")
 GROUP = re.compile(r"\b(?:cùng thành lập|đồng sáng lập)\s+(?:nhóm nhạc|ban nhạc)\b")
 AFFILIATION = re.compile(
-    r"(?P<phrase>ký hợp đồng quản lý với|chấm dứt hợp đồng quản lý với|"
+    r"(?P<phrase>dưới sự quản lý của|ký hợp đồng quản lý với|chấm dứt hợp đồng quản lý với|"
     r"thanh lý hợp đồng quản lý với|(?:xác nhận )?rời công ty|được quản lý bởi|trực thuộc công ty quản lý|"
     r"đầu quân (?:về |cho )?(?:công ty giải trí|công ty quản lý))"
     r"\s+(?:(?:công ty giải trí|công ty quản lý|công ty)\s+)?"
     r"(?P<name>(?:[A-ZÀ-ỸĐ0-9][\w.&-]*)(?:\s+[A-ZÀ-ỸĐ0-9][\w.&-]*){0,5})"
+)
+MANAGER_OF = re.compile(
+    r"\b[cC]ông ty quản lý của\s+(?P<artist>.+?)\s+là\s+"
+    r"(?P<name>[A-ZÀ-ỸĐ0-9][\w.&-]*(?:\s+[A-ZÀ-ỸĐ0-9][\w.&-]*){0,5})(?=\s*[,.)!?;]|\s+(?:đưa ra|đã đưa ra|xác nhận)\b|\s*$)"
 )
 CLOSE_CLAUSE = re.compile(r"[.!?;]+(?:\s+|$)|\n+")
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
@@ -59,7 +63,7 @@ def artist_relations(sentence, artists):
                 {"performance_kind": "duet" if "song ca" in between or "hát đôi" in between else "joint"},
             )
         elif re.fullmatch(r"(?:và|cùng|với)", between) and re.match(
-            r"(?:đã )?cùng (?:biểu diễn|trình diễn|song ca)\b", after
+            r"(?:đã )?(?:cùng (?:biểu diễn|trình diễn|song ca)|song ca)\b", after
         ):
             yield source, "PERFORMED_WITH", target, {"performance_kind": "joint"}
         elif re.fullmatch(r"(?:và|cùng|với)", between) and GROUP.search(after[:90]):
@@ -88,6 +92,20 @@ def artist_relations(sentence, artists):
 
 
 def management_mentions(sentence, artists):
+    for match in MANAGER_OF.finditer(sentence):
+        actor = next(
+            (artist for artist in artists if (artist["start"], artist["end"]) == match.span("artist")),
+            None,
+        )
+        if actor and not NEGATED.search(match_key(sentence[: match.end()])):
+            yield (
+                actor["entity_id"],
+                match["name"].rstrip(".,"),
+                {
+                    "event_type": "affiliation",
+                    "contract_status": "unknown",
+                },
+            )
     if NEGATED.search(match_key(sentence)):
         return
     for match in AFFILIATION.finditer(sentence):
@@ -99,7 +117,12 @@ def management_mentions(sentence, artists):
         if not re.fullmatch(
             r"(?:đã |chính thức |từng |hiện |tiếp tục |sau đó |,\s*)*", gap + (" " if gap else "")
         ):
-            continue
+            if match["phrase"] != "dưới sự quản lý của" or not re.fullmatch(
+                r"(?:chính thức |đã |từng )?(?:chuyển hướng sang ca hát|hoạt động|hoạt động nghệ thuật)"
+                r"(?: (?:vào |từ )?(?:đầu |cuối )?năm (?:19|20)\d{2})?",
+                gap,
+            ):
+                continue
         phrase = match["phrase"]
         event = (
             "termination"

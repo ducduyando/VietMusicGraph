@@ -23,8 +23,14 @@ SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC")
 EXPANDED_TOPIC_RUN = next(
     (
         ROOT / "results" / name
-        for name in ("career-relations-expanded-history", "career-relations-expanded")
+        for name in (
+            "career-relations-expanded-slm",
+            "career-relations-expanded-slm-first",
+            "career-relations-expanded-history",
+            "career-relations-expanded",
+        )
         if (ROOT / "results" / name / "analysis/layer_summary.json").is_file()
+        and (ROOT / "results" / name / "qa/summary.json").is_file()
     ),
     ROOT / "results/career-relations-expanded",
 )

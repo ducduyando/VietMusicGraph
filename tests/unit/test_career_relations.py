@@ -1,5 +1,6 @@
 import unittest
 
+from vietmusicgraph.enrichment.music_extraction import Dictionary
 from vietmusicgraph.graphrag.career_reasoning import topic_intent
 from vietmusicgraph.ingestion.adapters.career_citations import canonical_url, related_citations
 from vietmusicgraph.ingestion.adapters.wikipedia_infobox import artist_infobox
@@ -7,7 +8,7 @@ from vietmusicgraph.knowledge_graph.career_evidence import artist_relations, man
 from vietmusicgraph.knowledge_graph.schema import relationship_id
 from vietmusicgraph.preprocessing.career_sections import career_sections
 from vietmusicgraph.preprocessing.text import article_text
-from vietmusicgraph.workflows.career_inference import prioritized_rows
+from vietmusicgraph.workflows.career_inference import prioritized_rows, validate_proposal
 
 
 class CareerRelationsTests(unittest.TestCase):
@@ -23,6 +24,41 @@ class CareerRelationsTests(unittest.TestCase):
         ]
         self.assertEqual(
             [row["chunk_id"] for row in prioritized_rows(windows)], ["writing", "contract", "duet", "general"]
+        )
+
+    def test_slm_proposal_requires_linked_endpoints_and_verified_event(self):
+        dictionary = Dictionary(
+            {
+                "nodes": [
+                    {"id": "artist", "type": "Artist", "name": "Nghệ sĩ A"},
+                    {"id": "agency", "type": "Organization", "name": "Sao Mai"},
+                ],
+                "edges": [],
+            }
+        )
+        document = "Nghệ sĩ A ký hợp đồng quản lý với Sao Mai."
+        proposal = {
+            "subject": "Nghệ sĩ A",
+            "object": "Sao Mai",
+            "predicate": "MANAGED_BY",
+            "document_start": 0,
+            "evidence": document,
+            "event": "termination",
+        }
+        window = {"start": 0, "text": document}
+        result, reason = validate_proposal(proposal, window, dictionary, document)
+        self.assertIsNone(reason)
+        self.assertEqual(result[0][:3], ("artist", "MANAGED_BY", "agency"))
+        self.assertEqual(result[1]["event_type"], "signing")
+        self.assertEqual(
+            validate_proposal({**proposal, "document_start": 1}, window, dictionary, document)[1],
+            "source_span",
+        )
+        ambiguous = {"id": "another", "type": "Organization", "name": "Sao Mai"}
+        dictionary = Dictionary({"nodes": [*dictionary.nodes.values(), ambiguous], "edges": []})
+        self.assertEqual(
+            validate_proposal(proposal, window, dictionary, document)[1],
+            "unlinked_or_ambiguous",
         )
 
     def test_leaving_an_organization_is_not_a_contract_termination(self):

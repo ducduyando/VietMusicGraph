@@ -70,6 +70,8 @@ def _parser():
     topic.add_argument(
         "--infer-budget", type=int, help="run the pinned local topic model for this many new windows"
     )
+    topic.add_argument("--integrate-from", type=Path, help="integrate checkpoints from a verified topic run")
+    topic.add_argument("--previous-inference", type=Path, help="reuse compatible topic checkpoints")
     review = commands.add_parser("review", help="create or evaluate an evidence-locked manual sample")
     review.add_argument("action", choices=("create", "evaluate"))
     review.add_argument("--input", type=Path, required=True)
@@ -188,7 +190,23 @@ def main(argv=None):
                 if args.infer_budget is not None:
                     from .workflows.career_inference import infer_topic
 
-                    result = infer_topic(root, path(args.source_root), path(args.output), args.infer_budget)
+                    result = infer_topic(
+                        root,
+                        path(args.source_root),
+                        path(args.output),
+                        args.infer_budget,
+                        previous=path(args.previous_inference),
+                    )
+                elif args.integrate_from:
+                    from .workflows.career_inference import integrate_topic_proposals
+
+                    result = integrate_topic_proposals(
+                        path(args.integrate_from),
+                        path(args.output),
+                        path(args.source_root),
+                        supplement=path(args.supplement),
+                        code_commit=_commit(root),
+                    )
                 elif args.evaluate:
                     from .analytics.career_networks import measure_layers
                     from .evaluation.career_qa import evaluate_career_qa

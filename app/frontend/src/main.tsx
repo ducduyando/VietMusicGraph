@@ -17,17 +17,18 @@ type Page = typeof pages[number]["id"];
 
 function App() {
   const [page, setPage] = useState<Page>("overview");
-  const [snapshot, setSnapshot] = useState<Snapshot>("G0");
+  const [selectedSnapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [policy, setPolicy] = useState<Policy>("working");
   const [artist, setArtist] = useState<Pick<NodeRow, "id" | "name"> | null>(null);
   const [entity, setEntity] = useState<Pick<NodeRow, "id" | "name"> | null>(null);
   const [community, setCommunity] = useState<number | null>(null);
   const snapshots = useResource<{ name: Snapshot; available: boolean; id: string | null; rights: string | null }[]>(query("/graph/snapshots"));
-  const scope = { snapshot, policy };
-  const activeSnapshot = snapshots.value?.find((entry) => entry.name === snapshot);
   const g2Ready = snapshots.value?.some((entry) => entry.name === "G2" && entry.available);
   const improvedReady = snapshots.value?.some((entry) => entry.name === "G2_IMPROVED" && entry.available);
   const topicReady = snapshots.value?.some((entry) => entry.name === "G2_TOPIC" && entry.available);
+  const snapshot = selectedSnapshot ?? (page === "artist" && topicReady ? "G2_TOPIC" : "G0");
+  const scope = { snapshot, policy };
+  const activeSnapshot = snapshots.value?.find((entry) => entry.name === snapshot);
   const current = pages.find((entry) => entry.id === page)!;
   const actions = {
     onArtist: (node: Pick<NodeRow, "id" | "name">) => { setArtist(node); setPage("artist"); window.scrollTo(0, 0); },
