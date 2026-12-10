@@ -24,6 +24,7 @@ EXPANDED_TOPIC_RUN = next(
     (
         ROOT / "results" / name
         for name in (
+            "career-relations-credit-enrichment",
             "career-relations-expanded-slm",
             "career-relations-expanded-slm-first",
             "career-relations-expanded-history",

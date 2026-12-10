@@ -71,6 +71,7 @@ def _parser():
         "--infer-budget", type=int, help="run the pinned local topic model for this many new windows"
     )
     topic.add_argument("--integrate-from", type=Path, help="integrate checkpoints from a verified topic run")
+    topic.add_argument("--general-extraction", type=Path, help="reuse a completed general extraction run")
     topic.add_argument("--previous-inference", type=Path, help="reuse compatible topic checkpoints")
     review = commands.add_parser("review", help="create or evaluate an evidence-locked manual sample")
     review.add_argument("action", choices=("create", "evaluate"))
@@ -205,6 +206,7 @@ def main(argv=None):
                         path(args.output),
                         path(args.source_root),
                         supplement=path(args.supplement),
+                        general=path(args.general_extraction),
                         code_commit=_commit(root),
                     )
                 elif args.evaluate:

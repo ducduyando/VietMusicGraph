@@ -1,0 +1,64 @@
+{
+  "checkpoint_windows": 480,
+  "linker_status_by_predicate": {
+    "CO_FOUNDED_GROUP_WITH": {
+      "canonical_name:new_candidate": 1
+    },
+    "MANAGED_BY": {
+      "canonical_name:new_candidate": 1,
+      "new_candidate:canonical_name": 3,
+      "new_candidate:new_candidate": 1
+    },
+    "PERFORMED_WITH": {
+      "canonical_name:canonical_name": 1,
+      "canonical_name:new_candidate": 11,
+      "new_candidate:new_candidate": 5
+    },
+    "SIGNED_TO_LABEL": {
+      "canonical_name:new_candidate": 106,
+      "new_candidate:new_candidate": 26
+    },
+    "WROTE_EXCLUSIVELY_FOR": {
+      "canonical_name:canonical_name": 1,
+      "canonical_name:new_candidate": 4,
+      "new_candidate:new_candidate": 3
+    }
+  },
+  "outcomes": {
+    "accepted": 2,
+    "duplicate_evidence": 0,
+    "existing_pair_needs_scope": 0,
+    "requires_competition_scope": 3,
+    "unlinked_or_ambiguous": 163,
+    "unsupported_semantics": 11
+  },
+  "outcomes_by_predicate": {
+    "COACHED_BY": {
+      "requires_competition_scope": 3
+    },
+    "CO_FOUNDED_GROUP_WITH": {
+      "unlinked_or_ambiguous": 1,
+      "unsupported_semantics": 1
+    },
+    "MANAGED_BY": {
+      "accepted": 2,
+      "unlinked_or_ambiguous": 5,
+      "unsupported_semantics": 1
+    },
+    "PERFORMED_WITH": {
+      "unlinked_or_ambiguous": 17,
+      "unsupported_semantics": 4
+    },
+    "SIGNED_TO_LABEL": {
+      "unlinked_or_ambiguous": 132,
+      "unsupported_semantics": 4
+    },
+    "WROTE_EXCLUSIVELY_FOR": {
+      "unlinked_or_ambiguous": 8,
+      "unsupported_semantics": 1
+    }
+  },
+  "proposals": 179,
+  "same_entity_proposals_in_legacy_unlinked_bucket": 2,
+  "snapshot": "career-relations-expanded-slm-g2"
+}

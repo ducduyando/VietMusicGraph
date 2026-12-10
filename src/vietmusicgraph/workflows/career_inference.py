@@ -1,9 +1,9 @@
 """Run the pinned local model on topic windows, retaining unreviewed proposals."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 import re
-from itertools import zip_longest
+from itertools import combinations, zip_longest
 
 import requests
 import yaml
@@ -17,6 +17,7 @@ from vietmusicgraph.knowledge_graph.career_evidence import (
     artist_relations,
     clauses,
     management_mentions,
+    performance_credits,
 )
 from vietmusicgraph.knowledge_graph.evidence import edge_evidence
 from vietmusicgraph.knowledge_graph.schema import relationship_key
@@ -256,6 +257,28 @@ def infer_topic(root, source_root, output, budget, *, snapshot=None, previous=No
     return summary
 
 
+def _named_artist(surface, clause, dictionary, document_id):
+    """Allow a new, revision-scoped artist only with an explicit musical role."""
+    words = surface.split()
+    if not (2 <= len(words) <= 5 and all(word[0].isupper() for word in words)):
+        return None
+    if dictionary.names.get(match_key(surface)):
+        return None
+    role = re.search(
+        r"(?i:\b(?:ca sĩ|nhạc sĩ|nghệ sĩ|rapper|giọng ca)\s+)(?P<name>" + re.escape(surface) + r")(?!\w)",
+        clause,
+    )
+    if role is None:
+        return None
+    start, end = role.span("name")
+    return {
+        "entity_id": "artist-candidate:" + identifier(document_id, match_key(surface)),
+        "start": start,
+        "end": end,
+        "name": surface,
+    }
+
+
 def validate_proposal(proposal, window, dictionary, document):
     """Bind an exact Wikipedia span to an independently supported direction and event."""
     evidence = proposal["evidence"]
@@ -265,15 +288,20 @@ def validate_proposal(proposal, window, dictionary, document):
     relation = proposal["predicate"]
     if relation == "COACHED_BY":
         return None, "requires_competition_scope"
-    subject = dictionary.resolve(proposal["subject"], "Artist", fuzzy=False)[0]
+    subject, subject_options, subject_reason = dictionary.resolve(proposal["subject"], "Artist", fuzzy=False)
     object_kind = {
         "MANAGED_BY": "Organization",
         "SIGNED_TO_LABEL": "Organization",
         "MEMBER_OF": "Collective",
     }.get(relation, "Artist")
-    target = dictionary.resolve(proposal["object"], object_kind, fuzzy=False)[0]
-    if not subject or not target or subject == target:
-        return None, "unlinked_or_ambiguous"
+    target, options, target_reason = dictionary.resolve(proposal["object"], object_kind, fuzzy=False)
+    if subject and subject == target:
+        return None, "same_entity"
+    new_org = subject and not target and not options and relation == "MANAGED_BY"
+    artist_link = relation in {"PERFORMED_WITH", "WROTE_EXCLUSIVELY_FOR", "CO_FOUNDED_GROUP_WITH"}
+    try_new_artist = artist_link and ((not subject and not subject_options) or (not target and not options))
+    if (not subject or (not target and not new_org)) and not try_new_artist:
+        return None, f"identity:{subject_reason}:{target_reason}"
     absolute = proposal["document_start"]
     span_end = absolute + len(evidence.rstrip().rstrip(".!?;").rstrip())
     for start, end, clause in clauses(document):
@@ -282,8 +310,54 @@ def validate_proposal(proposal, window, dictionary, document):
         artists = [
             span for span in dictionary.spans(clause) if span["type"] == "Artist" and span["entity_id"]
         ]
+        new_artists = {}
+        left, right = subject, target
+        if try_new_artist:
+            for endpoint, value, alternatives in (
+                ("subject", subject, subject_options),
+                ("object", target, options),
+            ):
+                if value or alternatives:
+                    continue
+                found = _named_artist(proposal[endpoint], clause, dictionary, window["document_id"])
+                if found:
+                    artists.append(found)
+                    new_artists[found["entity_id"]] = found["name"]
+                    if endpoint == "subject":
+                        left = found["entity_id"]
+                    else:
+                        right = found["entity_id"]
+            if not left or not right or left == right:
+                continue
+            artists.sort(key=lambda span: span["start"])
         candidates = artist_relations(clause, artists)
+        if relation == "PERFORMED_WITH":
+            for title, performers in performance_credits(clause, artists):
+                if {left, right} <= set(performers):
+                    pair = relationship_key({"source": left, "relation": relation, "target": right})
+                    return (
+                        pair,
+                        {
+                            "performance_kind": "named_rendition",
+                            "rendition_title": title,
+                            "new_artists": new_artists,
+                        },
+                        start,
+                        end,
+                        clause,
+                    ), None
         if relation == "MANAGED_BY":
+            if new_org:
+                for actor, org, attrs in management_mentions(clause, artists):
+                    if (
+                        actor == subject
+                        and match_key(org) == match_key(proposal["object"])
+                        and attrs["event_type"] != "departure"
+                    ):
+                        right = "organization:" + identifier(window["document_id"], match_key(org))
+                        proposed = relationship_key({"source": left, "relation": relation, "target": right})
+                        return (proposed, {**attrs, "new_organization": org}, start, end, clause), None
+                continue
             candidates = (
                 (artist, relation, dictionary.resolve(org, "Organization", fuzzy=False)[0], attrs)
                 for artist, org, attrs in management_mentions(clause, artists)
@@ -309,18 +383,113 @@ def validate_proposal(proposal, window, dictionary, document):
                 and not NEGATED.search(match_key(clause))
                 and re.fullmatch(connective, match_key(clause[left["end"] : right["start"]]))
             )
-        proposed = relationship_key({"source": subject, "relation": relation, "target": target})
-        for left, predicate, right, attrs in candidates:
+        proposed = relationship_key({"source": left, "relation": relation, "target": right})
+        for candidate_left, predicate, candidate_right, attrs in candidates:
             if (
-                not right
-                or relationship_key({"source": left, "relation": predicate, "target": right}) != proposed
+                not candidate_right
+                or relationship_key(
+                    {"source": candidate_left, "relation": predicate, "target": candidate_right}
+                )
+                != proposed
             ):
                 continue
-            return (proposed, attrs, start, end, clause), None
+            return (proposed, {**attrs, "new_artists": new_artists}, start, end, clause), None
+    if try_new_artist:
+        return None, f"identity:{subject_reason}:{target_reason}"
     return None, "unsupported_semantics"
 
 
-def integrate_topic_proposals(parent, output, source_root, *, supplement=None, code_commit=None):
+def _same_source_evidence(row, url, reference, quote):
+    return any(
+        evidence["source_url"] == url
+        and (
+            evidence["source_record"] == reference
+            or quote.strip() in evidence["evidence"]
+            or evidence["evidence"].strip() in quote
+        )
+        for evidence in edge_evidence(row)
+    )
+
+
+def _recording_credits(graph, documents, dictionary, extraction):
+    """Reuse verified worker passages without equating two releases by song title."""
+    path = extraction / "relation_extraction/extracted_relations.jsonl"
+    counts = Counter()
+    observed = set()
+    for row in read_jsonl(path):
+        counts["validated_rows"] += 1
+        if row["predicate"] not in {"PERFORMED", "FEATURED_ON"}:
+            continue
+        counts["performance_credit_rows"] += 1
+        doc = documents.get(row["document_id"])
+        if (
+            not doc
+            or doc["revision_url"] != row["source_url"]
+            or doc["text"][row["start"] : row["end"]] != row["evidence"]
+        ):
+            counts["credit_source_mismatch"] += 1
+            continue
+        for start, end, clause in clauses(doc["text"]):
+            if start >= row["end"] or end <= row["start"]:
+                continue
+            artists = [
+                span for span in dictionary.spans(clause) if span["type"] == "Artist" and span["entity_id"]
+            ]
+            for title, lineup in performance_credits(clause, artists):
+                if match_key(title) != match_key(row["object"]):
+                    continue
+                reference = f"{doc['document_id']}:{start}:{end}"
+                scope = identifier(reference, match_key(title))
+                for source, target in combinations(sorted(lineup), 2):
+                    observation = (source, target, scope)
+                    if observation in observed:
+                        continue
+                    observed.add(observation)
+                    if any(
+                        edge["relation"] == "PERFORMED_WITH"
+                        and sorted((edge["source"], edge["target"])) == [source, target]
+                        and _same_source_evidence(edge, doc["revision_url"], reference, clause)
+                        for edge in graph.edges.values()
+                    ):
+                        counts["duplicate_evidence"] += 1
+                        continue
+                    graph.edge(
+                        source,
+                        "PERFORMED_WITH",
+                        target,
+                        source_url=doc["revision_url"],
+                        source_record=reference,
+                        source_revision=doc["source_revision"],
+                        evidence=clause,
+                        attribution_method="corpus_credit_lineup_validated",
+                        validation_status="source_supported_candidate",
+                        storage_rights="CC-BY-SA_attribution_required",
+                        evidence_origin="career_text",
+                        performance_kind="named_rendition",
+                        rendition_title=title,
+                        relationship_scope=scope,
+                    )
+                    counts["new_performance_edges"] += 1
+    coverage = read_json(extraction / "extraction_summary.json")
+    return {
+        "counts": dict(counts),
+        "coverage": {
+            key: coverage[key]
+            for key in (
+                "model_windows_planned",
+                "model_windows_returned",
+                "model_valid_windows",
+                "model_unique_characters_schema_valid",
+                "corpus_unique_characters",
+            )
+        },
+        "relation_input_sha256": sha256(path),
+    }
+
+
+def integrate_topic_proposals(
+    parent, output, source_root, *, supplement=None, general=None, code_commit=None
+):
     """Export a derived G2 while preserving the frozen input and all raw model checkpoints."""
     base = parent / "snapshots/G2"
     manifest = verify_run(base)
@@ -349,9 +518,11 @@ def integrate_topic_proposals(parent, output, source_root, *, supplement=None, c
                 (edge["source"], edge["relation"], edge["target"], edge["event_type"]), []
             ).append(edge)
     counts, added, receipts = Counter(), Counter(), {}
+    details = defaultdict(Counter)
     with file_lock(output / ".career-relations.lock"):
         if (output / "snapshots/G2/manifest.json").exists():
             raise FileExistsError("Derived topic snapshot is immutable; choose a new output directory")
+        general_receipt = _recording_credits(graph, documents, dictionary, general) if general else None
         for path in sorted((inference / "windows").glob("*.json")):
             window = rows.get(path.stem)
             if not window:
@@ -369,10 +540,32 @@ def integrate_topic_proposals(parent, output, source_root, *, supplement=None, c
             for proposal in checkpoint["proposals"]:
                 candidate, reason = validate_proposal(proposal, window, dictionary, document["text"])
                 if reason:
-                    counts[reason] += 1
+                    details[proposal["predicate"]][reason] += 1
+                    counts["unlinked_or_ambiguous" if reason.startswith("identity:") else reason] += 1
                     continue
                 (source, relation, target, scope), attrs, start, end, quote = candidate
                 reference = f"{window['document_id']}:{start}:{end}"
+                for artist_id, name in attrs.pop("new_artists", {}).items():
+                    graph.node(
+                        "Artist",
+                        artist_id,
+                        name,
+                        identity_basis="source_revision_explicit_artist_role",
+                        source_urls=[window["source_url"]],
+                    )
+                organization = attrs.pop("new_organization", None)
+                if organization:
+                    graph.node(
+                        "Organization",
+                        target,
+                        organization,
+                        organization_roles=["artist_management"],
+                        identity_basis="source_revision_explicit_management_role",
+                        source_urls=[window["source_url"]],
+                    )
+                if attrs.get("rendition_title"):
+                    scope = identifier(reference, match_key(attrs["rendition_title"]))
+                    attrs["relationship_scope"] = scope
                 event = attrs.get("event_type")
                 key = (source, relation, target, event)
                 if event:
@@ -393,18 +586,17 @@ def integrate_topic_proposals(parent, output, source_root, *, supplement=None, c
                     comparable = [
                         row
                         for row in graph.edges.values()
-                        if row["source"] == source and row["relation"] == relation and row["target"] == target
+                        if relationship_key(row)[:3] == (source, relation, target)
                     ]
                 if any(
-                    evidence["source_url"] == window["source_url"]
-                    and (evidence["source_record"] == reference or quote.strip() in evidence["evidence"])
-                    for row in comparable
-                    for evidence in edge_evidence(row)
+                    _same_source_evidence(row, window["source_url"], reference, quote) for row in comparable
                 ):
                     counts["duplicate_evidence"] += 1
+                    details[relation]["duplicate_evidence"] += 1
                     continue
-                if comparable and not edge:
+                if comparable and not edge and not scope:
                     counts["existing_pair_needs_scope"] += 1
+                    details[relation]["existing_pair_needs_scope"] += 1
                     continue
                 result = graph.edge(
                     source,
@@ -422,6 +614,7 @@ def integrate_topic_proposals(parent, output, source_root, *, supplement=None, c
                     **attrs,
                 )
                 counts["accepted_evidence"] += 1
+                details[relation]["accepted_evidence"] += 1
                 if not edge:
                     added[relation] += 1
                     if event:
@@ -441,6 +634,7 @@ def integrate_topic_proposals(parent, output, source_root, *, supplement=None, c
                 "inference_sha256": sha256(inference / "identity.json"),
                 "checkpoints_sha256": sha256(output / "inference_receipts.json"),
                 "model": identity["model"],
+                "general_extraction": general_receipt,
             },
             sources=[manifest["id"]],
             code_commit=code_commit,
@@ -451,6 +645,8 @@ def integrate_topic_proposals(parent, output, source_root, *, supplement=None, c
             "snapshot": graph.run_id,
             "windows": len(receipts),
             "validation": dict(counts),
+            "validation_by_relation": {k: dict(v) for k, v in sorted(details.items())},
+            "general_extraction": general_receipt,
             "new_edges": dict(added),
             "graph": graph.metrics(),
         }

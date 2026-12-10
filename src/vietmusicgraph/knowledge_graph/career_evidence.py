@@ -149,3 +149,55 @@ def management_mentions(sentence, artists):
                 "end_date": year if event in {"termination", "departure"} else None,
             },
         )
+
+
+TITLE = r'["“]([^"”\n]{2,100})["”]'
+PERFORMANCE_VERB = r"(?:thể hiện|biểu diễn|trình diễn|trình bày|song ca)"
+PERFORMANCE_CREDITS = (
+    re.compile(
+        r"(?:tiết mục|ca khúc|bài hát)\s+"
+        + TITLE
+        + r"\s+do\s+(?P<artists>[^.!?;]{3,130}?)\s+"
+        + PERFORMANCE_VERB,
+        re.I,
+    ),
+    re.compile(
+        r"màn trình diễn\s+" + TITLE + r"\s+của\s+(?P<artists>[^.!?;]{3,130}?)(?=,\s*(?:còn|trong khi)\b|$)",
+        re.I,
+    ),
+    re.compile(r"\b" + PERFORMANCE_VERB + r"\s+(?:ca khúc|bài hát|tiết mục)\s+" + TITLE, re.I),
+)
+LIST_JOIN = re.compile(r"\s*(?:(?:,\s*)?(?:và|cùng(?:\s+với)?|với)|,)\s*", re.I)
+
+
+def performance_credits(clause, artists):
+    """Return named performers bound to one titled rendition in a single clause."""
+    for pattern in PERFORMANCE_CREDITS:
+        for match in pattern.finditer(clause):
+            if NEGATED.search(match_key(re.sub(TITLE, " ", clause[: match.end()]))):
+                continue
+            if "artists" in match.groupdict():
+                start, end = match.span("artists")
+                group = [a for a in artists if start <= a["start"] and a["end"] <= end]
+                if (
+                    not group
+                    or clause[start : group[0]["start"]].strip()
+                    or clause[group[-1]["end"] : end].strip(" ,")
+                ):
+                    continue
+                if any(
+                    not LIST_JOIN.fullmatch(clause[a["end"] : b["start"]]) for a, b in zip(group, group[1:])
+                ):
+                    continue
+            else:
+                group = []
+                end = match.start()
+                for artist in reversed([a for a in artists if a["end"] <= end]):
+                    gap = clause[artist["end"] : end]
+                    if (group and not LIST_JOIN.fullmatch(gap)) or (not group and gap.strip()):
+                        break
+                    group.insert(0, artist)
+                    end = artist["start"]
+            performers = tuple(dict.fromkeys(a["entity_id"] for a in group))
+            if len(performers) >= 2:
+                yield match[1], performers

@@ -4,7 +4,11 @@ from vietmusicgraph.enrichment.music_extraction import Dictionary
 from vietmusicgraph.graphrag.career_reasoning import topic_intent
 from vietmusicgraph.ingestion.adapters.career_citations import canonical_url, related_citations
 from vietmusicgraph.ingestion.adapters.wikipedia_infobox import artist_infobox
-from vietmusicgraph.knowledge_graph.career_evidence import artist_relations, management_mentions
+from vietmusicgraph.knowledge_graph.career_evidence import (
+    artist_relations,
+    management_mentions,
+    performance_credits,
+)
 from vietmusicgraph.knowledge_graph.schema import relationship_id
 from vietmusicgraph.preprocessing.career_sections import career_sections
 from vietmusicgraph.preprocessing.text import article_text
@@ -58,8 +62,76 @@ class CareerRelationsTests(unittest.TestCase):
         dictionary = Dictionary({"nodes": [*dictionary.nodes.values(), ambiguous], "edges": []})
         self.assertEqual(
             validate_proposal(proposal, window, dictionary, document)[1],
-            "unlinked_or_ambiguous",
+            "identity:canonical_name:ambiguous",
         )
+
+    def test_new_management_organization_is_source_scoped(self):
+        document = "Nghệ sĩ A được quản lý bởi Ánh Sao."
+        dictionary = Dictionary({"nodes": [{"id": "a", "type": "Artist", "name": "Nghệ sĩ A"}], "edges": []})
+        proposal = {
+            "subject": "Nghệ sĩ A",
+            "object": "Ánh Sao",
+            "predicate": "MANAGED_BY",
+            "document_start": 0,
+            "evidence": document,
+        }
+        window = {"document_id": "page:1:2", "start": 0, "text": document}
+        result, reason = validate_proposal(proposal, window, dictionary, document)
+        self.assertIsNone(reason)
+        self.assertEqual(result[1]["new_organization"], "Ánh Sao")
+        different_source, _ = validate_proposal(
+            proposal,
+            {**window, "document_id": "page:3:4"},
+            dictionary,
+            document,
+        )
+        self.assertNotEqual(result[0][2], different_source[0][2])
+        changed = "Nghệ sĩ A phát hành ca khúc qua Ánh Sao."
+        self.assertIsNone(
+            validate_proposal(
+                {**proposal, "evidence": changed}, {**window, "text": changed}, dictionary, changed
+            )[0]
+        )
+
+    def test_new_named_artist_requires_a_role_and_an_explicit_relation(self):
+        dictionary = Dictionary({"nodes": [{"id": "a", "type": "Artist", "name": "Hải Nam"}], "edges": []})
+        document = "Hải Nam viết riêng cho ca sĩ Hồng Vân."
+        proposal = {
+            "subject": "Hải Nam",
+            "object": "Hồng Vân",
+            "predicate": "WROTE_EXCLUSIVELY_FOR",
+            "document_start": 0,
+            "evidence": document,
+        }
+        window = {"document_id": "page:1:2", "start": 0, "text": document}
+        result, reason = validate_proposal(proposal, window, dictionary, document)
+        self.assertIsNone(reason)
+        self.assertEqual(result[1]["new_artists"], {result[0][2]: "Hồng Vân"})
+        different = "Hải Nam viết riêng cho Hồng Vân."
+        self.assertIsNone(
+            validate_proposal(
+                {**proposal, "evidence": different}, {**window, "text": different}, dictionary, different
+            )[0]
+        )
+
+    def test_named_rendition_excludes_producers_and_unrelated_commentators(self):
+        names = ("An Bình", "Lan Anh", "Hoàng Vũ")
+
+        def lineups(sentence):
+            spans = [
+                {"start": sentence.index(name), "end": sentence.index(name) + len(name), "entity_id": name}
+                for name in names
+            ]
+            return list(performance_credits(sentence, sorted(spans, key=lambda r: r["start"])))
+
+        self.assertEqual(
+            lineups(
+                'Hoàng Vũ nhận xét màn trình diễn "Bài ca" của An Bình cùng Lan Anh, còn khán giả vỗ tay'
+            ),
+            [("Bài ca", ("An Bình", "Lan Anh"))],
+        )
+        self.assertFalse(lineups('An Bình viết bài hát "Bài ca" cho Lan Anh, do Hoàng Vũ sản xuất'))
+        self.assertFalse(lineups('An Bình và Lan Anh chưa trình diễn ca khúc "Bài ca" với Hoàng Vũ'))
 
     def test_leaving_an_organization_is_not_a_contract_termination(self):
         actor = {"start": 0, "end": len("Nghệ sĩ A"), "entity_id": "a"}
