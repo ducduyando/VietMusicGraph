@@ -212,10 +212,16 @@ def infer_topic(root, source_root, output, budget, *, snapshot=None, previous=No
                 receipt,
                 {"checkpoint_input": sha256(previous / "topic_inference/identity.json"), "carried": carried},
             )
+        recovery_config = {**config, "generation_tokens": 896, "context_tokens": 3072, "timeout_seconds": 90}
+        recovery_model = inference_settings(
+            root, config["primary_model"], target / "responses", recovery_config
+        )
         calls = 0
         for row in rows:
             checkpoint = target / "windows" / (row["chunk_id"] + ".json")
-            if checkpoint.is_file():
+            prior = read_json(checkpoint) if checkpoint.is_file() else None
+            retry = target / "retries" / checkpoint.name
+            if prior and (prior["status"] != "JSONDecodeError" or retry.is_file()):
                 continue
             if calls >= budget:
                 break
@@ -227,8 +233,23 @@ def infer_topic(root, source_root, output, budget, *, snapshot=None, previous=No
             calls += 1
             for attempt in range(3):
                 try:
-                    result = model.generate(prompt, SCHEMA)
-                    proposals = _aligned(json.loads(result["text"]), row["text"])
+                    result = None
+                    try:
+                        if prior is None:
+                            result = model.generate(prompt, SCHEMA)
+                            parsed = json.loads(result["text"])
+                    except json.JSONDecodeError:
+                        failure = result["finish_reason"] or "unknown"
+                    else:
+                        failure = None
+                    if prior is not None or failure is not None or result is None:
+                        result = recovery_model.generate(
+                            prompt
+                            + "\nReturn compact JSON. Leave entities empty. Include at most two supported relations.",
+                            SCHEMA,
+                        )
+                        parsed = json.loads(result["text"])
+                    proposals = _aligned(parsed, row["text"])
                     for proposal in proposals:
                         proposal["document_start"] = row["start"] + proposal.pop("offset")
                     state = {
@@ -236,6 +257,7 @@ def infer_topic(root, source_root, output, budget, *, snapshot=None, previous=No
                         "proposals": proposals,
                         "model": result["model"],
                         "attempts": attempt + 1,
+                        "generation_options": recovery_model.options if prior or failure else model.options,
                     }
                     break
                 except ValueError as exc:
@@ -243,9 +265,12 @@ def infer_topic(root, source_root, output, budget, *, snapshot=None, previous=No
                     break
                 except requests.RequestException as exc:
                     state = {"status": type(exc).__name__, "proposals": [], "attempts": attempt + 1}
-            atomic_json(checkpoint, state)
+            atomic_json(retry if prior else checkpoint, state)
     files = sorted((target / "windows").glob("*.json"))
-    statuses = [read_json(path) for path in files]
+    statuses = [
+        read_json(target / "retries" / path.name if (target / "retries" / path.name).is_file() else path)
+        for path in files
+    ]
     summary = {
         "planned_windows": len(rows),
         "attempted_windows": len(files),
@@ -535,8 +560,11 @@ def integrate_topic_proposals(
                 or document["text"][window["start"] : window["end"]] != window["text"]
             ):
                 raise ValueError("Prepared window does not match its frozen Wikipedia revision")
-            checkpoint = read_json(path)
-            receipts[path.stem] = sha256(path)
+            retry = inference / "retries" / path.name
+            checkpoint = read_json(retry if retry.is_file() else path)
+            receipts[path.stem] = (
+                {"original": sha256(path), "retry": sha256(retry)} if retry.is_file() else sha256(path)
+            )
             for proposal in checkpoint["proposals"]:
                 candidate, reason = validate_proposal(proposal, window, dictionary, document["text"])
                 if reason:
