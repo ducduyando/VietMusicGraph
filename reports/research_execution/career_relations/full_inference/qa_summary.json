@@ -1,0 +1,13 @@
+{
+  "snapshot": "career-relations-full-inference-g2",
+  "reference_scope": "graph_derived",
+  "questions": 65,
+  "exact_matches": 65,
+  "intent_matches": 65,
+  "entity_matches": 65,
+  "macro_f1": 1.0,
+  "cross_relation_reference_hops": {
+    "3": 4,
+    "4": 4
+  }
+}
