@@ -84,21 +84,21 @@
       "rubric_group": "Application",
       "requirement": "Knowledge graph and RAG",
       "status": "PASS",
-      "implementation": "src/vietmusicgraph/graphrag/service.py",
-      "execution_evidence": "140 QA entries, 1570 dense vectors, snapshot-matched sources",
-      "result_file": "reports/graphrag/graphrag_report.md",
-      "figure": "reports/research_execution/figures/research_architecture.svg",
-      "limitation": "References derived from graph and network artifacts"
+      "implementation": "scripts/final_career_qa.py",
+      "execution_evidence": "43 frozen questions, M0–M6 plus deterministic control; seven paired ablations",
+      "result_file": "reports/research_execution/final_career_qa/method_comparison.csv",
+      "figure": "reports/research_execution/final_career_qa/method_comparison.svg",
+      "limitation": "Graph-derived and source-supported AI references reported separately; source evaluation has limited scope"
     },
     {
       "rubric_group": "Application",
       "requirement": "Multi-hop reasoning",
       "status": "PASS",
-      "implementation": "src/vietmusicgraph/graphrag/repository.py",
-      "execution_evidence": "Benchmarked 14 two-hop, 2 three-hop and 13 four-hop test questions",
-      "result_file": "reports/system_evaluation/metrics/g0/metrics_by_hop.csv",
-      "figure": "reports/research_execution/figures/qa_graph_methods.svg",
-      "limitation": "Bounded templates and graph-derived references"
+      "implementation": "scripts/final_career_qa.py",
+      "execution_evidence": "43 frozen questions, M0–M6 plus deterministic control; seven paired ablations",
+      "result_file": "reports/research_execution/final_career_qa/metrics_by_hop.csv",
+      "figure": "reports/research_execution/final_career_qa/method_comparison.svg",
+      "limitation": "Graph-derived and source-supported AI references reported separately; source evaluation has limited scope"
     },
     {
       "rubric_group": "Application",
