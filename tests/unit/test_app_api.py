@@ -1,0 +1,125 @@
+"""Check the public API contracts and provenance using a local frozen fixture."""
+
+from hashlib import sha256
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+from app.backend import main, views
+from tests.unit.test_graph_schema import sample_preview
+from vietmusicgraph.core.io import atomic_json
+from vietmusicgraph.core.tables import write_table
+from vietmusicgraph.knowledge_graph.schema import relationship_id
+from vietmusicgraph.knowledge_graph.snapshot import export_run
+
+
+class AppApiTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        root = Path(self.temporary.name)
+        self.snapshot, self.tables = root / "snapshot", root / "tables"
+        self.tables.mkdir()
+        self.graph = sample_preview()
+        self.graph["nodes"].append({**self.graph["nodes"][0], "id": "artist:2", "name": "Nghệ sĩ B"})
+        first = self.graph["edges"][0]
+        first.update(source_url="https://vi.wikipedia.org/w/index.php?oldid=123", source_revision="123")
+        self.graph["edges"].append({**first, "source": "artist:2", "validation_status": "inferred_candidate"})
+        export_run(
+            self.snapshot, self.graph, configuration={}, sources=[], code_commit=None, rights="permitted"
+        )
+        self.digest = sha256((self.snapshot / "preview.json").read_bytes()).hexdigest()
+        base = {"snapshot_id": "example", "projection": "music_credit", "nodes": 2, "seed": 12}
+        write_table(
+            self.tables / "topology.csv",
+            [
+                {**base, "policy": "strict", "edges": 0, "native_directed": False},
+                {**base, "policy": "working", "edges": 1, "native_directed": False},
+            ],
+        )
+        for name in ("centrality", "community_distribution"):
+            write_table(self.tables / (name + ".csv"), [], fields=("snapshot_id", "policy", "projection"))
+        write_table(
+            self.tables / "small_world.csv",
+            [
+                {**base, "policy": "working", "model": "erdos_renyi_gnm", "sigma": 1.25},
+            ],
+        )
+        atomic_json(
+            self.tables / "run_manifest.json",
+            {
+                "identity": {"snapshots": {"G0": {"id": "example", "sha256": self.digest}}},
+                "outputs": {p.name: sha256(p.read_bytes()).hexdigest() for p in self.tables.glob("*.csv")},
+            },
+        )
+        for target, value in (
+            ("app.backend.views.snapshot_path", self.snapshot),
+            ("app.backend.main.snapshot_path", self.snapshot),
+        ):
+            mocked = patch(target, return_value=value)
+            mocked.start()
+            self.addCleanup(mocked.stop)
+        for module, name, path in ((views, "FINAL_SNA", self.tables), (main, "CORPUS_PATH", root)):
+            mocked = patch.object(module, name, path)
+            mocked.start()
+            self.addCleanup(mocked.stop)
+        self.client = TestClient(main.app)
+
+    def get(self, route, **parameters):
+        return self.client.get("/api/v1" + route, params={"snapshot": "G0", **parameters})
+
+    def test_projection_uses_real_support_edges_and_does_not_expand_policy(self):
+        for policy, expected in (("strict", False), ("working", True)):
+            route = self.get(
+                "/graph/path", source="artist:1", target="artist:2", policy=policy, projection="music_credit"
+            )
+            self.assertEqual(route.status_code, 200)
+            result = route.json()
+            self.assertEqual(result["snapshot_id"], "example")
+            self.assertEqual(result["projection"], "music_credit")
+            self.assertEqual(result["found"], expected)
+        link = result["edges"][0]
+        self.assertEqual(link["evidence"], [])
+        self.assertEqual(len(link["supporting_edge_ids"]), 2)
+        details = self.get("/graph/edges/" + link["id"], projection="music_credit").json()
+        self.assertEqual(len(details["supporting_edges"]), 2)
+        self.assertEqual(details["supporting_edges"][0]["evidence"][0]["source_revision"], "123")
+        inferred = relationship_id(self.graph["edges"][1])
+        self.assertEqual(self.get("/graph/edges/" + inferred, policy="strict").status_code, 404)
+        node = self.get("/graph/nodes/song:1", policy="strict").json()
+        self.assertEqual(node["incident_edge_count"], 1)
+        self.assertEqual(node["incident_evidence"][0]["edge_id"], relationship_id(self.graph["edges"][0]))
+
+    def test_small_world_keeps_existing_overview_contract(self):
+        overview = self.get("/analytics/overview").json()
+        self.assertEqual(overview["small_world"][0]["sigma"], "1.25")
+        table = self.get("/analytics/tables/small_world").json()
+        self.assertEqual(table["rows"][0]["sigma"], 1.25)
+
+    def test_checksum_mismatch_fails_closed(self):
+        with (self.tables / "topology.csv").open("a", encoding="utf8") as stream:
+            stream.write("\n")
+        result = self.get("/analytics/overview")
+        self.assertEqual(result.status_code, 503)
+
+    def test_chat_returns_m6_fallback_with_frozen_kg_path(self):
+        with patch.dict("os.environ", {"VMG_APP_MODEL": ""}):
+            response = self.client.post(
+                "/api/v1/chat/query",
+                json={
+                    "snapshot": "G0",
+                    "question": 'Ai trình bày "Bài thử"?',
+                    "policy": "strict",
+                },
+            )
+        self.assertEqual(response.status_code, 200, response.text)
+        answer = response.json()
+        self.assertEqual(answer["pipeline"], "M6")
+        self.assertEqual(answer["execution_mode"], "deterministic_fallback")
+        self.assertEqual(answer["fallback_reason"], "model_disabled")
+        self.assertEqual(answer["graph"]["projection"], "knowledge_graph")
+        self.assertEqual(answer["answer_entities"], ["artist:1"])
+        self.assertEqual(answer["paths"][0]["relationship_ids"], [relationship_id(self.graph["edges"][0])])

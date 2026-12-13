@@ -18,9 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install ".[dev,analytics,visualization]"
-      - run: python -m ruff check src tests
-      - run: python -m ruff format --check src tests
+      - run: python -m pip install ".[app,dev,analytics,visualization]"
+      - run: python -m ruff check src tests app/backend
+      - run: python -m ruff format --check src tests app/backend
       - run: python -c "import vietmusicgraph; import vietmusicgraph.cli; import vietmusicgraph.analytics; import vietmusicgraph.graphrag"
       - run: python -m unittest discover -s tests -v
       - run: vietmusicgraph audit

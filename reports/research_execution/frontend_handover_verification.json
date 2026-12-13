@@ -1,0 +1,71 @@
+{
+  "snapshots": {
+    "G0": {
+      "id": "phase01-001-g0",
+      "sha256": "c0ce677c719cfc02ecd87ab1680087be1e089a51709276c5a76cddd196c8e937"
+    },
+    "G2": {
+      "id": "career-relations-full-inference-g2",
+      "sha256": "fec41ecf1fa73b8739ceefce703f2c699ae259be6c8151216183cad5af681ed1"
+    }
+  },
+  "official_nodes": 5771,
+  "official_edges": 10083,
+  "edge_counts_with_provenance_by_relation": {
+    "COACH_IN": 16,
+    "JUDGE_IN": 7,
+    "CONTESTANT_IN": 225,
+    "COACHED_BY": 131,
+    "AFFILIATED_WITH": 296,
+    "STAGE_OF": 23,
+    "CONTAINS": 2695,
+    "PERFORMED": 4733,
+    "FEATURED_ON": 220,
+    "RELEASED": 331,
+    "PRODUCED": 230,
+    "HAS_GENRE": 1093,
+    "SIGNED_TO_LABEL": 60,
+    "MEMBER_OF": 2,
+    "PERFORMED_WITH": 11,
+    "MANAGED_BY": 8,
+    "WROTE_EXCLUSIVELY_FOR": 2
+  },
+  "sna_output_checksums_verified": 19,
+  "graphrag_questions": 43,
+  "graphrag_question_sha256": "9cf79fdaf6f2520627f3ae9ae456df82b003e6407fadce0d670c5f1f5f512f39",
+  "references": {
+    "ai_evaluation": {
+      "sha256": "e0db2f8a394f154b7de9b8ef4f1c205cb56f52a12d7b0647f94621c5014aa6a2",
+      "samples": 100,
+      "origin": "AI-annotated reference (Codex); no human verification"
+    },
+    "heldout_audit": {
+      "sha256": "e4837a580ceb29948fc032f0bb21c780f0d99c6284e724f25132609569c91d86",
+      "samples": 10,
+      "origin": "AI-annotated reference (Codex); no human verification"
+    }
+  },
+  "application_verification": {
+    "clean_python_environment": "3.12",
+    "frontend_build": "pass",
+    "browser_checks": [
+      "artist_default_uses_validated_slm_snapshot",
+      "four_artist_sections_and_source_backed_songwriting",
+      "layer_filter",
+      "deterministic_topic_qa_cited_path",
+      "separate_expiration_and_termination",
+      "mobile_width"
+    ],
+    "offline_tests": 109,
+    "skipped": 11,
+    "official_projection_policy_combinations": 20,
+    "live_chat": {
+      "pipeline": "M6",
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "parameters": 3085938688,
+      "execution_mode": "slm_verified_verbalization",
+      "fallback_mode": "deterministic_fallback",
+      "verified_path": "936727184249ec83824af8cbcbfba3a568e815c7c746ee9e1d6e1e7438930b4e"
+    }
+  }
+}

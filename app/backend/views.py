@@ -1,13 +1,13 @@
 """Read-only application views over locally verified VietMusicGraph artifacts."""
 
 from collections import Counter, defaultdict, deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from itertools import combinations
 import json
 import os
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from vietmusicgraph.core.io import read_csv, read_json
 from vietmusicgraph.evaluation.corpus_quality import verify_corpus
@@ -20,31 +20,11 @@ from vietmusicgraph.preprocessing.normalize import accentless_candidate_key, mat
 ROOT = Path(__file__).resolve().parents[2]
 POLICIES = {"strict": {"strict"}, "working": {"strict", "working_only"}}
 SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC")
-EXPANDED_TOPIC_RUN = next(
-    (
-        ROOT / "results" / name
-        for name in (
-            "career-relations-full-inference",
-            "career-relations-credit-enrichment",
-            "career-relations-expanded-slm",
-            "career-relations-expanded-slm-first",
-            "career-relations-expanded-history",
-            "career-relations-expanded",
-        )
-        if (ROOT / "results" / name / "analysis/layer_summary.json").is_file()
-        and (ROOT / "results" / name / "qa/summary.json").is_file()
-    ),
-    ROOT / "results/career-relations-expanded",
-)
-TOPIC_RUN = Path(
-    os.getenv("VMG_APP_CAREER_RUN")
-    or (
-        str(EXPANDED_TOPIC_RUN)
-        if (EXPANDED_TOPIC_RUN / "analysis/layer_summary.json").is_file()
-        else str(ROOT / "results/career-relations-final")
-    )
-)
-CORPUS_PATH = Path(os.getenv("VMG_APP_CORPUS", str(ROOT / "data/canonical/corpus")))
+DATA_ROOT = Path(os.getenv("VMG_APP_DATA_ROOT", str(ROOT))).resolve()
+FINAL_TOPIC_ID = "career-relations-full-inference-g2"
+FINAL_SNA = Path(os.getenv("VMG_APP_FINAL_SNA", str(ROOT / "reports/research_execution/final_career_sna")))
+TOPIC_RUN = Path(os.getenv("VMG_APP_CAREER_RUN", str(ROOT / "results/career-relations-full-inference")))
+CORPUS_PATH = Path(os.getenv("VMG_APP_CORPUS", str(DATA_ROOT / "data/canonical/corpus")))
 TOPIC_GROUPS = {
     "exclusive": {"WROTE_EXCLUSIVELY_FOR"},
     "performance": {"PERFORMED_WITH", "CO_FOUNDED_GROUP_WITH", "MEMBER_OF"},
@@ -60,7 +40,7 @@ def _improved_run():
         "consolidated-corpus-review",
         "explicit-credit-verification",
     ):
-        if (ROOT / "data/runs" / run / "snapshots/G2/manifest.json").is_file():
+        if (DATA_ROOT / "data/runs" / run / "snapshots/G2/manifest.json").is_file():
             return run
     return None
 
@@ -70,10 +50,10 @@ def snapshot_path(name):
     if configured:
         return Path(configured).resolve()
     if name == "G2_IMPROVED" and (run := _improved_run()):
-        return ROOT / "data/runs" / run / "snapshots/G2"
+        return DATA_ROOT / "data/runs" / run / "snapshots/G2"
     if name == "G2_TOPIC":
         return TOPIC_RUN / "snapshots/G2"
-    return ROOT / "data" / "snapshots" / name
+    return DATA_ROOT / "data" / "snapshots" / name
 
 
 def _aliases(value):
@@ -102,12 +82,27 @@ def _public_node(row):
     }
 
 
+def revision_from_url(url):
+    if not _http(url):
+        return None
+    parts = urlsplit(url)
+    if parts.hostname == "wikipedia.org" or parts.hostname.endswith(".wikipedia.org"):
+        oldid = parse_qs(parts.query).get("oldid", [])
+        if len(oldid) == 1 and oldid[0].isdigit():
+            return oldid[0]
+    return None
+
+
 def public_evidence(records):
     return [
         {
             "id": record["id"],
             "source_url": record["source_url"] if _http(record["source_url"]) else None,
             "source_record": record["source_record"],
+            "source_revision": record.get("source_revision") or revision_from_url(record["source_url"]),
+            "source_system": record.get("source_system"),
+            "reviewer": record.get("reviewer"),
+            "reviewed_at": record.get("reviewed_at"),
             "text": record["evidence"],
             "method": record["attribution_method"],
             "status": record["validation_status"],
@@ -138,6 +133,10 @@ def _public_edge(row):
                 "competition_id",
                 "stage_scope",
                 "supporting_edge_ids",
+                "supporting_evidence_ids",
+                "relationship_scope",
+                "rendition_title",
+                "date_precision",
             )
             if k in row
         },
@@ -160,6 +159,8 @@ class SnapshotView:
     @classmethod
     def read(cls, name, path):
         manifest = verify_run(path)
+        if name == "G2_TOPIC" and manifest["id"] != FINAL_TOPIC_ID:
+            raise ValueError("G2_TOPIC must point to the official career snapshot")
         graph = read_json(path / "preview.json")
         nodes = {row["id"]: _public_node(row) for row in graph["nodes"]}
         lookup = []
@@ -207,6 +208,7 @@ class SnapshotView:
         return {
             "snapshot": self.name,
             "snapshot_id": self.manifest["id"],
+            "policy": policy,
             "nodes": len(self.nodes),
             "relationships": len(self.edges),
             "semantic_relationships": edges["strict"] + edges["working_only"],
@@ -256,8 +258,8 @@ class SnapshotView:
             for edge in self.incident[here]:
                 neighbor = other(edge, here)
                 if (
-                    edge["eligibility"] not in POLICIES[policy]
-                    or (relation and edge["relation"] != relation)
+                    edge["eligibility"] not in POLICIES[policy] | {"projection"}
+                    or (relation and relation not in edge.get("relations", [edge["relation"]]))
                     or (kind and self.nodes[neighbor]["type"] != kind and neighbor != identifier)
                     or (
                         community_ids is not None and neighbor not in community_ids and neighbor != identifier
@@ -287,8 +289,8 @@ class SnapshotView:
                 neighbor = other(edge, here)
                 if (
                     neighbor not in previous
-                    and edge["eligibility"] in POLICIES[policy]
-                    and (not relation or edge["relation"] == relation)
+                    and edge["eligibility"] in POLICIES[policy] | {"projection"}
+                    and (not relation or relation in edge.get("relations", [edge["relation"]]))
                 ):
                     previous[neighbor] = (here, edge, depth + 1)
                     queue.append(neighbor)
@@ -418,7 +420,7 @@ def analytics_path(name):
         return ROOT / "results" / run / "network_analysis/g2"
     candidates = [ROOT / "results" / "network_analysis" / name.lower()]
     candidates.extend(
-        sorted((ROOT / "data" / "runs").glob(f"*/network_analysis/{name.lower()}"), reverse=True)
+        sorted((DATA_ROOT / "data" / "runs").glob(f"*/network_analysis/{name.lower()}"), reverse=True)
     )
     return next((path for path in candidates if (path / "artist_metrics.json").is_file()), candidates[0])
 
@@ -447,15 +449,60 @@ def analytics(view, policy):
     return path, None
 
 
-def artist_network(view, identifier, policy):
-    path, metrics = analytics(view, policy)
+def final_table(view, policy, projection, name):
+    from .final_network import table
+
+    return table(view, FINAL_SNA, snapshot_path(view.name), policy, projection, name)
+
+
+def projection_edges(view, policy, projection):
+    from .final_network import FinalArtifactError, projected_edges
+
+    rows = final_table(view, policy, projection, "topology")
+    if not rows:
+        return None
+    path = snapshot_path(view.name)
+    edges = projected_edges(path, (path / "manifest.json").stat().st_mtime_ns, policy, projection)
+    if len(edges) != rows[0]["edges"]:
+        raise FinalArtifactError("Projected edges disagree with Final SNA")
+    return edges
+
+
+def projected_view(view, policy, projection):
+    edges = projection_edges(view, policy, projection)
+    if edges is None:
+        return None
+    incident = defaultdict(list)
+    for edge in edges:
+        incident[edge["source"]].append(edge)
+        incident[edge["target"]].append(edge)
+    return replace(view, edges=edges, incident=incident)
+
+
+def artist_network(view, identifier, policy, projection="music_credit"):
+    metrics, path = network_rows(view, policy, projection)
+    edges = projection_edges(view, policy, projection)
+    if edges is not None:
+        graph = {"snapshot_id": view.manifest["id"], "edges": edges}
+    elif projection != "music_credit":
+        return None
+    else:
+        graph = _legacy_projection(path, policy)
+    if graph is None or graph.get("snapshot_id") != view.manifest["id"]:
+        return None
+    return _artist_network(view, identifier, graph, metrics, policy, projection)
+
+
+def _legacy_projection(path, policy):
     file = path / "networks" / f"{policy}.json"
     try:
         graph = _json_at(file, file.stat().st_mtime_ns)
     except (OSError, ValueError):
         return None
-    if graph.get("snapshot_id") != view.manifest["id"]:
-        return None
+    return graph
+
+
+def _artist_network(view, identifier, graph, metrics, policy, projection):
     scores = {row["id"]: row for row in (metrics or {}).get("artists", [])}
     eligible = [edge for edge in graph["edges"] if identifier in (edge["source"], edge["target"])]
     eligible.sort(key=lambda edge: (-edge["weight"], other(edge, identifier)))
@@ -470,7 +517,14 @@ def artist_network(view, identifier, policy):
         }
         for edge in eligible
     ]
-    return {"graph": subset, "partners": ranked[:30], "partner_count": len(ranked)}
+    return {
+        "graph": subset,
+        "partners": ranked[:30],
+        "partner_count": len(ranked),
+        "snapshot_id": view.manifest["id"],
+        "policy": policy,
+        "projection": projection,
+    }
 
 
 def collaboration_graph(view, ids, edges, scores):
@@ -486,8 +540,8 @@ def collaboration_graph(view, ids, edges, scores):
     links = [
         {
             **edge,
-            "id": f"collaboration-{index}",
-            "relation": "SHARED_PRODUCTS",
+            "id": edge.get("id", f"collaboration-{index}"),
+            "relation": edge.get("relation", "SHARED_PRODUCTS"),
             "eligibility": "projection",
             "evidence": [],
         }
@@ -497,16 +551,26 @@ def collaboration_graph(view, ids, edges, scores):
     return {"snapshot": view.name, "nodes": nodes, "edges": links, "omitted_edges": 0}
 
 
-def network_rows(view, policy):
+def network_rows(view, policy, projection="music_credit"):
+    from .final_network import analytics as verified_analytics
+
+    final = verified_analytics(view, FINAL_SNA, snapshot_path(view.name), policy, projection)
+    if final:
+        return final, FINAL_SNA
+    if projection != "music_credit" or view.manifest["id"] == FINAL_TOPIC_ID:
+        return {}, FINAL_SNA
     path, values = analytics(view, policy)
     return values or {}, path
 
 
-def score_graph(view, policy, graph):
-    values, _ = network_rows(view, policy)
+def score_graph(view, policy, graph, projection="music_credit"):
+    values, _ = network_rows(view, policy, projection)
     scores = {row["id"]: row for row in values.get("artists", [])}
     return {
         **graph,
+        "snapshot_id": view.manifest["id"],
+        "policy": policy,
+        "projection": projection,
         "nodes": [
             {
                 **node,

@@ -99,3 +99,7 @@ python -m unittest discover -s tests -v
 Suite mặc định chạy offline. Đặt `VMG_LIVE_INTEGRATION=1` chỉ khi chủ động kiểm tra API trên một môi trường được phép. Kiểm tra phụ thuộc dữ liệu lịch sử sẽ báo skip nếu thiếu artifact cục bộ. Xem [báo cáo kiểm thử](reports/research_execution/test_results.json).
 
 Các nhãn NER và quan hệ hiện là nhãn bạc dương. Bảng kết quả nêu độ bao phủ trên nhãn hiện có. QA dùng câu hỏi có tham chiếu từ đồ thị và số liệu mạng. Xem [đánh giá hệ thống](reports/system_evaluation/system_evaluation_report.md) để biết mẫu, thước đo và đối chứng.
+
+## Bàn giao ứng dụng
+
+Xem [hướng dẫn Frontend Handover](docs/FRONTEND_HANDOVER.md) để khởi chạy backend với snapshot G2 chính thức, Final SNA và GraphRAG M6.

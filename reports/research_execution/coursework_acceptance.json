@@ -4,121 +4,121 @@
       "rubric_group": "Knowledge enrichment",
       "requirement": "Text corpus collection",
       "status": "PASS",
-      "implementation": "src/vietmusicgraph/workflows/dataset_preparation.py",
-      "execution_evidence": "125 documents, 1570 chunks",
-      "result_file": "reports/text_corpus/corpus_statistics.json",
-      "figure": "reports/text_corpus/figures/processing_funnel.svg",
-      "limitation": "Coverage concentrated in Wikimedia pages"
+      "implementation": "src/vietmusicgraph/workflows/career_relations.py",
+      "execution_evidence": "132 Wikipedia documents and 4063 prepared windows",
+      "result_file": "reports/research_execution/career_relations/full_inference/corpus_inference.json",
+      "figure": null,
+      "limitation": "Coverage is concentrated in Wikimedia"
     },
     {
       "rubric_group": "Knowledge enrichment",
       "requirement": "Entity recognition and linking",
       "status": "PARTIAL",
-      "implementation": "src/vietmusicgraph/enrichment/music_extraction.py",
-      "execution_evidence": "Corpus rules plus SLM windows and 12 held-out silver samples",
-      "result_file": "reports/knowledge_enrichment/entity_extraction_report.md",
+      "implementation": "scripts/score_career_heldout.py",
+      "execution_evidence": "100 frozen AI-reference development passages; 10 held-out passages; separate Qwen NER Micro-F1 70.65%, EL 75.76%",
+      "result_file": "reports/research_execution/career_relations/heldout_audit/before_after.csv",
       "figure": null,
-      "limitation": "No independent gold labels"
+      "limitation": "AI-annotated reference; 67 unresolved held-out reference links excluded"
     },
     {
       "rubric_group": "Knowledge enrichment",
       "requirement": "Relation extraction",
       "status": "PARTIAL",
-      "implementation": "src/vietmusicgraph/enrichment/extraction_workflow.py",
-      "execution_evidence": "108 evidence rows on 100 triples, one silver test relation in the evaluated subset",
-      "result_file": "reports/knowledge_enrichment/relation_extraction_report.md",
+      "implementation": "scripts/score_career_heldout.py",
+      "execution_evidence": "Held-out separated SLM RE Micro-F1 8.00%; reference-endpoint RE F1 0%",
+      "result_file": "reports/research_execution/career_relations/heldout_audit/before_after.csv",
       "figure": null,
-      "limitation": "No independent gold labels"
+      "limitation": "AI-annotated reference; purposive held-out sample of 10 passages"
     },
     {
       "rubric_group": "Knowledge enrichment",
       "requirement": "Knowledge graph quality",
       "status": "PASS",
-      "implementation": "src/vietmusicgraph/enrichment/graph_integration.py",
-      "execution_evidence": "G0/G1/G2 checks and 81 additional candidate edges",
-      "result_file": "reports/knowledge_enrichment/metrics/graph_enrichment_summary.json",
-      "figure": "reports/research_execution/figures/graph_enrichment_operations.svg",
-      "limitation": "Automated checks and candidate evidence"
+      "implementation": "scripts/verify_frontend_handover.py",
+      "execution_evidence": "5771 nodes, 10083 edges; URL provenance across 17 edge types",
+      "result_file": "reports/research_execution/frontend_handover_verification.json",
+      "figure": null,
+      "limitation": "Recorded source and candidate status checked; no fresh adjudication"
     },
     {
       "rubric_group": "Social network analysis",
       "requirement": "Small-world analysis",
       "status": "PASS",
       "implementation": "scripts/final_career_sna.py",
-      "execution_evidence": "136 null-model summaries, 100 replicates per null model and 1,000 bootstrap draws",
+      "execution_evidence": "136 summaries; 100 observations per null model and 1,000 bootstrap draws",
       "result_file": "reports/research_execution/final_career_sna/small_world.csv",
       "figure": "reports/research_execution/final_career_sna/projection_comparison.svg",
-      "limitation": "LCC-based transitivity and distances; undefined ratios retained"
+      "limitation": "Sigma depends on projection and drops after removing larger shared-credit cliques"
     },
     {
       "rubric_group": "Social network analysis",
       "requirement": "PageRank",
       "status": "PASS",
       "implementation": "scripts/final_career_sna.py",
-      "execution_evidence": "68 configurations with strict/working G0–G2 topology; centrality top-20 and paired rank changes",
+      "execution_evidence": "Strict and working ranks for G0/G2; G2 combined working 591 projected edges",
       "result_file": "reports/research_execution/final_career_sna/rank_changes.csv",
       "figure": "reports/research_execution/final_career_sna/projection_comparison.svg",
-      "limitation": "Working includes inferred evidence-eligible links; weights are credit counts or topic support"
+      "limitation": "Music credit, direct, combined and management are separate"
     },
     {
       "rubric_group": "Social network analysis",
       "requirement": "Community and nucleus",
       "status": "PASS",
       "implementation": "scripts/final_career_sna.py",
-      "execution_evidence": "1200 community trials, Louvain and Leiden; k-core and bridge lists",
+      "execution_evidence": "Louvain and Leiden across five seeds and three resolutions; combined G2 working k=12",
       "result_file": "reports/research_execution/final_career_sna/community_trials.csv",
       "figure": "reports/research_execution/final_career_sna/projection_comparison.svg",
-      "limitation": "Partitions depend on weighting and resolution; management kept separate"
+      "limitation": "Communities and core measurements are projection-specific"
     },
     {
       "rubric_group": "Application",
       "requirement": "Language model up to 9B parameters",
       "status": "PASS",
-      "implementation": "src/vietmusicgraph/models/ollama_runtime.py",
-      "execution_evidence": "1.544B parameters and measured model benchmark",
-      "result_file": "reports/model_selection/model_selection_report.md",
-      "figure": "reports/research_execution/figures/model_selection_schema_validity.svg",
-      "limitation": "Low silver extraction agreement and limited generation sample"
+      "implementation": "app/backend/main.py",
+      "execution_evidence": "Pinned Qwen2.5-3B Ollama digest; verified M6 verbalization and deterministic fallback in live API smoke",
+      "result_file": "reports/research_execution/frontend_handover_verification.json",
+      "figure": null,
+      "limitation": "The runtime uses the installed pinned local model"
     },
     {
       "rubric_group": "Application",
       "requirement": "Knowledge graph and RAG",
       "status": "PASS",
       "implementation": "scripts/final_career_qa.py",
-      "execution_evidence": "43 frozen questions, M0–M6 plus deterministic control; seven paired ablations",
+      "execution_evidence": "43 frozen Vietnamese questions; M6 Answer F1 89.36%",
       "result_file": "reports/research_execution/final_career_qa/method_comparison.csv",
-      "figure": "reports/research_execution/final_career_qa/method_comparison.svg",
-      "limitation": "Graph-derived and source-supported AI references reported separately; source evaluation has limited scope"
+      "figure": null,
+      "limitation": "40 graph-derived and 3 source-supported AI reference questions"
     },
     {
       "rubric_group": "Application",
       "requirement": "Multi-hop reasoning",
       "status": "PASS",
       "implementation": "scripts/final_career_qa.py",
-      "execution_evidence": "43 frozen questions, M0–M6 plus deterministic control; seven paired ablations",
+      "execution_evidence": "1–4-hop QA strata; removing multi-hop decreased mean Answer F1 by 30.23 percentage points",
       "result_file": "reports/research_execution/final_career_qa/metrics_by_hop.csv",
-      "figure": "reports/research_execution/final_career_qa/method_comparison.svg",
-      "limitation": "Graph-derived and source-supported AI references reported separately; source evaluation has limited scope"
+      "figure": null,
+      "limitation": "Effects are conditional on the frozen question set"
     },
     {
       "rubric_group": "Application",
       "requirement": "Artist 360 and GraphRAG",
       "status": "PASS",
-      "implementation": "app/frontend/src/screens.tsx",
-      "execution_evidence": "Chromium desktop and mobile with real G0 and G2",
-      "result_file": "reports/application/application_report.md",
-      "figure": "results/application/artist.png",
-      "limitation": "Local application"
+      "implementation": "app/backend/main.py",
+      "execution_evidence": "Official G2 API and M6 smoke; clean startup, 6 Chromium checks focused on Artist 360 and GraphRAG",
+      "result_file": "reports/research_execution/frontend_handover_verification.json",
+      "figure": null,
+      "limitation": "Frontend projection selector and shared evidence inspector handed over"
     },
     {
       "rubric_group": "Application",
       "requirement": "Network visualization",
-      "status": "PASS",
-      "implementation": "app/frontend/src/components.tsx",
-      "execution_evidence": "Overview, community visualization, filtered graph exploration",
-      "result_file": "results/application/browser_evidence.json",
-      "figure": "results/application/overview.png",
-      "limitation": "Tested in Chromium"
+      "status": "PARTIAL",
+      "implementation": "app/backend/final_network.py",
+      "execution_evidence": "Measured projection, community, k-core and small-world APIs verified for the official snapshot",
+      "result_file": "reports/research_execution/frontend_handover_verification.json",
+      "figure": null,
+      "limitation": "Frontend-wide projection controls, SNA presentation and mobile demo are handed over"
     }
   ]
 }

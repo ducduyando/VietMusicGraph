@@ -7,7 +7,7 @@ from threading import Lock
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 import requests
@@ -15,14 +15,22 @@ import requests
 from vietmusicgraph.knowledge_graph.schema import NODE_TYPES, SCHEMA
 from vietmusicgraph.core.io import file_lock
 
+from .final_network import PROJECTIONS, TABLES, FinalArtifactError
 from .views import (
     ROOT,
     CORPUS_PATH,
+    DATA_ROOT,
+    FINAL_SNA,
+    FINAL_TOPIC_ID,
+    POLICIES,
     SNAPSHOTS,
-    TOPIC_RUN,
     artist_network,
     collaboration_graph,
     csv_artifact,
+    final_table,
+    projected_view,
+    projection_edges,
+    revision_from_url,
     load,
     network_rows,
     public_evidence,
@@ -32,6 +40,19 @@ from .views import (
 
 Snapshot = Literal["G0", "G2", "G2_IMPROVED", "G2_TOPIC"]
 Policy = Literal["strict", "working"]
+Projection = Literal[
+    "music_credit",
+    "direct_artists",
+    "combined_artists",
+    "management",
+    "artist_collective_membership",
+    "exclusive_songwriting",
+    "performance",
+    "mentorship",
+    "music_credit_pairs_only",
+    "music_credit_fractional",
+]
+
 Identifier = Annotated[str, Query(min_length=1, max_length=180)]
 router = APIRouter()
 LOGGER = logging.getLogger(__name__)
@@ -63,6 +84,19 @@ class GraphEdge(BaseModel):
     evidence_ids: list[str] = Field(default_factory=list)
     weight: float | None = None
     product_ids: list[str] = Field(default_factory=list)
+    supporting_edge_ids: list[str] = Field(default_factory=list)
+    supporting_evidence_ids: list[str] = Field(default_factory=list)
+    relations: list[str] = Field(default_factory=list)
+    relationship_scope: str | None = None
+    rendition_title: str | None = None
+    event_type: str | None = None
+    event_year: int | str | None = None
+    contract_status: str | None = None
+    start_date: str | None = None
+    end_date: str | None = None
+    date_precision: str | None = None
+    competition_id: str | None = None
+    stage_scope: str | None = None
 
 
 class GraphSlice(BaseModel):
@@ -70,6 +104,10 @@ class GraphSlice(BaseModel):
     nodes: list[GraphNode]
     edges: list[GraphEdge]
     omitted_edges: int = 0
+    snapshot_id: str | None = None
+    policy: Policy | None = None
+    projection: str | None = None
+    analytics_projection: Projection | None = None
 
 
 class GraphPath(GraphSlice):
@@ -79,8 +117,9 @@ class GraphPath(GraphSlice):
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=3, max_length=350)
-    snapshot: Snapshot = "G0"
+    snapshot: Snapshot = "G2_TOPIC"
     policy: Policy = "working"
+    projection: Projection = "music_credit"
     max_hops: int = Field(default=4, ge=1, le=4)
 
 
@@ -110,14 +149,151 @@ def _relation(relation):
     return relation
 
 
-def _community_ids(view, policy, community):
+def _community_ids(view, policy, community, projection="music_credit"):
     if community is None:
         return None
-    rows, _ = network_rows(view, policy)
+    rows, _ = network_rows(view, policy, projection)
     ids = {row["id"] for row in rows.get("artists", []) if str(row.get("community")) == str(community)}
     if not ids:
         raise HTTPException(404, "Không tìm thấy cộng đồng theo chính sách đã chọn.")
     return ids
+
+
+def _scope(view, policy, projection, values=None):
+    return {
+        "snapshot": view.name,
+        "snapshot_id": view.manifest["id"],
+        "policy": policy,
+        "projection": projection,
+        "analytics_artifact": (values or {}).get("artifact"),
+    }
+
+
+def _traversal_view(view, policy, projection):
+    if projection is None:
+        return view
+    projected = projected_view(view, policy, projection)
+    if projected is None:
+        raise HTTPException(503, "Phép chiếu chưa có kết quả khớp snapshot.")
+    return projected
+
+
+def _graph_response(view, policy, graph, projection, metrics_projection="music_credit"):
+    metric = projection or metrics_projection
+    return {
+        **score_graph(view, policy, graph, metric),
+        "projection": projection or "knowledge_graph",
+        "analytics_projection": metric,
+    }
+
+
+def _edge_lookup(view, identifier, policy):
+    return next(
+        (edge for edge in view.edges if edge["id"] == identifier and edge["eligibility"] in POLICIES[policy]),
+        None,
+    )
+
+
+@router.get("/graph/nodes/{id}")
+def node_details(
+    id: str,
+    snapshot: Snapshot = "G2_TOPIC",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+):
+    view = _view(snapshot)
+    node = _node(view, id)
+    values, _ = network_rows(view, policy, projection)
+    eligible = [edge for edge in view.incident[id] if edge["eligibility"] in POLICIES[policy]]
+    urls = dict.fromkeys([*node["sources"], node["wikipedia_url"]])
+    return {
+        **_scope(view, policy, projection, values),
+        "node": node,
+        "source_links": [
+            {"source_url": url, "source_revision": revision_from_url(url), "validation_status": None}
+            for url in urls
+            if url
+        ],
+        "incident_edge_count": len(eligible),
+        "incident_evidence": [
+            {"edge_id": e["id"], "relation": e["relation"], "evidence": e["evidence"]}
+            for e in eligible[:limit]
+        ],
+        "metrics": next((r for r in values.get("artists", []) if r["id"] == id), None),
+    }
+
+
+@router.get("/graph/edges/{id}")
+def edge_details(
+    id: str, snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection | None = None
+):
+    view = _view(snapshot)
+    scope = _traversal_view(view, policy, projection)
+    edge = (
+        next((edge for edge in scope.edges if edge["id"] == id), None)
+        if projection
+        else _edge_lookup(view, id, policy)
+    )
+    if edge is None:
+        raise HTTPException(404, "Không tìm thấy cạnh theo phạm vi đã chọn.")
+    values, _ = network_rows(view, policy, projection or "music_credit")
+    by_id = {row["id"]: row for row in view.edges if row["eligibility"] in POLICIES[policy]}
+    proofs = [by_id[key] for key in edge.get("supporting_edge_ids", []) if key in by_id]
+    return {
+        **_scope(view, policy, projection or "knowledge_graph", values),
+        "edge": edge,
+        "endpoints": [view.nodes[edge["source"]], view.nodes[edge["target"]]],
+        "supporting_edges": proofs,
+    }
+
+
+@router.get("/analytics/projections")
+def projections(snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working"):
+    view = _view(snapshot)
+    output = []
+    for projection in PROJECTIONS:
+        rows = final_table(view, policy, projection, "topology")
+        if rows:
+            output.append(
+                {
+                    "id": projection,
+                    "nodes": rows[0]["nodes"],
+                    "edges": rows[0]["edges"],
+                    "native_directed": rows[0]["native_directed"],
+                }
+            )
+    return {
+        "snapshot": snapshot,
+        "snapshot_id": view.manifest["id"],
+        "policy": policy,
+        "default_projection": "music_credit",
+        "projections": output,
+    }
+
+
+@router.get("/analytics/tables/{name}")
+def analytics_table(
+    name: str,
+    snapshot: Snapshot = "G2_TOPIC",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=500)] = 100,
+):
+    if name not in TABLES:
+        raise HTTPException(404, "Bảng phân tích không hợp lệ.")
+    view = _view(snapshot)
+    rows = final_table(view, policy, projection, name)
+    if rows is None:
+        raise HTTPException(503, "Chưa có bảng phân tích khớp snapshot.")
+    return {
+        **_scope(view, policy, projection, {"artifact": "final_career_sna/run_manifest.json"}),
+        "table": name,
+        "total": len(rows),
+        "offset": offset,
+        "rows": rows[offset : offset + limit],
+    }
 
 
 @router.get("/health")
@@ -128,7 +304,14 @@ def health():
             statuses[name] = load(name).manifest["id"]
         except (OSError, ValueError, KeyError):
             statuses[name] = None
-    return {"status": "ok" if statuses["G0"] else "degraded", "read_only": True, "snapshots": statuses}
+    return {
+        "status": "ok" if statuses["G0"] and statuses["G2_TOPIC"] else "degraded",
+        "read_only": True,
+        "snapshots": statuses,
+        "official_snapshot_id": FINAL_TOPIC_ID,
+        "default_projection": "music_credit",
+        "default_policy": "working",
+    }
 
 
 @router.get("/graph/snapshots")
@@ -143,6 +326,7 @@ def snapshots():
                     "available": True,
                     "id": view.manifest["id"],
                     "rights": view.manifest.get("source_rights_status"),
+                    "official": view.manifest["id"] == FINAL_TOPIC_ID,
                 }
             )
         except (OSError, ValueError, KeyError):
@@ -151,65 +335,79 @@ def snapshots():
 
 
 @router.get("/graph/statistics")
-def statistics(snapshot: Snapshot = "G0", policy: Policy = "working"):
+def statistics(snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working"):
     return _view(snapshot).statistics(policy)
 
 
 @router.get("/graph/schema")
 def schema():
-    return {"node_types": list(NODE_TYPES), "relations": sorted(SCHEMA)}
+    return {"node_types": list(NODE_TYPES), "relations": sorted(SCHEMA), "relation_endpoints": SCHEMA}
 
 
 @router.get("/graph/search", response_model=list[GraphNode])
 def search(
-    snapshot: Snapshot = "G0",
+    snapshot: Snapshot = "G2_TOPIC",
     policy: Policy = "working",
     q: Annotated[str, Query(max_length=130)] = "",
     kind: Annotated[str | None, Query(max_length=32)] = None,
     community: Annotated[int | None, Query(ge=0)] = None,
+    projection: Projection = "music_credit",
     limit: Annotated[int, Query(ge=1, le=35)] = 12,
 ):
     view = _view(snapshot)
-    return view.search(q.strip(), _kind(kind), limit, _community_ids(view, policy, community))
+    return view.search(q.strip(), _kind(kind), limit, _community_ids(view, policy, community, projection))
 
 
 @router.get("/graph/neighborhood", response_model=GraphSlice)
 def neighborhood(
     id: Identifier,
-    snapshot: Snapshot = "G0",
+    snapshot: Snapshot = "G2_TOPIC",
     policy: Policy = "working",
     hops: Annotated[int, Query(ge=1, le=3)] = 1,
     limit: Annotated[int, Query(ge=1, le=90)] = 36,
     relation: Annotated[str | None, Query(max_length=64)] = None,
     kind: Annotated[str | None, Query(max_length=32)] = None,
     community: Annotated[int | None, Query(ge=0)] = None,
+    projection: Projection | None = None,
 ):
     view = _view(snapshot)
     _node(view, id)
-    graph = view.neighborhood(
-        id, policy, hops, limit, _relation(relation), _kind(kind), _community_ids(view, policy, community)
+    scope = _traversal_view(view, policy, projection)
+    metric = projection or "music_credit"
+    graph = scope.neighborhood(
+        id,
+        policy,
+        hops,
+        limit,
+        _relation(relation),
+        _kind(kind),
+        _community_ids(view, policy, community, metric),
     )
-    return score_graph(view, policy, graph)
+    return _graph_response(view, policy, graph, projection)
 
 
 @router.get("/graph/path", response_model=GraphPath)
 def path(
     source: Identifier,
     target: Identifier,
-    snapshot: Snapshot = "G0",
+    snapshot: Snapshot = "G2_TOPIC",
     policy: Policy = "working",
     max_hops: Annotated[int, Query(ge=1, le=6)] = 5,
     relation: Annotated[str | None, Query(max_length=64)] = None,
+    projection: Projection | None = None,
 ):
     view = _view(snapshot)
     _node(view, source)
     _node(view, target)
-    return score_graph(view, policy, view.path(source, target, policy, max_hops, _relation(relation)))
+    scope = _traversal_view(view, policy, projection)
+    return _graph_response(
+        view, policy, scope.path(source, target, policy, max_hops, _relation(relation)), projection
+    )
 
 
 @router.get("/artists", response_model=list[GraphNode])
 def artists(
-    snapshot: Snapshot = "G0",
+    snapshot: Snapshot = "G2_TOPIC",
     q: Annotated[str, Query(max_length=130)] = "",
     limit: Annotated[int, Query(ge=1, le=35)] = 12,
 ):
@@ -217,88 +415,140 @@ def artists(
 
 
 @router.get("/artists/{id}")
-def artist(id: str, snapshot: Snapshot = "G0", policy: Policy = "working"):
+def artist(
+    id: str,
+    snapshot: Snapshot = "G2_TOPIC",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
+):
     view = _view(snapshot)
     _node(view, id, "Artist")
-    return view.artist(id, policy)
+    values, _ = network_rows(view, policy, projection)
+    return {**view.artist(id, policy), **_scope(view, policy, projection, values)}
 
 
 @router.get("/analytics/career-layers")
 def career_layers(snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", artist: str | None = None):
-    from vietmusicgraph.core.io import read_csv, read_json
-
     view = _view(snapshot)
-    summary = TOPIC_RUN / "analysis/layer_summary.json"
-    if snapshot != "G2_TOPIC" or not summary.is_file():
-        return {"available": False, "layers": {}, "artist_metrics": []}
-    data = read_json(summary)
-    if data["snapshot"] != view.manifest["id"]:
-        return {"available": False, "layers": {}, "artist_metrics": []}
-    matches = []
     if artist:
         _node(view, artist, "Artist")
-        matches = [
-            row
-            for row in read_csv(summary.with_name("layer_node_metrics.csv"))
-            if row["policy"] == policy and row["entity_id"] == artist
-        ]
-    return {"available": True, "layers": data["policies"][policy], "artist_metrics": matches}
+    layers, matches = {}, []
+    for alias, projection in {
+        "exclusive_songwriting": "exclusive_songwriting",
+        "performance": "performance",
+        "management": "management",
+        "mentorship": "mentorship",
+        "combined": "direct_artists",
+        "artist_collective_membership": "artist_collective_membership",
+    }.items():
+        values, _ = network_rows(view, policy, projection)
+        if values:
+            layers[alias] = {
+                "statistics": values["statistics"],
+                "projection": projection,
+                "artifact": values.get("artifact"),
+            }
+            if artist:
+                matches.extend(
+                    {**row, "entity_id": artist, "layer": alias}
+                    for row in values["artists"]
+                    if row["id"] == artist
+                )
+    if layers:
+        return {
+            "available": True,
+            "layers": layers,
+            "artist_metrics": matches,
+            "snapshot_id": view.manifest["id"],
+            "policy": policy,
+        }
+    return {
+        "available": False,
+        "layers": {},
+        "artist_metrics": [],
+        "snapshot_id": view.manifest["id"],
+        "policy": policy,
+    }
 
 
 @router.get("/artists/{id}/metrics")
-def metrics(id: str, snapshot: Snapshot = "G0", policy: Policy = "working"):
+def metrics(
+    id: str,
+    snapshot: Snapshot = "G2_TOPIC",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
+):
     view = _view(snapshot)
     _node(view, id, "Artist")
-    values, _ = network_rows(view, policy)
+    values, _ = network_rows(view, policy, projection)
     return {
+        **_scope(view, policy, projection, values),
         "available": bool(values),
         "metrics": next((row for row in values.get("artists", []) if row["id"] == id), None),
     }
 
 
 @router.get("/artists/{id}/network")
-def network(id: str, snapshot: Snapshot = "G0", policy: Policy = "working"):
+def network(
+    id: str,
+    snapshot: Snapshot = "G2_TOPIC",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
+):
     view = _view(snapshot)
     _node(view, id, "Artist")
-    result = artist_network(view, id, policy)
-    return {"available": result is not None, **(result or {})}
+    result = artist_network(view, id, policy, projection)
+    values, _ = network_rows(view, policy, projection)
+    return {**_scope(view, policy, projection, values), "available": result is not None, **(result or {})}
 
 
 @router.get("/analytics/overview")
-def overview(snapshot: Snapshot = "G0", policy: Policy = "working"):
+def overview(
+    snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection = "music_credit"
+):
     view = _view(snapshot)
-    values, path = network_rows(view, policy)
+    values, path = network_rows(view, policy, projection)
     ranked = values.get("artists", [])[:12]
-    preview = artist_network(view, ranked[0]["id"], policy) if ranked else None
+    preview = artist_network(view, ranked[0]["id"], policy, projection) if ranked else None
     return {
+        **_scope(view, policy, projection, values),
         "graph": view.statistics(policy),
         "available": bool(values),
         "network": values.get("statistics"),
         "rankings": ranked,
         "communities": values.get("communities", []),
         "preview": preview["graph"] if preview else None,
-        "small_world": _small_world(path, policy) if values else [],
+        "small_world": _small_world(view, path, policy, projection) if values else [],
     }
 
 
 @router.get("/analytics/rankings")
 def rankings(
-    snapshot: Snapshot = "G0",
+    snapshot: Snapshot = "G2_TOPIC",
     policy: Policy = "working",
-    metric: Literal["pagerank", "degree", "betweenness", "core", "weighted_degree"] = "pagerank",
+    metric: Literal["pagerank", "degree", "betweenness", "closeness", "core", "weighted_degree"] = "pagerank",
+    projection: Projection = "music_credit",
     limit: Annotated[int, Query(ge=1, le=40)] = 20,
 ):
     view = _view(snapshot)
-    values, _ = network_rows(view, policy)
+    values, _ = network_rows(view, policy, projection)
     ranked = sorted(values.get("artists", []), key=lambda row: (-float(row.get(metric) or 0), row["id"]))
-    return {"available": bool(values), "metric": metric, "artists": ranked[:limit]}
+    return {
+        **_scope(view, policy, projection, values),
+        "available": bool(values),
+        "metric": metric,
+        "artists": ranked[:limit],
+    }
 
 
 @router.get("/analytics/communities")
-def communities(snapshot: Snapshot = "G0", policy: Policy = "working"):
+def communities(
+    snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection = "music_credit"
+):
     view = _view(snapshot)
-    values, _ = network_rows(view, policy)
+    values, _ = network_rows(view, policy, projection)
     return {
+        **_scope(view, policy, projection, values),
         "available": bool(values),
         "statistics": values.get("statistics"),
         "communities": values.get("communities", []),
@@ -306,53 +556,67 @@ def communities(snapshot: Snapshot = "G0", policy: Policy = "working"):
 
 
 @router.get("/analytics/communities/{id}")
-def community(id: int, snapshot: Snapshot = "G0", policy: Policy = "working"):
+def community(
+    id: int,
+    snapshot: Snapshot = "G2_TOPIC",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
+):
     view = _view(snapshot)
-    ids = _community_ids(view, policy, id)
-    values, result_path = network_rows(view, policy)
+    ids = _community_ids(view, policy, id, projection)
+    values, result_path = network_rows(view, policy, projection)
     scores = {row["id"]: row for row in values.get("artists", [])}
     summary = next((c for c in values.get("communities", []) if str(c["community"]) == str(id)), {})
     members = [row for row in values.get("artists", []) if row["id"] in ids]
     display = {row["id"] for row in members[:36]}
-    edges = csv_artifact(result_path / "networks", f"{policy}_edges.csv")
-    # Network projections are JSON and IDs remain stable across policies.
-    from .views import _json_at
+    edges = projection_edges(view, policy, projection)
+    if edges is None:
+        from .views import _legacy_projection
 
-    candidate = result_path / "networks" / f"{policy}.json"
-    try:
-        raw = _json_at(candidate, candidate.stat().st_mtime_ns)
-        if raw.get("snapshot_id") == view.manifest["id"]:
-            edges = raw["edges"]
-    except (OSError, ValueError, KeyError):
-        pass
+        graph_data = _legacy_projection(result_path, policy)
+        edges = (
+            graph_data["edges"] if graph_data and graph_data.get("snapshot_id") == view.manifest["id"] else []
+        )
     graph = collaboration_graph(view, display, edges, scores)
     return {
+        **_scope(view, policy, projection, values),
         "community": summary,
         "members": members,
-        "graph": graph,
-        "bridges": [row for row in members if row.get("external_degree")][:10],
+        "graph": score_graph(view, policy, graph, projection),
+        "bridges": sorted(
+            (row for row in members if row.get("external_degree")),
+            key=lambda row: (-row["betweenness"], row["id"]),
+        )[:10],
     }
 
 
-def _small_world(path, policy):
+def _small_world(view, path, policy, projection):
+    final = final_table(view, policy, projection, "small_world")
+    if final is not None:
+        return [{key: "" if value is None else str(value) for key, value in row.items()} for row in final]
     return [row for row in csv_artifact(path, "small_world_comparison.csv") if row.get("policy") == policy]
 
 
 @router.get("/analytics/small-world")
-def small_world(snapshot: Snapshot = "G0", policy: Policy = "working"):
+def small_world(
+    snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection = "music_credit"
+):
     view = _view(snapshot)
-    values, path = network_rows(view, policy)
-    rows = _small_world(path, policy) if values else []
-    return {"available": bool(rows), "comparison": rows}
+    values, path = network_rows(view, policy, projection)
+    rows = _small_world(view, path, policy, projection) if values else []
+    return {**_scope(view, policy, projection, values), "available": bool(rows), "comparison": rows}
 
 
 @router.get("/analytics/core")
-def core(snapshot: Snapshot = "G0", policy: Policy = "working"):
+def core(
+    snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection = "music_credit"
+):
     view = _view(snapshot)
-    values, _ = network_rows(view, policy)
+    values, _ = network_rows(view, policy, projection)
     ranked = [row for row in values.get("artists", []) if row.get("core") is not None]
     maximum = max((row["core"] for row in ranked), default=None)
     return {
+        **_scope(view, policy, projection, values),
         "available": bool(values),
         "maximum": maximum,
         "artists": [row for row in ranked if row["core"] == maximum],
@@ -360,12 +624,14 @@ def core(snapshot: Snapshot = "G0", policy: Policy = "working"):
 
 
 @router.get("/chat/examples")
-def examples(snapshot: Snapshot = "G0", policy: Policy = "working"):
+def examples(
+    snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection = "music_credit"
+):
     view = _view(snapshot)
-    values, _ = network_rows(view, policy)
+    values, _ = network_rows(view, policy, projection)
     output = []
     for item in values.get("artists", [])[:10]:
-        result = artist_network(view, item["id"], policy)
+        result = artist_network(view, item["id"], policy, projection)
         if result and result["partners"]:
             first, second = item["name"], result["partners"][0]["partner"]["name"]
             output.extend(
@@ -392,12 +658,16 @@ def _qa_path(item):
 
 
 @lru_cache(maxsize=4)
-def _qa_engine(snapshot, corpus, analytics, policy, _artifact_stamps):
+def _qa_engine(name, snapshot, corpus, analytics_file, policy, projection, _artifact_stamps):
     from vietmusicgraph.graphrag.service import GraphQA
     from vietmusicgraph.graphrag.text_index import DenseTextIndex, E5Embedder
 
-    engine = GraphQA.from_paths(snapshot, corpus, analytics, eligibility=policy)
-    directory = ROOT / "data/cache/embeddings"
+    engine = GraphQA.from_paths(snapshot, corpus, analytics_file, eligibility=policy)
+    values, _ = network_rows(load(name), policy, projection)
+    if values:
+        engine.analytics = values
+        engine.analytics_path = values.get("artifact") or "artist_metrics.json"
+    directory = DATA_ROOT / "data/cache/embeddings"
     model = directory / "multilingual-e5-small"
     if engine.text_index is not None and model.is_dir():
         try:
@@ -416,10 +686,11 @@ def _qa_model(tag):
     config = yaml.safe_load((ROOT / "configs/corpus_model.yaml").read_text(encoding="utf-8"))
     if tag == "auto":
         tag = config["primary_model"]
-    if tag.startswith(("qwen3:", "qwen3.5:")):
-        config["disable_thinking"] = (tag,)
-    model = inference_settings(ROOT, tag, ROOT / "data/cache/model_responses", config)
-    if tag == config["primary_model"] and model.metadata["revision"] != config["primary_revision"]:
+    if tag != config["primary_model"]:
+        raise ValueError("Only the pinned Qwen2.5-3B research model is enabled")
+    config.update(context_tokens=4096, timeout_seconds=90)
+    model = inference_settings(ROOT, tag, DATA_ROOT / "data/cache/model_responses", config)
+    if model.metadata["revision"] != config["primary_revision"]:
         raise ValueError("Configured primary Ollama revision differs from research configuration")
     return model
 
@@ -429,19 +700,27 @@ def chat(body: ChatRequest):
     view = _view(body.snapshot)
     if len(body.question.strip()) < 3:
         raise HTTPException(422, "Câu hỏi cần ít nhất ba ký tự.")
-    _, result_path = network_rows(view, body.policy)
+    metrics, result_path = network_rows(view, body.policy, body.projection)
     snapshot = snapshot_path(body.snapshot)
     corpus = CORPUS_PATH
     analytics = result_path / "artist_metrics.json"
-    tracked_files = (snapshot / "manifest.json", corpus / "manifest.json", analytics)
+    tracked_files = (
+        snapshot / "manifest.json",
+        corpus / "manifest.json",
+        analytics,
+        FINAL_SNA / "run_manifest.json",
+        FINAL_SNA / "centrality.csv",
+    )
     try:
         stamps = tuple(path.stat().st_mtime_ns if path.is_file() else None for path in tracked_files)
         synthetic = view.manifest.get("source_rights_status", "").startswith("Synthetic")
         engine = _qa_engine(
+            body.snapshot,
             snapshot,
             corpus if stamps[1] and not synthetic else None,
             analytics if stamps[2] else None,
             body.policy,
+            body.projection,
             stamps,
         )
         from vietmusicgraph.graphrag.model_reasoning import production_answer
@@ -449,21 +728,27 @@ def chat(body: ChatRequest):
         tag = os.getenv("VMG_APP_MODEL")
         question = body.question.strip()
         result = None
+        fallback_reason = "model_disabled" if not tag else "model_busy"
         if tag and INFERENCE_LOCK.acquire(blocking=False):
             try:
-                with file_lock(ROOT / "data/cache/ollama-inference.lock", timeout=0):
+                with file_lock(DATA_ROOT / "data/cache/ollama-inference.lock", timeout=0):
                     result = production_answer(engine, _qa_model(tag), question, max_hops=body.max_hops)
-            except (ValueError, KeyError, TimeoutError, requests.RequestException):
+            except (OSError, ValueError, KeyError, TimeoutError, requests.RequestException) as error:
+                fallback_reason = type(error).__name__
                 LOGGER.info("Using deterministic QA while the local model is busy or unavailable")
             finally:
                 INFERENCE_LOCK.release()
         if result is None:
             result = production_answer(engine, None, question, max_hops=body.max_hops)
+            result["fallback_reason"] = fallback_reason
     except (ImportError, OSError, ValueError, KeyError, TypeError) as error:
         raise HTTPException(503, "Không thể truy xuất đủ dữ liệu từ bộ chỉ mục cục bộ.") from error
     for item in result.get("sources", []):
         if item.get("type") == "analytics" and item.get("artifact"):
-            item["artifact"] = "artist_metrics.json"
+            item["artifact"] = metrics.get("artifact") or "artist_metrics.json"
+            item["projection"] = body.projection
+            item["policy"] = body.policy
+            item["snapshot_id"] = view.manifest["id"]
     ids = {identifier for identifier in result.get("answer_entities", []) if identifier in view.nodes}
     edge_ids = set()
     for item in result.get("paths", []):
@@ -486,16 +771,38 @@ def chat(body: ChatRequest):
             if isinstance(value, str):
                 edge_ids.add(value)
     edges = [edge for edge in view.edges if edge["id"] in edge_ids]
+    evidence = {item["id"]: item for edge in edges for item in edge["evidence"]}
+    for citation in result.get("sources", []):
+        binding = evidence.get(citation.get("evidence_id"))
+        if binding:
+            citation["source_revision"] = binding["source_revision"]
+        elif citation.get("type") != "analytics":
+            citation["source_revision"] = revision_from_url(citation.get("source_url") or citation.get("url"))
     ids.update(edge[key] for edge in edges for key in ("source", "target"))
     return {
         **result,
+        **_scope(view, body.policy, body.projection, metrics),
+        "pipeline": "M6",
+        "reasoning_scope": "knowledge_graph",
         "mode": result["execution_mode"],
         "text_retrieval": "lexical_and_dense" if engine.dense else "lexical" if engine.text_index else None,
-        "graph": score_graph(view, body.policy, view.graph_for(sorted(ids), edges)),
+        "graph": _graph_response(
+            view, body.policy, view.graph_for(sorted(ids), edges), None, body.projection
+        ),
     }
 
 
 app = FastAPI(title="VietMusicGraph", version="1.0")
+
+
+@app.exception_handler(FinalArtifactError)
+def mismatched_analytics(request, error):
+    LOGGER.warning("Final SNA artifact mismatch: %s", error)
+    return JSONResponse(
+        status_code=503, content={"detail": "Bảng phân tích không khớp dữ liệu đã đóng băng."}
+    )
+
+
 app.include_router(router, prefix="/api/v1")
 app.include_router(router, prefix="/api", include_in_schema=False)
 frontend = ROOT / "app" / "frontend" / "dist"
@@ -509,8 +816,6 @@ async def local_requests(request: Request, call_next):
     origin = request.headers.get("origin")
     expected = {str(request.base_url).rstrip("/"), "http://127.0.0.1:5173", "http://localhost:5173"}
     if origin and origin not in expected:
-        from fastapi.responses import JSONResponse
-
         return JSONResponse({"detail": "Nguồn yêu cầu không được phép."}, status_code=403)
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
