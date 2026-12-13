@@ -1,0 +1,9 @@
+{
+  "annotation_origin": "AI-annotated reference (Codex); no human verification",
+  "snapshot": "career-relations-full-inference-g2",
+  "samples": 100,
+  "reference_sha256": "e0db2f8a394f154b7de9b8ef4f1c205cb56f52a12d7b0647f94621c5014aa6a2",
+  "source_sample_sha256": "d6749ac2b8017c740a7c28a11acae5edd6c8d90dff672679f6cd5ed7a8b46fe8",
+  "catalog_sha256": "4f70021c6e19fdc6fc4ece3e2476c2b81d2bde57017c98ef18daf7f8d1bb51e5",
+  "model_predictions_seen_before_freeze": false
+}

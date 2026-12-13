@@ -1,0 +1,21 @@
+{
+  "rule_based": {
+    "reference_unresolved_excluded": 579,
+    "link_on_unmatched_or_wrong_type_mention": 513,
+    "correct_link": 332,
+    "missed_mention": 44
+  },
+  "slm": {
+    "reference_unresolved_excluded": 579,
+    "link_on_unmatched_or_wrong_type_mention": 2,
+    "correct_link": 137,
+    "missed_mention": 229,
+    "detected_mention_no_link": 10
+  },
+  "hybrid": {
+    "reference_unresolved_excluded": 579,
+    "link_on_unmatched_or_wrong_type_mention": 513,
+    "correct_link": 332,
+    "missed_mention": 44
+  }
+}
