@@ -1,0 +1,52 @@
+{
+  "prediction_dictionary": {
+    "nodes": 5771,
+    "same_type_name_or_alias_collision": 666,
+    "cross_type_name_or_alias_collision": 67,
+    "missing_name": 0
+  },
+  "frozen_reference_catalogue": {
+    "nodes": 5771,
+    "same_type_name_or_alias_collision": 666,
+    "cross_type_name_or_alias_collision": 67,
+    "missing_name": 0
+  },
+  "production_predicate_attribution": {
+    "COACHED_BY:wikipedia_structured_table": 8,
+    "COACHED_BY:wikipedia_structured_team_table": 123,
+    "SIGNED_TO_LABEL:infobox": 60,
+    "MEMBER_OF:infobox": 2,
+    "PERFORMED_WITH:article_text": 6,
+    "MANAGED_BY:career_text": 2,
+    "MANAGED_BY:article_text": 1,
+    "WROTE_EXCLUSIVELY_FOR:career_text": 1,
+    "MANAGED_BY:wikipedia_source_checked_factual_note": 1,
+    "WROTE_EXCLUSIVELY_FOR:news_source_checked_factual_note": 1,
+    "MANAGED_BY:news_source_checked_factual_note": 2
+  },
+  "coverage": {
+    "ner:returned": 9,
+    "re:returned": 10,
+    "reference_endpoints_re:returned": 10,
+    "gold_unresolved_links": 67,
+    "historical_cached_output": 9,
+    "ner:malformed": 1,
+    "historical_no_output": 1
+  },
+  "support": {
+    "entity:Collective": 6,
+    "entity:Organization": 13,
+    "entity:Artist": 47,
+    "relation:SIGNED_TO_LABEL": 2,
+    "entity:Genre": 6,
+    "entity:Song": 25,
+    "relation:WROTE_EXCLUSIVELY_FOR": 1,
+    "relation:MEMBER_OF": 5,
+    "relation:CO_FOUNDED_GROUP_WITH": 6,
+    "entity:Competition": 8,
+    "relation:COACHED_BY": 4,
+    "entity:Album": 2,
+    "relation:PERFORMED_WITH": 2,
+    "relation:MANAGED_BY": 1
+  }
+}

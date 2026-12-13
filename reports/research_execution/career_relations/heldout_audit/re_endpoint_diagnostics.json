@@ -1,0 +1,14 @@
+{
+  "re": {
+    "raw_proposals": 15,
+    "wrong_endpoint_type": 8,
+    "schema_compatible": 4,
+    "unknown_endpoint": 3
+  },
+  "reference_endpoints_re": {
+    "raw_proposals": 19,
+    "wrong_endpoint_type": 11,
+    "self_pair": 3,
+    "schema_compatible": 5
+  }
+}

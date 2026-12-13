@@ -1,0 +1,10 @@
+{
+  "evaluated_samples": 100,
+  "status:returned": 86,
+  "reference_mentions_over_8": 48,
+  "reference_relations_over_4": 9,
+  "cached_entities_empty": 9,
+  "status:JSONDecodeError": 14,
+  "recovery_returned": 7,
+  "recovery_entities_empty": 7
+}

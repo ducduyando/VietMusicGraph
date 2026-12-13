@@ -1,0 +1,102 @@
+{
+  "reference_sha256": "e4837a580ceb29948fc032f0bb21c780f0d99c6284e724f25132609569c91d86",
+  "model": {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "parameters": 3085938688,
+    "quantization": "Q4_K_M",
+    "architecture": "qwen2",
+    "weight_bytes": 1929912432,
+    "runtime": "Ollama",
+    "license": "Qwen Research License",
+    "runtime_version": "0.40.19"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 20261209,
+    "num_ctx": 4096,
+    "num_predict": 1100
+  },
+  "ner_prompt": "Tìm đầy đủ các thực thể âm nhạc có tên trong văn bản, gồm mỗi lần xuất hiện. Sao chép nguyên văn tên trong trường text; không suy đoán. Mỗi loại phải thuộc danh sách được cung cấp. Phản hồi chỉ là JSON.",
+  "re_prompt": "Xác định quan hệ trong văn bản giữa các ID thực thể cung cấp. Chỉ dùng loại quan hệ được liệt kê. Dùng đúng hướng. Phân biệt cùng biểu diễn với sáng tác/sản xuất, quản lý với hãng đĩa, huấn luyện viên với người cùng thi, viết riêng với sáng tác thông thường. Chỉ tạo cạnh khi có bằng chứng rõ ràng. Giữ nguyên một trích đoạn ngắn làm bằng chứng. Trả JSON, dùng mảng rỗng nếu không có cạnh.",
+  "ner_schema": {
+    "type": "object",
+    "required": [
+      "entities"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "entities": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "Artist",
+                "Song",
+                "Album",
+                "Collective",
+                "Competition",
+                "Genre",
+                "Organization"
+              ]
+            }
+          },
+          "required": [
+            "text",
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "re_schema": {
+    "type": "object",
+    "required": [
+      "relations"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "relations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "enum": [
+                "WROTE_EXCLUSIVELY_FOR",
+                "PERFORMED_WITH",
+                "MEMBER_OF",
+                "CO_FOUNDED_GROUP_WITH",
+                "MANAGED_BY",
+                "SIGNED_TO_LABEL",
+                "COACHED_BY"
+              ]
+            },
+            "source": {
+              "type": "string"
+            },
+            "target": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "source",
+            "target",
+            "evidence"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}
