@@ -44,31 +44,31 @@
       "rubric_group": "Social network analysis",
       "requirement": "Small-world analysis",
       "status": "PASS",
-      "implementation": "src/vietmusicgraph/analytics/network_metrics.py",
-      "execution_evidence": "100 null replicas per model, snapshot and policy",
-      "result_file": "reports/network_analysis/social_network_analysis_report.md",
-      "figure": "reports/research_execution/figures/network_eligibility_comparison.svg",
-      "limitation": "Projection cliques and source coverage"
+      "implementation": "scripts/final_career_sna.py",
+      "execution_evidence": "136 null-model summaries, 100 replicates per null model and 1,000 bootstrap draws",
+      "result_file": "reports/research_execution/final_career_sna/small_world.csv",
+      "figure": "reports/research_execution/final_career_sna/projection_comparison.svg",
+      "limitation": "LCC-based transitivity and distances; undefined ratios retained"
     },
     {
       "rubric_group": "Social network analysis",
       "requirement": "PageRank",
       "status": "PASS",
-      "implementation": "src/vietmusicgraph/analytics/network_analysis.py",
-      "execution_evidence": "Weighted PageRank on both snapshots and policies",
-      "result_file": "results/network_analysis/g0/pagerank.csv",
-      "figure": "results/network_analysis/g0/figures/",
-      "limitation": "Ranks depend on snapshot and evidence policy"
+      "implementation": "scripts/final_career_sna.py",
+      "execution_evidence": "68 configurations with strict/working G0–G2 topology; centrality top-20 and paired rank changes",
+      "result_file": "reports/research_execution/final_career_sna/rank_changes.csv",
+      "figure": "reports/research_execution/final_career_sna/projection_comparison.svg",
+      "limitation": "Working includes inferred evidence-eligible links; weights are credit counts or topic support"
     },
     {
       "rubric_group": "Social network analysis",
       "requirement": "Community and nucleus",
       "status": "PASS",
-      "implementation": "src/vietmusicgraph/analytics/network_analysis.py",
-      "execution_evidence": "Louvain, Leiden, k-core and stability across seeds",
-      "result_file": "reports/network_analysis/social_network_analysis_enriched_report.md",
-      "figure": "results/network_analysis/g2/figures/",
-      "limitation": "Cores derive from the projected network"
+      "implementation": "scripts/final_career_sna.py",
+      "execution_evidence": "1200 community trials, Louvain and Leiden; k-core and bridge lists",
+      "result_file": "reports/research_execution/final_career_sna/community_trials.csv",
+      "figure": "reports/research_execution/final_career_sna/projection_comparison.svg",
+      "limitation": "Partitions depend on weighting and resolution; management kept separate"
     },
     {
       "rubric_group": "Application",
