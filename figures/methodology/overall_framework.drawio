@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="32.8.0">
+  <diagram id="overall_framework" name="Overall Framework">
+    <mxGraphModel background="#FFFFFF" adaptiveColors="none" grid="0" page="1" pageScale="1" pageWidth="1300" pageHeight="486" guides="1" shadow="0" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject id="figure-provenance" label="" git_commit="73bb599fe32445259b8eaff8cd0a6387550237c9" git_ref="research/vietmusicgraph-final" implementation_sources="configs/corpus_model.yaml&#10;configs/graph_schema.yaml&#10;src/vietmusicgraph/workflows/career_relations.py&#10;src/vietmusicgraph/workflows/career_inference.py&#10;src/vietmusicgraph/enrichment/music_extraction.py&#10;src/vietmusicgraph/knowledge_graph/career_evidence.py&#10;src/vietmusicgraph/enrichment/extraction_workflow.py&#10;docs/FRONTEND_HANDOVER.md&#10;README.md&#10;docs/ARCHITECTURE.md&#10;docs/GRAPH_SCHEMA.md&#10;docs/ROADMAP.md">
+          <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#FFFFFF;strokeColor=none;locked=1;selectable=0;">
+            <mxGeometry as="geometry" x="0" y="0" width="1300" height="486" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="heading-inputs" value="SOURCE INPUTS">
+          <mxGeometry as="geometry" x="26" y="25" width="226" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="rule-inputs" value="">
+          <mxGeometry as="geometry" x="26" y="55" width="226" height="1.2" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="heading-extract" value="BASELINE AND EXTRACTION">
+          <mxGeometry as="geometry" x="301" y="25" width="239" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="rule-extract" value="">
+          <mxGeometry as="geometry" x="301" y="55" width="239" height="1.2" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="heading-build" value="GRAPH CONSTRUCTION">
+          <mxGeometry as="geometry" x="593" y="25" width="447" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="rule-build" value="">
+          <mxGeometry as="geometry" x="593" y="55" width="447" height="1.2" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="heading-uses" value="ANALYSIS AND APPS">
+          <mxGeometry as="geometry" x="1082" y="25" width="192" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="rule-uses" value="">
+          <mxGeometry as="geometry" x="1082" y="55" width="192" height="1.2" />
+        </mxCell>
+        <UserObject id="structured" label="" stage="Structured music metadata" tooltip="Structured music&#10;metadata">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="26" y="83" width="226" height="76" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="structured" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Georgia;fontSize=21;fontColor=#263C50;fontStyle=1;" id="structured-title-0" value="Structured music">
+          <mxGeometry as="geometry" x="14" y="14.0" width="198" height="24" />
+        </mxCell>
+        <mxCell vertex="1" parent="structured" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Georgia;fontSize=21;fontColor=#263C50;fontStyle=1;" id="structured-title-1" value="metadata">
+          <mxGeometry as="geometry" x="14" y="38.0" width="198" height="24" />
+        </mxCell>
+        <UserObject id="g0" label="" stage="G0 | Baseline graph" tooltip="G0 | Baseline graph">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="301" y="83" width="239" height="76" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="g0" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#263C50;fontStyle=1;" id="g0-title-0" value="G0 | Baseline graph">
+          <mxGeometry as="geometry" x="14" y="12.0" width="211" height="24" />
+        </mxCell>
+        <mxCell vertex="1" parent="g0" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4A5F75;fontStyle=0;" id="g0-detail-0" value="Catalog and competitions">
+          <mxGeometry as="geometry" x="14" y="43.0" width="211" height="21" />
+        </mxCell>
+        <UserObject id="wikipedia" label="" stage="Wikipedia" tooltip="Infobox fields are parsed separately from frozen article text.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="26" y="192" width="226" height="186" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="wikipedia" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Georgia;fontSize=29;fontColor=#263C50;fontStyle=1;" id="wikipedia-title-0" value="Wikipedia">
+          <mxGeometry as="geometry" x="14" y="51.5" width="198" height="32" />
+        </mxCell>
+        <mxCell vertex="1" parent="wikipedia" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#4A5F75;fontStyle=0;" id="wikipedia-detail-0" value="Infoboxes and">
+          <mxGeometry as="geometry" x="14" y="90.5" width="198" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="wikipedia" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#4A5F75;fontStyle=0;" id="wikipedia-detail-1" value="career text">
+          <mxGeometry as="geometry" x="14" y="112.5" width="198" height="22" />
+        </mxCell>
+        <UserObject id="general" label="" stage="General extraction" tooltip="General extraction">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#EDF5F7;strokeColor=#739CA8;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="301" y="179" width="239" height="100" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="general" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Georgia;fontSize=21;fontColor=#194A58;fontStyle=1;" id="general-title-0" value="General extraction">
+          <mxGeometry as="geometry" x="14" y="13.5" width="211" height="24" />
+        </mxCell>
+        <mxCell vertex="1" parent="general" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#365C68;fontStyle=0;" id="general-detail-0" value="Dictionary, rules and SLM">
+          <mxGeometry as="geometry" x="14" y="44.5" width="211" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="general" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#365C68;fontStyle=0;" id="general-detail-1" value="Selected performance credits">
+          <mxGeometry as="geometry" x="14" y="65.5" width="211" height="21" />
+        </mxCell>
+        <UserObject id="career" label="" stage="Career extraction" tooltip="Career extraction">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#EFF0F8;strokeColor=#8F91B0;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="301" y="294" width="239" height="100" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="career" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Georgia;fontSize=23;fontColor=#343859;fontStyle=1;" id="career-title-0" value="Career extraction">
+          <mxGeometry as="geometry" x="14" y="12.5" width="211" height="26" />
+        </mxCell>
+        <mxCell vertex="1" parent="career" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4E5273;fontStyle=0;" id="career-detail-0" value="Infobox and text rules">
+          <mxGeometry as="geometry" x="14" y="45.5" width="211" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="career" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4E5273;fontStyle=0;" id="career-detail-1" value="Qwen2.5-3B proposals">
+          <mxGeometry as="geometry" x="14" y="66.5" width="211" height="21" />
+        </mxCell>
+        <UserObject id="supplement" label="" stage="Supplementary sources" tooltip="Supplementary sources">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="26" y="403" width="226" height="64" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="supplement" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Georgia;fontSize=17;fontColor=#263C50;fontStyle=1;" id="supplement-title-0" value="Supplementary sources">
+          <mxGeometry as="geometry" x="14" y="8.0" width="198" height="20" />
+        </mxCell>
+        <mxCell vertex="1" parent="supplement" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4A5F75;fontStyle=0;" id="supplement-detail-0" value="Assertions and notes">
+          <mxGeometry as="geometry" x="14" y="35.0" width="198" height="21" />
+        </mxCell>
+        <UserObject id="g1" label="" stage="G1" tooltip="Conceptual lifecycle stage: G0 enriched with candidate entities and relations; supplementary source assertions and selected general credits are inputs to construction.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#EFF0F8;strokeColor=#8F91B0;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="593" y="223" width="203" height="113" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="g1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=37;fontColor=#343859;fontStyle=1;" id="g1-title-0" value="G1">
+          <mxGeometry as="geometry" x="14" y="13.0" width="175" height="40" />
+        </mxCell>
+        <mxCell vertex="1" parent="g1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#4E5273;fontStyle=0;" id="g1-detail-0" value="Candidate graph">
+          <mxGeometry as="geometry" x="14" y="60.0" width="175" height="20" />
+        </mxCell>
+        <mxCell vertex="1" parent="g1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#4E5273;fontStyle=0;" id="g1-detail-1" value="Resolution and fusion">
+          <mxGeometry as="geometry" x="14" y="80.0" width="175" height="20" />
+        </mxCell>
+        <UserObject id="g2" label="" stage="G2" tooltip="Validated heterogeneous knowledge graph; automated checks preserve candidate status. Official career snapshot: career-relations-full-inference-g2.">
+          <mxCell vertex="1" parent="1" style="rounded=0;arcSize=7;fillColor=#193651;strokeColor=#193651;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="845" y="223" width="195" height="113" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="g2" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=37;fontColor=#FFFFFF;fontStyle=1;" id="g2-title-0" value="G2">
+          <mxGeometry as="geometry" x="14" y="14.0" width="167" height="40" />
+        </mxCell>
+        <mxCell vertex="1" parent="g2" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#DFEAF4;fontStyle=0;" id="g2-detail-0" value="Enriched graph">
+          <mxGeometry as="geometry" x="14" y="61.0" width="167" height="19" />
+        </mxCell>
+        <mxCell vertex="1" parent="g2" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#DFEAF4;fontStyle=0;" id="g2-detail-1" value="Evidence + schema checks">
+          <mxGeometry as="geometry" x="14" y="80.0" width="167" height="19" />
+        </mxCell>
+        <UserObject id="g3" label="" stage="G3" tooltip="Artist-only projection derived from the heterogeneous G2 under a versioned evidence policy.">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#EDF5F7;strokeColor=#739CA8;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="1082" y="76" width="192" height="88" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="g3" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=28;fontColor=#194A58;fontStyle=1;" id="g3-title-0" value="G3">
+          <mxGeometry as="geometry" x="14" y="5.0" width="164" height="31" />
+        </mxCell>
+        <mxCell vertex="1" parent="g3" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#365C68;fontStyle=0;" id="g3-detail-0" value="Artist collaboration">
+          <mxGeometry as="geometry" x="14" y="43.0" width="164" height="20" />
+        </mxCell>
+        <mxCell vertex="1" parent="g3" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#365C68;fontStyle=0;" id="g3-detail-1" value="projection">
+          <mxGeometry as="geometry" x="14" y="63.0" width="164" height="20" />
+        </mxCell>
+        <UserObject id="sna" label="" stage="Social network analysis" tooltip="Social network&#10;analysis">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#EDF5F7;strokeColor=#739CA8;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="1082" y="194" width="192" height="76" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="sna" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=20;fontColor=#194A58;fontStyle=1;" id="sna-title-0" value="Social network">
+          <mxGeometry as="geometry" x="14" y="15.0" width="164" height="23" />
+        </mxCell>
+        <mxCell vertex="1" parent="sna" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=20;fontColor=#194A58;fontStyle=1;" id="sna-title-1" value="analysis">
+          <mxGeometry as="geometry" x="14" y="38.0" width="164" height="23" />
+        </mxCell>
+        <UserObject id="rag" label="" stage="GraphRAG" tooltip="GraphRAG">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#EFF0F8;strokeColor=#8F91B0;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="1082" y="293" width="192" height="76" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="rag" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=24;fontColor=#343859;fontStyle=1;" id="rag-title-0" value="GraphRAG">
+          <mxGeometry as="geometry" x="14" y="10.5" width="164" height="27" />
+        </mxCell>
+        <mxCell vertex="1" parent="rag" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4E5273;fontStyle=0;" id="rag-detail-0" value="Multi-hop reasoning">
+          <mxGeometry as="geometry" x="14" y="44.5" width="164" height="21" />
+        </mxCell>
+        <UserObject id="artist" label="" stage="Artist 360°" tooltip="Artist 360°">
+          <mxCell vertex="1" parent="1" style="rounded=0;arcSize=7;fillColor=#193651;strokeColor=#193651;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="1082" y="392" width="192" height="76" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="artist" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=25;fontColor=#FFFFFF;fontStyle=1;" id="artist-title-0" value="Artist 360°">
+          <mxGeometry as="geometry" x="14" y="10.0" width="164" height="28" />
+        </mxCell>
+        <mxCell vertex="1" parent="artist" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#DFEAF4;fontStyle=0;" id="artist-detail-0" value="Main application">
+          <mxGeometry as="geometry" x="14" y="45.0" width="164" height="21" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" id="metadata-to-g0" edge="1" parent="1" source="structured" target="g0">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.17699115044247787;entryPerimeter=0;" id="g0-to-g1" edge="1" parent="1" source="g0" target="g1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="565" y="121" />
+              <mxPoint x="565" y="243" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.1989247311827957;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" id="wiki-to-general" edge="1" parent="1" source="wikipedia" target="general">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.8172043010752689;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" id="wiki-to-career" edge="1" parent="1" source="wikipedia" target="career">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#307481;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.3893805309734513;entryPerimeter=0;" id="general-credits-to-g1" edge="1" parent="1" source="general" target="g1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="551" y="229" />
+              <mxPoint x="551" y="267" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#575E8D;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.6371681415929203;entryPerimeter=0;" id="career-to-g1" edge="1" parent="1" source="career" target="g1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="563" y="344" />
+              <mxPoint x="563" y="295" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.831858407079646;entryPerimeter=0;" id="supplement-to-g1" edge="1" parent="1" source="supplement" target="g1">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="580" y="435" />
+              <mxPoint x="580" y="317" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#40576C;fontStyle=0;" id="supplement-path-label" value="Wikidata, MusicBrainz, fact notes">
+          <mxGeometry as="geometry" x="296" y="408" width="282" height="25" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.49557522123893805;exitPerimeter=0;entryX=0.0;entryY=0.49557522123893805;entryPerimeter=0;" id="g1-to-g2" edge="1" parent="1" source="g1" target="g2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=none;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.49557522123893805;exitPerimeter=0;" id="g2-to-branch" edge="1" parent="1" source="g2">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="targetPoint" x="1062" y="279" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;entryX=0.0;entryY=0.5;entryPerimeter=0;" id="branch-to-g3" edge="1" parent="1" target="g3">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1062" y="279" />
+            <Array as="points">
+              <mxPoint x="1062" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#307481;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" id="g3-to-sna" edge="1" parent="1" source="g3" target="sna">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;entryX=0.0;entryY=0.5;entryPerimeter=0;" id="branch-to-rag" edge="1" parent="1" target="rag">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1062" y="279" />
+            <Array as="points">
+              <mxPoint x="1062" y="331" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;entryX=0.0;entryY=0.5;entryPerimeter=0;" id="rag-branch-to-artist" edge="1" parent="1" target="artist">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1062" y="331" />
+            <Array as="points">
+              <mxPoint x="1062" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="ellipse;strokeColor=none;fillColor=#576E83;" id="primary-use-fork" value="">
+          <mxGeometry as="geometry" x="1059" y="276" width="6" height="6" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="ellipse;strokeColor=none;fillColor=#576E83;" id="application-fork" value="">
+          <mxGeometry as="geometry" x="1059" y="328" width="6" height="6" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,303 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="32.8.0">
+  <diagram id="extraction_pipeline" name="Extraction Pipeline">
+    <mxGraphModel background="#FFFFFF" adaptiveColors="none" grid="0" page="1" pageScale="1" pageWidth="1300" pageHeight="612" guides="1" shadow="0" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject id="figure-provenance" label="" git_commit="73bb599fe32445259b8eaff8cd0a6387550237c9" git_ref="research/vietmusicgraph-final" implementation_sources="configs/corpus_model.yaml&#10;configs/graph_schema.yaml&#10;src/vietmusicgraph/workflows/career_relations.py&#10;src/vietmusicgraph/workflows/career_inference.py&#10;src/vietmusicgraph/enrichment/music_extraction.py&#10;src/vietmusicgraph/knowledge_graph/career_evidence.py&#10;src/vietmusicgraph/enrichment/extraction_workflow.py&#10;docs/FRONTEND_HANDOVER.md">
+          <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#FFFFFF;strokeColor=none;locked=1;selectable=0;">
+            <mxGeometry as="geometry" x="0" y="0" width="1300" height="612" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="heading-inputs" value="TEXT INPUT">
+          <mxGeometry as="geometry" x="26" y="25" width="198" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="rule-inputs" value="">
+          <mxGeometry as="geometry" x="26" y="55" width="198" height="1.2" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="heading-extract" value="EXTRACTION METHODS">
+          <mxGeometry as="geometry" x="273" y="25" width="250" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="rule-extract" value="">
+          <mxGeometry as="geometry" x="273" y="55" width="250" height="1.2" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="heading-proposal" value="CANDIDATE RECORDS">
+          <mxGeometry as="geometry" x="573" y="25" width="231" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="rule-proposal" value="">
+          <mxGeometry as="geometry" x="573" y="55" width="231" height="1.2" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="heading-validate" value="VALIDATION AND LINKING">
+          <mxGeometry as="geometry" x="855" y="25" width="419" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="rule-validate" value="">
+          <mxGeometry as="geometry" x="855" y="55" width="419" height="1.2" />
+        </mxCell>
+        <UserObject id="passage" label="" stage="Vietnamese passage" tooltip="Vietnamese&#10;passage">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="26" y="89" width="198" height="86" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="passage" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=26;fontColor=#263C50;fontStyle=1;" id="passage-title-0" value="Vietnamese">
+          <mxGeometry as="geometry" x="14" y="14.0" width="170" height="29" />
+        </mxCell>
+        <mxCell vertex="1" parent="passage" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=26;fontColor=#263C50;fontStyle=1;" id="passage-title-1" value="passage">
+          <mxGeometry as="geometry" x="14" y="43.0" width="170" height="29" />
+        </mxCell>
+        <UserObject id="windows" label="" stage="Text windows" tooltip="Text windows">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="26" y="223" width="198" height="99" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="windows" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=23;fontColor=#263C50;fontStyle=1;" id="windows-title-0" value="Text windows">
+          <mxGeometry as="geometry" x="14" y="11.0" width="170" height="26" />
+        </mxCell>
+        <mxCell vertex="1" parent="windows" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#4A5F75;fontStyle=0;" id="windows-detail-0" value="Overlapping spans">
+          <mxGeometry as="geometry" x="14" y="44.0" width="170" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="windows" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#4A5F75;fontStyle=0;" id="windows-detail-1" value="Document offsets">
+          <mxGeometry as="geometry" x="14" y="66.0" width="170" height="22" />
+        </mxCell>
+        <UserObject id="rules" label="" stage="Dictionary-based NER" tooltip="Dictionary-based NER">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#EDF5F7;strokeColor=#739CA8;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="273" y="85" width="250" height="101" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="rules" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=20;fontColor=#194A58;fontStyle=1;" id="rules-title-0" value="Dictionary-based NER">
+          <mxGeometry as="geometry" x="14" y="14.5" width="222" height="23" />
+        </mxCell>
+        <mxCell vertex="1" parent="rules" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#365C68;fontStyle=0;" id="rules-detail-0" value="Names and aliases">
+          <mxGeometry as="geometry" x="14" y="44.5" width="222" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="rules" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#365C68;fontStyle=0;" id="rules-detail-1" value="Linguistic relation rules">
+          <mxGeometry as="geometry" x="14" y="65.5" width="222" height="21" />
+        </mxCell>
+        <UserObject id="slm" label="" stage="Qwen2.5-3B" tooltip="Qwen2.5-3B">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#EFF0F8;strokeColor=#8F91B0;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="273" y="226" width="250" height="96" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="slm" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=25;fontColor=#343859;fontStyle=1;" id="slm-title-0" value="Qwen2.5-3B">
+          <mxGeometry as="geometry" x="14" y="9.5" width="222" height="28" />
+        </mxCell>
+        <mxCell vertex="1" parent="slm" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4E5273;fontStyle=0;" id="slm-detail-0" value="Structured extraction">
+          <mxGeometry as="geometry" x="14" y="44.5" width="222" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="slm" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4E5273;fontStyle=0;" id="slm-detail-1" value="Schema-constrained JSON">
+          <mxGeometry as="geometry" x="14" y="65.5" width="222" height="21" />
+        </mxCell>
+        <UserObject id="proposals" label="" stage="Candidate entities and relation triples" tooltip="Candidate entities&#10;and relation triples">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="573" y="145" width="231" height="150" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="proposals" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=22;fontColor=#263C50;fontStyle=1;" id="proposals-title-0" value="Candidate entities">
+          <mxGeometry as="geometry" x="14" y="25.5" width="203" height="25" />
+        </mxCell>
+        <mxCell vertex="1" parent="proposals" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=22;fontColor=#263C50;fontStyle=1;" id="proposals-title-1" value="and relation triples">
+          <mxGeometry as="geometry" x="14" y="50.5" width="203" height="25" />
+        </mxCell>
+        <mxCell vertex="1" parent="proposals" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4A5F75;fontStyle=0;" id="proposals-detail-0" value="Typed mentions">
+          <mxGeometry as="geometry" x="14" y="82.5" width="203" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="proposals" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4A5F75;fontStyle=0;" id="proposals-detail-1" value="Triples and evidence quotes">
+          <mxGeometry as="geometry" x="14" y="103.5" width="203" height="21" />
+        </mxCell>
+        <UserObject id="validation" label="" stage="" tooltip="">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="855" y="85" width="419" height="237" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="validation" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Georgia;fontSize=1;fontColor=#263C50;fontStyle=1;" id="validation-title-0" value="">
+          <mxGeometry as="geometry" x="14" y="116.5" width="391" height="4" />
+        </mxCell>
+        <mxCell vertex="1" parent="validation" style="shape=rectangle;fillColor=#F8EDE5;strokeColor=none;" id="validation-check-fill" value="">
+          <mxGeometry as="geometry" x="9" y="149" width="401" height="74" />
+        </mxCell>
+        <mxCell vertex="1" parent="validation" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Georgia;fontSize=24;fontColor=#263C50;fontStyle=1;" id="gate-title-0" value="Source alignment">
+          <mxGeometry as="geometry" x="16" y="16" width="387" height="29" />
+        </mxCell>
+        <mxCell vertex="1" parent="validation" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4A5F75;fontStyle=0;" id="gate-detail-0" value="Match exact quotes and spans to the source">
+          <mxGeometry as="geometry" x="16" y="46" width="387" height="25" />
+        </mxCell>
+        <mxCell vertex="1" parent="validation" style="shape=rectangle;fillColor=#C8D7E4;strokeColor=none;" id="gate-separator-0" value="">
+          <mxGeometry as="geometry" x="16" y="80" width="387" height="1" />
+        </mxCell>
+        <mxCell vertex="1" parent="validation" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Georgia;fontSize=24;fontColor=#263C50;fontStyle=1;" id="gate-title-1" value="Entity linking">
+          <mxGeometry as="geometry" x="16" y="87" width="387" height="29" />
+        </mxCell>
+        <mxCell vertex="1" parent="validation" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4A5F75;fontStyle=0;" id="gate-detail-1" value="Resolve endpoint IDs and handle ambiguity">
+          <mxGeometry as="geometry" x="16" y="117" width="387" height="25" />
+        </mxCell>
+        <mxCell vertex="1" parent="validation" style="shape=rectangle;fillColor=#C8D7E4;strokeColor=none;" id="gate-separator-1" value="">
+          <mxGeometry as="geometry" x="16" y="151" width="387" height="1" />
+        </mxCell>
+        <mxCell vertex="1" parent="validation" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Georgia;fontSize=24;fontColor=#713E2B;fontStyle=1;" id="gate-title-2" value="Schema and semantics">
+          <mxGeometry as="geometry" x="16" y="158" width="387" height="29" />
+        </mxCell>
+        <mxCell vertex="1" parent="validation" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#774B39;fontStyle=0;" id="gate-detail-2" value="Check types, direction and explicit support">
+          <mxGeometry as="geometry" x="16" y="188" width="387" height="25" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" id="passage-to-windows" edge="1" parent="1" source="passage" target="windows">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.21212121212121213;exitPerimeter=0;entryX=0.0;entryY=0.49504950495049505;entryPerimeter=0;" id="windows-to-rules" edge="1" parent="1" source="windows" target="rules">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="246" y="244" />
+              <mxPoint x="246" y="135" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.6565656565656566;exitPerimeter=0;entryX=0.0;entryY=0.6458333333333334;entryPerimeter=0;" id="windows-to-slm" edge="1" parent="1" source="windows" target="slm">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#436C79;dashed=1;dashPattern=5 4;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" id="rules-to-slm-hints" edge="1" parent="1" source="rules" target="slm">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#365C68;fontStyle=0;" id="hints-label" value="NER hints">
+          <mxGeometry as="geometry" x="409" y="191" width="105" height="28" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#307481;exitX=1.0;exitY=0.49504950495049505;exitPerimeter=0;entryX=0.0;entryY=0.24666666666666667;entryPerimeter=0;" id="rules-to-candidates" edge="1" parent="1" source="rules" target="proposals">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="548" y="135" />
+              <mxPoint x="548" y="182" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#575E8D;exitX=1.0;exitY=0.4791666666666667;exitPerimeter=0;entryX=0.0;entryY=0.8466666666666667;entryPerimeter=0;" id="slm-to-candidates" edge="1" parent="1" source="slm" target="proposals">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.569620253164557;entryPerimeter=0;" id="candidates-to-validation" edge="1" parent="1" source="proposals" target="validation">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="heading-decisions" value="CANDIDATE OUTCOMES">
+          <mxGeometry as="geometry" x="26" y="334" width="892" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="rule-decisions" value="">
+          <mxGeometry as="geometry" x="26" y="364" width="892" height="1.2" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="heading-integration" value="INTEGRATION">
+          <mxGeometry as="geometry" x="1094" y="334" width="180" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="rule-integration" value="">
+          <mxGeometry as="geometry" x="1094" y="364" width="180" height="1.2" />
+        </mxCell>
+        <UserObject id="rejected" label="" stage="Rejected" tooltip="Rejected">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#F9F1EB;strokeColor=#AD765A;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="26" y="411" width="246" height="88" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="rejected" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=25;fontColor=#713E2B;fontStyle=1;" id="rejected-title-0" value="Rejected">
+          <mxGeometry as="geometry" x="14" y="16.0" width="218" height="28" />
+        </mxCell>
+        <mxCell vertex="1" parent="rejected" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#774B39;fontStyle=0;" id="rejected-detail-0" value="Evidence or semantics failed">
+          <mxGeometry as="geometry" x="14" y="51.0" width="218" height="21" />
+        </mxCell>
+        <UserObject id="unresolved" label="" stage="Unresolved" tooltip="Unresolved">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="311" y="411" width="269" height="88" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="unresolved" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=25;fontColor=#263C50;fontStyle=1;" id="unresolved-title-0" value="Unresolved">
+          <mxGeometry as="geometry" x="14" y="16.0" width="241" height="28" />
+        </mxCell>
+        <mxCell vertex="1" parent="unresolved" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#4A5F75;fontStyle=0;" id="unresolved-detail-0" value="Ambiguous identity or scope">
+          <mxGeometry as="geometry" x="14" y="51.0" width="241" height="21" />
+        </mxCell>
+        <UserObject id="accepted" label="" stage="Accepted candidates" tooltip="Accepted candidates">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=7;fillColor=#EDF5F7;strokeColor=#739CA8;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="619" y="411" width="432" height="88" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="accepted" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=25;fontColor=#194A58;fontStyle=1;" id="accepted-title-0" value="Accepted candidates">
+          <mxGeometry as="geometry" x="14" y="16.0" width="404" height="28" />
+        </mxCell>
+        <mxCell vertex="1" parent="accepted" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#365C68;fontStyle=0;" id="accepted-detail-0" value="Automatically validated against evidence">
+          <mxGeometry as="geometry" x="14" y="51.0" width="404" height="21" />
+        </mxCell>
+        <UserObject id="integration" label="" stage="Knowledge graph" tooltip="Knowledge graph">
+          <mxCell vertex="1" parent="1" style="rounded=0;arcSize=7;fillColor=#193651;strokeColor=#193651;strokeWidth=1.45;html=0;">
+            <mxGeometry as="geometry" x="1094" y="411" width="180" height="88" />
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="integration" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Georgia;fontSize=17;fontColor=#FFFFFF;fontStyle=1;" id="integration-title-0" value="Knowledge graph">
+          <mxGeometry as="geometry" x="14" y="20.0" width="152" height="20" />
+        </mxCell>
+        <mxCell vertex="1" parent="integration" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#DFEAF4;fontStyle=0;" id="integration-detail-0" value="Source and rights">
+          <mxGeometry as="geometry" x="14" y="47.0" width="152" height="21" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=none;strokeWidth=2;strokeColor=#576E83;exitX=0.21479713603818615;exitY=1.0;exitPerimeter=0;" id="validation-to-outcomes" edge="1" parent="1" source="validation">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="targetPoint" x="835" y="388" />
+            <Array as="points">
+              <mxPoint x="945" y="388" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#307481;entryX=0.5;entryY=0.0;entryPerimeter=0;" id="outcomes-to-accepted" edge="1" parent="1" target="accepted">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="835" y="388" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=none;strokeWidth=2;strokeColor=#576E83;" id="outcome-branch-mid" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="835" y="388" />
+            <mxPoint as="targetPoint" x="445" y="388" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;entryX=0.49814126394052044;entryY=0.0;entryPerimeter=0;" id="outcomes-to-unresolved" edge="1" parent="1" target="unresolved">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="445" y="388" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=none;strokeWidth=2;strokeColor=#576E83;" id="outcome-branch-left" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="445" y="388" />
+            <mxPoint as="targetPoint" x="149" y="388" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#9C664B;entryX=0.5;entryY=0.0;entryPerimeter=0;" id="outcomes-to-rejected" edge="1" parent="1" target="rejected">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="149" y="388" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="ellipse;strokeColor=none;fillColor=#576E83;" id="accepted-fork" value="">
+          <mxGeometry as="geometry" x="832" y="385" width="6" height="6" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="ellipse;strokeColor=none;fillColor=#576E83;" id="unresolved-fork" value="">
+          <mxGeometry as="geometry" x="442" y="385" width="6" height="6" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endFill=1;endSize=7;endArrow=block;strokeWidth=2;strokeColor=#576E83;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;" id="accepted-to-kg" edge="1" parent="1" source="accepted" target="integration">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#40576C;fontStyle=0;" id="candidate-assistance-note" value="Dashed arrow: candidate-assisted general extraction.">
+          <mxGeometry as="geometry" x="26" y="504" width="1248" height="23" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="rounded=0;fillColor=#F1F5F9;strokeColor=none;" id="example-band" value="">
+          <mxGeometry as="geometry" x="26" y="538" width="1248" height="58" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#344F69;fontStyle=1;" id="example-tag" value="Synthetic example">
+          <mxGeometry as="geometry" x="42" y="545" width="174" height="43" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#40576C;fontStyle=0;" id="example-gloss" value="“Amber Lin sang a duet with Rowan Vale.”">
+          <mxGeometry as="geometry" x="229" y="543" width="430" height="27" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#40576C;fontStyle=0;" id="example-gloss-label" value="English gloss of an illustrative Vietnamese passage">
+          <mxGeometry as="geometry" x="229" y="568" width="470" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#BDCFDE;strokeColor=none;" id="example-separator" value="">
+          <mxGeometry as="geometry" x="684" y="548" width="1" height="38" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Consolas;fontSize=18;fontColor=#194A58;fontStyle=1;" id="example-triple" value="(Amber Lin, PERFORMED_WITH, Rowan Vale)">
+          <mxGeometry as="geometry" x="705" y="543" width="543" height="27" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;spacing=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#40576C;fontStyle=0;" id="example-triple-label" value="Illustrative candidate triple">
+          <mxGeometry as="geometry" x="705" y="568" width="543" height="21" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

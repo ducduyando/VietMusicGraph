@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bản đồ Nhạc Việt · VietMusicGraph</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="/vendor/cytoscape.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Đến nội dung chính</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="brand" href="#discover"><span class="brand-mark" aria-hidden="true"></span><span>Nhạc Việt<small>VietMusicGraph</small></span></a>
+      <nav class="tabs" aria-label="Điều hướng chính">
+        <a href="#discover" data-tab="discover">Khám phá</a>
+        <a href="#artist" data-tab="artist">Nghệ sĩ</a>
+        <a href="#graph" data-tab="graph">Đồ thị</a>
+        <a href="#atlas" data-tab="atlas">Atlas mạng</a>
+      </nav>
+      <div class="mast-actions">
+        <button class="search-button" id="search-open" type="button" aria-label="Tìm kiếm"><span aria-hidden="true">⌕</span><span>Tìm kiếm</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+        <a class="ask-link" href="#ask" data-tab="ask">Hỏi đồ thị</a>
+      </div>
+    </div>
+  </header>
+  <section class="scope-strip" aria-label="Phạm vi dữ liệu">
+    <div class="shell">
+      <details id="scope-control">
+        <summary><span class="scope-dot" aria-hidden="true"></span><span id="scope-label">G2 chính thức</span><span class="scope-separator" aria-hidden="true">/</span><span id="policy-label">Working</span><span class="scope-separator" aria-hidden="true">/</span><span id="projection-label">Credit chung</span><span class="scope-edit">Đổi phạm vi <span aria-hidden="true">⌄</span></span></summary>
+        <form class="scope-fields" id="scope-form">
+          <label>Phiên bản <select name="snapshot"><option value="G2_TOPIC">G2 chính thức</option><option value="G0">G0 cơ sở</option></select></label>
+          <label>Bằng chứng <select name="policy"><option value="working">Có nguồn và suy ra</option><option value="strict">Đủ điều kiện strict</option></select></label>
+          <label>Phép chiếu <select name="projection" id="projection-select"><option value="music_credit">Credit chung</option></select></label>
+          <button type="submit" class="button dark">Áp dụng</button>
+        </form>
+      </details>
+    </div>
+  </section>
+  <main id="content" class="shell" tabindex="-1"></main>
+  <footer class="shell footer"><span>VietMusicGraph</span><a href="#discover">Bản đồ Nhạc Việt</a></footer>
+  <dialog id="search-dialog">
+    <form method="dialog" class="dialog-head"><strong>Tìm trong bản đồ</strong><button type="submit" class="icon" aria-label="Đóng tìm kiếm">×</button></form>
+    <div class="dialog-body">
+      <label for="search-field">Nghệ sĩ, bài hát hoặc album</label>
+      <input id="search-field" type="search" placeholder="Ví dụ: tlinh" autocomplete="off">
+      <div id="search-results" aria-live="polite"></div>
+    </div>
+  </dialog>
+</body>
+</html>

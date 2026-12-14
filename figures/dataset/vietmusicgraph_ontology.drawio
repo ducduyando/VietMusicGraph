@@ -1,0 +1,354 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="32.8.0">
+  <diagram id="vietmusicgraph-ontology" name="G2 ontology">
+    <mxGraphModel background="#FFFFFF" adaptiveColors="none" grid="0" guides="1" page="1" pageScale="1" pageWidth="1188" pageHeight="696" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject id="provenance" label="" tooltip="Official G2 • 73bb599fe32445259b8eaff8cd0a6387550237c9" git_ref="research/vietmusicgraph-final" git_commit="73bb599fe32445259b8eaff8cd0a6387550237c9" snapshot="career-relations-full-inference-g2" schema_path="configs/graph_schema.yaml" schema_sha256="afbff8971aed8e9297f9023ae31adaa297fcbf825a967d14ace6e447c508b350" graph_summary_path="reports/research_execution/career_relations/full_inference/graph_summary.json" graph_summary_sha256="e25d979d7d219c940cedf65d3b679b7af5f4e5294f1dc93905ded6b81f289f53" snapshot_manifest_sha256="1d1b607a07045333939df107a30dc314c41c561e24b59fad9927145ab3b98771" grouping="app/backend/views.py::TOPIC_GROUPS" symmetry="src/vietmusicgraph/knowledge_graph/schema.py::SYMMETRIC_RELATIONS">
+          <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#FFFFFF;strokeColor=none;locked=1;connectable=0;selectable=0;">
+            <mxGeometry as="geometry" x="0" y="0" width="1188" height="696" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="album" label="Album" entity_type="Album">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=6;whiteSpace=nowrap;html=0;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.6;fontFamily=Georgia;fontSize=28;fontColor=#263C50;fontStyle=1;align=center;verticalAlign=middle;">
+            <mxGeometry as="geometry" x="54" y="95" width="148" height="80" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="song" label="Song" entity_type="Song">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=6;whiteSpace=nowrap;html=0;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.6;fontFamily=Georgia;fontSize=28;fontColor=#263C50;fontStyle=1;align=center;verticalAlign=middle;">
+            <mxGeometry as="geometry" x="54" y="260" width="148" height="177" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="genre" label="Genre" entity_type="Genre">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=6;whiteSpace=nowrap;html=0;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.6;fontFamily=Georgia;fontSize=28;fontColor=#263C50;fontStyle=1;align=center;verticalAlign=middle;">
+            <mxGeometry as="geometry" x="54" y="544" width="148" height="68" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="competition" label="Competition" entity_type="Competition">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=6;whiteSpace=nowrap;html=0;fillColor=#F1F5F9;strokeColor=#8DA1B4;strokeWidth=1.6;fontFamily=Georgia;fontSize=28;fontColor=#263C50;fontStyle=1;align=center;verticalAlign=middle;">
+            <mxGeometry as="geometry" x="500" y="51" width="230" height="91" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist" label="Artist" entity_type="Artist">
+          <mxCell vertex="1" parent="1" style="rounded=0;arcSize=6;whiteSpace=nowrap;html=0;fillColor=#193651;strokeColor=#193651;strokeWidth=1.6;fontFamily=Georgia;fontSize=45;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;">
+            <mxGeometry as="geometry" x="466" y="263" width="218" height="223" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="collective" label="Collective" entity_type="Collective">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=6;whiteSpace=nowrap;html=0;fillColor=#EEF6F7;strokeColor=#82A3AD;strokeWidth=1.6;fontFamily=Georgia;fontSize=26;fontColor=#244755;fontStyle=1;align=center;verticalAlign=middle;">
+            <mxGeometry as="geometry" x="998" y="112" width="158" height="86" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-peer" label="Artist" entity_type="Artist">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=6;whiteSpace=nowrap;html=0;fillColor=#E8EFF8;strokeColor=#7C96B1;strokeWidth=1.6;fontFamily=Georgia;fontSize=31;fontColor=#193651;fontStyle=1;align=center;verticalAlign=middle;spacingBottom=20;">
+            <mxGeometry as="geometry" x="998" y="316" width="158" height="130" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="organization" label="Organization" entity_type="Organization">
+          <mxCell vertex="1" parent="1" style="rounded=1;arcSize=6;whiteSpace=nowrap;html=0;fillColor=#EEF3FA;strokeColor=#8098B5;strokeWidth=1.6;fontFamily=Georgia;fontSize=21;fontColor=#233F61;fontStyle=1;align=center;verticalAlign=middle;">
+            <mxGeometry as="geometry" x="998" y="520" width="158" height="70" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="album-stage_of-competition" label="" tooltip="STAGE_OF" predicate="STAGE_OF" source_type="Album" target_type="Competition" career_group="metadata" g2_presence="instantiated" g2_instances="23" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=1.0;exitY=0.35;exitPerimeter=0;entryX=0.0;entryY=0.5384615384615384;entryPerimeter=0;" edge="1" parent="1" source="album" target="competition">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="381" y="123" />
+                <mxPoint x="381" y="100" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-released-album" label="" tooltip="RELEASED" predicate="RELEASED" source_type="Artist" target_type="Album" career_group="metadata" g2_presence="instantiated" g2_instances="331" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.0;exitY=0.0;exitPerimeter=0;entryX=1.0;entryY=0.7;entryPerimeter=0;" edge="1" parent="1" source="artist" target="album">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="338" y="263" />
+                <mxPoint x="338" y="151" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject id="album-contains-song" label="" tooltip="CONTAINS" predicate="CONTAINS" source_type="Album" target_type="Song" career_group="metadata" g2_presence="instantiated" g2_instances="2695" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.5135135135135135;exitY=1.0;exitPerimeter=0;entryX=0.5135135135135135;entryY=0.0;entryPerimeter=0;" edge="1" parent="1" source="album" target="song">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="album-has_genre-genre" label="" tooltip="HAS_GENRE" predicate="HAS_GENRE" source_type="Album" target_type="Genre" career_group="metadata" g2_presence="instantiated" g2_instances="66" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.4852941176470588;entryPerimeter=0;" edge="1" parent="1" source="album" target="genre">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="23" y="135" />
+                <mxPoint x="23" y="577" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject id="song-has_genre-genre" label="" tooltip="HAS_GENRE" predicate="HAS_GENRE" source_type="Song" target_type="Genre" career_group="metadata" g2_presence="instantiated" g2_instances="721" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.5135135135135135;exitY=1.0;exitPerimeter=0;entryX=0.5135135135135135;entryY=0.0;entryPerimeter=0;" edge="1" parent="1" source="song" target="genre">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-has_genre-genre" label="" tooltip="HAS_GENRE" predicate="HAS_GENRE" source_type="Artist" target_type="Genre" career_group="metadata" g2_presence="instantiated" g2_instances="306" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.0;exitY=0.9506726457399103;exitPerimeter=0;entryX=1.0;entryY=0.4852941176470588;entryPerimeter=0;" edge="1" parent="1" source="artist" target="genre">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="392" y="475" />
+                <mxPoint x="392" y="577" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-performed-song" label="" tooltip="PERFORMED" predicate="PERFORMED" source_type="Artist" target_type="Song" career_group="metadata" g2_presence="instantiated" g2_instances="4733" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.0;exitY=0.09417040358744394;exitPerimeter=0;entryX=1.0;entryY=0.13559322033898305;entryPerimeter=0;" edge="1" parent="1" source="artist" target="song">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-produced-song" label="" tooltip="PRODUCED" predicate="PRODUCED" source_type="Artist" target_type="Song" career_group="metadata" g2_presence="instantiated" g2_instances="230" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.0;exitY=0.23318385650224216;exitPerimeter=0;entryX=1.0;entryY=0.3107344632768362;entryPerimeter=0;" edge="1" parent="1" source="artist" target="song">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-featured_on-song" label="" tooltip="FEATURED_ON" predicate="FEATURED_ON" source_type="Artist" target_type="Song" career_group="metadata" g2_presence="instantiated" g2_instances="220" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.0;exitY=0.3721973094170404;exitPerimeter=0;entryX=1.0;entryY=0.4858757062146893;entryPerimeter=0;" edge="1" parent="1" source="artist" target="song">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-songwriter_of-song" label="" tooltip="SONGWRITER_OF" predicate="SONGWRITER_OF" source_type="Artist" target_type="Song" career_group="metadata" g2_presence="schema-only" g2_instances="0" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;dashed=1;dashPattern=5 4;exitX=0.0;exitY=0.5112107623318386;exitPerimeter=0;entryX=1.0;entryY=0.6610169491525424;entryPerimeter=0;" edge="1" parent="1" source="artist" target="song">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-catalog_association-song" label="" tooltip="CATALOG_ASSOCIATION" predicate="CATALOG_ASSOCIATION" source_type="Artist" target_type="Song" career_group="metadata" g2_presence="schema-only" g2_instances="0" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;dashed=1;dashPattern=5 4;exitX=0.0;exitY=0.6502242152466368;exitPerimeter=0;entryX=1.0;entryY=0.8361581920903954;entryPerimeter=0;" edge="1" parent="1" source="artist" target="song">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-contestant_in-competition" label="" tooltip="CONTESTANT_IN" predicate="CONTESTANT_IN" source_type="Artist" target_type="Competition" career_group="metadata" g2_presence="instantiated" g2_instances="225" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.12385321100917432;exitY=0.0;exitPerimeter=0;entryX=0.6391304347826087;entryY=1.0;entryPerimeter=0;" edge="1" parent="1" source="artist" target="competition">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="493" y="173" />
+                <mxPoint x="647" y="173" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-coach_in-competition" label="" tooltip="COACH_IN" predicate="COACH_IN" source_type="Artist" target_type="Competition" career_group="metadata" g2_presence="instantiated" g2_instances="16" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.26605504587155965;exitY=0.0;exitPerimeter=0;entryX=0.7739130434782608;entryY=1.0;entryPerimeter=0;" edge="1" parent="1" source="artist" target="competition">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="524" y="204" />
+                <mxPoint x="678" y="204" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-judge_in-competition" label="" tooltip="JUDGE_IN" predicate="JUDGE_IN" source_type="Artist" target_type="Competition" career_group="metadata" g2_presence="instantiated" g2_instances="7" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=0.40825688073394495;exitY=0.0;exitPerimeter=0;entryX=0.908695652173913;entryY=1.0;entryPerimeter=0;" edge="1" parent="1" source="artist" target="competition">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="555" y="235" />
+                <mxPoint x="709" y="235" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-member_of-collective" label="" tooltip="MEMBER_OF" predicate="MEMBER_OF" source_type="Artist" target_type="Collective" career_group="performance" g2_presence="instantiated" g2_instances="2" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#147A83;strokeWidth=2.3;exitX=1.0;exitY=0.026905829596412557;exitPerimeter=0;entryX=0.0;entryY=0.29069767441860467;entryPerimeter=0;" edge="1" parent="1" source="artist" target="collective">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="889" y="269" />
+                <mxPoint x="889" y="137" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-affiliated_with-collective" label="" tooltip="AFFILIATED_WITH" predicate="AFFILIATED_WITH" source_type="Artist" target_type="Collective" career_group="metadata" g2_presence="instantiated" g2_instances="296" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#71849A;strokeWidth=1.65;exitX=1.0;exitY=0.16143497757847533;exitPerimeter=0;entryX=0.0;entryY=0.7093023255813954;entryPerimeter=0;" edge="1" parent="1" source="artist" target="collective">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="943" y="299" />
+                <mxPoint x="943" y="173" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-wrote_exclusively_for-artist-peer" label="" tooltip="WROTE_EXCLUSIVELY_FOR" predicate="WROTE_EXCLUSIVELY_FOR" source_type="Artist" target_type="Artist" career_group="exclusive" g2_presence="instantiated" g2_instances="2" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#A04F2C;strokeWidth=2.3;exitX=1.0;exitY=0.31390134529147984;exitPerimeter=0;entryX=0.0;entryY=0.13076923076923078;entryPerimeter=0;" edge="1" parent="1" source="artist" target="artist-peer">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-performed_with-artist-peer" label="" tooltip="PERFORMED_WITH" predicate="PERFORMED_WITH" source_type="Artist" target_type="Artist" career_group="performance" g2_presence="instantiated" g2_instances="11" symmetry="symmetric">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=none;endFill=1;endSize=7;strokeColor=#147A83;strokeWidth=2.3;exitX=1.0;exitY=0.452914798206278;exitPerimeter=0;entryX=0.0;entryY=0.36923076923076925;entryPerimeter=0;" edge="1" parent="1" source="artist" target="artist-peer">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-co_founded_group_with-artist-peer" label="" tooltip="CO_FOUNDED_GROUP_WITH" predicate="CO_FOUNDED_GROUP_WITH" source_type="Artist" target_type="Artist" career_group="performance" g2_presence="schema-only" g2_instances="0" symmetry="symmetric">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=none;endFill=1;endSize=7;strokeColor=#147A83;strokeWidth=2.3;dashed=1;dashPattern=5 4;exitX=1.0;exitY=0.5919282511210763;exitPerimeter=0;entryX=0.0;entryY=0.6076923076923076;entryPerimeter=0;" edge="1" parent="1" source="artist" target="artist-peer">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-coached_by-artist-peer" label="" tooltip="COACHED_BY" predicate="COACHED_BY" source_type="Artist" target_type="Artist" career_group="mentorship" g2_presence="instantiated" g2_instances="131" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#6D508E;strokeWidth=2.3;exitX=1.0;exitY=0.7309417040358744;exitPerimeter=0;entryX=0.0;entryY=0.8461538461538461;entryPerimeter=0;" edge="1" parent="1" source="artist" target="artist-peer">
+            <mxGeometry as="geometry" relative="1" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-managed_by-organization" label="" tooltip="MANAGED_BY" predicate="MANAGED_BY" source_type="Artist" target_type="Organization" career_group="management" g2_presence="instantiated" g2_instances="8" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#315B9D;strokeWidth=2.3;exitX=1.0;exitY=0.905829596412556;exitPerimeter=0;entryX=0.0;entryY=0.2857142857142857;entryPerimeter=0;" edge="1" parent="1" source="artist" target="organization">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="946" y="465" />
+                <mxPoint x="946" y="540" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject id="artist-signed_to_label-organization" label="" tooltip="SIGNED_TO_LABEL" predicate="SIGNED_TO_LABEL" source_type="Artist" target_type="Organization" career_group="management" g2_presence="instantiated" g2_instances="60" symmetry="directed">
+          <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#315B9D;strokeWidth=2.3;exitX=0.8577981651376146;exitY=1.0;exitPerimeter=0;entryX=0.0;entryY=0.7428571428571429;entryPerimeter=0;" edge="1" parent="1" source="artist" target="organization">
+            <mxGeometry as="geometry" relative="1">
+              <Array as="points">
+                <mxPoint x="653" y="522" />
+                <mxPoint x="909" y="522" />
+                <mxPoint x="909" y="572" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-album-stage_of-competition" value="STAGE_OF">
+          <mxGeometry as="geometry" x="216" y="99" width="145" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-released-album" value="RELEASED">
+          <mxGeometry as="geometry" x="211" y="127" width="117" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-album-contains-song" value="CONTAINS">
+          <mxGeometry as="geometry" x="145" y="204" width="98" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;rotation=-90;align=center;verticalAlign=middle;fontFamily=Consolas;fontSize=17;fontColor=#4A5F75;" id="label-album-has_genre-genre" value="HAS_GENRE">
+          <mxGeometry as="geometry" x="-44" y="348" width="106" height="20" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-song-has_genre-genre" value="HAS_GENRE">
+          <mxGeometry as="geometry" x="145" y="474" width="101" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-has_genre-genre" value="HAS_GENRE">
+          <mxGeometry as="geometry" x="234" y="553" width="129" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-performed-song" value="PERFORMED">
+          <mxGeometry as="geometry" x="222" y="260" width="226" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-produced-song" value="PRODUCED">
+          <mxGeometry as="geometry" x="222" y="291" width="226" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-featured_on-song" value="FEATURED_ON">
+          <mxGeometry as="geometry" x="222" y="322" width="226" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-songwriter_of-song" value="SONGWRITER_OF">
+          <mxGeometry as="geometry" x="222" y="353" width="226" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-catalog_association-song" value="CATALOG_ASSOCIATION">
+          <mxGeometry as="geometry" x="222" y="384" width="226" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-contestant_in-competition" value="CONTESTANT_IN">
+          <mxGeometry as="geometry" x="498" y="149" width="144" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-coach_in-competition" value="COACH_IN">
+          <mxGeometry as="geometry" x="529" y="180" width="144" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-judge_in-competition" value="JUDGE_IN">
+          <mxGeometry as="geometry" x="560" y="211" width="144" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=1;fontColor=#11656F;" id="label-artist-member_of-collective" value="MEMBER_OF">
+          <mxGeometry as="geometry" x="701" y="245" width="186" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="label-artist-affiliated_with-collective" value="AFFILIATED_WITH">
+          <mxGeometry as="geometry" x="701" y="275" width="186" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=1;fontColor=#8C4326;" id="label-artist-wrote_exclusively_for-artist-peer" value="WROTE_EXCLUSIVELY_FOR">
+          <mxGeometry as="geometry" x="701" y="309" width="266" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=1;fontColor=#11656F;" id="label-artist-performed_with-artist-peer" value="PERFORMED_WITH">
+          <mxGeometry as="geometry" x="701" y="340" width="266" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=1;fontColor=#11656F;" id="label-artist-co_founded_group_with-artist-peer" value="CO_FOUNDED_GROUP_WITH">
+          <mxGeometry as="geometry" x="701" y="371" width="266" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=1;fontColor=#604382;" id="label-artist-coached_by-artist-peer" value="COACHED_BY">
+          <mxGeometry as="geometry" x="701" y="402" width="266" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=1;fontColor=#234E8B;" id="label-artist-managed_by-organization" value="MANAGED_BY">
+          <mxGeometry as="geometry" x="702" y="441" width="181" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Consolas;fontSize=17;fontStyle=1;fontColor=#234E8B;" id="label-artist-signed_to_label-organization" value="SIGNED_TO_LABEL">
+          <mxGeometry as="geometry" x="702" y="498" width="181" height="21" />
+        </mxCell>
+        <mxCell vertex="1" parent="artist-peer" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=center;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#4A6076;" id="artist-peer-annotation" value="same entity type">
+          <mxGeometry as="geometry" x="0" y="72" width="158" height="24" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#D4DFEA;strokeColor=none;" id="legend-divider" value="">
+          <mxGeometry as="geometry" x="28" y="625" width="1128" height="1" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#A04F2C;strokeColor=none;" id="swatch-exclusive" value="">
+          <mxGeometry as="geometry" x="39" y="643" width="16" height="4" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#8C4326;" id="key-exclusive" value="Exclusive songwriting">
+          <mxGeometry as="geometry" x="62" y="634" width="183" height="23" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#147A83;strokeColor=none;" id="swatch-performance" value="">
+          <mxGeometry as="geometry" x="262" y="643" width="16" height="4" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#11656F;" id="key-performance" value="Performance">
+          <mxGeometry as="geometry" x="285" y="634" width="183" height="23" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#315B9D;strokeColor=none;" id="swatch-management" value="">
+          <mxGeometry as="geometry" x="419" y="643" width="16" height="4" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#234E8B;" id="key-management" value="Management">
+          <mxGeometry as="geometry" x="442" y="634" width="183" height="23" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#6D508E;strokeColor=none;" id="swatch-mentorship" value="">
+          <mxGeometry as="geometry" x="571" y="643" width="16" height="4" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#604382;" id="key-mentorship" value="Mentorship">
+          <mxGeometry as="geometry" x="594" y="634" width="183" height="23" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="shape=rectangle;fillColor=#71849A;strokeColor=none;" id="swatch-metadata" value="">
+          <mxGeometry as="geometry" x="713" y="643" width="16" height="4" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=0;fontColor=#4A5F75;" id="key-metadata" value="Other ontology links">
+          <mxGeometry as="geometry" x="736" y="634" width="183" height="23" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#43596F;strokeWidth=2.3;" edge="1" parent="1" id="key-line-present">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="39" y="676" />
+            <mxPoint as="targetPoint" x="77" y="676" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=0;fontColor=#354A60;" id="key-label-present" value="Instantiated in G2">
+          <mxGeometry as="geometry" x="86" y="665" width="179" height="22" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=block;endFill=1;endSize=7;strokeColor=#43596F;strokeWidth=2.3;dashed=1;dashPattern=5 4;" edge="1" parent="1" id="key-line-absent">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="262" y="676" />
+            <mxPoint as="targetPoint" x="300" y="676" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=0;fontColor=#354A60;" id="key-label-absent" value="Schema only">
+          <mxGeometry as="geometry" x="309" y="665" width="179" height="22" />
+        </mxCell>
+        <mxCell style="edgeStyle=none;rounded=0;html=0;startArrow=none;endArrow=none;endFill=1;endSize=7;strokeColor=#43596F;strokeWidth=2.3;" edge="1" parent="1" id="key-line-symmetric">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="419" y="676" />
+            <mxPoint as="targetPoint" x="457" y="676" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontStyle=0;fontColor=#354A60;" id="key-label-symmetric" value="Symmetric">
+          <mxGeometry as="geometry" x="466" y="665" width="179" height="22" />
+        </mxCell>
+        <mxCell vertex="1" parent="1" style="text;html=0;overflow=visible;whiteSpace=nowrap;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontStyle=0;fontColor=#43576C;" id="presence-note" value="G2 instances include source-supported and inferred candidates.">
+          <mxGeometry as="geometry" x="571" y="665" width="585" height="22" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

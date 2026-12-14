@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="241.2pt" viewBox="0 0 518.4 241.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:description>Counts and shares of the five recorded full-inference proposal outcomes. Inputs at Git commit 73bb599fe32445259b8eaff8cd0a6387550237c9: reports/research_execution/career_relations/full_inference/graph_summary.json.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 241.2
+L 518.4 241.2
+L 518.4 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 176.256 197.784
+L 397.6128 197.784
+L 397.6128 62.712
+L 176.256 62.712
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 176.256 87.754935
+L 397.6128 87.754935
+L 397.6128 66.974627
+L 176.256 66.974627
+z
+" clip-path="url(#p6ffa00cb8f)" style="fill: #f8ece5"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 176.256 197.784
+L 176.256 62.712
+" clip-path="url(#p6ffa00cb8f)" style="fill: none; stroke: #dde6ee; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #536b82" x="176.256" y="209.190641" transform="rotate(-0 176.256 209.190641)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 250.0416 197.784
+L 250.0416 62.712
+" clip-path="url(#p6ffa00cb8f)" style="fill: none; stroke: #dde6ee; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #536b82" x="250.0416" y="209.190641" transform="rotate(-0 250.0416 209.190641)">500</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 323.8272 197.784
+L 323.8272 62.712
+" clip-path="url(#p6ffa00cb8f)" style="fill: none; stroke: #dde6ee; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #536b82" x="323.8272" y="209.190641" transform="rotate(-0 323.8272 209.190641)">1,000</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 397.6128 197.784
+L 397.6128 62.712
+" clip-path="url(#p6ffa00cb8f)" style="fill: none; stroke: #dde6ee; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 8.8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #536b82" x="397.6128" y="209.190641" transform="rotate(-0 397.6128 209.190641)">1,500</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #193651" x="286.9344" y="222.322867" transform="rotate(-0 286.9344 222.322867)">Relation proposals</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_9">
+    <path d="M 176.256 197.784
+L 176.256 62.712
+" clip-path="url(#p6ffa00cb8f)" style="fill: none; stroke: #c7d5e2; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 176.256 83.891929
+L 377.100403 83.891929
+L 377.100403 70.837633
+L 176.256 70.837633
+z
+" clip-path="url(#p6ffa00cb8f)" style="fill: #193651"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 176.256 110.533349
+L 183.63456 110.533349
+L 183.63456 97.479053
+L 176.256 97.479053
+z
+" clip-path="url(#p6ffa00cb8f)" style="fill: #536b82"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 176.256 137.174769
+L 180.535565 137.174769
+L 180.535565 124.120473
+L 176.256 124.120473
+z
+" clip-path="url(#p6ffa00cb8f)" style="fill: #536b82"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 176.256 163.816189
+L 177.288998 163.816189
+L 177.288998 150.761893
+L 176.256 150.761893
+z
+" clip-path="url(#p6ffa00cb8f)" style="fill: #536b82"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 176.256 190.457609
+L 176.698714 190.457609
+L 176.698714 177.403314
+L 176.256 177.403314
+z
+" clip-path="url(#p6ffa00cb8f)" style="fill: #26777d"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 176.256 197.784
+L 397.6128 197.784
+" style="fill: none; stroke: #c7d5e2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="text_6">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'Georgia', 'DejaVu Serif'; text-anchor: start; fill: #193651" x="22.2912" y="22.199215" transform="rotate(-0 22.2912 22.199215)">Relation proposal validation</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 9.3px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #536b82" x="22.8096" y="34.991054" transform="rotate(-0 22.8096 34.991054)">1,450 proposal outcomes in the full-inference G2 summary</text>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 8.6px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #536b82" x="438.048" y="56.560537" transform="rotate(-0 438.048 56.560537)">COUNT</text>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 8.6px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #536b82" x="487.8144" y="56.560537" transform="rotate(-0 487.8144 56.560537)">SHARE</text>
+  </g>
+  <g id="text_10">
+   <text style="font-weight: 700; font-size: 9.6px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #9a4d30" x="22.8096" y="79.849062" transform="rotate(-0 22.8096 79.849062)">Unlinked or ambiguous entities</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #9a4d30" x="438.048" y="79.952672" transform="rotate(-0 438.048 79.952672)">1,361</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #9a4d30" x="487.8144" y="79.952672" transform="rotate(-0 487.8144 79.952672)">93.86%</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 9.6px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #193651" x="22.8096" y="106.490576" transform="rotate(-0 22.8096 106.490576)">Unsupported semantics</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #193651" x="438.048" y="106.594092" transform="rotate(-0 438.048 106.594092)">50</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #193651" x="487.8144" y="106.594092" transform="rotate(-0 487.8144 106.594092)">3.45%</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 9.6px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #193651" x="22.8096" y="133.131996" transform="rotate(-0 22.8096 133.131996)">Requires competition scope</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #193651" x="438.048" y="133.235512" transform="rotate(-0 438.048 133.235512)">29</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #193651" x="487.8144" y="133.235512" transform="rotate(-0 487.8144 133.235512)">2.00%</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 9.6px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #193651" x="22.8096" y="159.773323" transform="rotate(-0 22.8096 159.773323)">Same entity at both endpoints</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #193651" x="438.048" y="159.876932" transform="rotate(-0 438.048 159.876932)">7</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #193651" x="487.8144" y="159.876932" transform="rotate(-0 487.8144 159.876932)">0.48%</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 9.6px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: start; fill: #193651" x="22.8096" y="186.414837" transform="rotate(-0 22.8096 186.414837)">Accepted evidence</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #193651" x="438.048" y="186.518352" transform="rotate(-0 438.048 186.518352)">3</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle; fill: #193651" x="487.8144" y="186.518352" transform="rotate(-0 487.8144 186.518352)">0.21%</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6ffa00cb8f">
+   <rect x="176.256" y="62.712" width="221.3568" height="135.072"/>
+  </clipPath>
+ </defs>
+</svg>
