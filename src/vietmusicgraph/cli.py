@@ -45,6 +45,11 @@ def _parser():
         "inspect", help="validate preview or run manifest and report graph invariants"
     )
     inspect.add_argument("input", type=Path)
+    correction = commands.add_parser("semantic-correction", help="build the G3 semantic candidate")
+    correction.add_argument("--parent", type=Path, required=True)
+    correction.add_argument("--output", type=Path, required=True)
+    correction.add_argument("--credits", type=Path, required=True)
+    correction.add_argument("--revision", required=True)
     commands.add_parser("audit", help="verify the recorded file decisions and migrated registry checksums")
     topic = commands.add_parser(
         "career-relations", help="build and evaluate the official music relationship layers"
@@ -155,6 +160,12 @@ def main(argv=None):
                             raise ValueError("Input does not match the current or historical baseline run ID")
                         result = arch
                     result["observed_metrics"] = summarize(preview)
+            case "semantic-correction":
+                from .workflows.semantic_correction import build_semantic_correction
+
+                result = build_semantic_correction(
+                    path(args.parent), path(args.output), path(args.credits), revision=args.revision
+                )
             case "inspect":
                 target = path(args.input)
                 result = verify_run(target) if target.is_dir() else summarize(read_preview(target))

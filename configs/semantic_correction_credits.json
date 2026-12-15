@@ -1,0 +1,19 @@
+{
+  "parent_preview_sha256": "fec41ecf1fa73b8739ceefce703f2c699ae259be6c8151216183cad5af681ed1",
+  "credits": {
+    "6fa46c3b58e0e3af144312973dc7dce4cebb421887e3fa64a7e38b99ea66744d": {
+      "relation": "PRODUCED",
+      "source_url": "https://www.qobuz.com/ch-fr/album/beat-taast-vol2-touliver/cf4pk8fsrfawb",
+      "source_record": "cf4pk8fsrfawb:track:7",
+      "evidence": "Touliver is the producer credited for DROWNING on BEAT TAAST, Vol.2; duration 4:20 matches the frozen Apple track.",
+      "attribution_method": "recording_credit_corroboration"
+    },
+    "fd53020ed46d18d555f634f926ee80748f629355aefddef5655ec367e303c9f5": {
+      "relation": "PRODUCED",
+      "source_url": "https://www.qobuz.com/gb-en/album/de-men-cuoc-phieu-luu-toi-xom-lay-loi-original-motion-picture-soundtrack-masew/gkx7t23xrjnrc",
+      "source_record": "gkx7t23xrjnrc:track:3",
+      "evidence": "Masew is the producer credited for Ta (T?ng C?c) on the soundtrack; duration 1:10 matches the frozen Apple track.",
+      "attribution_method": "recording_credit_corroboration"
+    }
+  }
+}
