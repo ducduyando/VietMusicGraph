@@ -1,0 +1,20 @@
+{
+  "snapshot": "G3-semantic-corrected",
+  "snapshot_export_counts": {
+    "nodes": 5771,
+    "relationships": 5424
+  },
+  "relation_types": 17,
+  "full_import_validation": "Graph includes relationships pending durable-storage or attribution review",
+  "edge_decisions": {
+    "itunes:kg_storage: no established applicable permission": 197,
+    "passes_evidence_and_endpoint_policy_preflight": 1025,
+    "Graph includes relationships pending durable-storage or attribution review": 3864,
+    "Graph includes a node without source provenance": 331,
+    "apple_music:kg_storage: no established applicable permission": 7
+  },
+  "local_bolt_reachable": false,
+  "configured_bolt_uri": false,
+  "database_import": "blocked",
+  "independent_readback": "not_executed"
+}

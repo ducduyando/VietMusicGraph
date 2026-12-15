@@ -1,0 +1,68 @@
+{
+  "question_sha256": "9cf79fdaf6f2520627f3ae9ae456df82b003e6407fadce0d670c5f1f5f512f39",
+  "prompt_file_sha256": "f4f46a3f2bc888497b70ac1c419987ea999aa6c1ad692b6f534ab70e838f1670",
+  "seed": 20261209,
+  "config_sha256": "68d0aebcf52ea3dad27e821382caf56a61c6c87bfe2947c35848d7d07032ce6e",
+  "snapshots": {
+    "G0": {
+      "id": "phase01-001-g0",
+      "sha256": "c0ce677c719cfc02ecd87ab1680087be1e089a51709276c5a76cddd196c8e937"
+    },
+    "G2": {
+      "id": "G3-semantic-corrected",
+      "sha256": "0183456b718db8e2e263d54ba0e772eff7e6c2c038dcf4004cc6c8a406f87f67"
+    }
+  },
+  "analytics_sha256": {
+    "G0": "d593b0a76b94fe8d43e80493fe070da4936e7734c0d24dcce8289d900eef9a3a",
+    "G2": "dc77cc25e5a62cd580974bbe04fc62d9f4064347c7746232ade28987a1947333"
+  },
+  "model": {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "parameters": 3085938688,
+    "quantization": "Q4_K_M",
+    "architecture": "qwen2",
+    "weight_bytes": 1929912432,
+    "runtime": "Ollama",
+    "license": "Qwen Research License",
+    "runtime_version": "0.40.19"
+  },
+  "generation": {
+    "temperature": 0,
+    "seed": 20261209,
+    "num_ctx": 4096,
+    "num_predict": 448
+  },
+  "dense": {
+    "status": "available",
+    "model_id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "model_sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+    "tokenizer_sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "index_cache_key": "da19d733960d54fc1e043706a6f2bb19304eb22823307a3c746b14c5040652c6",
+    "vectors": 1570,
+    "dimensions": 384,
+    "load_or_build_time_s": 0.04201679996913299
+  },
+  "methods": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "deterministic_graph_qa"
+  ],
+  "ablations": [
+    "without_multi_hop",
+    "without_sna",
+    "without_vector_retrieval",
+    "without_schema_constraints",
+    "without_evidence_validation",
+    "without_slm_planning",
+    "without_slm_verbalization"
+  ],
+  "code_sha256": "298cf86fa30f97a3e574f6ea0bfde5fef951d907934bdc3efb3364bbb33a7ca8"
+}

@@ -1,0 +1,7 @@
+layer,evidence_statuses,evidence_precheck,count
+discovery,pending,False,4659
+semantic,CC-BY-SA_attribution_required,True,1478
+semantic,CC-BY-SA_attribution_required|pending,False,3
+semantic,CC-BY-SA_attribution_required|permitted,True,43
+semantic,pending,False,3861
+semantic,permitted,True,39

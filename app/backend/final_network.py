@@ -144,7 +144,7 @@ def analytics(view, folder, snapshot, policy, projection):
         "snapshot_id": view.manifest["id"],
         "policy": policy,
         "projection": projection,
-        "artifact": "final_career_sna/run_manifest.json",
+        "artifact": "final-knowledge-graph-sna/run_manifest.json",
         "statistics": rows[0],
         "artists": artists,
         "communities": communities,

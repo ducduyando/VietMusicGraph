@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "checks": [
+    "discover",
+    "search",
+    "artist",
+    "graph",
+    "atlas",
+    "ask",
+    "mobile"
+  ]
+}

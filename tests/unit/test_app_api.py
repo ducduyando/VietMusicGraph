@@ -71,6 +71,16 @@ class AppApiTests(unittest.TestCase):
     def get(self, route, **parameters):
         return self.client.get("/api/v1" + route, params={"snapshot": "G0", **parameters})
 
+    def test_frontend_alias_and_public_selector_share_the_official_snapshot(self):
+        with patch.object(views, "FINAL_TOPIC_ID", "example"):
+            default = self.client.get("/api/v1/graph/statistics")
+            compat = self.get("/graph/statistics", snapshot="G2_TOPIC")
+            current = self.get("/graph/statistics", snapshot="knowledge_graph")
+        self.assertEqual(default.status_code, 200)
+        self.assertEqual(default.json(), current.json())
+        self.assertEqual(compat.json(), current.json())
+        self.assertEqual(current.json()["snapshot_id"], "example")
+
     def test_projection_uses_real_support_edges_and_does_not_expand_policy(self):
         for policy, expected in (("strict", False), ("working", True)):
             route = self.get(

@@ -1,0 +1,101 @@
+﻿# VietMusicGraph | Tổng hợp kết quả nghiên cứu cuối
+
+**Bản khóa 16/12/2026.** Đây là nguồn số liệu hiện hành để viết báo cáo. Các tài liệu và figure từ những lần chạy trước là hồ sơ lịch sử. Không dùng chúng làm số liệu hiện hành của Knowledge Graph.
+
+**Nghiệm thu nghiên cứu cục bộ:** Knowledge Graph chính thức đạt cả ba ngưỡng quy mô và vượt 90% trong đánh giá AI-assisted. SNA, GraphRAG, ablation và kiểm tra ứng dụng đã chạy lại trên đúng snapshot. Nghiệm thu toàn phần còn vướng **Neo4j/Aura và quyền lưu trữ**. Tên phiên bản cũ vẫn hiện ở vài nhãn được viết trực tiếp trong frontend đã đóng băng.
+
+## Dữ liệu và chất lượng Knowledge Graph
+
+| Chỉ tiêu | Kết quả chính thức |
+|---|---:|
+| Nút | 5.771 |
+| Cạnh ngữ nghĩa trong snapshot | 5.424 |
+| Loại quan hệ có cạnh | 17 |
+| Cạnh đủ điều kiện strict | 5.204 |
+| Cạnh chỉ đủ điều kiện working | 220 |
+| Nút có ít nhất một cạnh ngữ nghĩa | 3.786 |
+| Liên kết discovery giữ riêng | 4.659 |
+
+Graph hợp nhất metadata, nguồn Wikidata và bằng chứng tiếng Việt, gồm infobox, văn bản sự nghiệp, bảng cuộc thi, ghi nhận từ báo chí và credit theo bản thu. Hiệu chỉnh thay thế suy diễn vai trò từ liên kết catalog bằng credit cụ thể. Trong 4.661 cạnh gán vai trò mặc định, 4.431 cạnh biểu diễn và 228 cạnh sản xuất sang discovery. Hai cạnh sản xuất có bằng chứng cùng bản thu được giữ lại. Snapshot giữ node ID, provenance gốc và trạng thái quyền nguồn. Bảng vị từ sau hiệu chỉnh nằm trong [CSV số cạnh](reports/research_execution/final_knowledge_graph/predicate_counts.csv).
+
+| Mẫu ngẫu nhiên độc lập | Correct | Incorrect | Uncertain | Tỷ lệ | Wilson 95% CI |
+|---|---:|---:|---:|---:|---:|
+| Edge Precision · working | 197 | 0 | 3 | **98,50%** | 95,68–99,49% |
+| Edge Precision · strict | 192 | 0 | 3 | **98,46%** | 95,58–99,48% |
+| Entity Accuracy | 98 | 0 | 2 | **98,00%** | 93,00–99,45% |
+
+Seed 391472 khóa 200 cạnh và 100 thực thể trước khi chấm. Các mẫu bổ sung theo vị từ và nguồn dùng để chẩn đoán. Số ghi nhận ở bảng lấy từ mẫu ngẫu nhiên và giữ Uncertain trong mẫu số. Vòng sau chỉ mở lại 48 cạnh và 21 thực thể còn bất định, xác nhận thêm 45 cạnh và 19 thực thể qua revision, bảng gốc, external IDs và nguồn catalog. Khoảng tin cậy phản ánh sai số lấy mẫu theo quy trình này. **AI-assisted verification** chưa có rà soát độc lập của người đánh giá. Workbook cục bộ còn 5 mẫu cần kiểm chứng, kèm link và đoạn bằng chứng.
+
+[Manifest chất lượng và mã khóa mẫu](reports/research_execution/final_knowledge_graph/quality_manifest.json) · [CSV chất lượng](reports/research_execution/final_knowledge_graph/quality_metrics.csv) · [Figure chất lượng](reports/research_execution/final_knowledge_graph/graph_quality.pdf)
+
+### NER, liên kết thực thể và trích xuất quan hệ
+
+Kết quả held-out giữ nguyên từ nghiên cứu trích xuất trên **10 đoạn văn được chọn**. Với mention-level Micro-F1, before SLM → separate SLM đạt NER **33,33 → 70,65%**, EL **66,67 → 75,76%**, RE **0,00 → 8,00%**. RE ở cấp endpoint liên kết đạt 0,00% trong lần đo đó. Kết quả sử dụng tham chiếu AI và tập chọn nhỏ. Các con số này đánh giá bước trích xuất, còn bảng chất lượng phía trên đánh giá Knowledge Graph đã kiểm chứng. [Artifact trích xuất](reports/research_execution/career_relations/heldout_audit/before_after.csv)
+
+## Phân tích mạng
+
+Cấu hình khóa dùng seed 20261209, PageRank damping 0,85, Louvain và Leiden với ba resolution và năm seed. Lượt chạy tái đo hai policy, 68 tổ hợp mức đồ thị, phép chiếu và policy, 8.000 dòng mô phỏng null models, 1.200 lượt cộng đồng, cùng các phép loại từng lớp và giảm clique. Hai mô hình null là Erdős–Rényi cố định n/m và degree-preserving với 100 lần mỗi tổ hợp được mô phỏng. Kiểm tra Small-world dùng thành phần liên thông lớn nhất và 1.000 lượt bootstrap.
+
+| Mạng · working | Nghệ sĩ | Cạnh chiếu | LCC | Transitivity LCC | Khoảng cách LCC | K-core tối đa | Cộng đồng | Modularity |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Credit chung | 345 | 306 | 31 | 0,694 | 1,843 | 12 | 264 | 0,633 |
+| Hợp nhất nghệ sĩ | 345 | 444 | 122 | 0,498 | 4,789 | 12 | 135 | 0,729 |
+
+So với bản đã công bố trước hiệu chỉnh, credit chung giảm **455 → 306** cạnh chiếu và mạng hợp nhất giảm **591 → 444**. Trên baseline cấu trúc, hai con số tương ứng là 455 và 584. Số cạnh chiếu khác số cạnh Knowledge Graph. Với null degree-preserving, sigma lần lượt là **1,299** (CI 95% 1,294–1,304) và **1,514** (1,498–1,530). So với Erdős–Rényi, sigma lớn hơn nhiều, lần lượt **710,635** và **85,395**. Diễn giải Small-world giới hạn trong các LCC chiếm 9,0% và 35,4% số nghệ sĩ. PageRank cao nhất ở credit chung là Negav với 0,01360, còn ở mạng hợp nhất là Karik với 0,04463. Bỏ lớp credit chung làm mạng hợp nhất giảm từ 444 xuống 143 cạnh. Kết quả phụ thuộc lựa chọn phép chiếu, null model và cách xử lý clique.
+
+[Topology và đối chiếu](reports/research_execution/final_knowledge_graph/network_primary_comparison.csv) · [Small-world](reports/research_execution/final_knowledge_graph/network_small_world.csv) · [Độ nhạy SNA](reports/research_execution/final_knowledge_graph/network_sensitivity.csv) · [Figure mạng](reports/research_execution/final_knowledge_graph/network_comparison.pdf)
+
+## GraphRAG và ablation
+
+Lượt chạy dùng cùng **43 câu hỏi** và tham chiếu đã khóa, gồm 15 câu chung, 23 câu theo phần làm giàu và 5 câu SNA. Bốn mươi câu có tham chiếu từ đồ thị và ba câu có tham chiếu nguồn với AI hỗ trợ. 731 lượt chấm gồm 8 phương pháp và 7 ablation trên Knowledge Graph, cùng 2 phương pháp trên baseline. Qwen2.5-3B Q4_K_M dùng đúng bản đã khóa, nhiệt độ 0 và seed 20261209. Dense retrieval dùng multilingual-e5-small cùng revision đã khóa. Cache chỉ được dùng khi khóa đầu vào trùng. Không chạy lại inference NER/RE.
+
+| Phương pháp | Mean Answer F1 |
+|---|---:|
+| M0 | 6,20% |
+| M1 | 9,30% |
+| M2 | 16,28% |
+| M3 | 18,60% |
+| M4 | 20,93% |
+| M5 | 25,58% |
+| M6 | **67,65%** |
+| Suy luận đồ thị xác định | **65,32%** |
+
+M6 exact match **62,79%**, hợp lệ đường đi **24/24** và hợp lệ trích dẫn **28/28** trên các mẫu có phép đo tương ứng. Chỉ số unsupported answer là **4/28 (14,29%)** và M6 abstain ở **15/43** câu. So với bản trước hiệu chỉnh trên cùng bộ tham chiếu, M6 giảm từ **89,36% xuống 67,65%**. Chín câu chung có tổng cộng 21 ID cạnh tham chiếu không còn trong đồ thị chính thức. Chênh lệch điểm cần đọc cùng giới hạn này, vì đánh giá dùng nguyên tham chiếu lịch sử. F1 ở 2, 3 và 4 hop lần lượt là 100% (4 câu), 50% (4 câu) và 40% (5 câu). Tuổi mẫu nhỏ và khác biệt giữa các câu hỏi hạn chế suy rộng.
+
+| Ablation của M6 | Mean Answer F1 |
+|---|---:|
+| Bỏ xác minh bằng chứng | 67,65% |
+| Bỏ suy luận nhiều bước | 49,05% |
+| Bỏ ràng buộc schema | 64,24% |
+| Bỏ SLM planning | 65,32% |
+| Bỏ SLM verbalization | 67,65% |
+| Bỏ SNA | 63,00% |
+| Bỏ dense retrieval | 65,32% |
+
+Paired bootstrap cho M6 trừ phương án bỏ multi-hop là **+18,60 điểm phần trăm** (CI 95% +6,98 đến +30,23; 43 cặp). Chênh lệch với suy luận xác định là **+2,33 điểm** (0,00 đến +6,98) và với bỏ SNA là **+4,65 điểm** (0,00 đến +11,63). Các phép đo latency dùng lượt chạy có cache và không đại diện cho thời gian cold-start.
+
+[Bảng phương pháp](reports/research_execution/final_knowledge_graph/qa_method_comparison.csv) · [Ablation](reports/research_execution/final_knowledge_graph/qa_ablation_results.csv) · [Paired bootstrap](reports/research_execution/final_knowledge_graph/qa_paired_bootstrap.csv) · [Sai khác cạnh tham chiếu](reports/research_execution/final_knowledge_graph/qa_reference_drift.csv) · [Figure GraphRAG](reports/research_execution/final_knowledge_graph/graphrag_comparison.pdf)
+
+## Đối chiếu nghiệm thu
+
+Các ngưỡng dưới đây đối chiếu yêu cầu người dùng đã giao và các tiêu chí trong acceptance matrix của repo. Workspace không có bản đề chính thức độc lập để xác nhận thêm các mục ngoài hai nguồn đó.
+
+| Nhóm tiêu chí | Trạng thái và bằng chứng |
+|---|---|
+| Tối thiểu 2.000 nút, 5.000 cạnh ngữ nghĩa, 10 loại quan hệ | **Đạt** qua manifest và kiểm tra export độc lập. |
+| Chất lượng đồ thị trên 90% | **Đạt theo AI-assisted verification**. Rà soát thủ công độc lập còn mở. |
+| Corpus và xử lý tiếng Việt | **Có artifact**. Corpus đóng băng, NER/EL/RE có số đo nhưng RE thấp và test nhỏ. |
+| Small-world, PageRank, cộng đồng và nhân mạng | **Đã đo lại**. Các giới hạn LCC và độ nhạy null model nêu ở trên. |
+| Mô hình không quá 9B, GraphRAG, multi-hop, ablation | **Đã chạy lại**. Mô hình 3,086 tỷ tham số, đủ 43 câu và 731 lượt; vẫn có unsupported answers. |
+| Atlas, Artist 360, tìm kiếm, graph, bằng chứng và chatbot | **Đã kiểm tra Chromium desktop/mobile và API sống**. Chat thử trả HTTP 200, một đường đi và một nguồn ở chế độ SLM. Một số nhãn bản cũ trong giao diện vẫn hiện do yêu cầu giữ nguyên file frontend. |
+| Neo4j và readback độc lập | **Bị chặn**. Quyền lưu trữ chưa đủ và không có cấu hình Aura hiện hành. Receipt cũ chỉ xác nhận các bản import lịch sử. |
+| Tài liệu, khóa nghiên cứu và khả năng tái lập | **Đã tạo** manifest checksum, bảng tổng hợp, workbook, figures và hướng dẫn chạy. |
+
+[Acceptance matrix](reports/research_execution/coursework_acceptance.json) · [Rà soát quyền từng nguồn và Aura](docs/SOURCE_STORAGE_REVIEW.md) · [Neo4j preflight](reports/research_execution/final_knowledge_graph/neo4j_preflight.json) · [Kết quả browser](reports/research_execution/final_knowledge_graph/browser_integration.json)
+
+## Danh mục bàn giao và tái lập
+
+- [Excel số liệu chính thức](reports/research_execution/final_knowledge_graph/final_experiments.xlsx) và [thư mục kết quả tổng hợp](reports/research_execution/final_knowledge_graph/).
+- [Manifest khóa kết quả, snapshot và corpus](reports/research_execution/final_knowledge_graph/research_freeze.json), [manifest SNA](reports/research_execution/final_knowledge_graph/network_run_manifest.json) và [manifest GraphRAG](reports/research_execution/final_knowledge_graph/qa_run_manifest.json).
+- Trong workspace được cấp quyền, giữ nguyên thư mục snapshot kỹ thuật ghi trong manifest, corpus `data/canonical/corpus`, artifact `results/final-knowledge-graph-sna`, `results/final-knowledge-graph-qa` và khóa mẫu/workbook tại `results/G3-semantic-corrected-quality`. Không đưa corpus, cache, bằng chứng cấp mẫu và credential lên Git.
+- [Hướng dẫn khởi chạy](docs/FRONTEND_HANDOVER.md). Script `scripts/final_career_sna.py` dùng `configs/network_analysis.yaml` và hai thư mục snapshot đóng băng. Script `scripts/final_career_qa.py` dùng `configs/graphrag.yaml`, đầu ra SNA, corpus/cache được cấp quyền và bản sao file 43 câu đã khóa trong thư mục output mới. Các tham số `--g0` và `--g2` là tên CLI tương thích cho cặp input. Xác minh hash tham chiếu trước khi chạy. Giữ kết quả cũ và dùng thư mục mới ở mọi lần tái lập.

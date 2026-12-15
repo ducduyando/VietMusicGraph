@@ -38,7 +38,7 @@ from .views import (
     snapshot_path,
 )
 
-Snapshot = Literal["G0", "G2", "G2_IMPROVED", "G2_TOPIC"]
+Snapshot = Literal["G0", "G2", "G2_IMPROVED", "G2_TOPIC", "knowledge_graph"]
 Policy = Literal["strict", "working"]
 Projection = Literal[
     "music_credit",
@@ -117,7 +117,7 @@ class GraphPath(GraphSlice):
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=3, max_length=350)
-    snapshot: Snapshot = "G2_TOPIC"
+    snapshot: Snapshot = "knowledge_graph"
     policy: Policy = "working"
     projection: Projection = "music_credit"
     max_hops: int = Field(default=4, ge=1, le=4)
@@ -197,7 +197,7 @@ def _edge_lookup(view, identifier, policy):
 @router.get("/graph/nodes/{id}")
 def node_details(
     id: str,
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     policy: Policy = "working",
     projection: Projection = "music_credit",
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
@@ -226,7 +226,10 @@ def node_details(
 
 @router.get("/graph/edges/{id}")
 def edge_details(
-    id: str, snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection | None = None
+    id: str,
+    snapshot: Snapshot = "knowledge_graph",
+    policy: Policy = "working",
+    projection: Projection | None = None,
 ):
     view = _view(snapshot)
     scope = _traversal_view(view, policy, projection)
@@ -249,7 +252,7 @@ def edge_details(
 
 
 @router.get("/analytics/projections")
-def projections(snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working"):
+def projections(snapshot: Snapshot = "knowledge_graph", policy: Policy = "working"):
     view = _view(snapshot)
     output = []
     for projection in PROJECTIONS:
@@ -275,7 +278,7 @@ def projections(snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working"):
 @router.get("/analytics/tables/{name}")
 def analytics_table(
     name: str,
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     policy: Policy = "working",
     projection: Projection = "music_credit",
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -288,7 +291,7 @@ def analytics_table(
     if rows is None:
         raise HTTPException(503, "Chưa có bảng phân tích khớp snapshot.")
     return {
-        **_scope(view, policy, projection, {"artifact": "final_career_sna/run_manifest.json"}),
+        **_scope(view, policy, projection, {"artifact": "final-knowledge-graph-sna/run_manifest.json"}),
         "table": name,
         "total": len(rows),
         "offset": offset,
@@ -305,10 +308,12 @@ def health():
         except (OSError, ValueError, KeyError):
             statuses[name] = None
     return {
-        "status": "ok" if statuses["G0"] and statuses["G2_TOPIC"] else "degraded",
+        "status": "ok" if statuses["G0"] and statuses["knowledge_graph"] else "degraded",
         "read_only": True,
         "snapshots": statuses,
         "official_snapshot_id": FINAL_TOPIC_ID,
+        "official_snapshot": "knowledge_graph",
+        "official_label": "Knowledge Graph",
         "default_projection": "music_credit",
         "default_policy": "working",
     }
@@ -326,6 +331,9 @@ def snapshots():
                     "available": True,
                     "id": view.manifest["id"],
                     "rights": view.manifest.get("source_rights_status"),
+                    "label": "Knowledge Graph"
+                    if view.manifest["id"] == FINAL_TOPIC_ID
+                    else "Historical reference",
                     "official": view.manifest["id"] == FINAL_TOPIC_ID,
                 }
             )
@@ -335,7 +343,7 @@ def snapshots():
 
 
 @router.get("/graph/statistics")
-def statistics(snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working"):
+def statistics(snapshot: Snapshot = "knowledge_graph", policy: Policy = "working"):
     return _view(snapshot).statistics(policy)
 
 
@@ -346,7 +354,7 @@ def schema():
 
 @router.get("/graph/search", response_model=list[GraphNode])
 def search(
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     policy: Policy = "working",
     q: Annotated[str, Query(max_length=130)] = "",
     kind: Annotated[str | None, Query(max_length=32)] = None,
@@ -361,7 +369,7 @@ def search(
 @router.get("/graph/neighborhood", response_model=GraphSlice)
 def neighborhood(
     id: Identifier,
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     policy: Policy = "working",
     hops: Annotated[int, Query(ge=1, le=3)] = 1,
     limit: Annotated[int, Query(ge=1, le=90)] = 36,
@@ -390,7 +398,7 @@ def neighborhood(
 def path(
     source: Identifier,
     target: Identifier,
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     policy: Policy = "working",
     max_hops: Annotated[int, Query(ge=1, le=6)] = 5,
     relation: Annotated[str | None, Query(max_length=64)] = None,
@@ -407,7 +415,7 @@ def path(
 
 @router.get("/artists", response_model=list[GraphNode])
 def artists(
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     q: Annotated[str, Query(max_length=130)] = "",
     limit: Annotated[int, Query(ge=1, le=35)] = 12,
 ):
@@ -417,7 +425,7 @@ def artists(
 @router.get("/artists/{id}")
 def artist(
     id: str,
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -428,7 +436,9 @@ def artist(
 
 
 @router.get("/analytics/career-layers")
-def career_layers(snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", artist: str | None = None):
+def career_layers(
+    snapshot: Snapshot = "knowledge_graph", policy: Policy = "working", artist: str | None = None
+):
     view = _view(snapshot)
     if artist:
         _node(view, artist, "Artist")
@@ -474,7 +484,7 @@ def career_layers(snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", a
 @router.get("/artists/{id}/metrics")
 def metrics(
     id: str,
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -491,7 +501,7 @@ def metrics(
 @router.get("/artists/{id}/network")
 def network(
     id: str,
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -504,7 +514,9 @@ def network(
 
 @router.get("/analytics/overview")
 def overview(
-    snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection = "music_credit"
+    snapshot: Snapshot = "knowledge_graph",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
 ):
     view = _view(snapshot)
     values, path = network_rows(view, policy, projection)
@@ -524,7 +536,7 @@ def overview(
 
 @router.get("/analytics/rankings")
 def rankings(
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     policy: Policy = "working",
     metric: Literal["pagerank", "degree", "betweenness", "closeness", "core", "weighted_degree"] = "pagerank",
     projection: Projection = "music_credit",
@@ -543,7 +555,9 @@ def rankings(
 
 @router.get("/analytics/communities")
 def communities(
-    snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection = "music_credit"
+    snapshot: Snapshot = "knowledge_graph",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
 ):
     view = _view(snapshot)
     values, _ = network_rows(view, policy, projection)
@@ -558,7 +572,7 @@ def communities(
 @router.get("/analytics/communities/{id}")
 def community(
     id: int,
-    snapshot: Snapshot = "G2_TOPIC",
+    snapshot: Snapshot = "knowledge_graph",
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -599,7 +613,9 @@ def _small_world(view, path, policy, projection):
 
 @router.get("/analytics/small-world")
 def small_world(
-    snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection = "music_credit"
+    snapshot: Snapshot = "knowledge_graph",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
 ):
     view = _view(snapshot)
     values, path = network_rows(view, policy, projection)
@@ -609,7 +625,9 @@ def small_world(
 
 @router.get("/analytics/core")
 def core(
-    snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection = "music_credit"
+    snapshot: Snapshot = "knowledge_graph",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
 ):
     view = _view(snapshot)
     values, _ = network_rows(view, policy, projection)
@@ -625,7 +643,9 @@ def core(
 
 @router.get("/chat/examples")
 def examples(
-    snapshot: Snapshot = "G2_TOPIC", policy: Policy = "working", projection: Projection = "music_credit"
+    snapshot: Snapshot = "knowledge_graph",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
 ):
     view = _view(snapshot)
     values, _ = network_rows(view, policy, projection)

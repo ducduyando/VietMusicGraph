@@ -35,40 +35,40 @@
       "requirement": "Knowledge graph quality",
       "status": "PASS",
       "implementation": "scripts/verify_frontend_handover.py",
-      "execution_evidence": "5771 nodes, 10083 edges; URL provenance across 17 edge types",
-      "result_file": "reports/research_execution/frontend_handover_verification.json",
+      "execution_evidence": "5,771 nodes; 5,424 semantic edges; 17 types; precision 98.50%, entity accuracy 98.00%, AI-assisted",
+      "result_file": "FINAL_RESEARCH_SUMMARY.md",
       "figure": null,
-      "limitation": "Recorded source and candidate status checked; no fresh adjudication"
+      "limitation": "See scope and limitations in FINAL_RESEARCH_SUMMARY.md."
     },
     {
       "rubric_group": "Social network analysis",
       "requirement": "Small-world analysis",
       "status": "PASS",
       "implementation": "scripts/final_career_sna.py",
-      "execution_evidence": "136 summaries; 100 observations per null model and 1,000 bootstrap draws",
-      "result_file": "reports/research_execution/final_career_sna/small_world.csv",
-      "figure": "reports/research_execution/final_career_sna/projection_comparison.svg",
-      "limitation": "Sigma depends on projection and drops after removing larger shared-credit cliques"
+      "execution_evidence": "68 topology rows and both null models; LCC degree-preserving sigma 1.299 and 1.514 for the primary projections",
+      "result_file": "FINAL_RESEARCH_SUMMARY.md",
+      "figure": null,
+      "limitation": "See scope and limitations in FINAL_RESEARCH_SUMMARY.md."
     },
     {
       "rubric_group": "Social network analysis",
       "requirement": "PageRank",
       "status": "PASS",
       "implementation": "scripts/final_career_sna.py",
-      "execution_evidence": "Strict and working ranks for G0/G2; G2 combined working 591 projected edges",
-      "result_file": "reports/research_execution/final_career_sna/rank_changes.csv",
-      "figure": "reports/research_execution/final_career_sna/projection_comparison.svg",
-      "limitation": "Music credit, direct, combined and management are separate"
+      "execution_evidence": "Ranks recomputed using damping 0.85; official API bound to the matching analytic manifest",
+      "result_file": "FINAL_RESEARCH_SUMMARY.md",
+      "figure": null,
+      "limitation": "See scope and limitations in FINAL_RESEARCH_SUMMARY.md."
     },
     {
       "rubric_group": "Social network analysis",
       "requirement": "Community and nucleus",
       "status": "PASS",
       "implementation": "scripts/final_career_sna.py",
-      "execution_evidence": "Louvain and Leiden across five seeds and three resolutions; combined G2 working k=12",
-      "result_file": "reports/research_execution/final_career_sna/community_trials.csv",
-      "figure": "reports/research_execution/final_career_sna/projection_comparison.svg",
-      "limitation": "Communities and core measurements are projection-specific"
+      "execution_evidence": "Louvain and Leiden stability and k-core recomputed",
+      "result_file": "FINAL_RESEARCH_SUMMARY.md",
+      "figure": null,
+      "limitation": "See scope and limitations in FINAL_RESEARCH_SUMMARY.md."
     },
     {
       "rubric_group": "Application",
@@ -85,90 +85,104 @@
       "requirement": "Knowledge graph and RAG",
       "status": "PASS",
       "implementation": "scripts/final_career_qa.py",
-      "execution_evidence": "43 frozen Vietnamese questions; M6 Answer F1 89.36%",
-      "result_file": "reports/research_execution/final_career_qa/method_comparison.csv",
+      "execution_evidence": "43 frozen questions, 731 scored items across methods and ablations; M6 Answer F1 67.65%",
+      "result_file": "FINAL_RESEARCH_SUMMARY.md",
       "figure": null,
-      "limitation": "40 graph-derived and 3 source-supported AI reference questions"
+      "limitation": "See scope and limitations in FINAL_RESEARCH_SUMMARY.md."
     },
     {
       "rubric_group": "Application",
       "requirement": "Multi-hop reasoning",
       "status": "PASS",
       "implementation": "scripts/final_career_qa.py",
-      "execution_evidence": "1–4-hop QA strata; removing multi-hop decreased mean Answer F1 by 30.23 percentage points",
-      "result_file": "reports/research_execution/final_career_qa/metrics_by_hop.csv",
+      "execution_evidence": "Paired ablation and browser path/citation check completed; remaining unsupported answers are reported",
+      "result_file": "FINAL_RESEARCH_SUMMARY.md",
       "figure": null,
-      "limitation": "Effects are conditional on the frozen question set"
+      "limitation": "See scope and limitations in FINAL_RESEARCH_SUMMARY.md."
     },
     {
       "rubric_group": "Application",
       "requirement": "Artist 360 and GraphRAG",
       "status": "PASS",
       "implementation": "app/backend/main.py",
-      "execution_evidence": "Official G2 API and M6 smoke; clean startup, 6 Chromium checks focused on Artist 360 and GraphRAG",
-      "result_file": "reports/research_execution/frontend_handover_verification.json",
+      "execution_evidence": "Desktop/mobile Chromium smoke and live official snapshot chat checked",
+      "result_file": "FINAL_RESEARCH_SUMMARY.md",
       "figure": null,
-      "limitation": "Frontend projection selector and shared evidence inspector handed over"
+      "limitation": "See scope and limitations in FINAL_RESEARCH_SUMMARY.md."
     },
     {
       "rubric_group": "Application",
       "requirement": "Network visualization",
       "status": "PARTIAL",
       "implementation": "app/backend/final_network.py",
-      "execution_evidence": "Measured projection, community, k-core and small-world APIs verified for the official snapshot",
-      "result_file": "reports/research_execution/frontend_handover_verification.json",
+      "execution_evidence": "Current datasets and evidence checked in browser; hardcoded historical labels retained because frontend edits were excluded",
+      "result_file": "FINAL_RESEARCH_SUMMARY.md",
       "figure": null,
-      "limitation": "Frontend-wide projection controls, SNA presentation and mobile demo are handed over"
+      "limitation": "See scope and limitations in FINAL_RESEARCH_SUMMARY.md."
     }
   ],
-  "graph_quality_g2_20261215": [
-    {
-      "requirement": "At least 2,000 KG nodes",
-      "status": "PASS",
-      "execution_evidence": "5,771 nodes in checksum-verified G2 export.",
-      "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
-    },
-    {
-      "requirement": "At least 5,000 KG edges",
-      "status": "PASS",
-      "execution_evidence": "10,083 edges in checksum-verified G2 export.",
-      "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
-    },
-    {
-      "requirement": "At least 10 instantiated relation types",
-      "status": "PASS",
-      "execution_evidence": "17 distinct predicates in G2 edges.csv.",
-      "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
-    },
-    {
-      "requirement": "Graph quality above 90%",
-      "status": "NOT_DEMONSTRATED",
-      "execution_evidence": "Confirmed edge precision 73/200 (36.50%) working and 69/102 (67.65%) strict. Confirmed entity accuracy 96/100 (96.00%). Uncertain is included in each denominator.",
-      "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
-    },
-    {
-      "requirement": "Independent Neo4j G2 counts",
-      "status": "BLOCKED",
-      "execution_evidence": "Local Bolt port unavailable and no matching G2 import receipt identified.",
-      "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+  "historical_audits": {
+    "graph_quality_g2_20261215": [
+      {
+        "requirement": "At least 2,000 KG nodes",
+        "status": "PASS",
+        "execution_evidence": "5,771 nodes in checksum-verified G2 export.",
+        "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+      },
+      {
+        "requirement": "At least 5,000 KG edges",
+        "status": "PASS",
+        "execution_evidence": "10,083 edges in checksum-verified G2 export.",
+        "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+      },
+      {
+        "requirement": "At least 10 instantiated relation types",
+        "status": "PASS",
+        "execution_evidence": "17 distinct predicates in G2 edges.csv.",
+        "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+      },
+      {
+        "requirement": "Graph quality above 90%",
+        "status": "NOT_DEMONSTRATED",
+        "execution_evidence": "Confirmed edge precision 73/200 (36.50%) working and 69/102 (67.65%) strict. Confirmed entity accuracy 96/100 (96.00%). Uncertain is included in each denominator.",
+        "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+      },
+      {
+        "requirement": "Independent Neo4j G2 counts",
+        "status": "BLOCKED",
+        "execution_evidence": "Local Bolt port unavailable and no matching G2 import receipt identified.",
+        "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+      }
+    ],
+    "g3_semantic_correction": {
+      "status": "NOT_ACCEPTED",
+      "snapshot": "G3-semantic-corrected",
+      "size": {
+        "nodes": 5771,
+        "semantic_edges": 5424,
+        "relation_types": 17,
+        "status": "PASS"
+      },
+      "quality": {
+        "edge_precision": 0.76,
+        "entity_accuracy": 0.79,
+        "status": "NOT_DEMONSTRATED"
+      },
+      "neo4j": "BLOCKED_SOURCE_RIGHTS_AND_CONNECTIVITY",
+      "downstream": "NOT_RUN_QUALITY_GATE",
+      "evidence": "reports/research_execution/g3_semantic_correction/README.md"
     }
-  ],
-  "g3_semantic_correction": {
-    "status": "NOT_ACCEPTED",
-    "snapshot": "G3-semantic-corrected",
-    "size": {
-      "nodes": 5771,
-      "semantic_edges": 5424,
-      "relation_types": 17,
-      "status": "PASS"
-    },
-    "quality": {
-      "edge_precision": 0.76,
-      "entity_accuracy": 0.79,
-      "status": "NOT_DEMONSTRATED"
-    },
-    "neo4j": "BLOCKED_SOURCE_RIGHTS_AND_CONNECTIVITY",
-    "downstream": "NOT_RUN_QUALITY_GATE",
-    "evidence": "reports/research_execution/g3_semantic_correction/README.md"
+  },
+  "current_acceptance": {
+    "status": "LOCAL_RESEARCH_FROZEN_DATABASE_BLOCKED",
+    "summary": "FINAL_RESEARCH_SUMMARY.md",
+    "nodes": 5771,
+    "semantic_edges": 5424,
+    "instantiated_relation_types": 17,
+    "edge_precision": 0.985,
+    "entity_accuracy": 0.98,
+    "verification": "AI-assisted",
+    "neo4j_readback": "BLOCKED",
+    "downstream_rerun": "COMPLETED"
   }
 }

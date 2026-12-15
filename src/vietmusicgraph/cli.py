@@ -11,7 +11,7 @@ from .core.io import read_json
 from .core.rights import UsageBlocked, UsagePolicy
 from .ingestion.http import APIError
 from .ingestion.pipeline import run_pipeline
-from .knowledge_graph.neo4j import import_rebuild
+from .knowledge_graph.neo4j import import_knowledge_graph, import_rebuild
 from .knowledge_graph.neo4j_diagnostics import check_neo4j
 from .knowledge_graph.snapshot import read_preview, summarize, verify_run
 
@@ -112,12 +112,13 @@ def _neo4j(args, root):
         )
     if args.input is None or not all((uri, user, password)):
         raise ValueError("Import requires --input and Neo4j connection settings")
-    preview = read_preview(root / args.input)
+    source = root / args.input
+    policy = UsagePolicy.load(root / args.rights)
     try:
         with GraphDatabase.driver(uri, auth=(user, password)) as driver:
-            return import_rebuild(
-                driver, preview, database=database, policy=UsagePolicy.load(root / args.rights)
-            )
+            if source.is_dir():
+                return import_knowledge_graph(driver, source, database=database, policy=policy)
+            return import_rebuild(driver, read_preview(source), database=database, policy=policy)
     except (UsageBlocked, ValueError):
         raise
     except Exception as exc:

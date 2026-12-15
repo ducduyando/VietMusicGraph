@@ -121,8 +121,8 @@ def run(args):
     for label, folder in paths.items():
         verify_run(folder)
         previews[label] = read_preview(folder / "preview.json")
-    if previews["G2"]["run_id"] != "career-relations-full-inference-g2":
-        raise ValueError("Unexpected G2 snapshot")
+    if previews["G2"]["run_id"] not in {"career-relations-full-inference-g2", "G3-semantic-corrected"}:
+        raise ValueError("Unexpected comparison snapshot")
     out = args.output
     out.mkdir(parents=True, exist_ok=True)
     identity = {

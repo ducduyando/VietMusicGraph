@@ -1,0 +1,71 @@
+{
+  "snapshot": "G3-semantic-corrected",
+  "snapshot_checksums": {
+    "preview.json": "0183456b718db8e2e263d54ba0e772eff7e6c2c038dcf4004cc6c8a406f87f67",
+    "nodes.csv": "22a00ee9597b659688bd13d2d3749ed6996ec152c3b8f8cee5fd36b18b64fded",
+    "edges.csv": "f44611e2e3b8c6eeea078221d8b384d148e56dba109cd07dd1999c1a66d7b3f1",
+    "metrics.json": "352a3b22544cba8e661c887bf1a085b91a9bdb7e51d98adb127211edf1a9ac7f",
+    "parent_manifest.json": "1d1b607a07045333939df107a30dc314c41c561e24b59fad9927145ab3b98771",
+    "discovery.json": "a7b2759a23d6aca88e0c4a072c02050ea9f2d4775ad4b8e55ec83b726610249c",
+    "edge_decisions.csv": "de97df88fb726983f90363381b025be5a51e97671c42933fc1b2dc4232229591",
+    "before_after.csv": "7b739bf26bf45327d30718a7e4aa0d838d9e43976c77bcf5ccd161940fead9e9",
+    "source_rights.csv": "d41b7b4015a31a809263ce3aebc7fe14e33e9722ffdf567497cb7fcb3081a585"
+  },
+  "snapshot_builder_revision": "cea4a0accfbfb05c0f525e418628c90ac84ec7b2",
+  "parent_preview_sha256": "fec41ecf1fa73b8739ceefce703f2c699ae259be6c8151216183cad5af681ed1",
+  "sample_seed": 391472,
+  "sample_lock_sha256": "a08f9ea80c52ce8ebbc1a3f7862e7784642bd6089dc2c9c86db68413fd05aea1",
+  "verification_method": "AI-assisted verification",
+  "scope": {
+    "random_edges": 200,
+    "random_entities": 100,
+    "reopened_edges": 48,
+    "reopened_entities": 21
+  },
+  "record_counts": {
+    "nodes": 5771,
+    "relationships": 5424,
+    "nodes_by_type": {
+      "Competition": 10,
+      "Artist": 345,
+      "Collective": 74,
+      "Album": 354,
+      "Song": 4876,
+      "Genre": 57,
+      "Organization": 55
+    },
+    "relationships_by_type": {
+      "COACH_IN": 16,
+      "JUDGE_IN": 7,
+      "CONTESTANT_IN": 225,
+      "COACHED_BY": 131,
+      "AFFILIATED_WITH": 296,
+      "STAGE_OF": 23,
+      "CONTAINS": 2695,
+      "PERFORMED": 302,
+      "FEATURED_ON": 220,
+      "RELEASED": 331,
+      "PRODUCED": 2,
+      "HAS_GENRE": 1093,
+      "SIGNED_TO_LABEL": 60,
+      "MEMBER_OF": 2,
+      "PERFORMED_WITH": 11,
+      "MANAGED_BY": 8,
+      "WROTE_EXCLUSIVELY_FOR": 2
+    },
+    "relationships_by_status": {
+      "source_supported_candidate": 5204,
+      "inferred_candidate": 220
+    },
+    "relationships_by_rights": {
+      "CC-BY-SA_attribution_required": 1524,
+      "pending": 3861,
+      "permitted": 39
+    },
+    "relationships_with_evidence": 5424,
+    "isolated_nodes": 1985,
+    "weak_components": 2028,
+    "largest_weak_component": 2961,
+    "duplicate_external_id_occurrences": 0
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "snapshot": "G3-semantic-corrected",
+  "chat_http": 200,
+  "chat_mode": "slm_verified_verbalization",
+  "chat_abstained": false,
+  "paths": 1,
+  "sources": 1,
+  "scope_alias_agreement": true,
+  "edge_evidence_endpoint": true,
+  "network_atlas_loaded": true
+}

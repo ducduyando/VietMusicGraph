@@ -1,5 +1,7 @@
 # Kết quả nghiên cứu VietMusicGraph
 
+K?t qu? hi?n h?nh c?a Knowledge Graph v? c?c th?c nghi?m ?? kh?a n?m trong [FINAL_RESEARCH_SUMMARY.md](../../FINAL_RESEARCH_SUMMARY.md). C?c m?c run b?n d??i ghi l?i l?ch s? th?c nghi?m theo t?ng c?u h?nh.
+
 Các bảng trong Git lấy từ lượt đo `complete-research-001`. Báo cáo giải thích phương pháp, mẫu số và giới hạn của từng phép đo. [Tổng kết nghiên cứu](final_research_report.md) · [Danh sách thí nghiệm](experiment_inventory.csv) · [Nguồn và checksum](deliverable_manifest.json).
 
 Các lượt đo kiểm chứng ngữ nghĩa có bộ kết quả riêng gồm chọn mô hình, độ phủ cửa sổ, thay đổi G1/G2, độ nhạy phép chiếu, QA ghép cặp và hình tái lập. [Bảng và hình kiểm chứng ngữ nghĩa](evidence_quality/) · [Lệnh chạy](../../docs/EVIDENCE_EXPERIMENTS.md).

@@ -19,11 +19,13 @@ from vietmusicgraph.preprocessing.normalize import accentless_candidate_key, mat
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICIES = {"strict": {"strict"}, "working": {"strict", "working_only"}}
-SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC")
+OFFICIAL_SNAPSHOT = "knowledge_graph"
+OFFICIAL_ALIASES = {OFFICIAL_SNAPSHOT, "G2_TOPIC"}
+SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC", OFFICIAL_SNAPSHOT)
 DATA_ROOT = Path(os.getenv("VMG_APP_DATA_ROOT", str(ROOT))).resolve()
-FINAL_TOPIC_ID = "career-relations-full-inference-g2"
-FINAL_SNA = Path(os.getenv("VMG_APP_FINAL_SNA", str(ROOT / "reports/research_execution/final_career_sna")))
-TOPIC_RUN = Path(os.getenv("VMG_APP_CAREER_RUN", str(ROOT / "results/career-relations-full-inference")))
+FINAL_TOPIC_ID = "G3-semantic-corrected"
+FINAL_SNA = Path(os.getenv("VMG_APP_FINAL_SNA", str(DATA_ROOT / "results/final-knowledge-graph-sna")))
+OFFICIAL_PATH = Path(os.getenv("VMG_APP_KNOWLEDGE_GRAPH", str(DATA_ROOT / "results" / FINAL_TOPIC_ID)))
 CORPUS_PATH = Path(os.getenv("VMG_APP_CORPUS", str(DATA_ROOT / "data/canonical/corpus")))
 TOPIC_GROUPS = {
     "exclusive": {"WROTE_EXCLUSIVELY_FOR"},
@@ -46,13 +48,13 @@ def _improved_run():
 
 
 def snapshot_path(name):
+    if name in OFFICIAL_ALIASES:
+        return OFFICIAL_PATH
     configured = os.getenv(f"VMG_APP_{name}_SNAPSHOT")
     if configured:
         return Path(configured).resolve()
     if name == "G2_IMPROVED" and (run := _improved_run()):
         return DATA_ROOT / "data/runs" / run / "snapshots/G2"
-    if name == "G2_TOPIC":
-        return TOPIC_RUN / "snapshots/G2"
     return DATA_ROOT / "data" / "snapshots" / name
 
 
@@ -159,8 +161,8 @@ class SnapshotView:
     @classmethod
     def read(cls, name, path):
         manifest = verify_run(path)
-        if name == "G2_TOPIC" and manifest["id"] != FINAL_TOPIC_ID:
-            raise ValueError("G2_TOPIC must point to the official career snapshot")
+        if name in OFFICIAL_ALIASES and manifest["id"] != FINAL_TOPIC_ID:
+            raise ValueError("Knowledge Graph path does not identify the official snapshot")
         graph = read_json(path / "preview.json")
         nodes = {row["id"]: _public_node(row) for row in graph["nodes"]}
         lookup = []
@@ -368,6 +370,8 @@ def _load(name, path, modified):
 
 
 def load(name):
+    if name in OFFICIAL_ALIASES:
+        name = OFFICIAL_SNAPSHOT
     path = snapshot_path(name)
     stamp = (path / "manifest.json").stat().st_mtime_ns
     return _load(name, path, stamp)
