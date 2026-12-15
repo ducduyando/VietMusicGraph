@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "ner_missing_or_other_type_and_boundary": 37,
+    "ner_exact_boundary_wrong_type": 1,
+    "gold_unresolved_links": 67,
+    "detected:returned": 10,
+    "reference:returned": 10,
+    "el_missing_exact_mention": 15,
+    "detected:quote_does_not_bind_both_spans": 5,
+    "reference:schema_or_direction": 7,
+    "detected:schema_or_direction": 7,
+    "reference:quote_not_unique_in_source": 2,
+    "ner_overlapping_boundary_same_type": 4,
+    "detected:quote_not_unique_in_source": 2,
+    "detected:retained_schema_and_span": 1,
+    "reference:retained_schema_and_span": 1
+  },
+  "dictionary": {
+    "nodes": 5771,
+    "same_type_name_or_alias_collision": 666,
+    "cross_type_name_or_alias_collision": 67,
+    "missing_name": 0
+  },
+  "model": {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "parameters": 3085938688,
+    "quantization": "Q4_K_M",
+    "architecture": "qwen2",
+    "weight_bytes": 1929912432,
+    "runtime": "Ollama",
+    "license": "Qwen Research License",
+    "runtime_version": "0.40.19"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 20261209,
+    "num_ctx": 4096,
+    "num_predict": 1100
+  },
+  "old_adapter_coverage": {
+    "ner": {
+      "returned:stop": 9,
+      "malformed:length": 1
+    },
+    "re": {
+      "returned:stop": 10
+    },
+    "reference_endpoints_re": {
+      "returned:stop": 10
+    }
+  },
+  "reference": {
+    "positive_relations": 21,
+    "named_spans": 107,
+    "negative_passages": 1,
+    "resolved_link_decisions": 40,
+    "source_review": "AI reference; exact spans and schema validated; indirect/coreference and pairwise cofounder generalization remain interpretive"
+  }
+}

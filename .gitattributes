@@ -3,3 +3,4 @@ configs/*.csv -text
 configs/*.yaml -text
 tests/fixtures/*.json text eol=lf
 reports/research_execution/final_knowledge_graph/** -text whitespace=cr-at-eol
+reports/research_execution/acceptance_remediation/** -text whitespace=cr-at-eol

@@ -1,0 +1,25 @@
+{
+  "code_sha256": "903f060c2b96423103df4bc5196980036d773f15649cdc096f311605226cf927",
+  "schema_sha256": "afbff8971aed8e9297f9023ae31adaa297fcbf825a967d14ace6e447c508b350",
+  "test_sha256": "e4837a580ceb29948fc032f0bb21c780f0d99c6284e724f25132609569c91d86",
+  "development_sha256": "e0db2f8a394f154b7de9b8ef4f1c205cb56f52a12d7b0647f94621c5014aa6a2",
+  "dictionary_sha256": "6a301e81a8b48d01a3d7197b3ca3d4aee23dd0c2440a1ed0fafdcb0c88d5c4cc",
+  "window_source_sha256": "c4a63090625a88fba4fc449307a835cd2c98da222a54b909087dc8d8bd286e72",
+  "source_overlap_revisions": 0,
+  "sample_counts": {
+    "heldout": 10,
+    "development": 100
+  },
+  "design": "fixed arms; no held-out tuning; existing AI reference unchanged",
+  "prompt": "Trích xuất quan hệ có chứng cứ trực tiếp. Các thực thể có ID và vị trí trong đoạn. Chỉ chọn cặp ID được cung cấp, đúng loại và đúng chiều. Sao chép nguyên văn một đoạn chứng cứ liên tục chứa cả hai tên; không sửa chính tả và không ghép câu. Bỏ qua tin đồn, phủ định và các suy diễn. Nếu không có quan hệ phù hợp, trả danh sách rỗng.",
+  "predicate_definitions": {
+    "WROTE_EXCLUSIVELY_FOR": "Người viết → người được viết riêng. Cần từ khóa dành riêng/độc quyền; không suy từ việc hát bài.",
+    "PERFORMED_WITH": "Hai người thực sự cùng trình diễn trên cùng tiết mục; không suy từ cùng chương trình hoặc cùng sáng tác.",
+    "MANAGED_BY": "Nghệ sĩ → công ty quản lý. Cần vai trò quản lý rõ, không suy từ hãng đĩa hay công ty sản xuất.",
+    "COACHED_BY": "Thí sinh hoặc học trò → người trực tiếp huấn luyện; không suy từ việc cùng dự thi.",
+    "MEMBER_OF": "Nghệ sĩ → nhóm có tư cách thành viên; không suy từ hợp tác nhất thời.",
+    "CO_FOUNDED_GROUP_WITH": "Hai người cùng sáng lập một nhóm; không suy từ cùng là thành viên.",
+    "SIGNED_TO_LABEL": "Nghệ sĩ → hãng đĩa được ghi rõ; không suy từ công ty quản lý."
+  },
+  "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+}

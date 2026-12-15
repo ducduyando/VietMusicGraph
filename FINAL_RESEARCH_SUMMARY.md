@@ -1,4 +1,4 @@
-﻿# VietMusicGraph | Tổng hợp kết quả nghiên cứu cuối
+# VietMusicGraph | Tổng hợp kết quả nghiên cứu cuối
 
 **Bản khóa 16/12/2026.** Đây là nguồn số liệu hiện hành để viết báo cáo. Các tài liệu và figure từ những lần chạy trước là hồ sơ lịch sử. Không dùng chúng làm số liệu hiện hành của Knowledge Graph.
 
@@ -31,6 +31,12 @@ Seed 391472 khóa 200 cạnh và 100 thực thể trước khi chấm. Các mẫ
 ### NER, liên kết thực thể và trích xuất quan hệ
 
 Kết quả held-out giữ nguyên từ nghiên cứu trích xuất trên **10 đoạn văn được chọn**. Với mention-level Micro-F1, before SLM → separate SLM đạt NER **33,33 → 70,65%**, EL **66,67 → 75,76%**, RE **0,00 → 8,00%**. RE ở cấp endpoint liên kết đạt 0,00% trong lần đo đó. Kết quả sử dụng tham chiếu AI và tập chọn nhỏ. Các con số này đánh giá bước trích xuất, còn bảng chất lượng phía trên đánh giá Knowledge Graph đã kiểm chứng. [Artifact trích xuất](reports/research_execution/career_relations/heldout_audit/before_after.csv)
+
+### Final Acceptance Remediation
+
+Vòng thử bổ sung trên đúng 10 đoạn held-out, không tuning trên tập này, cho kết quả before → after ở mention-level Micro-F1 là **NER 70,65 → 62,26%**, **EL 75,76 → 57,97%**, **RE 8,00 → 9,09%**. RE đúng **1/21** ở cả hai nhánh. Điểm canonical-ID nghiêm ngặt vẫn **0%**, với 6 quan hệ tham chiếu đủ hai ID. Nhánh cấp span tham chiếu đạt RE F1 **9,09%** so với **0%** ở nhánh cấp span của lần chạy cũ. NER/EL/RE giữ **PARTIAL**. Baseline trích xuất và Knowledge Graph chính thức được giữ nguyên. [Audit, bảng theo vị từ, Excel và figure](reports/research_execution/acceptance_remediation/README.md)
+
+Rà soát Neo4j bổ sung xác nhận Aura thiếu cấu hình hiện hành, Desktop chưa có cài đặt nhận diện được, còn Docker engine và Bolt dừng hoặc không phản hồi. Preflight ngăn mọi thao tác ghi vì quyền lưu trữ vẫn chưa đủ. Không có Neo4j readback. [Kiểm tra quyền và truy vấn độc lập](reports/research_execution/acceptance_remediation/README.md#neo4j)
 
 ## Phân tích mạng
 

@@ -1,0 +1,54 @@
+{
+  "parent_freeze_commit": "fccfb58e9b796969185feb3cea3cf3a10d5e4f65",
+  "official_freeze_manifest_sha256": "ff1545f7cd92b3fbaef684b2d3a1d5d0b2b03b07e9f5b2adce341c2dcea215d3",
+  "protocol_code_sha256": "903f060c2b96423103df4bc5196980036d773f15649cdc096f311605226cf927",
+  "output_checksums": {
+    "audit.json": "df3d2e9708d2e7e224a136ed5f5859cfa630d47076020e9936347623698ed40a",
+    "before_after.pdf": "6cf2e2d639185de4c209fe501a6d66f12dea98521b3ca2d05c8d532d93fae99e",
+    "before_after.png": "e7a607536977cf4005da7ec33ddf39838b64ba47131d9724fac3cc496fe2fa7a",
+    "before_after.svg": "384cd98d280290e82392bdbbb1aae1e562e8d6f519715e16a274abb8d3760f1c",
+    "canonical_id_diagnostic.csv": "679c394245c15e45fdd11acf36da8f0b94424af70e3afa519f90a69808e8ec4f",
+    "metrics_by_type.csv": "26218ac0da3211e87b7df033d034590da6b376c74c724b36e1825d464f70692a",
+    "neo4j_recheck.json": "cc75669259a737d98f8e47cffc2a6ee15210cd9416fe02a3ca1f461c2bd87c5c",
+    "protocol.json": "5b54f475bd42101cd1348b86fe877190464a96638df9a4d5aacfd0404aa353ab",
+    "README.md": "9e549288bd65f4ee62e67af0a94d183b14779c94fd7c51f55285cc642752e7b6",
+    "relation_error_counts.csv": "5ad03343f1a17a54314613a495bf833e11cc7771aac37a2222facb657e4290c7",
+    "remediation.xlsx": "91c4a423930a2bd06242074a19c46e475c392b2d567e3a8cd0f3c1fe4cfe351e"
+  },
+  "local_outputs": {
+    "audit.json": "04481ae52e10a937df517cb0fdf0485df32a72a8f556b9a0f33892d1ba842ada",
+    "metrics.csv": "11db8c206743931efdae5d6a12c5c63e468836cd6fd16ad8aad5d07229641479",
+    "neo4j_rights_preflight.json": "eb2c8f1d590362e49299891291e3021b9e573c7eb1b2c083e222ecf1acb9907c",
+    "predictions.json": "8968431713f4312d32b2c582d81ae1b88a1259ee559673e15caa951d8b30e629",
+    "protocol.json": "5b54f475bd42101cd1348b86fe877190464a96638df9a4d5aacfd0404aa353ab"
+  },
+  "local_checkpoint_sha256": {
+    "0d40a77092a4b66e8c9c042e-detected.json": "7bc05be0c088e1f2ccdb0af75f3c1219367e0e0889e0add946ee57f4f76991ea",
+    "0d40a77092a4b66e8c9c042e-reference.json": "567d2a36869802369906efd0a87c8696064ef045cd97bb1ab19280219d3e65fe",
+    "1ac01fb56186e95737109598-detected.json": "756ae9600eabad8a5d12dd4ae33ab982bb9b16f781321d59b0e66482a9533cea",
+    "1ac01fb56186e95737109598-reference.json": "5f706cacf27141a13d0dc98087b4a6db24b1cd2311411f08d54b186ee3b39028",
+    "2b7483ce767fdda8299b378f-detected.json": "0820ded6929e34609345e0576c11486df322f624c43ff168ee3d315b7d33c731",
+    "2b7483ce767fdda8299b378f-reference.json": "1cffd5782749c0a2a481bcdcad1f98bdf2548edcd5a632b4f6e5a704699ece81",
+    "4808ccc9401a72e7bb2676a5-detected.json": "57f9d9e9ed1b889d3578956cc1b1e2c1cc80e6a3d9abc6e964332d2906d618ed",
+    "4808ccc9401a72e7bb2676a5-reference.json": "60e4ce80d9560f5638a098a4097244c38b169e39fd94dc96eb27c47583542ebb",
+    "5bf975553bee78e4a081da38-detected.json": "4b182591ac6e0447afe3d8049dd586e4c7c667bef2d0520f4e758bc51c5a00d2",
+    "5bf975553bee78e4a081da38-reference.json": "2cfd156d7f81abbd406f0bed20d94121286f7ee546d3e31d6f48f4dd422496f3",
+    "693c0cfe45fa849ab0f3988c-detected.json": "8e38b4650af025be79d5742e751930c7e8ef56c18dc07bbdacc727eac709d1d5",
+    "693c0cfe45fa849ab0f3988c-reference.json": "15f74e56c7d505c7ecd8d927c354f9dc7d96687da64973218196f74ca6c935f1",
+    "69d51df6edfaa10d1f7c5d50-detected.json": "44b4b0088dd995e0c3c0c63a092271a0ab3d3458d1a984f2e951a65706016981",
+    "69d51df6edfaa10d1f7c5d50-reference.json": "444fb511f9176c541a5b08191bf1f573f0cee78bbc0b60b3608ac28a2320f941",
+    "6dc5e55f4e85e8e7fe2450cc-detected.json": "20cb31a095d3d801baf0cfa3fe3ac64beb37ffcb6efccb51b2b61fd9baf294c8",
+    "6dc5e55f4e85e8e7fe2450cc-reference.json": "c41e1ffaa3bd80ffa17c8c2a5642c9eafc39a72d72821625a2d43d95e0c484bc",
+    "6dcf0e0c6d088a380ebcab00-detected.json": "8e62ace12ed03b3d06bdc8821462e2b52280432688c7695009aacdae01134543",
+    "6dcf0e0c6d088a380ebcab00-reference.json": "af3257948565877fa9c5e27cd3d5306b470fa3bb29f7d71aa8e86022dc4a094e",
+    "aae6f3d30d8cbc5d36f150d0-detected.json": "b183a3288da6033a607cd4ce0773e305e34a8dab07bb749ac0b777176baeab16",
+    "aae6f3d30d8cbc5d36f150d0-reference.json": "726a558a7506514eefe1ce8cc723c0ec7848370d65983d3642af199294cb3556"
+  },
+  "official_graph_changed": false,
+  "dependent_runs_reexecuted": false,
+  "acceptance": {
+    "NER_EL": "PARTIAL",
+    "RE": "PARTIAL",
+    "Neo4j": "BLOCKED"
+  }
+}

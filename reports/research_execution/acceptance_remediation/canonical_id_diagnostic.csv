@@ -1,0 +1,6 @@
+arm,tp,fp,fn,gold_unresolved_pairs,pred_unresolved_pairs,denominator,precision,recall,f1
+cached_separate_slm,0,2,6,15,2,6,0.0,0.0,0.0
+relation_specific_slm,0,0,6,15,1,6,0,0.0,0.0
+explicit_rules,0,0,6,15,0,6,0,0.0,0.0
+hybrid,0,0,6,15,1,6,0,0.0,0.0
+reference_endpoints_slm,0,0,6,15,1,6,0,0.0,0.0

@@ -1,0 +1,43 @@
+{
+  "snapshot": "G3-semantic-corrected",
+  "semantic_edges": 5424,
+  "records_with_pending_evidence": 3864,
+  "evidence_records": 5472,
+  "evidence_record_rights": {
+    "CC-BY-SA_attribution_required": 1524,
+    "pending": 3866,
+    "permitted": 82
+  },
+  "identity_external_fields": {
+    "itunes_artist_id": 131,
+    "itunes_track_id": 4699,
+    "itunes_collection_id": 331,
+    "wikidata_qid": 5,
+    "musicbrainz_mbid": 30,
+    "isrc": 0
+  },
+  "nodes_with_no_source_urls": 100,
+  "source_policies": {
+    "itunes": false,
+    "apple_music": false,
+    "wikipedia": true,
+    "wikidata": true,
+    "musicbrainz": true,
+    "qobuz": false,
+    "custom": true
+  },
+  "gate_reason": "Graph includes relationships pending durable-storage or attribution review",
+  "preflight_first_failures": {
+    "itunes:kg_storage: no established applicable permission": 197,
+    "passes_edge_and_endpoints_preflight": 1025,
+    "Graph includes relationships pending durable-storage or attribution review": 3864,
+    "Graph includes a node without source provenance": 331,
+    "apple_music:kg_storage: no established applicable permission": 7
+  },
+  "local_bolt_reachable": false,
+  "aura_settings_present": false,
+  "desktop_installation_found": false,
+  "docker_engine_reachable": false,
+  "database_write_attempted": false,
+  "cypher_readback_executed": false
+}
