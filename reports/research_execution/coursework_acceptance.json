@@ -120,5 +120,37 @@
       "figure": null,
       "limitation": "Frontend-wide projection controls, SNA presentation and mobile demo are handed over"
     }
+  ],
+  "graph_quality_g2_20261215": [
+    {
+      "requirement": "At least 2,000 KG nodes",
+      "status": "PASS",
+      "execution_evidence": "5,771 nodes in checksum-verified G2 export.",
+      "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+    },
+    {
+      "requirement": "At least 5,000 KG edges",
+      "status": "PASS",
+      "execution_evidence": "10,083 edges in checksum-verified G2 export.",
+      "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+    },
+    {
+      "requirement": "At least 10 instantiated relation types",
+      "status": "PASS",
+      "execution_evidence": "17 distinct predicates in G2 edges.csv.",
+      "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+    },
+    {
+      "requirement": "Graph quality above 90%",
+      "status": "NOT_DEMONSTRATED",
+      "execution_evidence": "Confirmed edge precision 73/200 (36.50%) working and 69/102 (67.65%) strict. Confirmed entity accuracy 96/100 (96.00%). Uncertain is included in each denominator.",
+      "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+    },
+    {
+      "requirement": "Independent Neo4j G2 counts",
+      "status": "BLOCKED",
+      "execution_evidence": "Local Bolt port unavailable and no matching G2 import receipt identified.",
+      "result_file": "reports/research_execution/graph_quality_g2_20261215/README.md"
+    }
   ]
 }
