@@ -7,8 +7,7 @@ Artist 360° là màn hình chính. Network Overview, Community Explorer và Gra
 - `app/backend/main.py` khai báo API, schema và điều phối chatbot.
 - `app/backend/views.py` đọc snapshot, kiểm tra toàn vẹn và chuẩn hóa node, edge, bằng chứng.
 - `app/backend/final_network.py` kết nối bảng Final SNA với snapshot và dựng cạnh chiếu từ các cạnh KG đã có.
-- `app/frontend/src/main.tsx` điều hướng. `screens.tsx` chứa Artist 360°, Overview, Community Explorer và Graph Explorer.
-- `assistant.tsx` hiển thị GraphRAG. `components.tsx` có Cytoscape và danh sách bằng chứng. `api.ts` giữ kiểu dữ liệu và các hàm gọi API.
+- `app/frontend/index.html`, `atlas.js` v? `atlas.css` ph?c v? c?c m?n h?nh Kh?m ph?, Ngh? s?, ?? th?, Atlas m?ng v? H?i ?? th?. Vite ??ng g?i giao di?n v? Cytoscape.
 - `app/start.ps1` build giao diện và chạy Uvicorn trên loopback. FastAPI phục vụ frontend đã build và `/api/v1` cùng origin.
 
 ## Chạy từ môi trường mới

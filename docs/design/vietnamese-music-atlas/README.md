@@ -56,17 +56,9 @@ The Atlas starts from a person or question. A listener can follow a credit from 
 | **4. Network Atlas**. Switch metric, set a minimum k-core, then compare G0/G2 and open a community. | Comparisons share metric, policy and projection. No silent fallback when an analytical table is missing. Numbers and membership match the scoped API. Comparison and filtering remain keyboard accessible. |
 | **5. GraphRAG**. Ask a question about the selected artist, choose a path and inspect the cited edge. | Select a path and verify that the highlighted entity and edge IDs match the response. Open citations from returned URLs. Show fallback and insufficient-evidence states explicitly. Switching scope clears the old answer and stale highlights. |
 
-After direction approval, implement and test one screen at a time in that order. Continue with Artist 360° only after the Discover gate. The React, Vite, Cytoscape and FastAPI production architecture remains the implementation target.
+## Run locally
 
-## Local preview
-
-The prototype is an isolated review surface. Its interaction samples use the local backend. It includes scoped search, a tlinh profile, graph expansion and contextual node actions, evidence and supporting edges, metric and core filters, a G0/G2 comparison, community selection, and citation/path selection. Full graph-history restoration, menu arrow-key navigation, production route synchronization and mobile inspector focus management are acceptance criteria for production.
-
-1. Start the official application API following the [frontend handover at 73bb599](https://github.com/ducduyando/VietMusicGraph/blob/73bb599/docs/FRONTEND_HANDOVER.md). For the local preview, run the API on loopback port 8765 and set its official G2 data configuration. The review used deterministic fallback with the model disabled.
-2. From the repository root, with the frontend dependencies installed, run `python docs/design/vietnamese-music-atlas/preview.py`. The helper defaults to port 8766 and proxies the loopback API on port 8765. Use `--api-port` if needed. Use `--cytoscape PATH` to point to `cytoscape.min.js` from a separate official checkout.
-3. Open [the local prototype](http://127.0.0.1:8766/). The review surface, graph data and evidence stay on loopback.
-
-Use the live review surface for desktop and mobile, including Discover and Artist 360°.
+Follow the [frontend handover](../../FRONTEND_HANDOVER.md) and open the address printed by `app/start.ps1`. FastAPI serves the Atlas build and graph API from the same origin. Source files live under [app/frontend](../../../app/frontend).
 
 The local review surface references profile artwork directly from the official artist pages below. The artwork stays in its original colors. A name tile appears if the source image fails to load. These are media credits, separate from the backend evidence trail. Platform artwork is referenced remotely and is not bundled into the workspace.
 

@@ -1,3 +1,5 @@
+import cytoscape from "cytoscape";
+
 "use strict";
 const main=document.querySelector("#content"), dlg=document.querySelector("#search-dialog"), search=document.querySelector("#search-field"), sf=document.querySelector("#scope-form");
 const featured="itunes:artist:1492872981", scope={snapshot:"G2_TOPIC",policy:"working",projection:"music_credit"};
@@ -138,7 +140,7 @@ async function inspect(target,kind,id,projection=null){
   }catch(e){if(target.activeRequest===request){error(target,e,()=>inspect(target,kind,id,projection));addClose();}}
 }
 function renderMap(frame,list,data,root,onSelect,onContext){
-  if(!data?.nodes?.length || !window.cytoscape){frame.innerHTML=empty("Không có đồ thị để hiển thị trong phạm vi này.");return null;}
+  if(!data?.nodes?.length){frame.innerHTML=empty("Không có đồ thị để hiển thị trong phạm vi này.");return null;}
   frame.innerHTML=`<div class="canvas" aria-label="Bản đồ tương tác"></div><div class="graph-tools"><button data-zoom="1" aria-label="Phóng to">+</button><button data-zoom="-1" aria-label="Thu nhỏ">−</button><button data-zoom="0" aria-label="Vừa khung">↺</button></div>`;
   const others=data.nodes.filter(n=>n.id!==root);
   const cy=cytoscape({container:get(".canvas",frame),
