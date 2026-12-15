@@ -223,6 +223,14 @@ def verify_run(directory: Path) -> dict:
     manifest = read_json(directory / "manifest.json")
     expected = {"preview.json", "nodes.csv", "edges.csv", "metrics.json"}
     names = set(manifest["checksums"])
+    if manifest.get("lifecycle") == "G3":
+        expected |= {
+            "parent_manifest.json",
+            "discovery.json",
+            "edge_decisions.csv",
+            "before_after.csv",
+            "source_rights.csv",
+        }
     if manifest["schema_version"] not in READABLE_SCHEMA_VERSIONS or not expected <= names <= expected | {
         "discovery_audit.json",
         "evidence.jsonl",
