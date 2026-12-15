@@ -1,0 +1,31 @@
+{
+  "parent_research_manifest_sha256": "ff1545f7cd92b3fbaef684b2d3a1d5d0b2b03b07e9f5b2adce341c2dcea215d3",
+  "inherited_frozen_files_verified": 60,
+  "official_graph_changed": false,
+  "dependent_experiments_reexecuted": false,
+  "public_outputs_sha256": {
+    "audit.json": "8613747371020c1fb515882583496deef4e4714278badec304fff56209814265",
+    "development.csv": "f4f16fa6b7e4a13d9b92a1b9c0c440de27edcd984c7043417d30e693e0eaa7df",
+    "final_extraction.pdf": "991d1108eeb850f331e8a1de3f48a117bb5cfff39aaade3007895a71ec9cf375",
+    "final_extraction.png": "7dd91558de84d6cf6a7280437f42a199fa9d8ffa232d253668bfec0ab9c76f76",
+    "final_extraction.svg": "adb1bf787cfa9822c33f35d7ddad733b2c343e4aef50330fc5fefc360a20dcae",
+    "final_handoff.xlsx": "e0cae925fe2dbfb65059d3eb0b40662f9977e142cecbebcd431c06646154a85f",
+    "NEO4J.md": "8008e948b121554c3d292bc4b928361630f5c3432eae47764958b6658beb6939",
+    "neo4j_readback.json": "29d7b816d96c079f341a33d2e1a66d36594e93463a21469aa8f5c8453a9f2abf",
+    "protocol.json": "dfe9d94cda3d5887be7b050c3d922a972e8b03eb9e49c8f7ef73bdff8eb45409",
+    "README.md": "2510954b3cc5f2c0fcf98d79f157e97aefd0fbddaffafce35562feab6f6993a2",
+    "test.csv": "625ac3f1ad0ce9248a57513cb20c9e7d26df9fefc7a6ebcdf101dfa2ecb09a2b"
+  },
+  "private_run_sha256": {
+    "reference.csv": "597bc822b72b755548d75465064ff49ac8740588ca96b5f857f5d9c66c319216",
+    "reference_lock.json": "c57613f1828d036e7eb8a31ad5f3d793c3d1ba1908183a3e113d0eab010711fa",
+    "executed_runner.py": "aab0d6ae89949f76fca065ea26b1ad2e88d300a0497ddb531a7db44cc73d432c",
+    "private_predictions.json": "76a5a0eb360f1e6278b8fdabaebedbd1b2a18e46266b9a05e2be6b31b0be335f",
+    "protocol.json": "6ff001d1086546bd1b5d57276135ca5363ec822f0d66d20b82b2c34b14fbb813",
+    "audit.json": "8613747371020c1fb515882583496deef4e4714278badec304fff56209814265",
+    "test.csv": "625ac3f1ad0ce9248a57513cb20c9e7d26df9fefc7a6ebcdf101dfa2ecb09a2b",
+    "development.csv": "f4f16fa6b7e4a13d9b92a1b9c0c440de27edcd984c7043417d30e693e0eaa7df"
+  },
+  "local_database_export_sha256": "63b1a07c40654ee728ee3cf97ba1c4af26ad8b0a9895923db3e72bd0899e0f2f",
+  "local_database_readback_sha256": "4003e97b5f35d2e19b243c51e64f798c44b8f06a5fa5d570f5ed7b43629bda54"
+}

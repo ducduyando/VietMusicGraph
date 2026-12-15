@@ -15,20 +15,20 @@
       "requirement": "Entity recognition and linking",
       "status": "PARTIAL",
       "implementation": "scripts/score_career_heldout.py",
-      "execution_evidence": "Same locked held-out: NER 70.65%→62.26% and EL 75.76%→57.97%; baseline retained",
-      "result_file": "reports/research_execution/acceptance_remediation/README.md",
+      "execution_evidence": "New revision-held-out: Artist hybrid NER Micro-F1 63.83%→69.39%, EL 82.35%→94.74%",
+      "result_file": "reports/research_execution/final_project_freeze/README.md",
       "figure": null,
-      "limitation": "Recall rose but false positives reduced F1; 67 unresolved AI-reference link decisions"
+      "limitation": "7 purposively selected AI-annotated excerpts; no test response was truncated"
     },
     {
       "rubric_group": "Knowledge enrichment",
       "requirement": "Relation extraction",
       "status": "PARTIAL",
       "implementation": "scripts/score_career_heldout.py",
-      "execution_evidence": "Same locked held-out: mention Micro-F1 8.00%→9.09% with 1/21 hits; strict canonical-ID F1 0%",
-      "result_file": "reports/research_execution/acceptance_remediation/README.md",
-      "figure": null,
-      "limitation": "Only 6 reference relations have two resolved IDs; 3 of 4 priority groups have no hits in new arm"
+      "execution_evidence": "New held-out: baseline 28.57%, raw pairs 44.44%, verified pairs 33.33% Micro-F1; verified oracle 44.44%",
+      "result_file": "reports/research_execution/final_project_freeze/README.md",
+      "figure": "reports/research_execution/final_project_freeze/final_extraction.pdf",
+      "limitation": "Five reference relations, no positive exclusive-writing case, verified recall 20%"
     },
     {
       "rubric_group": "Knowledge enrichment",
@@ -174,7 +174,7 @@
     }
   },
   "current_acceptance": {
-    "status": "LOCAL_RESEARCH_FROZEN_DATABASE_BLOCKED",
+    "status": "FINAL_RESEARCH_FROZEN_PARTIAL",
     "summary": "FINAL_RESEARCH_SUMMARY.md",
     "nodes": 5771,
     "semantic_edges": 5424,
@@ -182,13 +182,25 @@
     "edge_precision": 0.985,
     "entity_accuracy": 0.98,
     "verification": "AI-assisted",
-    "neo4j_readback": "BLOCKED",
+    "neo4j_readback": "PARTIAL",
     "downstream_rerun": "COMPLETED",
     "remediation": {
       "ner_el": "PARTIAL",
       "relation_extraction": "PARTIAL",
       "neo4j_readback": "BLOCKED",
       "results": "reports/research_execution/acceptance_remediation/README.md"
+    },
+    "neo4j_subset": {
+      "nodes": 491,
+      "edges": 1025,
+      "relation_types": 10,
+      "independent_readback": true,
+      "verified_multi_hop": 2,
+      "evidence": "reports/research_execution/final_project_freeze/neo4j_readback.json"
+    },
+    "final_extraction": {
+      "status": "PARTIAL",
+      "evidence": "reports/research_execution/final_project_freeze/README.md"
     }
   }
 }

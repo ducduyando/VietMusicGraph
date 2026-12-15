@@ -1,0 +1,102 @@
+{
+  "scope": "vmg-licensed-minimal-c4566bb0545db48de60c",
+  "snapshot": "G3-semantic-corrected",
+  "projection_digest": "c4566bb0545db48de60c6803663ea6ef64b6dc636bcbd33e1f891f977bf2664e",
+  "official": {
+    "nodes": 5771,
+    "edges": 5424,
+    "relation_types": 17
+  },
+  "readback": {
+    "nodes": 491,
+    "edges": 1025,
+    "relation_types": 10
+  },
+  "missing": {
+    "nodes": 5280,
+    "edges": 4399,
+    "relation_types": 7
+  },
+  "per_predicate": {
+    "AFFILIATED_WITH": {
+      "official": 296,
+      "imported": 271
+    },
+    "COACHED_BY": {
+      "official": 131,
+      "imported": 53
+    },
+    "COACH_IN": {
+      "official": 16,
+      "imported": 7
+    },
+    "CONTAINS": {
+      "official": 2695,
+      "imported": 177
+    },
+    "CONTESTANT_IN": {
+      "official": 225,
+      "imported": 211
+    },
+    "FEATURED_ON": {
+      "official": 220,
+      "imported": 0
+    },
+    "HAS_GENRE": {
+      "official": 1093,
+      "imported": 0
+    },
+    "JUDGE_IN": {
+      "official": 7,
+      "imported": 1
+    },
+    "MANAGED_BY": {
+      "official": 8,
+      "imported": 0
+    },
+    "MEMBER_OF": {
+      "official": 2,
+      "imported": 0
+    },
+    "PERFORMED": {
+      "official": 302,
+      "imported": 275
+    },
+    "PERFORMED_WITH": {
+      "official": 11,
+      "imported": 6
+    },
+    "PRODUCED": {
+      "official": 2,
+      "imported": 0
+    },
+    "RELEASED": {
+      "official": 331,
+      "imported": 0
+    },
+    "SIGNED_TO_LABEL": {
+      "official": 60,
+      "imported": 0
+    },
+    "STAGE_OF": {
+      "official": 23,
+      "imported": 23
+    },
+    "WROTE_EXCLUSIVELY_FOR": {
+      "official": 2,
+      "imported": 1
+    }
+  },
+  "edge_exclusions": {
+    "itunes:kg_storage: no established applicable permission": 197,
+    "Graph includes relationships pending durable-storage or attribution review": 3864,
+    "Graph includes a node without source provenance": 331,
+    "apple_music:kg_storage: no established applicable permission": 7
+  },
+  "multi_hop": {
+    "hops": 2,
+    "scoped_edges_and_endpoints_verified": true
+  },
+  "all_scoped_rows_match": true,
+  "independent_cypher_file_verified": true
+}

@@ -2,7 +2,7 @@
 
 **Bản khóa 16/12/2026.** Đây là nguồn số liệu hiện hành để viết báo cáo. Các tài liệu và figure từ những lần chạy trước là hồ sơ lịch sử. Không dùng chúng làm số liệu hiện hành của Knowledge Graph.
 
-**Nghiệm thu nghiên cứu cục bộ:** Knowledge Graph chính thức đạt cả ba ngưỡng quy mô và vượt 90% trong đánh giá AI-assisted. SNA, GraphRAG, ablation và kiểm tra ứng dụng đã chạy lại trên đúng snapshot. Nghiệm thu toàn phần còn vướng **Neo4j/Aura và quyền lưu trữ**. Tên phiên bản cũ vẫn hiện ở vài nhãn được viết trực tiếp trong frontend đã đóng băng.
+**Nghiệm thu nghiên cứu cục bộ:** Knowledge Graph chính thức đạt cả ba ngưỡng quy mô và vượt 90% trong đánh giá AI-assisted. SNA, GraphRAG, ablation và kiểm tra ứng dụng đã chạy lại trên đúng snapshot. Neo4j đã nạp và kiểm chứng tập con đủ quyền; nghiệm thu lưu trữ toàn bộ vẫn ở mức PARTIAL. Tên phiên bản cũ vẫn hiện ở vài nhãn được viết trực tiếp trong frontend đã đóng băng.
 
 ## Dữ liệu và chất lượng Knowledge Graph
 
@@ -36,7 +36,15 @@ Kết quả held-out giữ nguyên từ nghiên cứu trích xuất trên **10 �
 
 Vòng thử bổ sung trên đúng 10 đoạn held-out, không tuning trên tập này, cho kết quả before → after ở mention-level Micro-F1 là **NER 70,65 → 62,26%**, **EL 75,76 → 57,97%**, **RE 8,00 → 9,09%**. RE đúng **1/21** ở cả hai nhánh. Điểm canonical-ID nghiêm ngặt vẫn **0%**, với 6 quan hệ tham chiếu đủ hai ID. Nhánh cấp span tham chiếu đạt RE F1 **9,09%** so với **0%** ở nhánh cấp span của lần chạy cũ. NER/EL/RE giữ **PARTIAL**. Baseline trích xuất và Knowledge Graph chính thức được giữ nguyên. [Audit, bảng theo vị từ, Excel và figure](reports/research_execution/acceptance_remediation/README.md)
 
-Rà soát Neo4j bổ sung xác nhận Aura thiếu cấu hình hiện hành, Desktop chưa có cài đặt nhận diện được, còn Docker engine và Bolt dừng hoặc không phản hồi. Preflight ngăn mọi thao tác ghi vì quyền lưu trữ vẫn chưa đủ. Không có Neo4j readback. [Kiểm tra quyền và truy vấn độc lập](reports/research_execution/acceptance_remediation/README.md#neo4j)
+### Vòng trích xuất cuối trên tập độc lập
+
+Trên 7 đoạn có revision khác development và held-out trước, hybrid Artist tăng Micro-F1 NER từ **63,83% lên 69,39%** và EL từ **82,35% lên 94,74%**. Đối chiếu với 100 đoạn development bằng dự đoán đã cache cho NER **26,91 → 39,23%** và EL **53,20 → 78,42%**. Song, Album và các loại khác giữ đầu ra SLM. Thử nghiệm đã định trước cơ chế xử lý phản hồi bị cắt; 7 phản hồi NER trên tập mới đều hoàn tất nên cơ chế này chưa có ca thử live.
+
+Trên cùng tập mới, RE end-to-end free-form đạt **28,57%** Micro-F1 (P 50%, R 20%). Phân loại theo cặp thô đạt **44,44%** (P 50%, R 40%); sau xác minh bằng chứng đạt **33,33%** (P 100%, R 20%). Với span oracle, baseline và phân loại cặp đã xác minh đều đạt **44,44%**. Có 5 quan hệ và chưa có mẫu dương cho sáng tác độc quyền. Giữ nhánh hybrid Artist làm kết quả NER/EL tốt nhất trên tập mới và nhánh phân loại cặp qua xác minh làm ứng viên RE ưu tiên precision. Các tiêu chí trích xuất vẫn PARTIAL và không thay quy trình của Knowledge Graph đã khóa. [Protocol, bảng theo loại, Excel và figure](reports/research_execution/final_project_freeze/README.md)
+
+### Lưu trữ Neo4j nội bộ
+
+Đã import và kiểm chứng bằng Cypher độc lập tập con **491 nút, 1.025 cạnh, 10 loại quan hệ** và đường **2 hop**. Tập con chứa các quan hệ qua storage gate, với ID, loại và provenance tối thiểu. So với Knowledge Graph chính thức còn thiếu **5.280 nút, 4.399 cạnh và 7 loại quan hệ**. Toàn bộ lượt nạp chính thức chưa được thực hiện, nên tiêu chí Neo4j là PARTIAL. [Hướng dẫn và biên bản đã lược thông tin nhạy cảm](reports/research_execution/final_project_freeze/NEO4J.md)
 
 ## Phân tích mạng
 
@@ -94,7 +102,7 @@ Các ngưỡng dưới đây đối chiếu yêu cầu người dùng đã giao 
 | Small-world, PageRank, cộng đồng và nhân mạng | **Đã đo lại**. Các giới hạn LCC và độ nhạy null model nêu ở trên. |
 | Mô hình không quá 9B, GraphRAG, multi-hop, ablation | **Đã chạy lại**. Mô hình 3,086 tỷ tham số, đủ 43 câu và 731 lượt; vẫn có unsupported answers. |
 | Atlas, Artist 360, tìm kiếm, graph, bằng chứng và chatbot | **Đã kiểm tra Chromium desktop/mobile và API sống**. Chat thử trả HTTP 200, một đường đi và một nguồn ở chế độ SLM. Một số nhãn bản cũ trong giao diện vẫn hiện do yêu cầu giữ nguyên file frontend. |
-| Neo4j và readback độc lập | **Bị chặn**. Quyền lưu trữ chưa đủ và không có cấu hình Aura hiện hành. Receipt cũ chỉ xác nhận các bản import lịch sử. |
+| Neo4j và readback độc lập | **PARTIAL**. Đã xác nhận 491 nút, 1.025 cạnh, 10 loại quan hệ và 2 hop cho tập con được phép. Phần còn lại chưa được lưu trữ. |
 | Tài liệu, khóa nghiên cứu và khả năng tái lập | **Đã tạo** manifest checksum, bảng tổng hợp, workbook, figures và hướng dẫn chạy. |
 
 [Acceptance matrix](reports/research_execution/coursework_acceptance.json) · [Rà soát quyền từng nguồn và Aura](docs/SOURCE_STORAGE_REVIEW.md) · [Neo4j preflight](reports/research_execution/final_knowledge_graph/neo4j_preflight.json) · [Kết quả browser](reports/research_execution/final_knowledge_graph/browser_integration.json)

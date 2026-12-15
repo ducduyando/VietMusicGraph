@@ -1,0 +1,24 @@
+{
+  "script_sha256": "aab0d6ae89949f76fca065ea26b1ad2e88d300a0497ddb531a7db44cc73d432c",
+  "reference": {
+    "sha256": "597bc822b72b755548d75465064ff49ac8740588ca96b5f857f5d9c66c319216",
+    "samples": 7,
+    "source_overlap_with_development_and_previous_heldout": 0,
+    "selection": "purposive existing corpus excerpts, labels created before inference",
+    "annotation": "AI-assisted exact spans and relation labels; typed exact catalog matches for resolved IDs; no human verification"
+  },
+  "catalogue_sha256": "6a301e81a8b48d01a3d7197b3ca3d4aee23dd0c2440a1ed0fafdcb0c88d5c4cc",
+  "development_sha256": "e0db2f8a394f154b7de9b8ef4f1c205cb56f52a12d7b0647f94621c5014aa6a2",
+  "cached_development_sha256": "98bb30bb6de766107550d2bb2128286273a0484ccfade33bb7f0c6e831a2ebe6",
+  "model_revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "focus": [
+    "WROTE_EXCLUSIVELY_FOR",
+    "PERFORMED_WITH",
+    "MANAGED_BY",
+    "COACHED_BY"
+  ],
+  "pair_batch": 12,
+  "method": "fixed before test generation; one controlled comparison",
+  "published_runner_sha256": "e7f2ba3b927d77a6d7f398c26b12f0df7bdc4be699f941aa1c411c941c9814f6",
+  "published_runner_note": "Lint-only refactor after the single execution: replace the equivalent NER prompt lambda with a named function."
+}

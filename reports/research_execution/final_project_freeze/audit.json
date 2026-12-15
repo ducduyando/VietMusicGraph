@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "ner_returned:stop": 7,
+    "pairs_classified": 21,
+    "rejected_evidence": 8,
+    "no_relation": 8
+  },
+  "model": {
+    "model": "qwen2.5:3b-instruct-q4_K_M",
+    "revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "parameters": 3085938688,
+    "quantization": "Q4_K_M",
+    "architecture": "qwen2",
+    "weight_bytes": 1929912432,
+    "runtime": "Ollama",
+    "license": "Qwen Research License",
+    "runtime_version": "0.40.19"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 20261209,
+    "num_ctx": 4096,
+    "num_predict": 1100
+  }
+}
