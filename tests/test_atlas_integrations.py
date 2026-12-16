@@ -31,6 +31,13 @@ class AtlasIntegrationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid 9Router completion"):
             RouterModel("http://localhost:20128/v1", "router/alias", "").generate("Test", {})
 
+    @patch("app.backend.router_model.requests.post")
+    def test_router_does_not_report_an_unconfirmed_luna_model(self, post):
+        post.return_value = Mock(ok=True, is_redirect=False)
+        post.return_value.json.return_value = {"choices": [{"message": {"content": '{"presentation":"direct"}'}}]}
+        router = RouterModel("http://127.0.0.1:20128/v1", "cx/gpt-6-luna", "test-secret")
+        self.assertIsNone(router.generate("Test", {})["model"])
+
     @patch("app.backend.portraits.requests.get")
     def test_portrait_requires_artist_id_and_apple_image_host(self, get):
         self.addCleanup(_apple_music_image.cache_clear)

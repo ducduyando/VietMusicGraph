@@ -65,6 +65,6 @@ class RouterModel:
         return {
             "text": message,
             "finish_reason": choice.get("finish_reason"),
-            "model": payload.get("model", self.model),
+            "model": payload.get("model"),
             "latency_seconds": perf_counter() - started,
         }

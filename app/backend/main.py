@@ -47,7 +47,7 @@ Snapshot = Literal[
     "G0", "G2", "G2_IMPROVED", "G2_TOPIC", "knowledge_graph", "expanded_research", "neo4j_primary"
 ]
 DEFAULT_SNAPSHOT = (
-    expanded.NAME if expanded.enabled() else neo4j_primary.NAME if neo4j_primary.enabled() else "knowledge_graph"
+    neo4j_primary.NAME if neo4j_primary.enabled() else expanded.NAME if expanded.enabled() else "knowledge_graph"
 )
 Policy = Literal["strict", "working"]
 Projection = Literal[
@@ -877,12 +877,13 @@ def chat(body: ChatRequest):
                 if routed["execution_mode"] == "slm_verified_verbalization":
                     result = routed
                     result["llm_provider"] = "9Router"
-                    result["router_model"] = router_model.model
+                    result["router_model"] = routed.get("model")
+                    result["router_requested_model"] = router_model.model
                 else:
                     fallback_reason = routed.get("generation_status") or routed["execution_mode"]
             except (OSError, ValueError, TypeError, requests.RequestException) as error:
                 fallback_reason = type(error).__name__
-                LOGGER.info("Using deterministic QA because the 9Router request failed")
+                LOGGER.info("9Router unavailable. Trying the configured fallback")
         if result is None and tag and INFERENCE_LOCK.acquire(blocking=False):
             try:
                 with file_lock(DATA_ROOT / "data/cache/ollama-inference.lock", timeout=0):

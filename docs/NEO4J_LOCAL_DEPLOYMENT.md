@@ -12,18 +12,21 @@ $env:VMG_APP_DATA_ROOT = 'E:/VietMusicGraph'
 .\app\start.ps1 -Port 8051 -ExpandedAtlas 'E:/VietMusicGraph/results/atlas-handover-b357b6c/vmg-v2-002' -Neo4jReceipt 'reports/neo4j_local/readback.json'
 ```
 
-Open the [local demo](http://127.0.0.1:8051/). With `-ExpandedAtlas`, the page and API default to the full merged snapshot in memory. To query the licensed Neo4j namespace, select **Neo4j cục bộ** in the scope menu or pass `snapshot=neo4j_primary` to the API. A missing or mismatched database namespace returns an error in Neo4j mode. The launcher binds to loopback and disables request logging for the local research environment.
+Open the [local demo](http://127.0.0.1:8051/). With `-Neo4jReceipt`, the page and API default to the Neo4j namespace identified by that receipt. `-ExpandedAtlas` supplies the companion archive used to verify the database namespace and resolve displays and citations. The scope menu also exposes the expanded research graph as a separate in-memory mode. A missing or mismatched database namespace returns an error in Neo4j mode. The launcher binds to loopback and disables request logging for the local research environment.
 
-For the Atlas Luna chatbot, configure `VMG_APP_9ROUTER_BASE_URL=http://127.0.0.1:20128/v1`, `VMG_APP_9ROUTER_MODEL=cx/gpt-6-luna` and the local gateway API key outside Git. In the combined demo, 9Router handles only the licensed Neo4j graph and receives no retrieval context from the local corpus. The expanded in-memory graph uses the local model. The chat identifies Luna only after a verified Luna response. If the provider rejects the request, the pinned local Qwen model can answer from the same graph.
+For the Atlas Luna chatbot, configure `VMG_APP_9ROUTER_BASE_URL=http://127.0.0.1:20128/v1`, `VMG_APP_9ROUTER_MODEL=cx/gpt-6-luna` and `VMG_APP_9ROUTER_API_KEY` outside Git. The licensed Neo4j deployment builds the answer from the database graph and sends a grounded answer for phrasing. The local corpus is excluded from this route. The chat uses the model ID returned by the gateway for provider attribution. If the provider rejects the request, the pinned local Qwen model can answer from the same graph. In the December 16, 2026 check, the authenticated gateway advertised Luna and its completion returned HTTP 503 with an upstream usage-limit error.
 
 ## Import and verify
 
 ```powershell
 .venv/Scripts/python.exe scripts/import_expanded_neo4j_subset.py --baseline E:/VietMusicGraph/results/G3-semantic-corrected --atlas E:/VietMusicGraph/results/atlas-handover-b357b6c/vmg-v2-002 --experiment reports/integration/atlas_credit_correction/experiment_manifest.json --policy configs/source_rights.yaml --output results/neo4j-primary-reimport
+.venv/Scripts/python.exe scripts/readback_atlas_neo4j.py --receipt reports/neo4j_local/readback.json --output results/neo4j-primary-live-readback.json
 .venv/Scripts/python.exe scripts/smoke_neo4j_primary.py --url http://127.0.0.1:8051 --receipt reports/neo4j_local/readback.json --output results/neo4j-primary-smoke.json
 ```
 
 The importer writes up to 500 records per UNWIND command inside an atomic transaction. It creates scoped node, receipt and relationship constraints and a scoped node kind index. An independent read transaction verifies every row and a two-hop path before the namespace receipt is published. Use the exact namespace in the receipt for [independent Cypher queries](../queries/cypher/knowledge_graph_subset_readback.cypher).
+
+The December 16, 2026 deployment check confirmed **1,445 nodes, 3,867 relationships, 14 relationship types** and a two-hop path by direct Cypher. Chromium exercised the same Neo4j scope through the dashboard, Search, Artist 360, Graph Explorer, PageRank and GraphRAG. The live chatbot answered using local `qwen2.5:3b-instruct-q4_K_M` and returned two citations.
 
 ## What is required for full deployment
 

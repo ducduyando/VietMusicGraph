@@ -29,6 +29,9 @@ def run(url, receipt):
         assert statistics["snapshot"] == "neo4j_primary"
         assert statistics["snapshot_id"] == scoped["scope"]
         assert (statistics["nodes"], statistics["relationships"]) == (expected["nodes"], expected["edges"])
+        if defaults["snapshot"] == "neo4j_primary":
+            implicit = page.request.get(f"{url}/api/v1/graph/statistics").json()
+            assert implicit["snapshot_id"] == scoped["scope"]
         assert page.request.get(f"{url}/api/v1/graph/nodes/unknown", params=params).status == 404
         page.locator("#search-open").click()
         page.locator("#search-field").fill("Negav")
@@ -64,6 +67,7 @@ def run(url, receipt):
         page.get_by_role("button", name="Xem căn cứ").click()
         expect(page.locator(".chat-proof a[href^='https:']").first).to_be_visible()
         assert not errors, errors
+    model = result.get("model")
     return {
         "status": "pass",
         "snapshot": "neo4j_primary",
@@ -74,7 +78,7 @@ def run(url, receipt):
         "live_cypher_path_hops": path["hops"],
         "chat_mode": result["execution_mode"],
         "chat_sources": len(result["sources"]),
-        "chat_model": result.get("model", {}).get("model"),
+        "chat_model": model.get("model") if isinstance(model, dict) else model,
         "chat_provider": result.get("llm_provider") or "local_model",
         "router_fallback_reason": result.get("fallback_reason"),
         "checks": [
