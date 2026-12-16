@@ -118,6 +118,27 @@ def supported_training_pairs(path, windows, development_docs):
             yield features(text, creator, beneficiary), f"{direction}_WROTE_EXCLUSIVELY_FOR"
 
 
+def news_training_pairs(manifest, cache):
+    for record in read_json(manifest):
+        document = read_json(cache / f"{record['source_id']}.json")
+        text = document["paragraphs"][record["paragraph"]]
+        if (
+            record["split"] != "development"
+            or document["event"] != record["event"]
+            or document["url"] != record["source_url"]
+            or text_sha256(text.encode()).hexdigest() != record["text_sha256"]
+        ):
+            raise ValueError(f"Unverified news evidence: {record['source_id']}")
+        source, target = record["artist_pair"]
+        if any(not 0 <= start < end <= len(text) for start, end in (source, target)):
+            raise ValueError(f"Invalid span in {record['source_id']}")
+        creator, beneficiary = [
+            {"start": a, "end": b, "type": "Artist", "id": str(a)} for a, b in (source, target)
+        ]
+        direction = "F" if source < target else "R"
+        yield features(text, creator, beneficiary), f"{direction}_WROTE_EXCLUSIVELY_FOR"
+
+
 class FocalPairModel:
     """Fit a weighted softmax with optional model-mined negative pairs."""
 
@@ -188,7 +209,11 @@ def main():
     parser.add_argument("--two-stage", action="store_true")
     parser.add_argument("--loss", choices=("logistic", "weighted", "focal"), default="logistic")
     parser.add_argument("--hard-negatives", action="store_true")
+    parser.add_argument("--news-development", type=Path)
+    parser.add_argument("--news-cache", type=Path)
     args = parser.parse_args()
+    if bool(args.news_development) != bool(args.news_cache):
+        parser.error("--news-development and --news-cache must be used together")
     if args.two_stage and args.loss != "logistic":
         parser.error("--two-stage requires logistic loss")
     if args.hard_negatives and args.loss == "logistic":
@@ -215,6 +240,10 @@ def main():
     model = make_pipeline(
         DictVectorizer(), LogisticRegression(max_iter=500, random_state=20261216, class_weight="balanced")
     )
+    if args.news_development:
+        for feature_row, label in news_training_pairs(args.news_development, args.news_cache):
+            x.append(feature_row)
+            y.append(label)
     detector = None
     if args.loss != "logistic":
         model = FocalPairModel(gamma=2 if args.loss == "focal" else 0).fit(x, y, args.hard_negatives)
@@ -256,6 +285,7 @@ def main():
             "test_scored": False,
             "two_stage": args.two_stage,
             "loss": args.loss,
+            "news_development_sha256": sha256(args.news_development) if args.news_development else None,
             "hard_negatives": args.hard_negatives,
             "exclusive_development_sha256": sha256(args.exclusive_development)
             if args.exclusive_development

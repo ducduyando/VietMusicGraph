@@ -1,0 +1,38 @@
+[
+  {
+    "source_id": "75a404868e13172a",
+    "event": "loi-yeu-cho-con",
+    "source_url": "https://thanhnien.vn/trung-ta-phuong-mai-hat-ve-tinh-mau-tu-trong-mv-moi-18526101907260786.htm",
+    "split": "development",
+    "paragraph": 0,
+    "text_sha256": "5db5637186d0ac957d990a4781c4589eaba63f2693745d24315b0c9a860b32cb",
+    "artist_pair": [
+      [
+        174,
+        183
+      ],
+      [
+        68,
+        78
+      ]
+    ]
+  },
+  {
+    "source_id": "38b04a43f74a11c3",
+    "event": "dear-memory-sketch-a-rose",
+    "source_url": "https://thanhnien.vn/sketch-a-rose-cua-ha-anh-tuan-hon-ca-nhung-ban-tinh-ca-18525030922292564.htm",
+    "split": "development",
+    "paragraph": 4,
+    "text_sha256": "899d3e4a74bdff8f0b774baceac2903038e607f7a8f58b36c14d0dea9560513f",
+    "artist_pair": [
+      [
+        26,
+        32
+      ],
+      [
+        364,
+        375
+      ]
+    ]
+  }
+]

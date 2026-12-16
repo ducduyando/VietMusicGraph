@@ -1,0 +1,21 @@
+{
+  "training_pairs": {
+    "NO_RELATION": 2944,
+    "F_PERFORMED_WITH": 37,
+    "R_COACHED_BY": 2,
+    "F_COACHED_BY": 5,
+    "R_MANAGED_BY": 1,
+    "F_MANAGED_BY": 1,
+    "R_WROTE_EXCLUSIVELY_FOR": 3,
+    "F_WROTE_EXCLUSIVELY_FOR": 2
+  },
+  "test_scored": false,
+  "two_stage": false,
+  "loss": "focal",
+  "news_development_sha256": "732810e426ece86082c26d7da7d24d6dfb537c828c099a2fd124bdb334388b76",
+  "hard_negatives": true,
+  "exclusive_development_sha256": "83fb2f64e9175c9a5177c7cf90501f13181c59231ec59fe07b0cbfb17828b957",
+  "parent_selection_sha256": "45aa2a6753200318225cf4560be527e32b648ddf1e5b46f89cd4f4e86f2efba6",
+  "runner_sha256": "6502f46d5aa2d5c443d9c47b678c0eb3daeae214e2fe58c7056ab06ec03337e0",
+  "seed": 20261216
+}

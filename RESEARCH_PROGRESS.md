@@ -88,3 +88,11 @@ Fine-tuned the last XLM-R encoder block plus a BIO head on the 100 development p
 Compared weighted cross-entropy and focal loss (gamma 2) for directed schema-filtered pairs. Both focused on model-mined hard negatives after two warm-up epochs. Both replacements had exact-span F1 of 0% on predicted and oracle endpoints at every tested threshold. Both additive arms tied iter06 at 90.91%. The fit used the original three supplemental exclusive-writing pairs, and coverage is still sparse. No new test score was generated.
 
 Private caches and model checkpoints were kept off Git. The aggregate results and source URL queue are in `reports/research_execution/extraction_generalization/20261216_followup/`.
+
+### Checkpoint continuation and development-only evidence
+
+Resumed the XLM-R layer and head weights, restarted the optimizer, lowered the outside-tag weight to 0.25 and trained for two more epochs. Thresholds 0.30 through 0.85 all tied span-only on validation, including 246/343 unseen Artist/Song exact hits. Keep the 0.25 span reranker with the iter06 linker and relation stage as the validation candidate. The fine-tuned variants gained no validation benefit over that candidate.
+
+Moved two news events to development only. Thanh Nien reports the composition commissioned for Phuong Mai; [People's Army Newspaper](https://www.qdnd.vn/van-hoa/doi-song/ca-si-phuong-mai-nhan-gui-yeu-thuong-qua-loi-yeu-cho-con-1061187) independently identifies the composer and performer. The second article covers Dear, Memory; [Voice of Vietnam](https://vov.gov.vn/ha-anh-tuan-trinh-lang-ca-khuc-do-huyen-thoai-duong-cam-yiruma-sang-tac-dtnew-1068733) identifies Yiruma as composer. Both cases are scoped to the documented works. Added two directed positive pairs by exact offsets and ran focal loss with hard-negative mining again. The validation outcomes remained unchanged. Exclude both events and their alternate accounts from the independent test.
+
+The source queue now distinguishes the development-only events, the article withheld for suspected repeat roster facts, and failed fetches. Fifteen documents still need event adjudication and complete reference labels. Frozen graphs, downstream experiments and application code are outside the research commits. The independent benchmark remains unscored.
