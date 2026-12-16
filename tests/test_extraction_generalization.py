@@ -28,3 +28,14 @@ class ExtractionGeneralizationTests(unittest.TestCase):
         features = span_features(text, (1, 4, "Song"), {"rules"})
         self.assertTrue(features["left_quote"])
         self.assertTrue(features["right_quote"])
+
+    def test_independent_annotation_shorthand_preserves_management_direction(self):
+        from evaluate_independent_extraction import annotation_block
+
+        annotation = annotation_block(
+            ["A:Artist One;Artist Two", "O:Company", "M*:Artist One;Artist Two;Company"]
+        )
+        self.assertEqual(
+            annotation["R"],
+            [["MANAGED_BY", "Artist One", "Company"], ["MANAGED_BY", "Artist Two", "Company"]],
+        )

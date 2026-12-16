@@ -1,0 +1,9 @@
+﻿{
+  "excluded_documents": {
+    "b75a87aadbc7e2f9": "Historical Wikipedia revision 75831830 already records Dương Domic's IF Entertainment affiliation.",
+    "5bdd188082d8fc5e": "The broadcast covered a live rendition of Mục hạ vô nhân. Historical Wikipedia revisions 75857352 and 75862579 already record the three credited performers for that title."
+  },
+  "supplemental_documents": ["4bc037803dbeac3f", "65b1abf3d4ff5149", "4389c994200a489b"],
+  "decision_stage": "Document-content audit before reading any predictions or scores",
+  "cohort_policy": "Keep the initial locked cohort for transparency. Use the follow-up source-screened cohort for the threshold decision. Remove an entire source document for each confirmed overlapping fact. Keep checkpoint, settings and scoring identical."
+}
