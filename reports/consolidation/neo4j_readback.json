@@ -1,0 +1,100 @@
+{
+  "scope": "vmg-licensed-minimal-647a387f244141dcb99e",
+  "snapshot": "atlas-recording-credit-correction",
+  "projection_digest": "647a387f244141dcb99ec073f07f2dc4efe2ee61eb04f488f5cd216063c4264c",
+  "readback": {
+    "nodes": 1063,
+    "edges": 1799,
+    "relation_types": 10
+  },
+  "missing": {
+    "nodes": 35734,
+    "edges": 52392,
+    "relation_types": 7
+  },
+  "per_predicate": {
+    "AFFILIATED_WITH": {
+      "imported": 185,
+      "candidate": 310
+    },
+    "COACHED_BY": {
+      "imported": 6,
+      "candidate": 131
+    },
+    "COACH_IN": {
+      "imported": 1,
+      "candidate": 16
+    },
+    "CONTAINS": {
+      "imported": 177,
+      "candidate": 20131
+    },
+    "CONTESTANT_IN": {
+      "imported": 146,
+      "candidate": 225
+    },
+    "FEATURED_ON": {
+      "imported": 0,
+      "candidate": 2393
+    },
+    "HAS_GENRE": {
+      "imported": 1163,
+      "candidate": 3655
+    },
+    "JUDGE_IN": {
+      "imported": 0,
+      "candidate": 7
+    },
+    "MANAGED_BY": {
+      "imported": 0,
+      "candidate": 8
+    },
+    "MEMBER_OF": {
+      "imported": 0,
+      "candidate": 2
+    },
+    "PERFORMED": {
+      "imported": 96,
+      "candidate": 26870
+    },
+    "PERFORMED_WITH": {
+      "imported": 1,
+      "candidate": 11
+    },
+    "PRODUCED": {
+      "imported": 0,
+      "candidate": 2
+    },
+    "RELEASED": {
+      "imported": 0,
+      "candidate": 345
+    },
+    "SIGNED_TO_LABEL": {
+      "imported": 0,
+      "candidate": 60
+    },
+    "STAGE_OF": {
+      "imported": 23,
+      "candidate": 23
+    },
+    "WROTE_EXCLUSIVELY_FOR": {
+      "imported": 1,
+      "candidate": 2
+    }
+  },
+  "edge_exclusions": {
+    "itunes:kg_storage: no established applicable permission": 917,
+    "apple_music:kg_storage: no established applicable permission": 1080,
+    "Graph includes relationships pending durable-storage or attribution review": 50327,
+    "Graph includes a node without source provenance": 68
+  },
+  "multi_hop": {
+    "hops": 2
+  },
+  "all_scoped_rows_match": true,
+  "candidate": {
+    "nodes": 36797,
+    "edges": 54191,
+    "relation_types": 17
+  }
+}

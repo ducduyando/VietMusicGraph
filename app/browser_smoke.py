@@ -8,9 +8,9 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
-def smoke(url, output):
+def smoke(url, output, channel=None):
     output.mkdir(parents=True, exist_ok=True)
-    with sync_playwright() as playwright, playwright.chromium.launch() as browser:
+    with sync_playwright() as playwright, playwright.chromium.launch(channel=channel) as browser:
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         errors, api_errors, console_errors, network_failures = [], [], [], []
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -75,6 +75,10 @@ def smoke(url, output):
         expect(page.locator(".inspector a[href^='https:']").first).to_be_visible()
         page.locator('[data-tab="atlas"]').click()
         expect(page.get_by_role("heading", name="So sánh mạng")).to_be_visible()
+        expanded = page.request.get(f"{url}/api/v1/analytics/atlas-experiment")
+        assert expanded.ok and expanded.json()["scope"] == "research_aggregates"
+        expect(page.get_by_role("heading", name="Đồ thị mở rộng")).to_be_visible()
+        expect(page.get_by_text("Cạnh ứng viên (strict)", exact=False)).to_be_visible()
         expect(page.locator("#ranks .rank-row").first).to_be_visible()
         page.locator("#metric").select_option("core")
         with page.expect_response(lambda r: "/analytics/rankings?" in r.url and "min_core=2" in r.url):
@@ -111,6 +115,7 @@ def smoke(url, output):
         mobile.screenshot(path=output / "discover-mobile.png", full_page=True)
         assert not errors, errors
         assert not api_errors, api_errors
+        assert not console_errors, console_errors
     report = {
         "status": "pass",
         "checks": [
@@ -121,6 +126,7 @@ def smoke(url, output):
             "pagerank",
             "core",
             "communities",
+            "expanded_aggregates",
             "chat",
             "mobile",
         ],
@@ -144,5 +150,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--output", type=Path, default=Path("results/application"))
+    parser.add_argument("--channel", choices=("chrome", "msedge"))
     args = parser.parse_args()
-    print(json.dumps(smoke(args.url.rstrip("/"), args.output)))
+    print(json.dumps(smoke(args.url.rstrip("/"), args.output, args.channel)))

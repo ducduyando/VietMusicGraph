@@ -1,8 +1,8 @@
 # VietMusicGraph | Tổng hợp kết quả nghiên cứu cuối
 
-**Bản khóa 16/12/2026.** Đây là nguồn số liệu hiện hành để viết báo cáo. Các tài liệu và figure từ những lần chạy trước là hồ sơ lịch sử. Không dùng chúng làm số liệu hiện hành của Knowledge Graph.
+**Bản khóa kỹ thuật 16/12/2026.** Đây là nguồn tổng hợp số liệu hiện hành để viết báo cáo và slide. [Danh mục bảng và hình](REPORT_ASSET_INDEX.md) ghi phạm vi và đường dẫn cho từng artifact.
 
-**Nghiệm thu nghiên cứu cục bộ:** Knowledge Graph chính thức đạt cả ba ngưỡng quy mô và vượt 90% trong đánh giá AI-assisted. SNA, GraphRAG, ablation và kiểm tra ứng dụng đã chạy lại trên đúng snapshot. Neo4j đã nạp và kiểm chứng tập con đủ quyền; nghiệm thu lưu trữ toàn bộ vẫn ở mức PARTIAL. Tên phiên bản cũ vẫn hiện ở vài nhãn được viết trực tiếp trong frontend đã đóng băng.
+**Nghiệm thu nghiên cứu cục bộ.** Đồ thị mở rộng là bộ dữ liệu hợp nhất chốt cho thực nghiệm mở rộng. Nó đạt quy mô nhưng chưa chứng minh Edge Precision trên 90%. Knowledge Graph đã kiểm chứng vẫn là dữ liệu tương tác của demo. Demo hiển thị riêng kết quả tổng hợp của đồ thị mở rộng. Neo4j đã nạp và đọc lại tập con được cấp quyền, nên nghiệm thu lưu trữ toàn bộ ở mức PARTIAL. [Acceptance matrix](reports/consolidation/acceptance_matrix.csv)
 
 ## Dữ liệu và chất lượng Knowledge Graph
 
@@ -135,3 +135,22 @@ The full Atlas archive has now been received and verified. Private in-memory rec
 The corrected, in-memory Atlas candidate has **36,797 nodes and 54,191 candidate edges**. Its working music-credit projection has **2,344 artist pairs and 771 isolates**, compared with **306 pairs and 1,018 isolates** in the previous integration trial and **2,658 pairs and 740 isolates** in the original Atlas projection. The candidate strict projection has **280 pairs**. On the same 43 historical questions, deterministic QA scored **52.92% F1** after correction, compared with **60.29%** in the previous trial and **65.32%** on the official historical run. These are conditional candidate measurements. The published graph quality estimates apply to the frozen Knowledge Graph. [Corrected aggregate results](reports/integration/atlas_credit_correction/)
 
 The corrected working music-credit network has a 340-artist largest component and maximum k-core of 20. Its degree-preserving small-world sigma is **2.614** (95% bootstrap interval 2.602–2.625), versus **1.299** on the frozen network. M0–M6 and seven ablations each completed all 43 questions. M6 answer F1 is **52.92%** versus **67.65%** on the frozen graph. Removing multi-hop retrieval reduces candidate F1 to **34.70%**. The benchmark still uses the historical reference answers. [Small-world results](reports/integration/atlas_credit_correction/small_world.csv) · [GraphRAG and ablation comparison](reports/integration/atlas_credit_correction/qa_historical_comparison.csv)
+
+### Phạm vi và chất lượng đồ thị mở rộng
+
+Đồ thị mở rộng có **36.797 nút** (1.126 Artist, 29.565 Song, 5.849 Album hoặc stage, 10 Competition, 84 Collective, 108 Genre và 55 Organization). Có **54.191 cạnh ứng viên working**, gồm **45.547 strict** và **8.644 chỉ thuộc working**. Có **17 loại quan hệ** và **6.997 assertion discovery** giữ ngoài số cạnh working. [Thống kê](reports/consolidation/dataset_statistics.csv) · [Manifest](reports/consolidation/expanded_manifest.json)
+
+| Mẫu ngẫu nhiên | Correct | Incorrect | Uncertain | Tỷ lệ xác nhận | Wilson 95% CI |
+|---|---:|---:|---:|---:|---:|
+| Edge Precision · working | 169 | 0 | 31 | **84,50%** | 78,84–88,86% |
+| Edge Precision · strict | 139 | 0 | 25 | **84,76%** | 78,46–89,46% |
+| Cạnh chỉ thuộc working | 30 | 0 | 6 | **83,33%** | 68,11–92,13% |
+| Entity Accuracy | 99 | 0 | 1 | **99,00%** | 94,55–99,82% |
+
+Seed 20261216 khóa 200 cạnh và 100 thực thể của đúng ứng viên đã chạy SNA và GraphRAG. Chấm hỗ trợ AI bằng dữ liệu catalog truy vấn theo ID và revision Wikipedia của mẫu. Kiểm tra tên, ID, loại, chiều và vai trò khi nguồn hiển thị đủ dữ kiện. Ca chưa xác minh được nằm trong Uncertain và tính vào mẫu số. Không có nhãn Incorrect trong lượt chấm này, trong khi 31 cạnh vẫn chưa được xác lập. Một mẫu phân tầng bổ sung gồm 100 cạnh Atlas dùng để chẩn đoán. Tỷ lệ theo nhóm nhỏ có khoảng tin cậy rộng. 20/31 cạnh working chưa xác nhận thuộc PERFORMED. Hai bảng chất lượng có phạm vi và quy trình khác nhau, vì vậy mức chênh lệch không tự chứng minh đồ thị mở rộng có nhiều cạnh sai hơn. [CSV chất lượng](reports/consolidation/quality_metrics.csv) · [Hình](reports/consolidation/quality_comparison.pdf)
+
+### Nghiệm thu kỹ thuật và giới hạn
+
+- Neo4j lưu tập con mở rộng **1.063 nút, 1.799 cạnh và 10 loại quan hệ**. Phiên đọc Cypher độc lập so khớp mọi hàng trong tập con và kiểm tra **2 hop**. Còn **35.734 nút, 52.392 cạnh và 7 loại quan hệ** ngoài Neo4j. Tập con đã kiểm chứng trước đó giữ namespace riêng. [Biên bản Neo4j](reports/consolidation/neo4j_readback.json)
+- Demo phục vụ Knowledge Graph đã kiểm chứng cho dashboard, hồ sơ nghệ sĩ, tìm kiếm, explorer, xếp hạng, cộng đồng, k-core và GraphRAG. Trang Atlas hiển thị chỉ số mở rộng từ manifest đã đối chiếu checksum. Lượt smoke Chromium chạy Qwen2.5-3B thật và xác nhận câu trả lời có hai nguồn cùng một đường 2 hop. [Biên bản demo](reports/consolidation/browser_smoke.json)
+- Các mục tiêu NER, EL, RE exact-span và Edge Precision trên đồ thị mở rộng vẫn chưa đạt. Benchmark GraphRAG có 43 câu tham chiếu lịch sử. Quyền lưu toàn bộ catalog và bản preview cha Atlas còn thiếu. [Tái lập](docs/REPRODUCIBILITY.md) · [Acceptance matrix](reports/consolidation/acceptance_matrix.csv)

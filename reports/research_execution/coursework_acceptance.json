@@ -219,16 +219,23 @@
       "re_exact_micro_f1": 0.2777777777777778
     },
     "full_atlas_integration": {
-      "status": "BLOCKED",
-      "limitation": "Full Atlas verified and reconciled in memory. Exact parent preview and authorization for persistent derivatives remain pending.",
-      "trial": {
-        "nodes": 6567,
-        "edges": 7728,
-        "predicates": 17,
-        "quality_scored": false
-      },
-      "evidence": "INTEGRATION_REPORT.md#full-atlas-archive-received",
-      "diagnostic": "reports/integration/atlas_full_diagnostic.json"
+      "status": "RESEARCH_COMPLETE_PARTIAL_DEPLOYMENT",
+      "scope": "Corrected expanded graph processed in memory",
+      "nodes": 36797,
+      "candidate_edges": 54191,
+      "relation_types": 17,
+      "quality_metrics": "reports/consolidation/quality_metrics.csv",
+      "neo4j": "reports/consolidation/neo4j_readback.json",
+      "limitation": "Expanded edge precision over 90% not demonstrated; full persistence and per-record demo still restricted."
     }
+  },
+  "consolidated_acceptance": {
+    "matrix": "reports/consolidation/acceptance_matrix.csv",
+    "summary": "FINAL_RESEARCH_SUMMARY.md",
+    "status": "TECHNICAL_FREEZE_PARTIAL",
+    "expanded_graph_quality": "NOT_DEMONSTRATED",
+    "expanded_neo4j": "PARTIAL",
+    "verified_graph_quality": "PASS",
+    "per_record_expanded_demo": "BLOCKED"
   }
 }

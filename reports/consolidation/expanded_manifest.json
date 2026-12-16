@@ -1,0 +1,60 @@
+{
+  "candidate_sha256": "f1ac33941df5fae579c2242d7b3e2a88a2ef098952b6abf91f567e1442830b03",
+  "parents": {
+    "baseline": "fcae81f6c2591a8818e8a401e018136d63771bd66139fcdcbd0116105318207a",
+    "atlas": "d7545755df46200b4b70a6588bc049e86e39ba2f5a77eba431473ebe4beba29a"
+  },
+  "nodes_by_type": {
+    "Competition": 10,
+    "Artist": 1126,
+    "Collective": 84,
+    "Album": 5849,
+    "Song": 29565,
+    "Genre": 108,
+    "Organization": 55
+  },
+  "edges_by_predicate": {
+    "COACH_IN": 16,
+    "JUDGE_IN": 7,
+    "CONTESTANT_IN": 225,
+    "COACHED_BY": 131,
+    "AFFILIATED_WITH": 310,
+    "STAGE_OF": 23,
+    "CONTAINS": 20131,
+    "PERFORMED": 26870,
+    "FEATURED_ON": 2393,
+    "RELEASED": 345,
+    "PRODUCED": 2,
+    "HAS_GENRE": 3655,
+    "SIGNED_TO_LABEL": 60,
+    "MEMBER_OF": 2,
+    "PERFORMED_WITH": 11,
+    "MANAGED_BY": 8,
+    "WROTE_EXCLUSIVELY_FOR": 2
+  },
+  "edge_eligibility": {
+    "strict": 45547,
+    "working_only": 8644
+  },
+  "discovery_assertions": 6997,
+  "discovery_by_reason": {
+    "catalog_credit_without_verified_role": 4661,
+    "discovery_or_unreviewed_inference": 2263,
+    "recording_credit_not_corroborated": 73
+  },
+  "sample": {
+    "seed": 20261216,
+    "edge_lock": "a2ba8f344cea7d758a2df53ff2c3cde49085350d533303bfb2a9a694ff3d02ef",
+    "entity_lock": "47929123483cf9d28f622d5ea756d942dbd5a108f9b162123d91e602aa55bdf5",
+    "stratified_lock": "d342eebc59092419f879506a39d1b1121da3b2420f82ad0b43edf7c9f813bf15"
+  },
+  "source_verification": {
+    "missing_apple_ids_before_lookup": 513,
+    "failed_lookup_batches": 0,
+    "live_lookup_enabled": true,
+    "wikipedia_pages_available": 72,
+    "failed_wikipedia_revision_requests": 0
+  },
+  "review_protocol": "Automated AI-assisted matching to independent source records; unresolved counted in denominator",
+  "scope": "in-memory research candidate"
+}

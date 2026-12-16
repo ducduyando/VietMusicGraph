@@ -176,18 +176,24 @@ def run(args):
     if manifest["id"] != "G3-semantic-corrected":
         raise ValueError("Expected the official snapshot")
     preview = read_preview(args.snapshot / "preview.json")
-    policy = UsagePolicy.load(args.policy)
+    return import_verified_preview(
+        preview, manifest["id"], manifest["checksums"]["preview.json"], args.policy, args.output
+    )
+
+
+def import_verified_preview(preview, snapshot_id, snapshot_digest, policy_path, output):
+    policy = UsagePolicy.load(policy_path)
     nodes, edges, exclusions = project(preview, policy)
     data = {
-        "parent": manifest["id"],
-        "parent_sha256": manifest["checksums"]["preview.json"],
-        "policy_sha256": sha256(args.policy),
+        "parent": snapshot_id,
+        "parent_sha256": snapshot_digest,
+        "policy_sha256": sha256(policy_path),
         "nodes": nodes,
         "edges": edges,
     }
     digest = hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     scope = "vmg-licensed-minimal-" + digest[:20]
-    atomic_json(args.output / "authorized_subset.json", {**data, "scope": scope, "sha256": digest})
+    atomic_json(output / "authorized_subset.json", {**data, "scope": scope, "sha256": digest})
     with GraphDatabase.driver(
         "bolt://127.0.0.1:17687", auth=(os.environ["NEO4J_USERNAME"], os.environ["NEO4J_PASSWORD"])
     ) as driver:
@@ -207,7 +213,7 @@ def run(args):
     official = Counter(row["relation"] for row in preview["edges"])
     receipt = {
         "scope": scope,
-        "snapshot": manifest["id"],
+        "snapshot": snapshot_id,
         "projection_digest": digest,
         "official": {
             "nodes": len(preview["nodes"]),
@@ -225,8 +231,9 @@ def run(args):
         "multi_hop": path,
         "all_scoped_rows_match": True,
     }
-    atomic_json(args.output / "readback.json", receipt)
-    print(json.dumps(receipt, ensure_ascii=False))
+    atomic_json(output / "readback.json", receipt)
+    print(json.dumps({**receipt, "multi_hop": {"hops": path["hops"]}}, ensure_ascii=False))
+    return receipt
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 import requests
 
 from vietmusicgraph.knowledge_graph.schema import NODE_TYPES, SCHEMA
-from vietmusicgraph.core.io import file_lock
+from vietmusicgraph.core.io import file_lock, read_json
 
 from .final_network import PROJECTIONS, TABLES, FinalArtifactError
 from .neo4j_view import AuraReadError, aura_neighborhood
@@ -348,10 +348,32 @@ def snapshots():
 
 @router.get("/analytics/atlas-experiment")
 def atlas_experiment():
-    report = ROOT / "reports/integration/atlas_credit_correction/frontend_summary.json"
-    if not report.is_file():
-        raise HTTPException(404, "Chua co ket qua phan tich Atlas")
-    return FileResponse(report, media_type="application/json")
+    metrics = ROOT / "reports/integration/atlas_credit_correction"
+    consolidated = ROOT / "reports/consolidation"
+    try:
+        comparison = read_json(metrics / "frontend_summary.json")
+        experiment = read_json(metrics / "experiment_manifest.json")
+        expanded = read_json(consolidated / "expanded_manifest.json")
+    except (OSError, ValueError) as exc:
+        raise HTTPException(503, "Chưa có kết quả Atlas khớp snapshot.") from exc
+    if expanded.get("candidate_sha256") != experiment["qa_identity"]["candidate_sha256"]:
+        raise HTTPException(503, "Kết quả Atlas thuộc các snapshot khác nhau.")
+    baseline_digest = experiment["sna_identity"]["snapshots"]["G0"]["sha256"]
+    if _view("knowledge_graph").manifest["checksums"].get("preview.json") != baseline_digest:
+        raise HTTPException(503, "Knowledge Graph hiện tại không khớp mốc đối chiếu Atlas.")
+    strict, extra = (expanded["edge_eligibility"][k] for k in ("strict", "working_only"))
+    return {
+        **comparison,
+        "scope": "research_aggregates",
+        "label": "Đồ thị mở rộng",
+        "policy": "working",
+        "projection": "music_credit",
+        "nodes": sum(expanded["nodes_by_type"].values()),
+        "working_edges": strict + extra,
+        "strict_edges": strict,
+        "relation_types": len(expanded["edges_by_predicate"]),
+        "discovery_assertions": expanded["discovery_assertions"],
+    }
 
 
 @router.get("/graph/statistics")

@@ -67,7 +67,8 @@ def main():
         )
     history = Path(__file__).resolve().parents[1] / "reports" / "integration"
     previous_counts = read_json(history / "atlas_full_diagnostic.json")["candidate_graph"]
-    with (history / "atlas_conditional" / "topology.csv").open(encoding="utf-8", newline="") as stream:
+    archived = history.parent / "historical" / "atlas_initial_merge" / "topology.csv"
+    with archived.open(encoding="utf-8", newline="") as stream:
         for row in DictReader(stream):
             if row["graph"] == "atlas_candidate" and row["projection"] == "music_credit":
                 stats.append(

@@ -326,10 +326,15 @@ function atlasView(){
   main.append(experiment);
   api("analytics/atlas-experiment").then(result=>{
     if(!experiment.isConnected)return;
-    experiment.innerHTML=`<div class="section-head"><h2>Thử nghiệm Atlas mở rộng</h2></div>
-      <p>So sánh số cặp nghệ sĩ trong phép chiếu credit chung (working).</p>
+    experiment.innerHTML=`<div class="section-head"><h2>Đồ thị mở rộng</h2></div>
+      <p>Số liệu nghiên cứu tổng hợp. Tìm kiếm, bản đồ và chatbot sử dụng Knowledge Graph đã kiểm chứng.</p>
+      <div class="stat-pair"><div>Nút mở rộng<strong>${fmt(result.nodes)}</strong></div>
+      <div>Cạnh ứng viên (working)<strong>${fmt(result.working_edges)}</strong></div>
+      <div>Cạnh ứng viên (strict)<strong>${fmt(result.strict_edges)}</strong></div>
+      <div>Loại quan hệ<strong>${fmt(result.relation_types)}</strong></div></div>
+      <p>Số cặp nghệ sĩ trong phép chiếu credit chung (working).</p>
       <div class="stat-pair"><div>Knowledge Graph<strong>${fmt(result.official_credit_edges)}</strong></div>
-      <div>Ứng viên Atlas<strong>${fmt(result.candidate_credit_edges)}</strong></div></div>`;
+      <div>Đồ thị mở rộng<strong>${fmt(result.candidate_credit_edges)}</strong></div></div>`;
   }).catch(()=>{});
   const ranking=get("#ranks"), metric=get("#metric"), floor=get("#floor");
   let epoch=0;

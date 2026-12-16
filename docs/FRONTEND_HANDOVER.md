@@ -2,6 +2,8 @@
 
 FastAPI phục vụ Bản đồ Nhạc Việt và API chỉ đọc trên loopback. Cùng một Knowledge Graph chính thức được dùng cho hồ sơ nghệ sĩ, tìm kiếm, bằng chứng, phân tích mạng và chatbot. Bảng mạng được kiểm tra checksum và liên kết với đúng manifest snapshot.
 
+Trang Atlas lấy các chỉ số của đồ thị mở rộng từ `GET /api/v1/analytics/atlas-experiment`. Endpoint kiểm tra digest của lần chạy mở rộng và snapshot dùng làm mốc so sánh. API đọc từng bản ghi tiếp tục dùng Knowledge Graph đã kiểm chứng. [Kết quả và giới hạn](../FINAL_RESEARCH_SUMMARY.md#nghiệm-thu-kỹ-thuật-và-giới-hạn)
+
 ## Chạy trên Windows
 
 Chạy từ thư mục gốc checkout sau khi nhận bộ dữ liệu đã đóng băng.
