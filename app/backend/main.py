@@ -35,6 +35,7 @@ from .views import (
     projection_edges,
     revision_from_url,
     load,
+    network_overview,
     network_rows,
     public_evidence,
     score_graph,
@@ -433,6 +434,15 @@ def artists(
     limit: Annotated[int, Query(ge=1, le=35)] = 12,
 ):
     return _view(snapshot).search(q.strip(), "Artist", limit)
+
+
+@router.get("/explore/network")
+def explore_network(
+    snapshot: Snapshot = "knowledge_graph",
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
+):
+    return network_overview(_view(snapshot), policy, projection)
 
 
 @router.get("/artists/{id}")
