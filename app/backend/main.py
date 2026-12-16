@@ -14,7 +14,7 @@ import requests
 
 from vietmusicgraph.knowledge_graph.schema import NODE_TYPES, SCHEMA
 from vietmusicgraph.core.io import file_lock, read_json
-from . import expanded
+from . import expanded, neo4j_primary
 
 from .final_network import PROJECTIONS, TABLES, FinalArtifactError
 from .neo4j_view import AuraReadError, aura_neighborhood
@@ -42,7 +42,8 @@ from .views import (
     snapshot_path,
 )
 
-Snapshot = Literal["G0", "G2", "G2_IMPROVED", "G2_TOPIC", "knowledge_graph", "expanded_research"]
+Snapshot = Literal["G0", "G2", "G2_IMPROVED", "G2_TOPIC", "knowledge_graph", "expanded_research", "neo4j_primary"]
+DEFAULT_SNAPSHOT = neo4j_primary.NAME if neo4j_primary.enabled() else "knowledge_graph"
 Policy = Literal["strict", "working"]
 Projection = Literal[
     "music_credit",
@@ -122,7 +123,7 @@ class GraphPath(GraphSlice):
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=3, max_length=350)
-    snapshot: Snapshot = "knowledge_graph"
+    snapshot: Snapshot = DEFAULT_SNAPSHOT
     policy: Policy = "working"
     projection: Projection = "music_credit"
     max_hops: int = Field(default=4, ge=1, le=4)
@@ -131,7 +132,7 @@ class ChatRequest(BaseModel):
 def _view(snapshot):
     try:
         return load(snapshot)
-    except (OSError, ValueError, KeyError) as error:
+    except (OSError, ValueError, KeyError, RuntimeError) as error:
         raise HTTPException(503, "Snapshot chưa sẵn sàng hoặc chưa qua kiểm tra toàn vẹn.") from error
 
 
@@ -202,7 +203,7 @@ def _edge_lookup(view, identifier, policy):
 @router.get("/graph/nodes/{id}")
 def node_details(
     id: str,
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
@@ -232,7 +233,7 @@ def node_details(
 @router.get("/graph/edges/{id}")
 def edge_details(
     id: str,
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection | None = None,
 ):
@@ -257,7 +258,7 @@ def edge_details(
 
 
 @router.get("/analytics/projections")
-def projections(snapshot: Snapshot = "knowledge_graph", policy: Policy = "working"):
+def projections(snapshot: Snapshot = DEFAULT_SNAPSHOT, policy: Policy = "working"):
     view = _view(snapshot)
     output = []
     for projection in PROJECTIONS:
@@ -283,7 +284,7 @@ def projections(snapshot: Snapshot = "knowledge_graph", policy: Policy = "workin
 @router.get("/analytics/tables/{name}")
 def analytics_table(
     name: str,
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
     offset: Annotated[int, Query(ge=0)] = 0,
@@ -308,7 +309,7 @@ def analytics_table(
 def health():
     statuses = {}
     for name in SNAPSHOTS:
-        if name == expanded.NAME:
+        if name in {expanded.NAME, neo4j_primary.NAME}:
             # Loading the candidate is deferred until a research request.
             statuses[name] = None
             continue
@@ -326,6 +327,15 @@ def health():
         "default_projection": "music_credit",
         "default_policy": "working",
         "expanded_research_enabled": expanded.enabled(),
+        "neo4j_primary_enabled": neo4j_primary.enabled(),
+    }
+
+
+@router.get("/graph/defaults")
+def graph_defaults():
+    return {
+        "snapshot": neo4j_primary.NAME if neo4j_primary.enabled() else "knowledge_graph",
+        "expanded_research_enabled": expanded.enabled(),
     }
 
 
@@ -342,11 +352,12 @@ def snapshots():
                     "id": view.manifest["id"],
                     "rights": view.manifest.get("source_rights_status"),
                     "label": ("Knowledge Graph" if view.manifest["id"] == FINAL_TOPIC_ID else
-                              "Expanded research graph" if name == expanded.NAME else "Historical reference"),
+                              "Expanded research graph" if name == expanded.NAME else
+                              "Local Neo4j" if name == neo4j_primary.NAME else "Historical reference"),
                     "official": view.manifest["id"] == FINAL_TOPIC_ID,
                 }
             )
-        except (OSError, ValueError, KeyError):
+        except (OSError, ValueError, KeyError, RuntimeError):
             output.append({"name": name, "available": False, "id": None, "rights": None})
     return output
 
@@ -382,7 +393,7 @@ def atlas_experiment():
 
 
 @router.get("/graph/statistics")
-def statistics(snapshot: Snapshot = "knowledge_graph", policy: Policy = "working"):
+def statistics(snapshot: Snapshot = DEFAULT_SNAPSHOT, policy: Policy = "working"):
     return _view(snapshot).statistics(policy)
 
 
@@ -393,7 +404,7 @@ def schema():
 
 @router.get("/graph/search", response_model=list[GraphNode])
 def search(
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     q: Annotated[str, Query(max_length=130)] = "",
     kind: Annotated[str | None, Query(max_length=32)] = None,
@@ -408,7 +419,7 @@ def search(
 @router.get("/graph/neighborhood", response_model=GraphSlice)
 def neighborhood(
     id: Identifier,
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     hops: Annotated[int, Query(ge=1, le=3)] = 1,
     limit: Annotated[int, Query(ge=1, le=90)] = 36,
@@ -424,7 +435,7 @@ def neighborhood(
     relation = _relation(relation)
     kind = _kind(kind)
     community_ids = _community_ids(view, policy, community, metric)
-    source = "snapshot"
+    source = "neo4j" if view.name == neo4j_primary.NAME else "snapshot"
     if (
         projection is None
         and hops == 1
@@ -446,7 +457,7 @@ def neighborhood(
 def path(
     source: Identifier,
     target: Identifier,
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     max_hops: Annotated[int, Query(ge=1, le=6)] = 5,
     relation: Annotated[str | None, Query(max_length=64)] = None,
@@ -455,6 +466,12 @@ def path(
     view = _view(snapshot)
     _node(view, source)
     _node(view, target)
+    if view.name == neo4j_primary.NAME and projection is None:
+        try:
+            live = neo4j_primary.path(view, source, target, policy, max_hops, _relation(relation))
+        except (OSError, ValueError, KeyError, RuntimeError) as error:
+            raise HTTPException(503, "Neo4j không trả được đường đi đã kiểm chứng.") from error
+        return _graph_response(view, policy, {**live, "data_source": "neo4j"}, None)
     scope = _traversal_view(view, policy, projection)
     return _graph_response(
         view, policy, scope.path(source, target, policy, max_hops, _relation(relation)), projection
@@ -463,7 +480,7 @@ def path(
 
 @router.get("/artists", response_model=list[GraphNode])
 def artists(
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     q: Annotated[str, Query(max_length=130)] = "",
     limit: Annotated[int, Query(ge=1, le=35)] = 12,
 ):
@@ -473,7 +490,7 @@ def artists(
 @router.get("/artists/{id}")
 def artist(
     id: str,
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -484,8 +501,8 @@ def artist(
 
 
 @router.get("/artists/{id}/portrait")
-def portrait(id: str, snapshot: Snapshot = "knowledge_graph"):
-    if snapshot == expanded.NAME:
+def portrait(id: str, snapshot: Snapshot = DEFAULT_SNAPSHOT):
+    if snapshot in {expanded.NAME, neo4j_primary.NAME}:
         raise HTTPException(404, "Ảnh catalog không có trong chế độ nghiên cứu.")
     node = _node(_view(snapshot), id, "Artist")
     prefix, _, artist_id = id.rpartition(":")
@@ -497,7 +514,7 @@ def portrait(id: str, snapshot: Snapshot = "knowledge_graph"):
 
 @router.get("/analytics/career-layers")
 def career_layers(
-    snapshot: Snapshot = "knowledge_graph", policy: Policy = "working", artist: str | None = None
+    snapshot: Snapshot = DEFAULT_SNAPSHOT, policy: Policy = "working", artist: str | None = None
 ):
     view = _view(snapshot)
     if artist:
@@ -544,7 +561,7 @@ def career_layers(
 @router.get("/artists/{id}/metrics")
 def metrics(
     id: str,
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -561,7 +578,7 @@ def metrics(
 @router.get("/artists/{id}/network")
 def network(
     id: str,
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -574,7 +591,7 @@ def network(
 
 @router.get("/analytics/overview")
 def overview(
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -596,7 +613,7 @@ def overview(
 
 @router.get("/analytics/rankings")
 def rankings(
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     metric: Literal["pagerank", "degree", "betweenness", "closeness", "core", "weighted_degree"] = "pagerank",
     projection: Projection = "music_credit",
@@ -617,7 +634,7 @@ def rankings(
 
 @router.get("/analytics/communities")
 def communities(
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -634,7 +651,7 @@ def communities(
 @router.get("/analytics/communities/{id}")
 def community(
     id: int,
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -667,7 +684,7 @@ def community(
 
 
 def _small_world(view, path, policy, projection):
-    if view.name == expanded.NAME:
+    if view.name in {expanded.NAME, neo4j_primary.NAME}:
         return []
     final = final_table(view, policy, projection, "small_world")
     if final is not None:
@@ -677,7 +694,7 @@ def _small_world(view, path, policy, projection):
 
 @router.get("/analytics/small-world")
 def small_world(
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -689,7 +706,7 @@ def small_world(
 
 @router.get("/analytics/core")
 def core(
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -707,7 +724,7 @@ def core(
 
 @router.get("/chat/examples")
 def examples(
-    snapshot: Snapshot = "knowledge_graph",
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
     policy: Policy = "working",
     projection: Projection = "music_credit",
 ):
@@ -746,11 +763,14 @@ def _qa_engine(name, snapshot, corpus, analytics_file, policy, projection, _arti
     from vietmusicgraph.graphrag.service import GraphQA
     from vietmusicgraph.graphrag.text_index import DenseTextIndex, E5Embedder, TextIndex
 
-    if name == expanded.NAME:
+    if name in {expanded.NAME, neo4j_primary.NAME}:
         from vietmusicgraph.graphrag.repository import LocalGraphRepository
 
         engine = GraphQA(
-            LocalGraphRepository(expanded.preview(), eligibility=policy, validate=False),
+            LocalGraphRepository(
+                neo4j_primary.preview() if name == neo4j_primary.NAME else expanded.preview(),
+                eligibility=policy, validate=False,
+            ),
             TextIndex.from_path(corpus) if corpus else None,
         )
     else:
@@ -795,7 +815,7 @@ def chat(body: ChatRequest):
     if len(body.question.strip()) < 3:
         raise HTTPException(422, "Câu hỏi cần ít nhất ba ký tự.")
     metrics, result_path = network_rows(view, body.policy, body.projection)
-    research = body.snapshot == expanded.NAME
+    research = body.snapshot in {expanded.NAME, neo4j_primary.NAME}
     snapshot = None if research else snapshot_path(body.snapshot)
     corpus = CORPUS_PATH
     analytics = None if research else result_path / "artist_metrics.json"
@@ -920,7 +940,7 @@ async def local_requests(request: Request, call_next):
     # A browser on a different origin cannot submit queries to a private graph.
     origin = request.headers.get("origin")
     expected = {str(request.base_url).rstrip("/"), "http://127.0.0.1:5173", "http://localhost:5173"}
-    if expanded.enabled() and (
+    if (expanded.enabled() or neo4j_primary.enabled()) and (
         not request.client
         or request.client.host not in expanded.LOOPBACK
         or not expanded.local_authority(str(request.base_url))

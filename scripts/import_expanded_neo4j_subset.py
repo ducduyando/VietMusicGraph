@@ -27,7 +27,13 @@ def run(args):
     if args.output.exists():
         raise FileExistsError(args.output)
     return import_verified_preview(
-        graph, "atlas-recording-credit-correction", digest, args.policy, args.output, licensed_projection=True
+        graph,
+        "atlas-recording-credit-correction",
+        digest,
+        args.policy,
+        args.output,
+        licensed_projection=not args.require_complete,
+        require_complete=args.require_complete,
     )
 
 
@@ -35,4 +41,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("baseline", "atlas", "experiment", "policy", "output"):
         parser.add_argument("--" + arg, type=Path, required=True)
+    parser.add_argument("--require-complete", action="store_true")
     run(parser.parse_args())

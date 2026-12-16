@@ -18,6 +18,12 @@ from vietmusicgraph.knowledge_graph.schema import SCHEMA, relationship_id
 from vietmusicgraph.knowledge_graph.snapshot import read_preview, verify_run
 
 LABEL = "VMGResearchSubset"
+BATCH_SIZE = 500
+
+
+def batches(rows):
+    for start in range(0, len(rows), BATCH_SIZE):
+        yield rows[start : start + BATCH_SIZE]
 
 
 def provenance(records):
@@ -103,26 +109,28 @@ def store(tx, scope, digest, nodes, edges):
     ).single(strict=True)
     if lock["digest"] != digest:
         raise ValueError("Existing subset digest differs")
-    tx.run(
-        "UNWIND $rows AS row MERGE (n:VMGResearchSubset {scope:$scope,id:row.id}) "
-        "SET n.kind=row.kind,n.source_urls=row.source_urls",
-        rows=nodes,
-        scope=scope,
-    ).consume()
+    for batch in batches(nodes):
+        tx.run(
+            "UNWIND $rows AS row MERGE (n:VMGResearchSubset {scope:$scope,id:row.id}) "
+            "SET n.kind=row.kind,n.source_urls=row.source_urls",
+            rows=batch,
+            scope=scope,
+        ).consume()
     for predicate in sorted({r["predicate"] for r in edges}):
         if predicate not in SCHEMA:
             raise ValueError("Invalid relationship type")
         rows = [r for r in edges if r["predicate"] == predicate]
-        count = tx.run(
-            "UNWIND $rows AS row MATCH (a:VMGResearchSubset {scope:$scope,id:row.source}), "
-            "(b:VMGResearchSubset {scope:$scope,id:row.target}) "
-            f"MERGE (a)-[r:{predicate} {{scope:$scope,id:row.id}}]->(b) "
-            "SET r.provenance=row.provenance RETURN count(r) AS n",
-            rows=rows,
-            scope=scope,
-        ).single(strict=True)["n"]
-        if count != len(rows):
-            raise ValueError("Import endpoint mismatch")
+        for batch in batches(rows):
+            count = tx.run(
+                "UNWIND $rows AS row MATCH (a:VMGResearchSubset {scope:$scope,id:row.source}), "
+                "(b:VMGResearchSubset {scope:$scope,id:row.target}) "
+                f"MERGE (a)-[r:{predicate} {{scope:$scope,id:row.id}}]->(b) "
+                "SET r.provenance=row.provenance RETURN count(r) AS n",
+                rows=batch,
+                scope=scope,
+            ).single(strict=True)["n"]
+            if count != len(batch):
+                raise ValueError("Import endpoint mismatch")
 
 
 def readback(session, scope, nodes, edges):
@@ -181,8 +189,19 @@ def run(args):
     )
 
 
-def import_verified_preview(preview, snapshot_id, snapshot_digest, policy_path, output, *, licensed_projection=False):
+def import_verified_preview(
+    preview,
+    snapshot_id,
+    snapshot_digest,
+    policy_path,
+    output,
+    *,
+    licensed_projection=False,
+    require_complete=False,
+):
     policy = UsagePolicy.load(policy_path)
+    if require_complete:
+        require_storage(preview, policy)
     if licensed_projection:
         from vietmusicgraph.knowledge_graph.storage_projection import rights_projection
 
@@ -193,11 +212,24 @@ def import_verified_preview(preview, snapshot_id, snapshot_digest, policy_path, 
         incident = {row["id"] for row in nodes}
         nodes.extend(
             {"id": row["id"], "kind": row["type"], "source_urls": row["source_urls"]}
-            for row in licensed["nodes"] if row["id"] not in incident
+            for row in licensed["nodes"]
+            if row["id"] not in incident
         )
         nodes.sort(key=lambda row: row["id"])
     else:
         nodes, edges, exclusions = project(preview, policy)
+        if require_complete:
+            incident = {row["id"] for row in nodes}
+            nodes.extend(
+                {"id": row["id"], "kind": row["type"], "source_urls": sorted(set(row["source_urls"]))}
+                for row in preview["nodes"]
+                if row["id"] not in incident
+            )
+            nodes.sort(key=lambda row: row["id"])
+    if len({row["id"] for row in edges}) != len(edges):
+        raise ValueError("Duplicate scoped relationship IDs")
+    if require_complete and (len(nodes), len(edges)) != (len(preview["nodes"]), len(preview["edges"])):
+        raise ValueError("Complete Neo4j deployment requires every source record to pass the storage gate")
     data = {
         "parent": snapshot_id,
         "parent_sha256": snapshot_digest,
@@ -206,7 +238,11 @@ def import_verified_preview(preview, snapshot_id, snapshot_digest, policy_path, 
         "edges": edges,
     }
     digest = hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-    scope = "vmg-licensed-minimal-" + digest[:20]
+    scope = (
+        "vmg-neo4j-primary-" + digest[:20]
+        if licensed_projection or require_complete
+        else ("vmg-licensed-minimal-" + digest[:20])
+    )
     atomic_json(output / "authorized_subset.json", {**data, "scope": scope, "sha256": digest})
     with GraphDatabase.driver(
         "bolt://127.0.0.1:17687", auth=(os.environ["NEO4J_USERNAME"], os.environ["NEO4J_PASSWORD"])
@@ -220,15 +256,41 @@ def import_verified_preview(preview, snapshot_id, snapshot_digest, policy_path, 
                 "CREATE CONSTRAINT vmg_subset_scope IF NOT EXISTS FOR (n:VMGResearchSubsetReceipt) "
                 "REQUIRE n.scope IS UNIQUE"
             ).consume()
+            writer.run(
+                "CREATE INDEX vmg_subset_kind IF NOT EXISTS FOR (n:VMGResearchSubset) ON (n.scope,n.kind)"
+            ).consume()
+            for predicate in sorted({r["predicate"] for r in edges}):
+                if predicate not in SCHEMA:
+                    raise ValueError("Invalid relationship type")
+                writer.run(
+                    f"CREATE CONSTRAINT vmg_subset_rel_{predicate.lower()} IF NOT EXISTS "
+                    f"FOR ()-[r:{predicate}]-() REQUIRE (r.scope,r.id) IS UNIQUE"
+                ).consume()
+            writer.run("CALL db.awaitIndexes(60)").consume()
             writer.execute_write(store, scope, digest, nodes, edges)
-        with driver.session(database="neo4j") as reader:
+        with driver.session(database="neo4j", default_access_mode="READ") as reader:
             path = reader.execute_read(readback, scope, nodes, edges)
+        with driver.session(database="neo4j") as publisher:
+            publisher.run(
+                "MATCH (m:VMGResearchSubsetReceipt {scope:$scope,digest:$digest}) "
+                "SET m.verified=true,m.parent_digest=$parent,m.policy_digest=$policy,m.complete=$complete "
+                "RETURN m.scope AS scope",
+                scope=scope,
+                digest=digest,
+                parent=snapshot_digest,
+                policy=data["policy_sha256"],
+                complete=require_complete,
+            ).single(strict=True)
     counts = Counter(row["predicate"] for row in edges)
     official = Counter(row["relation"] for row in preview["edges"])
     receipt = {
         "scope": scope,
         "snapshot": snapshot_id,
         "projection_digest": digest,
+        "candidate_sha256": snapshot_digest,
+        "policy_sha256": data["policy_sha256"],
+        "batch_size": BATCH_SIZE,
+        "complete": require_complete,
         "official": {
             "nodes": len(preview["nodes"]),
             "edges": len(preview["edges"]),

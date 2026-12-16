@@ -16,13 +16,13 @@ from vietmusicgraph.knowledge_graph.evidence import edge_evidence
 from vietmusicgraph.knowledge_graph.schema import relationship_id
 from vietmusicgraph.knowledge_graph.snapshot import verify_run
 from vietmusicgraph.preprocessing.normalize import accentless_candidate_key, match_key
-from . import expanded
+from . import expanded, neo4j_primary
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICIES = {"strict": {"strict"}, "working": {"strict", "working_only"}}
 OFFICIAL_SNAPSHOT = "knowledge_graph"
 OFFICIAL_ALIASES = {OFFICIAL_SNAPSHOT, "G2_TOPIC"}
-SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC", OFFICIAL_SNAPSHOT, expanded.NAME)
+SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC", OFFICIAL_SNAPSHOT, expanded.NAME, neo4j_primary.NAME)
 DATA_ROOT = Path(os.getenv("VMG_APP_DATA_ROOT", str(ROOT))).resolve()
 FINAL_TOPIC_ID = "G3-semantic-corrected"
 FINAL_SNA = Path(os.getenv("VMG_APP_FINAL_SNA", str(DATA_ROOT / "results/final-knowledge-graph-sna")))
@@ -379,6 +379,8 @@ def _load(name, path, modified):
 
 
 def load(name):
+    if name == neo4j_primary.NAME:
+        return neo4j_primary.view()
     if name == expanded.NAME:
         if not expanded.enabled():
             raise FileNotFoundError("Expanded research snapshot is not configured")
@@ -474,16 +476,16 @@ def analytics(view, policy):
 
 
 def final_table(view, policy, projection, name):
-    if view.name == expanded.NAME:
-        return expanded.analysis(policy)[1].get(name) if projection == "music_credit" else None
+    if view.name in {expanded.NAME, neo4j_primary.NAME}:
+        return expanded.analysis(policy, view.name)[1].get(name) if projection == "music_credit" else None
     from .final_network import table
 
     return table(view, FINAL_SNA, snapshot_path(view.name), policy, projection, name)
 
 
 def projection_edges(view, policy, projection):
-    if view.name == expanded.NAME:
-        return expanded.analysis(policy)[2] if projection == "music_credit" else None
+    if view.name in {expanded.NAME, neo4j_primary.NAME}:
+        return expanded.analysis(policy, view.name)[2] if projection == "music_credit" else None
     from .final_network import FinalArtifactError, projected_edges
 
     rows = final_table(view, policy, projection, "topology")
@@ -580,8 +582,8 @@ def collaboration_graph(view, ids, edges, scores):
 
 
 def network_rows(view, policy, projection="music_credit"):
-    if view.name == expanded.NAME:
-        return (expanded.analysis(policy)[0] if projection == "music_credit" else {}), FINAL_SNA
+    if view.name in {expanded.NAME, neo4j_primary.NAME}:
+        return (expanded.analysis(policy, view.name)[0] if projection == "music_credit" else {}), FINAL_SNA
     from .final_network import analytics as verified_analytics
 
     final = verified_analytics(view, FINAL_SNA, snapshot_path(view.name), policy, projection)

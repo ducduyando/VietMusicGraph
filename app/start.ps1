@@ -1,4 +1,4 @@
-param([int]$Port = 8000, [switch]$SkipBuild, [switch]$NoModel, [string]$ExpandedAtlas)
+param([int]$Port = 8000, [switch]$SkipBuild, [switch]$NoModel, [string]$ExpandedAtlas, [string]$Neo4jReceipt)
 $ErrorActionPreference = 'Stop'
 Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
@@ -14,16 +14,23 @@ try {
     }
     $previousModel = $env:VMG_APP_MODEL
     $previousAtlas = $env:VMG_APP_EXPANDED_ATLAS
+    $previousReceipt = $env:VMG_APP_NEO4J_PRIMARY_RECEIPT
     try {
         if ($NoModel) { $env:VMG_APP_MODEL = '' }
         elseif (-not $env:VMG_APP_MODEL) { $env:VMG_APP_MODEL = 'auto' }
         if ($ExpandedAtlas) { $env:VMG_APP_EXPANDED_ATLAS = (Resolve-Path -LiteralPath $ExpandedAtlas).Path }
+        if ($Neo4jReceipt) { $env:VMG_APP_NEO4J_PRIMARY_RECEIPT = (Resolve-Path -LiteralPath $Neo4jReceipt).Path }
+        if ($env:VMG_APP_NEO4J_PRIMARY_RECEIPT -and
+            (!$env:VMG_APP_EXPANDED_ATLAS -or !$env:NEO4J_USERNAME -or !$env:NEO4J_PASSWORD)) {
+            throw 'Neo4j primary requires -ExpandedAtlas and local NEO4J_USERNAME/NEO4J_PASSWORD.'
+        }
         $uvicornArgs = @('app.backend.main:app', '--host', '127.0.0.1', '--port', $Port)
         if ($env:VMG_APP_EXPANDED_ATLAS) { $uvicornArgs += @('--no-access-log', '--no-proxy-headers') }
         & $vmgPython -m uvicorn @uvicornArgs
     } finally {
         $env:VMG_APP_MODEL = $previousModel
         $env:VMG_APP_EXPANDED_ATLAS = $previousAtlas
+        $env:VMG_APP_NEO4J_PRIMARY_RECEIPT = $previousReceipt
     }
     if ($LASTEXITCODE -ne 0) { throw 'Uvicorn failed.' }
 } finally {

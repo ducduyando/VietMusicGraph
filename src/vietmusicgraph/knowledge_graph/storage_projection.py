@@ -24,6 +24,10 @@ def open_source(url):
     return None
 
 
+def licensed_id(identifier):
+    return "licensed:" + sha256(f"vmg-open-assertions:{identifier}".encode()).hexdigest()
+
+
 def rights_projection(preview, policy):
     """Use only independently licensed assertions, identities and minimal provenance."""
     if preview.get("is_fixture"):
@@ -77,9 +81,7 @@ def rights_projection(preview, policy):
             }
         )
     # Do not persist vendor IDs, including IDs used as canonical graph keys.
-    licensed_ids = {
-        i: "licensed:" + sha256(f"vmg-open-assertions:{i}".encode()).hexdigest() for i in node_source
-    }
+    licensed_ids = {i: licensed_id(i) for i in node_source}
     nodes = [
         {"id": licensed_ids[i], "type": node_by_id[i]["type"], "source_urls": sorted(urls)}
         for i, urls in sorted(node_source.items())

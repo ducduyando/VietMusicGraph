@@ -75,12 +75,13 @@ def view():
         return _view()
 
 
-@lru_cache(maxsize=2)
-def _analysis(policy):
+@lru_cache(maxsize=4)
+def _analysis(policy, snapshot):
     from .final_network import edges_from_preview
     from .views import ROOT
+    from . import neo4j_primary
 
-    graph = preview()
+    graph = neo4j_primary.preview() if snapshot == neo4j_primary.NAME else preview()
     network = project_artist_network(graph, policy)
     cfg = _load_config(ROOT / "configs/network_analysis.yaml")
     trials, stability, partition, _ = community_trials(network, cfg)
@@ -96,7 +97,8 @@ def _analysis(policy):
         "snapshot_id": graph["run_id"],
         "policy": policy,
         "projection": "music_credit",
-        "artifact": "Expanded research projection · in memory",
+        "artifact": "Neo4j local · " + graph["run_id"] if snapshot == neo4j_primary.NAME
+        else "Expanded research projection · in memory",
         "statistics": stats,
         "artists": artists,
         "communities": communities,
@@ -111,6 +113,6 @@ def _analysis(policy):
     return values, tables, edges_from_preview(graph, policy, "music_credit")
 
 
-def analysis(policy):
+def analysis(policy, snapshot=NAME):
     with ANALYSIS_LOCK:
-        return _analysis(policy)
+        return _analysis(policy, snapshot)

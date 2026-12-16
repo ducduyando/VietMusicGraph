@@ -38,5 +38,6 @@ Git lưu mã và kết quả tổng hợp được phép chia sẻ. Snapshot, co
 - [Danh mục bảng và hình](REPORT_ASSET_INDEX.md)
 - [Tái lập thực nghiệm](docs/REPRODUCIBILITY.md)
 - [Kiến trúc](docs/ARCHITECTURE.md)
+- [Neo4j cục bộ và hướng dẫn chạy với Neo4j làm nguồn chính](docs/NEO4J_LOCAL_DEPLOYMENT.md)
 - [Acceptance matrix](reports/consolidation/expanded_followup/acceptance_matrix.csv)
 - [Tích hợp và giới hạn](INTEGRATION_REPORT.md)

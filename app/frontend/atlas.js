@@ -37,8 +37,9 @@ const head=(title,desc,tag="")=>`<header class="page-head">${tag?`<p class="kick
 const get=(p,s=document)=>s.querySelector(p);
 const action=(p,callback,where=main)=>{const element=get(`[data-do="${p}"]`,where);if(element)element.onclick=callback;};
 let lastArtist=featured, charts=[];
+let neo4jArtist=null;
 const baselineLabel="Mạng cơ sở";
-const snapshotLabels={knowledge_graph:"Knowledge Graph",G0:baselineLabel,expanded_research:"Đồ thị mở rộng · nghiên cứu"};
+const snapshotLabels={knowledge_graph:"Knowledge Graph",G0:baselineLabel,expanded_research:"Đồ thị mở rộng · nghiên cứu",neo4j_primary:"Neo4j cục bộ"};
 function error(target,e,retry) {
   if(!target.isConnected)return;
   target.innerHTML=`<p class="state error" role="alert">${E(e.message)}</p>${retry?btn("Thử lại","retry"):""}`;
@@ -64,7 +65,7 @@ function external(raw){
 }
 function mediaImage(node,priority=false){
   const portrait=portraits[node.id];
-  const catalog=scope.snapshot!=="expanded_research"&&(node.itunes_artist_id||(/^itunes:artist:\d+$/.test(node.id)));
+  const catalog=!["expanded_research","neo4j_primary"].includes(scope.snapshot)&&(node.itunes_artist_id||(/^itunes:artist:\d+$/.test(node.id)));
   const source=portrait?.image||node.wiki_image||(catalog?`/api/v1/artists/${enc(node.id)}/portrait?snapshot=${enc(scope.snapshot)}`:null);
   const initials=node.name.split(/\s+/).filter(Boolean).slice(0,2).map(word=>word[0]).join("").toLocaleUpperCase("vi");
   return `<span class="portrait-art"><span class="portrait-fallback" aria-hidden="true">${E(initials)}</span>
@@ -91,13 +92,14 @@ function renderPortraitShelf(target){
   });
 }
 function discover(){
+  const artist=scope.snapshot==="neo4j_primary"?neo4jArtist:{id:featured,name:portraits[featured].name,type:"Artist"};
   main.innerHTML=`<div class="landing"><section class="hero"><div class="hero-copy"><p class="product-name">The Vietnamese Music Atlas</p>
   <h1>Bản đồ<br>nhạc Việt.</h1><p>Từ một nghệ sĩ, lần theo những người đã cùng họ làm nhạc.</p>
-  <div class="actions">${link("Khám phá tlinh ↗",route("artist",featured),"primary")}${btn("Tìm nghệ sĩ","search")}</div></div>${photo({id:featured,name:portraits[featured].name,type:"Artist"},true)}</section>
+  <div class="actions">${artist?link("Khám phá "+artist.name+" ↗",route("artist",artist.id),"primary"):""}${btn("Tìm nghệ sĩ","search")}</div></div>${artist?photo(artist,true):""}</section>
   <section class="section" id="graph-overview" aria-label="Knowledge Graph"></section>
   <section class="section" id="portrait-shelf"></section>
   <section class="section"><div class="section-head"><h2>Chọn một lối vào</h2></div><div class="route-grid">
-  <a class="route" href="${route("graph",featured)}"><h3>Ai đứng sau một bài hát?</h3><p>Lần theo tên nghệ sĩ, ca khúc và credit trong đồ thị.</p><span class="route-arrow" aria-hidden="true">↗</span></a>
+  <a class="route" href="${artist?route("graph",artist.id):"#atlas"}"><h3>Ai đứng sau một bài hát?</h3><p>Lần theo tên nghệ sĩ, ca khúc và credit trong đồ thị.</p><span class="route-arrow" aria-hidden="true">↗</span></a>
   <a class="route" href="#atlas"><h3>Những cụm cộng tác</h3><p>Đọc mạng nhạc Việt qua cộng đồng và vị trí nghệ sĩ.</p><span class="route-arrow" aria-hidden="true">↗</span></a></div></section><section id="artist-index" class="section"></section></div>`;
   action("search",()=>openSearch());
   load(get("#graph-overview"),()=>api("graph/statistics"),(target,data)=>{
@@ -262,7 +264,7 @@ function graphView(id){
   let graph, chart, focusNode, token=0, opened=new Set();
   function show(previous=null){
     if(chart && !chart.destroyed())chart.destroy();
-    const sourceLabel={hybrid:"Neo4j Aura + danh mục cục bộ",neo4j:"Neo4j Aura",snapshot:"Snapshot cục bộ",snapshot_fallback:"Snapshot cục bộ · kết nối Neo4j gián đoạn"};
+    const sourceLabel={hybrid:"Neo4j Aura + danh mục cục bộ",neo4j:scope.snapshot==="neo4j_primary"?"Neo4j cục bộ":"Neo4j Aura",snapshot:"Snapshot cục bộ",snapshot_fallback:"Snapshot cục bộ · kết nối Neo4j gián đoạn"};
     where.innerHTML=`<div class="graph-frame"></div><p class="graph-note"><strong>${sourceLabel[graph.data_source]||sourceLabel.snapshot}</strong> · ${fmt(graph.nodes.length)} nút đang hiển thị${graph.omitted_edges?` · ${fmt(graph.omitted_edges)} cạnh ngoài giới hạn tải`:""}. Nhấp phải vào nút để mở hành động của nó.</p>
     <div class="actions">${btn("Mở lân cận nút đã chọn","expand","primary")}</div><div class="map-list"></div>`;
     const expand=get("[data-do=expand]",where);
@@ -356,7 +358,7 @@ function atlasView(){
     }catch(e){if(epoch===req)error(ranking,e,ranks);}
   }
   metric.onchange=ranks;floor.onchange=ranks;void ranks();
-  const comparisonScopes=scope.snapshot==="expanded_research"?["knowledge_graph",scope.snapshot]:["G0","knowledge_graph"];
+  const comparisonScopes=["expanded_research","neo4j_primary"].includes(scope.snapshot)?["knowledge_graph",scope.snapshot]:["G0","knowledge_graph"];
   load(get("#compare"),()=>Promise.allSettled(comparisonScopes.map(snapshot=>api("analytics/overview",{snapshot}))),(target,data)=>{
     target.innerHTML=`<div class="stat-pair">${data.map((item,i)=>`<div>${E(snapshotLabels[comparisonScopes[i]])}<strong>${item.status==="fulfilled"?fmt(item.value.network?.edges):"Chưa có dữ liệu"}</strong></div>`).join("")}</div>`;
   });
@@ -480,12 +482,18 @@ async function scopeOptions(){
 sf.elements.snapshot.onchange=scopeOptions;sf.elements.policy.onchange=scopeOptions;
 sf.onsubmit=e=>{
   e.preventDefault();
+  const previous=scope.snapshot;
   const fields=new FormData(sf);for(const key of Object.keys(scope))scope[key]=fields.get(key);
-  if(scope.snapshot==="expanded_research")scope.projection="music_credit";
+  if(["expanded_research","neo4j_primary"].includes(scope.snapshot))scope.projection="music_credit";
   get("#scope-label").textContent=snapshotLabels[scope.snapshot];
   get("#policy-label").textContent=scope.policy==="working"?"Working":"Strict";
   get("#projection-label").textContent=projectionNames[scope.projection]||scope.projection;
-  get("#scope-control").open=false;render(true);
+  get("#scope-control").open=false;
+  if(previous!==scope.snapshot && [previous,scope.snapshot].includes("neo4j_primary")){
+    lastArtist=scope.snapshot==="neo4j_primary"?neo4jArtist?.id:featured;
+    if(location.hash)history.replaceState(null,"","#discover");
+  }
+  render(true);
 };
 window.addEventListener("hashchange",()=>render(true));
 document.addEventListener("error",event=>{
@@ -496,10 +504,28 @@ document.addEventListener("load",event=>{
     if(event.target.previousElementSibling)event.target.previousElementSibling.hidden=true;
   }
 },true);
-void scopeOptions();
-api("health").then(result=>{
+async function initialize(){
+  try {
+  const result=await api("graph/defaults");
   if(result.expanded_research_enabled){
     sf.elements.snapshot.add(new Option(snapshotLabels.expanded_research,"expanded_research"));
   }
-}).catch(()=>{});
-render();
+  if(result.snapshot==="neo4j_primary"){
+    sf.elements.snapshot.add(new Option(snapshotLabels.neo4j_primary,"neo4j_primary"));
+    scope.snapshot=sf.elements.snapshot.value="neo4j_primary";
+    get("#scope-label").textContent=snapshotLabels.neo4j_primary;
+    const matches=await api("artists",{q:"tlinh",limit:1});
+    neo4jArtist=matches[0];
+    if(!neo4jArtist){
+      const ranking=await api("analytics/rankings",{limit:1});
+      if(ranking.artists[0])neo4jArtist={...ranking.artists[0],type:"Artist"};
+    }
+    lastArtist=neo4jArtist?.id;
+  }
+  }catch(e){
+    if(scope.snapshot==="neo4j_primary"){error(main,e,initialize);return;}
+  }
+  void scopeOptions();
+  render();
+}
+void initialize();
