@@ -23,7 +23,8 @@ const portraits = {
 };
 const projectionNames={music_credit:"Credit chung",direct_artists:"Quan hệ trực tiếp",combined_artists:"Mạng kết hợp",management:"Quản lý",artist_collective_membership:"Thành viên",exclusive_songwriting:"Sáng tác riêng",performance:"Cùng biểu diễn",mentorship:"Cố vấn",music_credit_pairs_only:"Credit theo cặp",music_credit_fractional:"Credit phân số"};
 const types={Artist:"Nghệ sĩ",Song:"Bài hát",Album:"Album",Competition:"Cuộc thi",Organization:"Tổ chức",Genre:"Thể loại",Collective:"Nhóm nhạc"};
-const roles={rapper:"Rapper",singer:"Ca sĩ",performer:"Nghệ sĩ biểu diễn",producer:"Nhà sản xuất"};
+const nodeColors={Artist:"#d7f942",Song:"#a5c9ff",Album:"#ffca85",Competition:"#ffa0a5",Organization:"#d3bff5",Genre:"#dfdecf",Collective:"#9de1c4"};
+const roles={rapper:"Rapper",singer:"Ca sĩ",performer:"Nghệ sĩ biểu diễn",songwriter:"Nhạc sĩ",producer:"Nhà sản xuất"};
 const relations={SHARED_PRODUCTS:"Credit chung",PERFORMED:"Biểu diễn",PERFORMED_WITH:"Biểu diễn cùng",FEATURED_ON:"Góp giọng",PRODUCED:"Sản xuất",RELEASED:"Phát hành",COACHED_BY:"Được hướng dẫn bởi",MEMBER_OF:"Thành viên",SIGNED_TO_LABEL:"Gắn với hãng đĩa",MANAGED_BY:"Được quản lý bởi",HAS_GENRE:"Thể loại",CONTESTANT_IN:"Dự thi",AFFILIATED_WITH:"Tham gia nhóm"};
 const status={source_supported_candidate:"Ứng viên có nguồn",inferred_candidate:"Ứng viên suy ra",human_verified:"Đã được người duyệt xác minh",strict:"Đủ điều kiện Strict",working_only:"Chỉ có trong Working",projection:"Cạnh chiếu"};
 const enc=encodeURIComponent, fmt=(n,d=0)=>n==null?"—":new Intl.NumberFormat("vi-VN",{maximumFractionDigits:d}).format(n);
@@ -36,6 +37,7 @@ const head=(title,desc,tag="")=>`<header class="page-head">${tag?`<p class="kick
 const get=(p,s=document)=>s.querySelector(p);
 const action=(p,callback,where=main)=>{const element=get(`[data-do="${p}"]`,where);if(element)element.onclick=callback;};
 let lastArtist=featured, charts=[];
+let g0Label="G0 cơ sở";
 function error(target,e,retry) {
   if(!target.isConnected)return;
   target.innerHTML=`<p class="state error" role="alert">${E(e.message)}</p>${retry?btn("Thử lại","retry"):""}`;
@@ -61,9 +63,10 @@ function external(raw){
 }
 function mediaImage(node,priority=false){
   const portrait=portraits[node.id];
-  if(!portrait)return "";
-  return `<span class="portrait-art"><span class="portrait-fallback" aria-hidden="true">${E(node.name)}</span>
-    <img data-portrait src="${E(portrait.image)}" alt="Ảnh đại diện chính thức của ${E(node.name)}" referrerpolicy="no-referrer" ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'}></span>`;
+  const source=portrait?.image||node.wiki_image||(node.itunes_artist_id||(/^itunes:artist:\d+$/.test(node.id))?`/api/v1/artists/${enc(node.id)}/portrait?snapshot=${enc(scope.snapshot)}`:null);
+  const initials=node.name.split(/\s+/).filter(Boolean).slice(0,2).map(word=>word[0]).join("").toLocaleUpperCase("vi");
+  return `<span class="portrait-art"><span class="portrait-fallback" aria-hidden="true">${E(initials)}</span>
+    ${source?`<img data-portrait src="${E(source)}" alt="Ảnh nghệ sĩ ${E(node.name)}" referrerpolicy="no-referrer" ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`:""}</span>`;
 }
 function photo(artist,hero=false){
   return `<figure class="feature">${mediaImage(artist,true)}
@@ -141,38 +144,51 @@ async function inspect(target,kind,id,projection=null){
 }
 function renderMap(frame,list,data,root,onSelect,onContext){
   if(!data?.nodes?.length){frame.innerHTML=empty("Không có đồ thị để hiển thị trong phạm vi này.");return null;}
-  frame.innerHTML=`<div class="canvas" aria-label="Bản đồ tương tác"></div><div class="graph-tools"><button data-zoom="1" aria-label="Phóng to">+</button><button data-zoom="-1" aria-label="Thu nhỏ">−</button><button data-zoom="0" aria-label="Vừa khung">↺</button></div>`;
+  const visibleTypes=[...new Set(data.nodes.map(node=>node.type))];
+  frame.innerHTML=`<div class="graph-controls">
+    <label>Bố cục <select class="graph-layout"><option value="preset">Hướng tâm</option><option value="cose">Theo liên kết</option><option value="grid">Lưới</option></select></label>
+    <label><input type="checkbox" class="graph-labels"> Tên quan hệ</label>
+  </div><div class="canvas" aria-label="Bản đồ tương tác"></div>
+  <div class="graph-controls graph-bottom"><ul class="graph-legend" aria-label="Chú giải">${visibleTypes.map(type=>`<li><span style="--node-color:${nodeColors[type]||"#dfdecf"}"></span>${E(types[type]||type)}</li>`).join("")}
+  ${data.edges.some(edge=>edge.eligibility==="working_only")?'<li><span class="inferred-key"></span>Suy luận</li>':""}</ul>
+  <div class="graph-tools"><button data-zoom="1" aria-label="Phóng to">+</button><button data-zoom="-1" aria-label="Thu nhỏ">−</button><button data-zoom="0" aria-label="Vừa khung">↺</button></div></div>`;
   const others=data.nodes.filter(n=>n.id!==root);
+  const positions=new Map(others.map((node,index)=>{
+    const angle=index*2*Math.PI/Math.max(1,others.length)-Math.PI/2;
+    return [node.id,{x:300*Math.cos(angle),y:171*Math.sin(angle)}];
+  }));
+  const startPosition=node=>positions.get(node.id())||{x:0,y:0};
   const cy=cytoscape({container:get(".canvas",frame),
-    elements:[...data.nodes.map(n=>{
-      const angle=others.indexOf(n)*2*Math.PI/Math.max(1,others.length)-Math.PI/2;
-      const initial=n.id===root?{x:0,y:0}:{x:300*Math.cos(angle),y:171*Math.sin(angle)};
-      return {group:"nodes",data:{...n,label:n.name},position:initial,classes:n.id===root?"root":""};
-    }),...data.edges.map(e=>({group:"edges",data:e,classes:e.eligibility==="working_only"?"inferred":""}))],
-    layout:{name:root?"preset":"circle",padding:33},minZoom:.15,maxZoom:2.8,wheelSensitivity:.15,style:[
-      {selector:"node",style:{label:"data(label)","font-family":"Be Vietnam Pro","font-size":15,"font-weight":700,color:"#f6f3e5","text-margin-y":7,"text-valign":"bottom","text-outline-color":"#302f27","text-outline-width":2,"text-wrap":"ellipsis","text-max-width":105,"min-zoomed-font-size":8,width:16,height:16,"background-color":"#ddd7c0"}},
-      {selector:"node[type != 'Artist']",style:{shape:"round-rectangle","background-color":"#a69c80"}},
-      {selector:".root",style:{width:29,height:29,"background-color":"#d7f942","font-size":22}},
-      {selector:"edge",style:{width:1.65,"line-color":"#a4997e","curve-style":"bezier"}},
+    elements:[...data.nodes.map(n=>({group:"nodes",data:{...n,label:n.name,color:nodeColors[n.type]||"#dfdecf"},position:positions.get(n.id)||{x:0,y:0},classes:n.id===root?"root":""})),
+      ...data.edges.map(e=>({group:"edges",data:{...e,label:relations[e.relation]||e.relation},classes:e.eligibility==="working_only"?"inferred":""}))],
+    layout:{name:"preset",padding:30},minZoom:.15,maxZoom:2.8,wheelSensitivity:.15,style:[
+      {selector:"node",style:{label:"data(label)","font-family":"Be Vietnam Pro","font-size":14,"font-weight":700,color:"#f6f3e5","text-margin-y":7,"text-valign":"bottom","text-outline-color":"#25251f","text-outline-width":2,"text-wrap":"ellipsis","text-max-width":128,"min-zoomed-font-size":7,width:19,height:19,"background-color":"data(color)"}},
+      {selector:"node[type != 'Artist']",style:{shape:"round-rectangle"}},
+      {selector:".root",style:{width:33,height:33,"border-width":3,"border-color":"#f6f3e5","font-size":19}},
+      {selector:"edge",style:{width:1.6,"line-color":"#aaa98f","curve-style":"bezier","target-arrow-shape":"triangle","target-arrow-color":"#aaa98f"}},
+      {selector:"edge[eligibility = 'projection']",style:{"target-arrow-shape":"none"}},
       {selector:".inferred",style:{"line-style":"dashed"}},
-      {selector:"edge:selected, edge.path",style:{width:3,"line-color":"#d7f942"}},
+      {selector:"edge:selected, edge.path",style:{width:3,"line-color":"#d7f942","target-arrow-color":"#d7f942"}},
+      {selector:"edge.show-label, edge:selected",style:{label:"data(label)",color:"#f6f3e5","font-size":11,"min-zoomed-font-size":6,"text-background-color":"#25251f","text-background-opacity":.96,"text-background-padding":3}},
       {selector:"node:selected, node.path",style:{width:23,height:23,"background-color":"#d7f942"}},
     ]});
   charts.push(cy);
   cy.fit(cy.elements(),34);
   cy.on("tap","node,edge",e=>onSelect(e.target.isNode()?"node":"edge",e.target.id()));
   cy.on("cxttap","node",e=>onContext ? onContext(e.target.id()) : onSelect("node",e.target.id()));
-  cy.on("zoom select unselect",()=>{
-    cy.edges().style("label","");
-    const edge=cy.edges(":selected");
-    if(cy.zoom()>=1.2 && edge.length)edge.style({label:relations[edge.data("relation")]||edge.data("relation"),color:"#f6f3e5","font-size":11,"text-background-color":"#302f27","text-background-opacity":1});
-  });
+  get(".graph-labels",frame).onchange=event=>cy.edges().toggleClass("show-label",event.target.checked);
+  get(".graph-layout",frame).onchange=event=>{
+    const name=event.target.value;
+    const options=name==="preset"?{positions:startPosition}:name==="cose"?{nodeRepulsion:9500,idealEdgeLength:85}:{};
+    cy.layout({name,padding:34,animate:false,...options}).run();
+  };
   frame.querySelectorAll("[data-zoom]").forEach(b=>b.onclick=()=>{
     const delta=Number(b.dataset.zoom);
     if(!delta)cy.fit(cy.elements(),34);
     else cy.zoom({level:cy.zoom()*(delta>0?1.25:.8),renderedPosition:{x:cy.width()/2,y:cy.height()/2}});
   });
-  const items=[...data.nodes.map(n=>["node",n.id,n.name]),...data.edges.map(e=>["edge",e.id,relations[e.relation]||e.relation])];
+  const names=new Map(data.nodes.map(node=>[node.id,node.name]));
+  const items=[...data.nodes.map(n=>["node",n.id,n.name]),...data.edges.map(e=>["edge",e.id,`${names.get(e.source)} · ${relations[e.relation]||e.relation} · ${names.get(e.target)}`])];
   list.innerHTML=`<details class="graph-access"><summary>Danh sách nút và cạnh</summary><ul class="plain-list">${items.map(([kind,id,name])=>`<li><button class="text-button" type="button" data-kind="${kind}" data-id="${E(id)}">${E(name)}</button></li>`).join("")}</ul></details>`;
   list.querySelectorAll("[data-kind]").forEach(b=>{
     b.onclick=()=>onSelect(b.dataset.kind,b.dataset.id);
@@ -185,22 +201,48 @@ function renderMap(frame,list,data,root,onSelect,onContext){
   });
   return cy;
 }
+function artistGroup(profile,type,title){
+  const entries=profile.groups?.[type]||[], count=profile.counts?.[type]||0;
+  if(!entries.length)return "";
+  const item=({node,relations:links})=>`<li><a href="${route("graph",node.id)}">${E(node.name)}</a>
+    <span class="profile-relation">${[...new Set(links.map(edge=>rel(edge.relation)))].join(" · ")}</span></li>`;
+  return `<section class="editorial"><h2>${title} <small>${fmt(count)}</small></h2>
+    <ul class="plain-list profile-items">${entries.slice(0,5).map(item).join("")}</ul>
+    ${entries.length>5?`<details class="graph-access"><summary>Xem thêm trong hồ sơ</summary>
+    <ul class="plain-list profile-items">${entries.slice(5).map(item).join("")}</ul></details>`:""}
+    ${count>entries.length?link("Xem các quan hệ trong đồ thị",route("graph",profile.artist.id)):""}</section>`;
+}
 function artistView(id){
   main.innerHTML=`<div id="artist-page"></div>`;
   load(main.firstElementChild,()=>Promise.all([api("artists/"+enc(id)),api("artists/"+enc(id)+"/network").catch(()=>null),api("artists/"+enc(id)+"/metrics").catch(()=>null)]),(target,[profile,network,metrics])=>{
-    const artist=profile.artist, hasPortrait=Boolean(portraits[artist.id]), score=metrics?.metrics;
+    const artist=profile.artist, score=metrics?.metrics;
     const role=[...new Set([artist.primary_role,...(artist.secondary_roles||[])])].map(r=>roles[r]).filter(Boolean).join(" · ");
     const events=Object.values(profile.topic_groups||{}).flat();
-    const credit=profile.credits||[];
-    target.innerHTML=`<section class="profile-lead ${hasPortrait?"":"no-photo"}"><div class="profile-copy"><p class="kicker">Hồ sơ nghệ sĩ</p><h1>${E(artist.name)}</h1><p class="profile-roles">${E(role)}</p>
-      ${profile.biography?.text?`<p>${E(profile.biography.text.slice(0,260))} ${external(profile.biography.url)}</p>`:""}
-      <div class="actions">${link("Mở bản đồ quan hệ",route("graph",id),"primary")}${link("Hỏi về nghệ sĩ",route("ask",id))}</div></div>${hasPortrait?photo(artist):""}</section>
+    const credit=profile.credits||[], aliases=(artist.aliases||[]).filter(alias=>alias!==artist.name);
+    const appleID=artist.itunes_artist_id||/^itunes:artist:(\d+)$/.exec(artist.id)?.[1];
+    const highlights=[["Song","Bài hát"],["Album","Album / EP"],["Competition","Cuộc thi"]].filter(([type])=>profile.counts?.[type]);
+    target.innerHTML=`<section class="profile-lead"><figure class="feature profile-photo">${mediaImage(artist,true)}
+      ${artist.wiki_image&&!portraits[artist.id]?`<figcaption>Ảnh · ${external(artist.image_source)}</figcaption>`:appleID&&!portraits[artist.id]?`<figcaption><a href="https://music.apple.com/us/artist/${appleID}" target="_blank" rel="noreferrer">Hồ sơ Apple Music ↗</a></figcaption>`:""}</figure>
+      <div class="profile-copy"><p class="kicker">Hồ sơ nghệ sĩ</p><h1>${E(artist.name)}</h1>
+      ${role?`<p class="profile-roles">${E(role)}</p>`:""}
+      ${aliases.length?`<p class="profile-aliases">Còn được biết đến với tên ${aliases.map(E).join(" · ")}</p>`:""}
+      ${artist.profile_facts?.length?`<p>${artist.profile_facts.map(E).join("<br>")}<br>${external(artist.wiki_revision)} · CC BY-SA</p>`:profile.biography?.text?`<p>${E(profile.biography.text.slice(0,260))} ${external(profile.biography.url)}</p>`:""}
+      ${highlights.length?`<dl class="profile-counts">${highlights.map(([type,label])=>`<div><dt>${label}</dt><dd>${fmt(profile.counts[type])}</dd></div>`).join("")}</dl>`:""}
+      <div class="actions">${link("Mở bản đồ quan hệ",route("graph",id),"primary")}${link("Hỏi về nghệ sĩ",route("ask",id))}</div></div></section>
+      <div class="secondary-grid profile-library">
+        ${artistGroup(profile,"Album","Album và EP")}${artistGroup(profile,"Song","Bài hát")}
+        ${artistGroup(profile,"Competition","Cuộc thi")}${artistGroup(profile,"Collective","Nhóm và đội")}
+      </div>
       <section class="section"><div class="section-head"><h2>Mạng cộng tác</h2><span>${E(projectionNames[scope.projection])}</span></div>
       <div class="workbench"><div><div class="graph-frame small"></div><div class="map-list"></div></div><aside class="inspector" aria-live="polite"><h2>Vị trí trong mạng</h2>
       ${score?`<dl><dt>Bậc</dt><dd>${fmt(score.degree)}</dd><dt>PageRank</dt><dd>${fmt(score.pagerank,6)}</dd><dt>Lõi k</dt><dd>${fmt(score.core)}</dd></dl>`:empty("Chưa có chỉ số cho phạm vi này.")}
       <p>Chọn nút hoặc cạnh để mở bằng chứng.</p></aside></div></section>
       <div class="secondary-grid"><section class="editorial"><h2>Sự nghiệp</h2>${events.length?`<ul class="plain-list timeline">${events.slice(0,8).map(r=>`<li><time>${E(r.relation.start_date||r.relation.event_year||"—")}</time><button class="text-button" data-record="${E(r.relation.id)}">${rel(r.relation.relation)} · ${E(r.node.name)}</button></li>`).join("")}</ul>`:empty("Chưa ghi nhận quan hệ sự nghiệp.")}</section>
       <section class="editorial"><h2>Credit chọn lọc</h2>${credit.length?`<ul class="plain-list">${credit.slice(0,6).map(r=>`<li><a href="${route("graph",r.product.id)}">${E(r.product.name)}</a> · <button class="text-button" data-record="${E(r.relation.id)}">${E(r.node.name)}</button></li>`).join("")}</ul>`:empty("Chưa ghi nhận credit.")}</section></div>`;
+    if(profile.sources?.length){
+      target.insertAdjacentHTML("beforeend",`<details class="graph-access profile-sources"><summary>Nguồn hồ sơ</summary>
+        <ul class="plain-list">${profile.sources.map(url=>`<li>${external(url)}</li>`).join("")}</ul></details>`);
+    }
     const inspector=get(".inspector",target);
     renderMap(get(".graph-frame",target),get(".map-list",target),network?.graph,id,(kind,key)=>inspect(inspector,kind,key,scope.projection));
     target.querySelectorAll("[data-record]").forEach(b=>b.onclick=()=>{inspect(inspector,"edge",b.dataset.record);inspector.scrollIntoView({block:"nearest"});});
@@ -214,7 +256,8 @@ function graphView(id){
   let graph, chart, focusNode, token=0, opened=new Set();
   function show(previous=null){
     if(chart && !chart.destroyed())chart.destroy();
-    where.innerHTML=`<div class="graph-frame"></div><p class="graph-note">${fmt(graph.nodes.length)} nút đang hiển thị${graph.omitted_edges?` · ${fmt(graph.omitted_edges)} cạnh ngoài giới hạn tải`:""}. Nhấp phải vào nút để mở hành động của nó.</p>
+    const sourceLabel={hybrid:"Neo4j Aura + danh mục cục bộ",neo4j:"Neo4j Aura",snapshot:"Snapshot cục bộ",snapshot_fallback:"Snapshot cục bộ · kết nối Neo4j gián đoạn"};
+    where.innerHTML=`<div class="graph-frame"></div><p class="graph-note"><strong>${sourceLabel[graph.data_source]||sourceLabel.snapshot}</strong> · ${fmt(graph.nodes.length)} nút đang hiển thị${graph.omitted_edges?` · ${fmt(graph.omitted_edges)} cạnh ngoài giới hạn tải`:""}. Nhấp phải vào nút để mở hành động của nó.</p>
     <div class="actions">${btn("Mở lân cận nút đã chọn","expand","primary")}</div><div class="map-list"></div>`;
     const expand=get("[data-do=expand]",where);
     const selectNode=(kind,id)=>{
@@ -257,7 +300,8 @@ function graphView(id){
       const merge=(a,b)=>[...new Map([...a,...b].map(x=>[x.id,x])).values()];
       if(append){
         const previous=chart && {positions:new Map(chart.nodes().map(n=>[n.id(),n.position()])),zoom:chart.zoom(),pan:chart.pan()};
-        graph={...data,nodes:merge(graph.nodes,data.nodes),edges:merge(graph.edges,data.edges)};
+        const data_source=graph.data_source===data.data_source?data.data_source:[graph.data_source,data.data_source].includes("snapshot_fallback")?"snapshot_fallback":"hybrid";
+        graph={...data,data_source,nodes:merge(graph.nodes,data.nodes),edges:merge(graph.edges,data.edges)};
         show(previous);
       }else{graph=data;show();}
     }catch(e){if(token===version){if(append){error(side,e,()=>loadMap(key,true));get("[data-do=expand]",where).disabled=false;}else error(where,e,()=>loadMap());}}
@@ -291,8 +335,8 @@ function atlasView(){
     }catch(e){if(epoch===req)error(ranking,e,ranks);}
   }
   metric.onchange=ranks;floor.onchange=ranks;void ranks();
-  load(get("#compare"),()=>Promise.all(["G0","G2_TOPIC"].map(snapshot=>api("analytics/overview",{snapshot}))),(target,data)=>{
-    target.innerHTML=`<div class="stat-pair">${data.map((r,i)=>`<div>${i?"G2":"G0"}<strong>${fmt(r.network?.edges)}</strong></div>`).join("")}</div>`;
+  load(get("#compare"),()=>Promise.allSettled(["G0","G2_TOPIC"].map(snapshot=>api("analytics/overview",{snapshot}))),(target,data)=>{
+    target.innerHTML=`<div class="stat-pair">${data.map((item,i)=>`<div>${i?"G3 chính thức":E(g0Label)}<strong>${item.status==="fulfilled"?fmt(item.value.network?.edges):"Chưa có dữ liệu"}</strong></div>`).join("")}</div>`;
   });
   load(get("#groups"),()=>api("analytics/communities"),(target,data)=>{
     const groups=data.communities.filter(g=>g.size>1).slice(0,6);
@@ -320,7 +364,10 @@ function askView(id){
     try{
       const result=await api("chat/query",{}, {...scope,question,max_hops:4});
       if(token!==currentToken || !answer.isConnected)return;
-      answer.innerHTML=result.abstained?`<h2>Chưa đủ bằng chứng</h2><p>${E(result.abstention_reason||"Thử nêu tên một thực thể cụ thể.")}</p>`:`<p>${E(result.answer)}</p><p class="caption">${result.execution_mode==="deterministic_fallback"?"Truy vấn đồ thị · chế độ dự phòng":E(result.execution_mode)}</p>`;
+      const mode=result.execution_mode==="slm_verified_verbalization"
+        ?(result.llm_provider==="9Router"?"9Router · Câu trả lời có nguồn từ đồ thị":"Mô hình cục bộ · Câu trả lời có nguồn từ đồ thị")
+        :"Truy vấn đồ thị";
+      answer.innerHTML=result.abstained?`<h2>Chưa đủ bằng chứng</h2><p>${E(result.abstention_reason||"Thử nêu tên một thực thể cụ thể.")}</p>`:`<p>${E(result.answer)}</p><p class="caption">${mode}</p>`;
       side.innerHTML=`<h2>Nguồn và bằng chứng</h2><ul class="plain-list">${result.sources.map(s=>{const a=external(s.url||s.source_url);return a?`<li>${a}</li>`:s.artifact?`<li>${E(s.artifact)}</li>`:"";}).join("")||"<li>Không có nguồn trong phản hồi.</li>"}</ul><div id="chat-evidence"></div>`;
       if(!result.graph?.nodes?.length)return;
       const names=new Map(result.graph.nodes.map(n=>[n.id,n.name]));
@@ -401,7 +448,7 @@ sf.elements.snapshot.onchange=scopeOptions;sf.elements.policy.onchange=scopeOpti
 sf.onsubmit=e=>{
   e.preventDefault();
   const fields=new FormData(sf);for(const key of Object.keys(scope))scope[key]=fields.get(key);
-  get("#scope-label").textContent=scope.snapshot==="G2_TOPIC"?"G2 chính thức":"G0 cơ sở";
+  get("#scope-label").textContent=scope.snapshot==="G2_TOPIC"?"G3 chính thức":g0Label;
   get("#policy-label").textContent=scope.policy==="working"?"Working":"Strict";
   get("#projection-label").textContent=projectionNames[scope.projection]||scope.projection;
   get("#scope-control").open=false;render(true);
@@ -415,5 +462,22 @@ document.addEventListener("load",event=>{
     event.target.previousElementSibling?.setAttribute("aria-hidden","true");
   }
 },true);
-void scopeOptions();
-render();
+async function initializeAtlas(){
+  try{
+    const health=await api("health");
+    if(health.snapshots.G0?.startsWith("vmg-v1.4")){
+      g0Label="V1.4 · Bản xem nội bộ";
+      sf.elements.snapshot.querySelector('[value="G0"]').textContent=g0Label;
+    }
+    if(!health.snapshots.knowledge_graph&&health.snapshots.G0){
+      scope.snapshot="G0";
+      sf.elements.snapshot.value="G0";
+      get("#scope-label").textContent=g0Label;
+    }
+  }catch{
+    // Each view reports connection failures and can be retried independently.
+  }
+  void scopeOptions();
+  render();
+}
+void initializeAtlas();

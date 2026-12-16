@@ -109,6 +109,24 @@ class AppApiTests(unittest.TestCase):
         table = self.get("/analytics/tables/small_world").json()
         self.assertEqual(table["rows"][0]["sigma"], 1.25)
 
+    def test_neo4j_neighborhood_is_scoped_and_falls_back(self):
+        path = "/graph/neighborhood"
+        local = self.get(path, id="artist:1").json()
+        aura = {**local, "data_source": "neo4j"}
+        with (
+            patch.dict("os.environ", {"VMG_APP_NEO4J_ENV_FILE": "fixture.env", "VMG_APP_NEO4J_RUN_ID": "example"}),
+            patch.object(main, "aura_neighborhood", return_value=aura) as load_aura,
+        ):
+            response = self.get(path, id="artist:1")
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["data_source"], "neo4j")
+            load_aura.assert_called_once()
+            self.assertEqual(self.get(path, id="artist:1", hops=2).json()["data_source"], "snapshot")
+            load_aura.side_effect = main.AuraReadError("Offline")
+            fallback = self.get(path, id="artist:1").json()
+        self.assertEqual(fallback["data_source"], "snapshot_fallback")
+        self.assertEqual(fallback["edges"], local["edges"])
+
     def test_checksum_mismatch_fails_closed(self):
         with (self.tables / "topology.csv").open("a", encoding="utf8") as stream:
             stream.write("\n")

@@ -77,6 +77,11 @@ def _public_node(row):
         "name": row["name"],
         "type": row["type"],
         "aliases": _aliases(row.get("aliases")),
+        "itunes_artist_id": str(row.get("itunes_artist_id") or ""),
+        "wiki_image": row.get("wiki_image"),
+        "image_source": row.get("image_source"),
+        "profile_facts": row.get("profile_facts", []),
+        "wiki_revision": row.get("wiki_revision"),
         "primary_role": row.get("primary_role"),
         "secondary_roles": _aliases(row.get("secondary_roles")),
         "sources": list(dict.fromkeys(url for url in row.get("source_urls", []) if _http(url))),
@@ -398,6 +403,13 @@ def biography(node):
     keys = {_article_key(url) for url in (node.get("wikipedia_url"), *node["sources"])} - {None}
     if not keys:
         return None
+    if node.get("profile_facts") and revision_from_url(node.get("wiki_revision")):
+        return {
+            "text": " · ".join(node["profile_facts"]),
+            "title": node["name"],
+            "url": node["wiki_revision"],
+            "source_rights": "CC-BY-SA_attribution_required",
+        }
     path = CORPUS_PATH
     try:
         documents = _documents(path, (path / "manifest.json").stat().st_mtime_ns)

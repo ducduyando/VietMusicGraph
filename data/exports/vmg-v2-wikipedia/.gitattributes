@@ -1,0 +1,3 @@
+# Preserve the bytes covered by the snapshot manifest on every checkout.
+*.csv -text
+*.json -text

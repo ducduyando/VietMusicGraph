@@ -1,0 +1,59 @@
+{
+  "id": "vmg-v2-001",
+  "lifecycle": "wikipedia_export",
+  "parent_snapshot": "vmg-v1.4-competition-006",
+  "schema_version": "vmg-kg-2",
+  "created_at": "2026-12-16T04:57:24.665769+00:00",
+  "source_references": [
+    "https://vi.wikipedia.org/",
+    "https://en.wikipedia.org/"
+  ],
+  "configuration": {
+    "source_snapshot": "vmg-v2-001",
+    "source_sha256": "76f0eacd4bd9a0d02cdd161eae778fa04229071469ceaaa27374bdcbcbe08a9d",
+    "scope": "wikipedia_only"
+  },
+  "code_commit": "62a8c315858e468555d10be65e5c6abd89b7bca7",
+  "record_counts": {
+    "nodes": 1340,
+    "relationships": 3488,
+    "nodes_by_type": {
+      "Competition": 10,
+      "Artist": 997,
+      "Collective": 82,
+      "Album": 23,
+      "Song": 177,
+      "Genre": 51
+    },
+    "relationships_by_type": {
+      "COACH_IN": 16,
+      "JUDGE_IN": 7,
+      "CONTESTANT_IN": 225,
+      "COACHED_BY": 131,
+      "AFFILIATED_WITH": 310,
+      "STAGE_OF": 23,
+      "CONTAINS": 177,
+      "PERFORMED": 302,
+      "HAS_GENRE": 2297
+    },
+    "relationships_by_status": {
+      "source_supported_candidate": 3488
+    },
+    "relationships_by_rights": {
+      "CC-BY-SA_attribution_required": 3488
+    },
+    "relationships_with_evidence": 3488,
+    "isolated_nodes": 0,
+    "weak_components": 4,
+    "largest_weak_component": 1333,
+    "duplicate_external_id_occurrences": 0
+  },
+  "checksums": {
+    "preview.json": "a326a2a3c59ffbddac5cf856a611486961a7dbafbd98902d417fd1aca8442d28",
+    "nodes.csv": "9e45f297bd3da9a2d7334b4ce46845f431b97e79444658694cd43881e2f0b600",
+    "edges.csv": "b6d371f5714e863c546da3c5c131601cca4ba9929c6696538c21735d7021b496",
+    "metrics.json": "3758bab3424347b0fc4363f0aed4ae9d4a0225afca0ed9824a753fdd68229bad"
+  },
+  "validation_status": "schema_valid_candidate_preview",
+  "source_rights_status": "CC-BY-SA_attribution_required"
+}

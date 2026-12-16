@@ -7,7 +7,7 @@ from threading import Lock
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 import requests
@@ -16,6 +16,9 @@ from vietmusicgraph.knowledge_graph.schema import NODE_TYPES, SCHEMA
 from vietmusicgraph.core.io import file_lock
 
 from .final_network import PROJECTIONS, TABLES, FinalArtifactError
+from .neo4j_view import AuraReadError, aura_neighborhood
+from .portraits import artist_image
+from .router_model import RouterModel
 from .views import (
     ROOT,
     CORPUS_PATH,
@@ -108,6 +111,7 @@ class GraphSlice(BaseModel):
     policy: Policy | None = None
     projection: str | None = None
     analytics_projection: Projection | None = None
+    data_source: Literal["neo4j", "hybrid", "snapshot", "snapshot_fallback"] | None = None
 
 
 class GraphPath(GraphSlice):
@@ -382,16 +386,25 @@ def neighborhood(
     _node(view, id)
     scope = _traversal_view(view, policy, projection)
     metric = projection or "music_credit"
-    graph = scope.neighborhood(
-        id,
-        policy,
-        hops,
-        limit,
-        _relation(relation),
-        _kind(kind),
-        _community_ids(view, policy, community, metric),
-    )
-    return _graph_response(view, policy, graph, projection)
+    relation = _relation(relation)
+    kind = _kind(kind)
+    community_ids = _community_ids(view, policy, community, metric)
+    source = "snapshot"
+    if (
+        projection is None
+        and hops == 1
+        and os.getenv("VMG_APP_NEO4J_ENV_FILE")
+        and view.manifest["id"] == os.getenv("VMG_APP_NEO4J_RUN_ID")
+    ):
+        try:
+            graph = aura_neighborhood(view, id, policy, limit, relation, kind, community_ids)
+        except (AuraReadError, ImportError, KeyError, OSError, ValueError) as exc:
+            LOGGER.warning("Neo4j neighborhood unavailable (%s)", type(exc).__name__)
+            source = "snapshot_fallback"
+        else:
+            return _graph_response(view, policy, graph, projection)
+    graph = scope.neighborhood(id, policy, hops, limit, relation, kind, community_ids)
+    return _graph_response(view, policy, {**graph, "data_source": source}, projection)
 
 
 @router.get("/graph/path", response_model=GraphPath)
@@ -433,6 +446,16 @@ def artist(
     _node(view, id, "Artist")
     values, _ = network_rows(view, policy, projection)
     return {**view.artist(id, policy), **_scope(view, policy, projection, values)}
+
+
+@router.get("/artists/{id}/portrait")
+def portrait(id: str, snapshot: Snapshot = "knowledge_graph"):
+    node = _node(_view(snapshot), id, "Artist")
+    prefix, _, artist_id = id.rpartition(":")
+    url = artist_image(artist_id if prefix == "itunes:artist" else node.get("itunes_artist_id", ""))
+    if not url:
+        raise HTTPException(404, "Chưa có ảnh nghệ sĩ từ nguồn đã liên kết.")
+    return RedirectResponse(url)
 
 
 @router.get("/analytics/career-layers")
@@ -749,7 +772,15 @@ def chat(body: ChatRequest):
         question = body.question.strip()
         result = None
         fallback_reason = "model_disabled" if not tag else "model_busy"
-        if tag and INFERENCE_LOCK.acquire(blocking=False):
+        router_configured = bool(os.getenv("VMG_APP_9ROUTER_MODEL", "").strip())
+        if router_configured:
+            try:
+                result = production_answer(engine, RouterModel.from_environment(), question, max_hops=body.max_hops)
+                result["llm_provider"] = "9Router"
+            except (OSError, ValueError, TypeError, requests.RequestException) as error:
+                fallback_reason = type(error).__name__
+                LOGGER.info("Using deterministic QA because the 9Router request failed")
+        elif tag and INFERENCE_LOCK.acquire(blocking=False):
             try:
                 with file_lock(DATA_ROOT / "data/cache/ollama-inference.lock", timeout=0):
                     result = production_answer(engine, _qa_model(tag), question, max_hops=body.max_hops)
@@ -850,3 +881,13 @@ def shell():
     if not index.is_file():
         raise HTTPException(503, "Chưa có bản build giao diện. Chạy npm --prefix app/frontend run build.")
     return FileResponse(index)
+
+
+@app.get("/bao-cao-v2", include_in_schema=False)
+def expansion_report():
+    report = ROOT / "results" / "VietMusicGraph-V2.html"
+    if not report.is_file():
+        report = ROOT / "docs" / "VietMusicGraph-V2.html"
+    if not report.is_file():
+        raise HTTPException(404, "Chưa tạo báo cáo V2.")
+    return FileResponse(report, media_type="text/html")
