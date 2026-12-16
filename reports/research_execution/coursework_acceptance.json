@@ -220,14 +220,15 @@
     },
     "full_atlas_integration": {
       "status": "BLOCKED",
-      "limitation": "Full vmg-v2-002 snapshot and authorized transfer are pending. Directory and archive workflows were tested on the Wikipedia projection.",
+      "limitation": "Full Atlas verified and reconciled in memory. Exact parent preview and authorization for persistent derivatives remain pending.",
       "trial": {
         "nodes": 6567,
         "edges": 7728,
         "predicates": 17,
         "quality_scored": false
       },
-      "evidence": "docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md"
+      "evidence": "INTEGRATION_REPORT.md#full-atlas-archive-received",
+      "diagnostic": "reports/integration/atlas_full_diagnostic.json"
     }
   }
 }

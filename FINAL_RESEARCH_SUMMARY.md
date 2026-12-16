@@ -129,3 +129,5 @@ Các ngưỡng dưới đây đối chiếu yêu cầu người dùng đã giao 
 The contributor's separate full Atlas preview is reported at 36,693 nodes and 60,584 candidate or inferred relationships. Its files are absent from the checked workspace. The official counts and quality measurements above apply to the frozen Knowledge Graph. [Handover inventory](docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md)
 
 The Wikipedia-only integration trial is a pipeline check. It does not supply a replacement for the current Knowledge Graph metrics. [Trial scope and intake](docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md)
+
+The full Atlas archive has now been received and verified. Private in-memory reconciliation passed schema checks. The exact producer parent preview and authorization for persistent derived outputs remain pending. The integration diagnostic supplies no new measured quality or downstream results. [Full archive reconciliation](INTEGRATION_REPORT.md#full-atlas-archive-received)

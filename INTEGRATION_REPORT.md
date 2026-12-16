@@ -55,3 +55,13 @@ The Atlas report describes a private snapshot with 36,693 nodes, 60,584 relation
 Fetch and inspection covered all five remote branches, three remote tags, five local worktrees, the integration backup, local manifests, and both Git revisions of the durable archive from main. The full snapshot and its import receipt were absent from the checked locations. The private dataset stays with its custodian until it can be shared under the applicable source terms. [Handover inventory](docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md)
 
 The new integration command was exercised on the Wikipedia-only projection from both a directory and a ZIP. The private trial contains 6,567 nodes, 7,728 edges and 17 predicates. Its quality sample is locked and awaits scoring. The full-snapshot path requires the producer archive and documented authorized use before any candidate can be measured or activated. [Integration command and inputs](docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md)
+
+## Full Atlas archive received
+
+Merged atlas-enhancements at b357b6c. The complete private archive was extracted in the authorized research workspace. All five files listed in the manifest matched. The archived preview has 36,693 nodes and 60,584 edges. The Git blob for the curated identity configuration matches the SHA-256 in the producer manifest.
+
+The embedded parent manifest matches the declared SHA-256 ccd513aa673a3fda006c5e985fde47497a696832c7df2b9a4ff43081e7a26823. The exact parent preview remains missing. Its expected SHA-256 is 5bbe583e3d62cef366eb86a36596a42b175da477b91dfff47bd7edf012f67883. The preview in both durable archive revisions has SHA-256 a480b18da4e10f43820510e444da77ce75a87eb520684c15ab2767fd51c41234. Request the producer's exact parent directory and authorization for durable derived outputs in the receiving environment.
+
+The real full-data reconciliation ran in memory. The candidate passed graph schema validation and retained all 5,424 baseline edge keys. It contains 36,797 nodes, 25,450 candidate-layer edges across 17 predicates, and zero duplicate external ID occurrences. The discovery side contains 35,738 input assertions, including 15,365 inferred candidates and 20,373 catalog-role assertions. No private derived graph or review samples were exported. [Aggregate diagnostic](reports/integration/atlas_full_diagnostic.json)
+
+The source storage gate rejected the full Atlas archive, which has 57,096 pending-storage edges. The existing Neo4j subset read back independently at 491 nodes, 1,025 edges, 10 predicates and two hops. No new candidate precision, SNA, GraphRAG or ablation result is available. The demo still uses the official frozen graph.

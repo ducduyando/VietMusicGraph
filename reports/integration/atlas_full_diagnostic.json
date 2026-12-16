@@ -1,0 +1,45 @@
+{
+  "source_commit": "b357b6c2b0ef64dafaa86cc26e21b420b69b5c9d",
+  "mode": "in_memory_diagnostic",
+  "atlas_manifest_verified": true,
+  "embedded_parent_manifest_verified": true,
+  "parent_preview_verified": false,
+  "atlas_input": {
+    "nodes": 36693,
+    "edges": 60584,
+    "pending_storage_edges": 57096
+  },
+  "candidate_graph": {
+    "nodes": 36797,
+    "edges": 25450,
+    "predicates": 17,
+    "edge_status": {
+      "source_supported_candidate": 25230,
+      "inferred_candidate": 220
+    },
+    "primary_edge_rights": {
+      "CC-BY-SA_attribution_required": 3828,
+      "pending": 21583,
+      "permitted": 39
+    },
+    "node_origin": {
+      "both": 5667,
+      "baseline": 104,
+      "atlas": 31026
+    },
+    "edge_origin": {
+      "both": 4820,
+      "baseline": 604,
+      "atlas": 20026
+    },
+    "duplicate_external_id_occurrences": 0
+  },
+  "discovery": {
+    "input_rows": 35738,
+    "reasons": {
+      "discovery_or_unreviewed_inference": 15365,
+      "catalog_credit_without_verified_role": 20373
+    }
+  },
+  "quality_scored": false
+}
