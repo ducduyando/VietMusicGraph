@@ -102,3 +102,11 @@ The source queue now distinguishes the development-only events, the article with
 Reviewed all 15 queued source candidates and six additional leads. Compiled exact-span annotations before extraction inference. The initial lock contains 63 passages. The text and source-event review then identified two documents with overlapping historical facts before any predictions or scores were examined. The source-screened primary lock excludes both documents and adds six pre-annotated passages from three new sources. It contains 60 passages across 19 documents, including 41 negative passages and 29 annotated relations across the four focus groups. Source and checkpoint hashes are preserved in the benchmark directory. The two cohorts use the same frozen catalogue, production Qwen2.5-3B revision and scoring policy. Author adjudication of the new reference is pending.
 
 The preselected method uses the existing Artist/Song span checkpoint at 0.25 with iter06 linking and relation extraction. No additional model training or validation tuning was run during benchmark execution.
+
+### Independent test result
+
+On the source-screened 60-passage cohort, the selected pipeline tied iter06 at 66.50% NER, 86.84% EL and 27.78% end-to-end exact-span RE Micro-F1. Production hybrid scored 14.08%, 28.10% and 0.00%, respectively. Oracle exact-span relation F1 was 43.24% for iter06 and the selected method. All three target criteria remain unmet, so extraction research remains open. One malformed model response was retained under the production fallback after the normal retry. The runner amendment and receipts document it.
+
+The same artist/song reranker and iter06 checkpoint remain available locally. NER recovered 7/44 song mentions at exact spans. Seventeen of 24 missed relation triples lacked an exact endpoint, and the remaining seven had both endpoints available. The separate Song-only BIO ablation used the historical development checkpoint and validation exclusively. Its best arm lowered NER and EL by 1.64 and 0.26 percentage points without changing RE, so it was not promoted. The 60-passage evaluation is now a fixed historical result for any further selection.
+
+[Independent test results, source audit, workbook and figure](reports/research_execution/extraction_independent/20261216/README.md)

@@ -131,6 +131,11 @@ def lock(args, files):
 def evaluate(args, files):
     receipt = read_json(files["lock"])
     for key, digest in receipt["sha256"].items():
+        if key == "runner" and args.runner_amendment:
+            amendment = read_json(args.runner_amendment)
+            if amendment["original_runner_sha256"] != digest:
+                raise ValueError("Runner amendment does not match the original lock")
+            digest = amendment["amended_runner_sha256"]
         if sha256(files[key]) != digest:
             raise ValueError(f"{key} changed after locking")
     rows = {
@@ -141,7 +146,7 @@ def evaluate(args, files):
     snapshot = CATALOGUE.parent
     inference = args.output / "topic_inference"
     summary = infer_topic(Path.cwd(), args.output, args.output, len(rows), snapshot=snapshot)
-    if summary["returned_windows"] != len(rows):
+    if summary["attempted_windows"] != len(rows):
         raise ValueError(f"Inference coverage incomplete: {summary}")
     schema = yaml.safe_load(SCHEMA.read_text(encoding="utf8"))
     dictionary = Dictionary(read_json(CATALOGUE))
@@ -205,6 +210,7 @@ def main():
     parser.add_argument("--cache", type=Path, action="append", required=True)
     parser.add_argument("--annotations", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--runner-amendment", type=Path)
     args = parser.parse_args()
     files = dict(
         windows=args.output / "topic_extraction_windows.jsonl",

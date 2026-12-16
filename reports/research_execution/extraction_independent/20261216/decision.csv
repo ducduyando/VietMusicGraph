@@ -1,0 +1,4 @@
+metric,micro_f1,strict_minimum,passed
+NER,0.6650366748166259,0.8,False
+EL,0.868421052631579,0.9,False
+RE_MENTION,0.2777777777777778,0.7,False

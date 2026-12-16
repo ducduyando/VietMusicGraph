@@ -57,7 +57,11 @@ def plot(path, output):
                 axis.bar_label(group, fmt="%.1f", padding=2, fontsize=7)
     axes[0].legend(loc="upper right", frameon=False, fontsize=8)
     for extension in ("pdf", "png", "svg"):
-        fig.savefig(output / f"independent_extraction_test.{extension}", dpi=300, facecolor="white")
+        destination = output / f"independent_extraction_test.{extension}"
+        fig.savefig(destination, dpi=300, facecolor="white")
+        if extension == "svg":
+            lines = destination.read_text(encoding="utf8").splitlines()
+            destination.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf8")
     plt.close(fig)
 
 
