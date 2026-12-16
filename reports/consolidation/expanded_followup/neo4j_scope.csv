@@ -1,0 +1,5 @@
+scope,nodes,edges,relation_types,verified_hops
+Knowledge Graph licensed subset,491,1025,10,2
+Original expanded licensed subset,1063,1799,10,2
+Expanded independently licensed projection,1445,3867,14,2
+Expanded graph outside Neo4j,35352,50324,3,

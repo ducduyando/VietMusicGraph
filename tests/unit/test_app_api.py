@@ -71,6 +71,27 @@ class AppApiTests(unittest.TestCase):
     def get(self, route, **parameters):
         return self.client.get("/api/v1" + route, params={"snapshot": "G0", **parameters})
 
+    def test_atlas_source_priority_and_explicit_local_fallback(self):
+        with (
+            patch.dict(main.os.environ, {"VMG_APP_G0_SNAPSHOT": str(self.snapshot)}),
+            patch.object(main.neo4j_primary, "enabled", return_value=True) as neo,
+            patch.object(main.expanded, "enabled", return_value=True) as expanded,
+            patch.object(main, "snapshot_path", return_value=self.snapshot) as path,
+        ):
+            self.assertEqual(main._default_snapshot(), "neo4j_primary")
+            neo.return_value = False
+            self.assertEqual(main._default_snapshot(), "expanded_research")
+            expanded.return_value = False
+            self.assertEqual(main._default_snapshot(), "knowledge_graph")
+            path.return_value = self.snapshot / "absent"
+            self.assertEqual(main._default_snapshot(), "G0")
+
+    def test_research_artwork_does_not_call_catalog(self):
+        with patch.object(main, "release_image") as release:
+            for name in ("expanded_research", "neo4j_primary"):
+                self.assertEqual(self.get("/graph/nodes/song:1/artwork", snapshot=name).status_code, 404)
+            release.assert_not_called()
+
     def test_frontend_alias_and_public_selector_share_the_official_snapshot(self):
         with patch.object(views, "FINAL_TOPIC_ID", "example"):
             default = self.client.get("/api/v1/graph/statistics")
@@ -109,12 +130,24 @@ class AppApiTests(unittest.TestCase):
         table = self.get("/analytics/tables/small_world").json()
         self.assertEqual(table["rows"][0]["sigma"], 1.25)
 
+    def test_rankings_filter_by_core_before_applying_limit(self):
+        artists = [
+            {"id": "artist:1", "core": 1, "pagerank": 0.9},
+            {"id": "artist:2", "core": 2, "pagerank": 0.1},
+        ]
+        with patch.object(main, "network_rows", return_value=({"artists": artists}, self.tables)):
+            response = self.get("/analytics/rankings", min_core=2, limit=1)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["artists"], artists[1:])
+
     def test_neo4j_neighborhood_is_scoped_and_falls_back(self):
         path = "/graph/neighborhood"
         local = self.get(path, id="artist:1").json()
         aura = {**local, "data_source": "neo4j"}
         with (
-            patch.dict("os.environ", {"VMG_APP_NEO4J_ENV_FILE": "fixture.env", "VMG_APP_NEO4J_RUN_ID": "example"}),
+            patch.dict(
+                "os.environ", {"VMG_APP_NEO4J_ENV_FILE": "fixture.env", "VMG_APP_NEO4J_RUN_ID": "example"}
+            ),
             patch.object(main, "aura_neighborhood", return_value=aura) as load_aura,
         ):
             response = self.get(path, id="artist:1")

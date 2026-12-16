@@ -64,17 +64,17 @@ def benchmark_split(run, split, windows):
     return rows, {sid: windows[sid] for sid in rows}
 
 
-def production_arms(rows, sample_windows, dictionary, schema):
+def production_arms(rows, sample_windows, dictionary, schema, *, inference=INFERENCE):
     preview = read_json(CATALOGUE)
     names = {node["id"]: node["name"] for node in preview["nodes"]}
-    identity = read_json(INFERENCE / "identity.json")
-    caches = [INFERENCE / "responses", TOPIC / "career-relations-expanded/topic_inference/responses"]
+    identity = read_json(inference / "identity.json")
+    caches = [inference / "responses", TOPIC / "career-relations-expanded/topic_inference/responses"]
     arms = {name: {} for name in ("production_rules", "production_slm", "production_hybrid")}
     for sid in rows:
         window = sample_windows[sid]
         name = window["chunk_id"] + ".json"
-        retry = INFERENCE / "retries" / name
-        state = read_json(retry if retry.is_file() else INFERENCE / "windows" / name)
+        retry = inference / "retries" / name
+        state = read_json(retry if retry.is_file() else inference / "windows" / name)
         payload = (
             cached_response(window, names, identity, caches, state) if state["status"] == "returned" else None
         )

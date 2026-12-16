@@ -1,0 +1,301 @@
+cohort,sample_index,predicate,policy,origin,decision,reason,source
+random_edges,1,RELEASED,strict,both,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",music.apple.com
+random_edges,2,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,3,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,4,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,5,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,6,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,7,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,8,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,9,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,10,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,11,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,12,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,13,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,14,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,15,CONTAINS,strict,both,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,16,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,17,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,18,CONTESTANT_IN,strict,both,Correct,Wikipedia revision: contestant listed in the cited season audition roster cell,vi.wikipedia.org
+random_edges,19,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,20,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,21,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,22,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,23,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,24,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,25,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,26,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,27,CONTAINS,strict,both,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,28,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,29,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,30,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,31,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,32,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,33,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,34,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,35,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,36,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,37,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,38,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,39,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,40,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,41,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,42,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,43,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,44,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,45,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,46,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,47,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,48,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,49,CONTAINS,strict,both,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,50,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,51,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,52,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,53,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,54,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,55,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,56,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,57,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,58,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,59,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,60,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,61,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,62,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,63,RELEASED,strict,both,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+random_edges,64,CONTAINS,strict,both,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,65,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,66,AFFILIATED_WITH,strict,both,Correct,Wikipedia revision: team column names this artist as coach in the referenced season,vi.wikipedia.org
+random_edges,67,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,68,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,69,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,70,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,71,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,72,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,73,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,74,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,75,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,76,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,77,CONTAINS,strict,both,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,78,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,79,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,80,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,81,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,82,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,83,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,84,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,85,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,86,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,87,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,88,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,89,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,90,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,91,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,92,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,93,CONTAINS,strict,both,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,94,CONTAINS,strict,both,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,95,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,96,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,97,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,98,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,99,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,100,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,101,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,102,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,103,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,104,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,105,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,106,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,107,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,108,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,109,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,110,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,111,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,112,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,113,CONTAINS,strict,both,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,114,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,115,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,116,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,117,HAS_GENRE,strict,atlas,Correct,Exact Wikipedia revision identifies subject and explicit genre category,vi.wikipedia.org
+random_edges,118,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,119,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,120,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,121,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,122,CONTAINS,strict,both,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,123,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,124,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,125,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,126,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,127,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,128,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,129,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,130,PERFORMED,strict,both,Correct,Wikipedia revision: artist is listed in the exact song performance row,vi.wikipedia.org
+random_edges,131,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,132,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,133,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,134,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,135,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,136,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,137,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,138,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,139,RELEASED,strict,both,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+random_edges,140,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,141,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,142,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+random_edges,143,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,144,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,145,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,146,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,147,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,148,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,149,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,150,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,151,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,152,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,153,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,154,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,155,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,156,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,157,CONTAINS,strict,both,Correct,Wikipedia revision: exact quoted title in the corresponding programme and stage row,vi.wikipedia.org
+random_edges,158,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,159,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,160,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,161,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,162,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,163,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,164,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,165,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,166,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,167,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,168,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,169,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,170,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,171,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,172,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,173,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,174,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,175,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,176,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,177,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,178,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,179,CONTAINS,strict,both,Correct,Wikipedia revision: exact quoted title in the corresponding programme and stage row,vi.wikipedia.org
+random_edges,180,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,181,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,182,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,183,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,184,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,185,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,186,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,187,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,188,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,189,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,190,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,191,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,192,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,193,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,194,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,195,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,196,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,197,PERFORMED,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+random_edges,198,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,199,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+random_edges,200,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,201,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,202,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,203,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,204,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,205,HAS_GENRE,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,206,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,207,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,208,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,209,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,210,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,211,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,212,HAS_GENRE,strict,atlas,Correct,Exact Wikipedia revision identifies subject and explicit typed infobox value,vi.wikipedia.org
+stratified_additions,213,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,214,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,215,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,216,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,217,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,218,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,219,HAS_GENRE,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,220,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,221,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,222,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,223,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,224,FEATURED_ON,working_only,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",music.apple.com
+stratified_additions,225,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,226,HAS_GENRE,strict,atlas,Correct,Exact Wikipedia revision identifies subject and explicit typed infobox value,vi.wikipedia.org
+stratified_additions,227,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,228,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,229,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,230,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,231,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,232,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,233,HAS_GENRE,strict,atlas,Correct,Exact Wikipedia revision identifies subject and explicit genre category,vi.wikipedia.org
+stratified_additions,234,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,235,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,236,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,237,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,238,FEATURED_ON,working_only,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",music.apple.com
+stratified_additions,239,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,240,HAS_GENRE,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,241,PERFORMED,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",music.apple.com
+stratified_additions,242,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,243,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,244,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,245,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,246,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,247,HAS_GENRE,strict,atlas,Correct,Exact Wikipedia revision identifies subject and explicit genre category,vi.wikipedia.org
+stratified_additions,248,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,249,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,250,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,251,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,252,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,253,HAS_GENRE,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",music.apple.com
+stratified_additions,254,HAS_GENRE,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,255,PERFORMED,working_only,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",music.apple.com
+stratified_additions,256,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,257,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,258,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,259,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,260,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,261,HAS_GENRE,strict,atlas,Correct,Exact Wikipedia revision identifies subject and explicit genre category,vi.wikipedia.org
+stratified_additions,262,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,263,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,264,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,265,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,266,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,267,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,268,HAS_GENRE,strict,atlas,Correct,Exact Wikipedia revision identifies subject and explicit genre category,vi.wikipedia.org
+stratified_additions,269,PERFORMED,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",music.apple.com
+stratified_additions,270,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,271,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,272,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,273,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,274,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,275,HAS_GENRE,strict,atlas,Correct,Exact Wikipedia revision identifies subject and explicit typed infobox value,vi.wikipedia.org
+stratified_additions,276,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,277,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,278,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,279,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,280,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,281,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,282,HAS_GENRE,strict,atlas,Correct,Exact Wikipedia revision identifies subject and explicit genre category,vi.wikipedia.org
+stratified_additions,283,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,284,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,285,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,286,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,287,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,288,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,289,HAS_GENRE,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,290,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,291,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,292,AFFILIATED_WITH,strict,atlas,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",vi.wikipedia.org
+stratified_additions,293,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,294,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,295,HAS_GENRE,strict,atlas,Correct,Catalog entity ID and title match; source explicitly supplies the genre,music.apple.com
+stratified_additions,296,HAS_GENRE,strict,atlas,Correct,Exact Wikipedia revision identifies subject and explicit typed infobox value,vi.wikipedia.org
+stratified_additions,297,PERFORMED,strict,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com
+stratified_additions,298,RELEASED,strict,atlas,Correct,Apple collection is explicitly credited to the matched primary artist ID,music.apple.com
+stratified_additions,299,CONTAINS,strict,atlas,Correct,Apple recording and collection IDs and titles match; recording lists collection ID,music.apple.com
+stratified_additions,300,FEATURED_ON,working_only,atlas,Correct,Artist and recording independently matched by ID and title; explicit credited role,music.apple.com

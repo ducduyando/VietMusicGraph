@@ -1,0 +1,17 @@
+{
+  "seed": 20261216,
+  "random_edge_count": 200,
+  "random_entity_count": 100,
+  "stratified_new_edge_count": 100,
+  "edge_lock": "a2ba8f344cea7d758a2df53ff2c3cde49085350d533303bfb2a9a694ff3d02ef",
+  "entity_lock": "47929123483cf9d28f622d5ea756d942dbd5a108f9b162123d91e602aa55bdf5",
+  "stratified_lock": "d342eebc59092419f879506a39d1b1121da3b2420f82ad0b43edf7c9f813bf15",
+  "edge_origins": {
+    "both": 17,
+    "atlas": 183
+  },
+  "entity_origins": {
+    "atlas": 81,
+    "both": 19
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "official_credit_edges": 306,
+  "candidate_credit_edges": 2344,
+  "historical_deterministic_f1": 0.6532443921791259,
+  "candidate_deterministic_f1": 0.5292133844271878
+}

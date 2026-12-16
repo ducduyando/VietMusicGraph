@@ -14,21 +14,21 @@
       "rubric_group": "Knowledge enrichment",
       "requirement": "Entity recognition and linking",
       "status": "PARTIAL",
-      "implementation": "scripts/score_career_heldout.py",
-      "execution_evidence": "64 document-held-out passages: NER Micro-F1 63.36%, EL 80.50%",
-      "result_file": "reports/research_execution/extraction_improvement/README.md",
+      "implementation": "scripts/evaluate_independent_extraction.py",
+      "execution_evidence": "60 passages from 19 documents: exact NER Micro-F1 66.50%, EL 86.84%",
+      "result_file": "reports/research_execution/extraction_independent/20261216/README.md",
       "figure": null,
-      "limitation": "Both below targets; assisted reference; selected rather than representative passages"
+      "limitation": "Both targets remain unmet. Author adjudication is pending."
     },
     {
       "rubric_group": "Knowledge enrichment",
       "requirement": "Relation extraction",
       "status": "PARTIAL",
-      "implementation": "scripts/score_career_heldout.py",
-      "execution_evidence": "Test: entity-cluster Micro-F1 77.27%, exact-span 68.18%, oracle 80.00%",
-      "result_file": "reports/research_execution/extraction_improvement/README.md",
-      "figure": "reports/research_execution/extraction_improvement/independent_test.pdf",
-      "limitation": "No positive exclusive-writing example; exact-span result below 70%"
+      "implementation": "scripts/evaluate_independent_extraction.py",
+      "execution_evidence": "60 passages: RE exact-span end-to-end Micro-F1 27.78%, oracle 43.24%",
+      "result_file": "reports/research_execution/extraction_independent/20261216/README.md",
+      "figure": "reports/research_execution/extraction_independent/20261216/independent_extraction_test.pdf",
+      "limitation": "Below the 70% target. Four focus relations are represented with uneven support."
     },
     {
       "rubric_group": "Knowledge enrichment",
@@ -113,12 +113,12 @@
     {
       "rubric_group": "Application",
       "requirement": "Network visualization",
-      "status": "PARTIAL",
-      "implementation": "app/backend/final_network.py",
-      "execution_evidence": "Current datasets and evidence checked in browser; hardcoded historical labels retained because frontend edits were excluded",
-      "result_file": "FINAL_RESEARCH_SUMMARY.md",
+      "status": "PASS",
+      "implementation": "app/frontend/atlas.js",
+      "execution_evidence": "Chromium desktop and mobile smoke passed. Cytoscape, node and edge evidence, PageRank, k-core and communities verified.",
+      "result_file": "reports/integration/browser_smoke.json",
       "figure": null,
-      "limitation": "See scope and limitations in FINAL_RESEARCH_SUMMARY.md."
+      "limitation": "Browser smoke covers representative demo flows."
     }
   ],
   "historical_audits": {
@@ -196,7 +196,8 @@
       "relation_types": 10,
       "independent_readback": true,
       "verified_multi_hop": 2,
-      "evidence": "reports/research_execution/final_project_freeze/neo4j_readback.json"
+      "evidence": "reports/research_execution/final_project_freeze/neo4j_readback.json",
+      "integration_readback": "reports/integration/neo4j_readback.json"
     },
     "final_extraction": {
       "status": "PARTIAL",
@@ -207,6 +208,34 @@
       "reference": "reports/research_execution/extraction_improvement/README.md",
       "selection": "validation-only",
       "test_windows": 64
+    },
+    "independent_extraction": {
+      "status": "PARTIAL",
+      "reference": "reports/research_execution/extraction_independent/20261216/README.md",
+      "test_passages": 60,
+      "source_documents": 19,
+      "ner_micro_f1": 0.6650366748166259,
+      "el_micro_f1": 0.868421052631579,
+      "re_exact_micro_f1": 0.2777777777777778
+    },
+    "full_atlas_integration": {
+      "status": "RESEARCH_AND_LOCAL_DEMO_COMPLETE_PARTIAL_STORAGE",
+      "scope": "Corrected expanded graph processed in memory",
+      "nodes": 36797,
+      "candidate_edges": 54191,
+      "relation_types": 17,
+      "quality_metrics": "reports/consolidation/expanded_followup/quality_metrics.csv",
+      "neo4j": "reports/consolidation/expanded_followup/neo4j_readback.json",
+      "limitation": "Local research mode only. Full persistence and public deployment remain restricted."
     }
+  },
+  "consolidated_acceptance": {
+    "matrix": "reports/consolidation/expanded_followup/acceptance_matrix.csv",
+    "summary": "FINAL_RESEARCH_SUMMARY.md",
+    "status": "TECHNICAL_FOLLOWUP_PARTIAL_STORAGE",
+    "expanded_graph_quality": "PASS_AI_ASSISTED",
+    "expanded_neo4j": "PARTIAL",
+    "verified_graph_quality": "PASS",
+    "per_record_expanded_demo": "PASS_LOOPBACK_ONLY"
   }
 }

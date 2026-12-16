@@ -153,9 +153,11 @@ def analytics(view, folder, snapshot, policy, projection):
 
 @lru_cache(maxsize=24)
 def projected_edges(snapshot, stamp, policy, projection):
-    from .views import POLICIES
+    return edges_from_preview(read_json(snapshot / "preview.json"), policy, projection)
 
-    preview = read_json(snapshot / "preview.json")
+
+def edges_from_preview(preview, policy, projection):
+    from .views import POLICIES
     allowed_layers = set().union(*[DIRECT[k] for k in ("exclusive_songwriting", "performance", "mentorship")])
     by_id = {relationship_id(e): e for e in preview["edges"]}
     direct = defaultdict(list)

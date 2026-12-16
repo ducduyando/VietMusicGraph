@@ -192,7 +192,7 @@ dialog::backdrop{background:#26261fb8}
 .portrait-art{display:block;position:relative;flex:1;min-height:0;background:var(--graph)}
 .portrait-art .portrait-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:12px;color:var(--sheet);background:var(--graph);text-align:center;font:700 26px/1 var(--display)}
 .portrait-art img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.portrait-art img[hidden]{display:none}
+.portrait-art img[hidden],.portrait-art .portrait-fallback[hidden]{display:none}
 
 .profile-lead{grid-template-columns:minmax(220px,1fr) minmax(0,1.55fr);gap:clamp(18px,4vw,60px);padding-bottom:24px}
 .profile-photo{margin:0;min-height:0!important;aspect-ratio:4/3;align-self:start}

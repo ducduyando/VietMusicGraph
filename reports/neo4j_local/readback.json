@@ -1,0 +1,242 @@
+{
+  "scope": "vmg-neo4j-primary-98a269b294c267491022",
+  "snapshot": "atlas-recording-credit-correction",
+  "projection_digest": "98a269b294c267491022b8a3ba48a4653cadfda1305127fbb690676b7e3b38b7",
+  "candidate_sha256": "f1ac33941df5fae579c2242d7b3e2a88a2ef098952b6abf91f567e1442830b03",
+  "policy_sha256": "3431b2351374dfb0a31f272647cd8039c4a4b1be96fc61073a4ff47e66ee52d0",
+  "batch_size": 500,
+  "complete": false,
+  "readback": {
+    "nodes": 1445,
+    "edges": 3867,
+    "relation_types": 14
+  },
+  "missing": {
+    "nodes": 35352,
+    "edges": 50324,
+    "relation_types": 3
+  },
+  "per_predicate": {
+    "AFFILIATED_WITH": {
+      "imported": 310,
+      "target": 310
+    },
+    "COACHED_BY": {
+      "imported": 131,
+      "target": 131
+    },
+    "COACH_IN": {
+      "imported": 16,
+      "target": 16
+    },
+    "CONTAINS": {
+      "imported": 177,
+      "target": 20131
+    },
+    "CONTESTANT_IN": {
+      "imported": 225,
+      "target": 225
+    },
+    "FEATURED_ON": {
+      "imported": 0,
+      "target": 2393
+    },
+    "HAS_GENRE": {
+      "imported": 2596,
+      "target": 3655
+    },
+    "JUDGE_IN": {
+      "imported": 7,
+      "target": 7
+    },
+    "MANAGED_BY": {
+      "imported": 6,
+      "target": 8
+    },
+    "MEMBER_OF": {
+      "imported": 2,
+      "target": 2
+    },
+    "PERFORMED": {
+      "imported": 302,
+      "target": 26870
+    },
+    "PERFORMED_WITH": {
+      "imported": 11,
+      "target": 11
+    },
+    "PRODUCED": {
+      "imported": 0,
+      "target": 2
+    },
+    "RELEASED": {
+      "imported": 0,
+      "target": 345
+    },
+    "SIGNED_TO_LABEL": {
+      "imported": 60,
+      "target": 60
+    },
+    "STAGE_OF": {
+      "imported": 23,
+      "target": 23
+    },
+    "WROTE_EXCLUSIVELY_FOR": {
+      "imported": 1,
+      "target": 2
+    }
+  },
+  "edge_exclusions": {
+    "no_licensed_source": 50324
+  },
+  "multi_hop": {
+    "hops": 2
+  },
+  "all_scoped_rows_match": true,
+  "independent_cypher_count": {
+    "nodes": 1445,
+    "edges": 3867,
+    "relation_types": 14
+  },
+  "constraints": [
+    {
+      "name": "vmg_subset_node",
+      "type": "UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_affiliated_with",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_coach_in",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_coached_by",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_contains",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_contestant_in",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_has_genre",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_judge_in",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_managed_by",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_member_of",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_performed",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_performed_with",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_signed_to_label",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_stage_of",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_rel_wrote_exclusively_for",
+      "type": "RELATIONSHIP_UNIQUENESS"
+    },
+    {
+      "name": "vmg_subset_scope",
+      "type": "UNIQUENESS"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "vmg_subset_kind",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_node",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_affiliated_with",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_coach_in",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_coached_by",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_contains",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_contestant_in",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_has_genre",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_judge_in",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_managed_by",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_member_of",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_performed",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_performed_with",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_signed_to_label",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_stage_of",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_rel_wrote_exclusively_for",
+      "state": "ONLINE"
+    },
+    {
+      "name": "vmg_subset_scope",
+      "state": "ONLINE"
+    }
+  ],
+  "target": {
+    "nodes": 36797,
+    "edges": 54191,
+    "relation_types": 17
+  }
+}

@@ -16,3 +16,5 @@ Original branch and commit are `main` at `fdc9040b57fe1f2ef71d8ca1375de4b88c7660
 | `src/main.py`, legacy scripts, `requirements.txt` | The installed CLI and `pyproject.toml` are the canonical entry points and dependency declarations. |
 
 The per-path CSV includes the decision and Git recovery source for every audited path. Review source-derived receipts and paper binaries in private before reusing them. For a single file, read its old blob with `git show <baseline-commit>:<old-path>`. Preserve the original export before producing a canonical derivative. [Machine-readable map](../reports/refactor/migration_map.csv).
+
+The superseded Atlas merge tables moved from `reports/integration/atlas_conditional/` to [reports/historical/atlas_initial_merge](../reports/historical/atlas_initial_merge/). Its projection baseline remains an input to the before-and-after trace. Corrected experimental tables retain their original run directory. [Current asset index](../REPORT_ASSET_INDEX.md)

@@ -223,6 +223,8 @@ def verify_run(directory: Path) -> dict:
     manifest = read_json(directory / "manifest.json")
     expected = {"preview.json", "nodes.csv", "edges.csv", "metrics.json"}
     names = set(manifest["checksums"])
+    if manifest.get("lifecycle") == "atlas_integration_candidate":
+        expected |= {"discovery.json", "discovery_audit.json"}
     if manifest.get("lifecycle") == "G3":
         expected |= {
             "parent_manifest.json",

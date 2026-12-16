@@ -2,6 +2,8 @@
 
 FastAPI phục vụ Bản đồ Nhạc Việt và API chỉ đọc trên loopback. Cùng một Knowledge Graph chính thức được dùng cho hồ sơ nghệ sĩ, tìm kiếm, bằng chứng, phân tích mạng và chatbot. Bảng mạng được kiểm tra checksum và liên kết với đúng manifest snapshot.
 
+Trang Atlas lấy số liệu so sánh từ `GET /api/v1/analytics/atlas-experiment`. Chế độ nghiên cứu cục bộ là tùy chọn và phục vụ dữ liệu mở rộng đã đối chiếu digest trong bộ nhớ. API đồ thị, tìm kiếm, đồ thị nghệ sĩ, PageRank, cộng đồng, k-core và GraphRAG lấy cùng phạm vi đã chọn. [Kết quả và giới hạn](../FINAL_RESEARCH_SUMMARY.md#nghiệm-thu-kỹ-thuật-và-giới-hạn)
+
 ## Chạy trên Windows
 
 Chạy từ thư mục gốc checkout sau khi nhận bộ dữ liệu đã đóng băng.
@@ -10,10 +12,21 @@ Chạy từ thư mục gốc checkout sau khi nhận bộ dữ liệu đã đón
 py -3.12 -m venv .venv
 .venv/Scripts/python.exe -m pip install -e ".[app,graphrag]"
 $env:VMG_APP_DATA_ROOT = 'E:\VietMusicGraph'
-.appstart.ps1 -NoModel
+.\app\start.ps1 -NoModel
 ```
 
 Mở [ứng dụng](http://127.0.0.1:8000/) và [OpenAPI](http://127.0.0.1:8000/docs). Bỏ `-NoModel` nếu máy đã cài Ollama và đúng mô hình Qwen2.5-3B đã khóa trong cấu hình. Chế độ không dùng mô hình trả lời bằng suy luận đồ thị xác định. Ứng dụng và API chỉ cần một tiến trình FastAPI sau khi Vite build.
+
+### Đồ thị mở rộng trên máy nghiên cứu
+
+```powershell
+$env:VMG_APP_DATA_ROOT = 'E:/VietMusicGraph'
+.\app\start.ps1 -Port 8049 -ExpandedAtlas 'E:/VietMusicGraph/results/atlas-handover-b357b6c/vmg-v2-002'
+```
+
+Mở giao diện cục bộ, chọn **Đổi phạm vi → Đồ thị mở rộng · nghiên cứu → Áp dụng**. Chế độ chỉ chấp nhận kết nối loopback và dùng Qwen cục bộ nếu bật mô hình. Lần tải đầu xây chỉ mục và phép chiếu credit chung trong bộ nhớ. Hai nút nguồn đóng gói đã cấp quyền và manifest phải khớp checkout. Cửa sổ dòng lệnh phục vụ chế độ này tắt access log để tránh lưu truy vấn mẫu.
+
+Kiểm tra riêng chế độ bằng `python app/browser_smoke.py --channel chrome --url http://127.0.0.1:8049 --research`.
 
 - `VMG_APP_KNOWLEDGE_GRAPH` trỏ thẳng đến thư mục snapshot có manifest nếu đặt khác vị trí mặc định dưới `results/` của data root.
 - `VMG_APP_FINAL_SNA` trỏ đến gói `results/final-knowledge-graph-sna` tương ứng. Thiếu hoặc lệch checksum sẽ làm phân tích liên quan báo không khả dụng.
@@ -42,7 +55,7 @@ Khi cấu hình model 9Router, backend gửi yêu cầu hỗ trợ hiểu câu h
 - `GET /api/v1/analytics/overview?snapshot=knowledge_graph&policy=working&projection=music_credit` kiểm tra đúng gói mạng.
 - `POST /api/v1/chat/query` trả câu trả lời, đường suy luận và nguồn theo cùng phạm vi.
 
-Một alias kỹ thuật tương thích phục vụ bản frontend đã đóng băng. Một số nhãn so sánh cũ viết trực tiếp trong frontend vẫn xuất hiện vì lượt bàn giao này giữ nguyên toàn bộ file frontend.
+The Atlas opens the official Knowledge Graph and offers the historical baseline for comparison. Technical snapshot identifiers remain in the API contract.
 
 ```powershell
 .venv/Scripts/python.exe -m pip install playwright
@@ -52,38 +65,10 @@ Một alias kỹ thuật tương thích phục vụ bản frontend đã đóng b
 
 Kết quả kiểm tra và screenshot lưu trong `results/application/` của workspace. [FINAL_RESEARCH_SUMMARY.md](../FINAL_RESEARCH_SUMMARY.md) ghi phạm vi nghiệm thu, số liệu và tình trạng lưu trữ Neo4j.
 
-### Atlas V2 private preview
+### Wikipedia extension
 
-The local launcher `tmp/start-atlas.sh` selects `data/runs/vmg-v2-002` and
-`results/vmg-v2-002-network`. The original launcher is retained as
-`tmp/start-atlas-v1.4.sh`. Use one at a time on port 8001. The local report
-at `/bao-cao-v2` is also available as `results/VietMusicGraph-V2.html`.
-Its search works offline. Artist and graph links require the local app.
+The [Wikipedia candidate export](../data/exports/vmg-v2-wikipedia/README.md) has a separate checksum manifest. It is available for offline inspection and is outside the default Knowledge Graph, GraphRAG and network analytics scopes. The [archived extension report](VietMusicGraph-V2.html) describes the contributor's larger local preview and may contain totals for that separate run.
 
-Use `python -m vietmusicgraph.cli expand-atlas --run-id vmg-v2-003` for a
-dry run with the existing local V2 cache. Add `--save` to freeze a new private
-preview. Recompute network analysis against the new manifest and a new
-output directory before switching the app. The 5 null replicates in
-`configs/atlas_network.yaml` are for diagnostics only. In a fresh checkout with the
-same parent snapshot, `python -m vietmusicgraph.ingestion.adapters.atlas_sources`
-collects live inputs. The upstream catalogs can change between runs.
+The local Neo4j coursework deployment contains the authorized minimal subset under `VMGResearchSubset`. The optional Atlas overlay uses the separate `VMGRebuildV1` schema and a matching dataset receipt. Keep it disabled for the coursework subset. The demo reads the verified snapshot and uses the subset for independent readback.
 
-Only the attributed Wikipedia projection is imported by
-`python -m scripts.import_atlas_wiki data/runs/vmg-v2-002 --env ../../../.env`.
-Keep `VMG_APP_NEO4J_WIKI_ONLY=1` with this receipt. The app overlays the local
-catalog on live Wikipedia assertions using scoped edge IDs. Do not redistribute
-the private preview or source cache. Run `python -m scripts.atlas_report`
-to rebuild the V2-002 report after confirming the snapshot and analytics hashes.
-
-### GitHub checkout
-
-The [Wikipedia export](../data/exports/vmg-v2-wikipedia/README.md) includes CSV
-and JSON. Point `VMG_APP_G0_SNAPSHOT` to `data/exports/vmg-v2-wikipedia`
-to serve it on a fresh checkout. The app serves the [GitHub report](VietMusicGraph-V2.html)
-at `/bao-cao-v2` when the local full report is unavailable. Download the HTML
-file from GitHub and open it in a browser to use its interactive directory.
-
-From the local full run, `python -m scripts.export_atlas_wikipedia data/runs/vmg-v2-002 data/exports/vmg-v2-wikipedia`
-creates the attributed dataset in an empty export directory.
-`python -m scripts.atlas_report --github` writes the GitHub report using
-the measured V2 statistics and a directory limited to artists with Wikipedia sources.
+See [Integration report](../INTEGRATION_REPORT.md) for the tested configuration and limitations.

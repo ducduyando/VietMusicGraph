@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "checks": [
+    "overview",
+    "search",
+    "artist",
+    "graph_evidence",
+    "pagerank",
+    "core",
+    "communities",
+    "expanded_aggregates",
+    "chat",
+    "mobile"
+  ],
+  "snapshot_counts": {
+    "nodes": 5771,
+    "semantic_edges": 5424
+  },
+  "mode": "knowledge_graph",
+  "chat_mode": "slm_verified_verbalization",
+  "chat_fallback": null,
+  "chat_sources": 2,
+  "chat_hops": 2,
+  "page_errors": [],
+  "unexpected_api_errors": [],
+  "console_error_count": 0,
+  "network_failures": [],
+  "chat_generation_status": "verified_verbalization",
+  "chat_model": "qwen2.5:3b-instruct-q4_K_M"
+}

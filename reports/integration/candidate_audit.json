@@ -1,0 +1,57 @@
+{
+  "official_manifest": "G3-semantic-corrected",
+  "official_count": {
+    "nodes": 5771,
+    "edges": 5424,
+    "predicates": 17
+  },
+  "extension_manifest": "vmg-v2-002",
+  "extension_count": {
+    "nodes": 1339,
+    "edges": 3488,
+    "predicates": 9
+  },
+  "node_types": {
+    "Competition": 10,
+    "Artist": 996,
+    "Collective": 82,
+    "Album": 23,
+    "Song": 177,
+    "Genre": 51
+  },
+  "predicate_counts": {
+    "COACH_IN": 16,
+    "JUDGE_IN": 7,
+    "CONTESTANT_IN": 225,
+    "COACHED_BY": 131,
+    "AFFILIATED_WITH": 310,
+    "STAGE_OF": 23,
+    "CONTAINS": 177,
+    "PERFORMED": 302,
+    "HAS_GENRE": 2297
+  },
+  "duplicate_node_ids": 0,
+  "duplicate_scoped_edge_keys": 0,
+  "repeated_unscoped_directed_triples": 0,
+  "same_type_normalized_name_groups": 10,
+  "endpoint_schema_mismatches": {},
+  "exact_id_overlap": 499,
+  "exact_scoped_edge_key_overlap": 1026,
+  "extension_ids_absent_from_official": 840,
+  "extension_scoped_edge_keys_absent_from_official": 2462,
+  "extension_predicates_absent_from_official": [],
+  "cross_snapshot_normalized_name_key_overlap": 538,
+  "extension_nodes_with_accentless_name_candidate": 559,
+  "source_hosts": {
+    "vi.wikipedia.org": 3478,
+    "en.wikipedia.org": 10
+  },
+  "validation_status": {
+    "source_supported_candidate": 3488
+  },
+  "source_rights": {
+    "CC-BY-SA_attribution_required": 3488
+  },
+  "with_evidence": 3488,
+  "with_source_record": 3488
+}

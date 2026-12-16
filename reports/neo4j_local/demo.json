@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "snapshot": "neo4j_primary",
+  "scope": "vmg-neo4j-primary-98a269b294c267491022",
+  "nodes": 1445,
+  "relationships": 3867,
+  "relation_types": 14,
+  "live_cypher_path_hops": 2,
+  "chat_mode": "slm_verified_verbalization",
+  "chat_sources": 2,
+  "chat_model": "qwen2.5:3b-instruct-q4_K_M",
+  "checks": [
+    "dashboard",
+    "search",
+    "artist",
+    "explorer",
+    "pagerank",
+    "live_path",
+    "graphqa",
+    "source_links"
+  ]
+}

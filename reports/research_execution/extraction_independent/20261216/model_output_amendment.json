@@ -1,0 +1,5 @@
+{
+  "original_runner_sha256": "3ed351db6ea07966328130e915d434644cca4b7321ff73903f15bb437184bfbf",
+  "amended_runner_sha256": "1d0e41eb78ba7b65c4745f0b0f89de25b1b8392f5f240ffc4b328946b7765a0f",
+  "reason": "One window had invalid model JSON. Permit the pre-existing production rule-only fallback for attempted malformed responses. Keep every reference window in all metric denominators. The normal built-in retry runs first. Checkpoints, prompts, reference labels, scoring and span thresholds are unchanged."
+}

@@ -1,0 +1,8 @@
+{
+  "training_tokens": 14723,
+  "labeled_entity_tokens": 1576,
+  "parent_selection_sha256": "45aa2a6753200318225cf4560be527e32b648ddf1e5b46f89cd4f4e86f2efba6",
+  "runner_sha256": "297e52b46bd1373e5520690335311463a811e31454edc71fb72a156723cfa67b",
+  "seed": 20261216,
+  "test_scored": false
+}

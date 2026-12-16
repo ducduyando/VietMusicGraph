@@ -226,8 +226,9 @@ def stratified(rows, key, limit, seed):
     return return_list
 
 
-def review_rows(preview, seed):
-    names = {n["id"]: n["name"] for n in preview["nodes"]}
+def review_rows(preview, seed, *, names=None):
+    if names is None:
+        names = {n["id"]: n["name"] for n in preview["nodes"]}
     nodes = stratified(
         preview["nodes"], lambda n: (n["type"], source_name((n.get("source_urls") or [""])[0])), 100, seed
     )
@@ -247,6 +248,7 @@ def review_rows(preview, seed):
             "entity_type": n["type"],
             "source_url": url,
             "original_status": n.get("identity_status", ""),
+            **({"integration_origin": n["integration_origin"]} if "integration_origin" in n else {}),
             "reviewer_decision": "",
             "reviewer_notes": "",
         }
@@ -262,6 +264,7 @@ def review_rows(preview, seed):
             "evidence": e["evidence"],
             "source_url": e["source_url"],
             "original_status": e["validation_status"],
+            **({"integration_origin": e["integration_origin"]} if "integration_origin" in e else {}),
             "reviewer_decision": "",
             "reviewer_notes": "",
         }

@@ -1,0 +1,32 @@
+cohort,sample_index,predicate,policy,origin,decision,reason,source
+random_edges,1,RELEASED,strict,both,Uncertain,"Source record unavailable, or does not independently resolve both endpoints and claimed role",music.apple.com
+random_edges,3,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,14,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,18,CONTESTANT_IN,strict,both,Correct,Wikipedia revision: contestant listed in the cited season audition roster cell,vi.wikipedia.org
+random_edges,31,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,33,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,40,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,46,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,50,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,51,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,60,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,66,AFFILIATED_WITH,strict,both,Correct,Wikipedia revision: team column names this artist as coach in the referenced season,vi.wikipedia.org
+random_edges,73,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,81,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,95,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,100,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,118,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,119,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,127,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,130,PERFORMED,strict,both,Correct,Wikipedia revision: artist is listed in the exact song performance row,vi.wikipedia.org
+random_edges,138,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,143,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,152,PERFORMED,working_only,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,154,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,155,HAS_GENRE,strict,atlas,Correct,Original Wikipedia revision identifies the artist and states the genre,vi.wikipedia.org
+random_edges,157,CONTAINS,strict,both,Correct,Wikipedia revision: exact quoted title in the corresponding programme and stage row,vi.wikipedia.org
+random_edges,168,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,176,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,179,CONTAINS,strict,both,Correct,Wikipedia revision: exact quoted title in the corresponding programme and stage row,vi.wikipedia.org
+random_edges,187,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com
+random_edges,190,PERFORMED,strict,atlas,Correct,Exact source artist and track IDs via Atlas crosswalk; source lists the recording role,music.apple.com

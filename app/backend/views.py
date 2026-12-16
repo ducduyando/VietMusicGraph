@@ -17,12 +17,13 @@ from vietmusicgraph.knowledge_graph.evidence import edge_evidence
 from vietmusicgraph.knowledge_graph.schema import relationship_id
 from vietmusicgraph.knowledge_graph.snapshot import verify_run
 from vietmusicgraph.preprocessing.normalize import accentless_candidate_key, match_key
+from . import expanded, neo4j_primary
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICIES = {"strict": {"strict"}, "working": {"strict", "working_only"}}
 OFFICIAL_SNAPSHOT = "knowledge_graph"
 OFFICIAL_ALIASES = {OFFICIAL_SNAPSHOT, "G2_TOPIC"}
-SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC", OFFICIAL_SNAPSHOT)
+SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC", OFFICIAL_SNAPSHOT, expanded.NAME, neo4j_primary.NAME)
 DATA_ROOT = Path(os.getenv("VMG_APP_DATA_ROOT", str(ROOT))).resolve()
 FINAL_TOPIC_ID = "G3-semantic-corrected"
 FINAL_SNA = Path(os.getenv("VMG_APP_FINAL_SNA", str(DATA_ROOT / "results/final-knowledge-graph-sna")))
@@ -174,7 +175,10 @@ class SnapshotView:
         manifest = verify_run(path)
         if name in OFFICIAL_ALIASES and manifest["id"] != FINAL_TOPIC_ID:
             raise ValueError("Knowledge Graph path does not identify the official snapshot")
-        graph = read_json(path / "preview.json")
+        return cls.from_preview(name, manifest, read_json(path / "preview.json"))
+
+    @classmethod
+    def from_preview(cls, name, manifest, graph):
         nodes = {row["id"]: _public_node(row) for row in graph["nodes"]}
         lookup = []
         for node in nodes.values():
@@ -382,6 +386,12 @@ def _load(name, path, modified):
 
 
 def load(name):
+    if name == neo4j_primary.NAME:
+        return neo4j_primary.view()
+    if name == expanded.NAME:
+        if not expanded.enabled():
+            raise FileNotFoundError("Expanded research snapshot is not configured")
+        return expanded.view()
     if name in OFFICIAL_ALIASES:
         name = OFFICIAL_SNAPSHOT
     path = snapshot_path(name)
@@ -473,12 +483,16 @@ def analytics(view, policy):
 
 
 def final_table(view, policy, projection, name):
+    if view.name in {expanded.NAME, neo4j_primary.NAME}:
+        return expanded.analysis(policy, view.name)[1].get(name) if projection == "music_credit" else None
     from .final_network import table
 
     return table(view, FINAL_SNA, snapshot_path(view.name), policy, projection, name)
 
 
 def projection_edges(view, policy, projection):
+    if view.name in {expanded.NAME, neo4j_primary.NAME}:
+        return expanded.analysis(policy, view.name)[2] if projection == "music_credit" else None
     from .final_network import FinalArtifactError, projected_edges
 
     rows = final_table(view, policy, projection, "topology")
@@ -515,10 +529,15 @@ def recent_songs(entries):
             dated.append((released, song))
     unique = {}
     for released, song in sorted(dated, key=lambda pair: pair[0], reverse=True):
-        unique.setdefault(match_key(song["name"]), {
-            "id": song["id"], "name": song["name"], "date": released.isoformat(),
-            "itunes_track_id": song.get("itunes_track_id", ""),
-        })
+        unique.setdefault(
+            match_key(song["name"]),
+            {
+                "id": song["id"],
+                "name": song["name"],
+                "date": released.isoformat(),
+                "itunes_track_id": song.get("itunes_track_id", ""),
+            },
+        )
     return list(unique.values())[:6]
 
 
@@ -533,19 +552,30 @@ def network_overview(view, policy, projection):
     nodes = []
     for key, node in view.nodes.items():
         if node["type"] == "Artist":
-            nodes.append({
-                "id": key, "name": node["name"], "aliases": node.get("aliases", []),
-                "community": scores.get(key, {}).get("community"),
-            })
+            nodes.append(
+                {
+                    "id": key,
+                    "name": node["name"],
+                    "aliases": node.get("aliases", []),
+                    "community": scores.get(key, {}).get("community"),
+                }
+            )
     links = []
     products = {}
+    artist_ids = {node["id"] for node in nodes}
     for edge in edges or []:
+        if edge["source"] not in artist_ids or edge["target"] not in artist_ids:
+            continue
         ids = [key for key in edge.get("product_ids", []) if key in view.nodes]
         products.update({key: view.nodes[key]["name"] for key in ids})
-        links.append({
-            "source": edge["source"], "target": edge["target"],
-            "weight": edge.get("weight", 1), "products": ids,
-        })
+        links.append(
+            {
+                "source": edge["source"],
+                "target": edge["target"],
+                "weight": edge.get("weight", 1),
+                "products": ids,
+            }
+        )
     return {"nodes": nodes, "edges": links, "products": products, "available": edges is not None}
 
 
@@ -622,6 +652,8 @@ def collaboration_graph(view, ids, edges, scores):
 
 
 def network_rows(view, policy, projection="music_credit"):
+    if view.name in {expanded.NAME, neo4j_primary.NAME}:
+        return (expanded.analysis(policy, view.name)[0] if projection == "music_credit" else {}), FINAL_SNA
     from .final_network import analytics as verified_analytics
 
     final = verified_analytics(view, FINAL_SNA, snapshot_path(view.name), policy, projection)

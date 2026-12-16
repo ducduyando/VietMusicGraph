@@ -1,0 +1,102 @@
+{
+  "scope": "vmg-licensed-minimal-98a269b294c267491022",
+  "snapshot": "atlas-recording-credit-correction",
+  "projection_digest": "98a269b294c267491022b8a3ba48a4653cadfda1305127fbb690676b7e3b38b7",
+  "readback": {
+    "nodes": 1445,
+    "edges": 3867,
+    "relation_types": 14
+  },
+  "missing": {
+    "nodes": 35352,
+    "edges": 50324,
+    "relation_types": 3
+  },
+  "per_predicate": {
+    "AFFILIATED_WITH": {
+      "imported": 310,
+      "candidate": 310
+    },
+    "COACHED_BY": {
+      "imported": 131,
+      "candidate": 131
+    },
+    "COACH_IN": {
+      "imported": 16,
+      "candidate": 16
+    },
+    "CONTAINS": {
+      "imported": 177,
+      "candidate": 20131
+    },
+    "CONTESTANT_IN": {
+      "imported": 225,
+      "candidate": 225
+    },
+    "FEATURED_ON": {
+      "imported": 0,
+      "candidate": 2393
+    },
+    "HAS_GENRE": {
+      "imported": 2596,
+      "candidate": 3655
+    },
+    "JUDGE_IN": {
+      "imported": 7,
+      "candidate": 7
+    },
+    "MANAGED_BY": {
+      "imported": 6,
+      "candidate": 8
+    },
+    "MEMBER_OF": {
+      "imported": 2,
+      "candidate": 2
+    },
+    "PERFORMED": {
+      "imported": 302,
+      "candidate": 26870
+    },
+    "PERFORMED_WITH": {
+      "imported": 11,
+      "candidate": 11
+    },
+    "PRODUCED": {
+      "imported": 0,
+      "candidate": 2
+    },
+    "RELEASED": {
+      "imported": 0,
+      "candidate": 345
+    },
+    "SIGNED_TO_LABEL": {
+      "imported": 60,
+      "candidate": 60
+    },
+    "STAGE_OF": {
+      "imported": 23,
+      "candidate": 23
+    },
+    "WROTE_EXCLUSIVELY_FOR": {
+      "imported": 1,
+      "candidate": 2
+    }
+  },
+  "edge_exclusions": {
+    "no_licensed_source": 50324
+  },
+  "multi_hop": {
+    "hops": 2
+  },
+  "all_scoped_rows_match": true,
+  "candidate": {
+    "nodes": 36797,
+    "edges": 54191,
+    "relation_types": 17
+  },
+  "independent_cypher_count": {
+    "nodes": 1445,
+    "edges": 3867,
+    "relation_types": 14
+  }
+}

@@ -9,6 +9,7 @@ from vietmusicgraph.analytics.network_analysis import _scores, run_network_analy
 from vietmusicgraph.analytics.network_metrics import (
     adjusted_rand,
     degree_null,
+    null_metrics,
     ordered_components,
     topology_statistics,
 )
@@ -99,6 +100,18 @@ class NetworkAnalysisTests(unittest.TestCase):
         self.assertGreater(swaps, 0)
         self.assertGreaterEqual(attempts, swaps)
         self.assertEqual(set(null.edges), set(replay.edges))
+
+    def test_parallel_null_metrics_preserve_seed_order_and_distances(self):
+        graph = nx.disjoint_union(nx.cycle_graph(8), nx.path_graph(6))
+        rows = null_metrics(graph, seed=77, repetitions=4, attempts_per_edge=5)
+        self.assertEqual(rows, null_metrics(graph, seed=77, repetitions=4, attempts_per_edge=5, workers=2))
+        for row in rows:
+            if row["model"] == "erdos_renyi_gnm":
+                null = nx.gnm_random_graph(len(graph), graph.number_of_edges(), seed=row["seed"])
+            else:
+                null, _, _ = degree_null(graph, row["seed"], 5)
+            largest = null.subgraph(ordered_components(null)[0])
+            self.assertEqual(row["mean_path_length"], nx.average_shortest_path_length(largest))
 
     def test_scores_and_membership(self):
         graph = nx.path_graph(("a", "b", "c"))

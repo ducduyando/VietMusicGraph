@@ -1,0 +1,129 @@
+{
+  "scope": "vmg-neo4j-primary-18e96b892c77968413e9",
+  "snapshot": "atlas-recording-credit-correction",
+  "projection_digest": "18e96b892c77968413e92d375a850aedd1b15453189a20e2c01f7fd5f3727d2e",
+  "candidate_sha256": "f1ac33941df5fae579c2242d7b3e2a88a2ef098952b6abf91f567e1442830b03",
+  "policy_sha256": null,
+  "authorization_sha256": "d5bbe90c49859d2db960f28bb38a8380ad7595842b9ce98ef8ed0d32ef3823b8",
+  "batch_size": 500,
+  "complete": true,
+  "official": {
+    "nodes": 36797,
+    "edges": 54191,
+    "relation_types": 17
+  },
+  "readback": {
+    "nodes": 36797,
+    "edges": 54191,
+    "relation_types": 17
+  },
+  "missing": {
+    "nodes": 0,
+    "edges": 0,
+    "relation_types": 0
+  },
+  "per_predicate": {
+    "AFFILIATED_WITH": {
+      "official": 310,
+      "imported": 310
+    },
+    "COACHED_BY": {
+      "official": 131,
+      "imported": 131
+    },
+    "COACH_IN": {
+      "official": 16,
+      "imported": 16
+    },
+    "CONTAINS": {
+      "official": 20131,
+      "imported": 20131
+    },
+    "CONTESTANT_IN": {
+      "official": 225,
+      "imported": 225
+    },
+    "FEATURED_ON": {
+      "official": 2393,
+      "imported": 2393
+    },
+    "HAS_GENRE": {
+      "official": 3655,
+      "imported": 3655
+    },
+    "JUDGE_IN": {
+      "official": 7,
+      "imported": 7
+    },
+    "MANAGED_BY": {
+      "official": 8,
+      "imported": 8
+    },
+    "MEMBER_OF": {
+      "official": 2,
+      "imported": 2
+    },
+    "PERFORMED": {
+      "official": 26870,
+      "imported": 26870
+    },
+    "PERFORMED_WITH": {
+      "official": 11,
+      "imported": 11
+    },
+    "PRODUCED": {
+      "official": 2,
+      "imported": 2
+    },
+    "RELEASED": {
+      "official": 345,
+      "imported": 345
+    },
+    "SIGNED_TO_LABEL": {
+      "official": 60,
+      "imported": 60
+    },
+    "STAGE_OF": {
+      "official": 23,
+      "imported": 23
+    },
+    "WROTE_EXCLUSIVELY_FOR": {
+      "official": 2,
+      "imported": 2
+    }
+  },
+  "all_scoped_rows_match": true,
+  "deployment_date": "2026-12-16",
+  "usage": "Metadata-only local deployment for private educational research under the recorded operator decision",
+  "cypher": {
+    "scope": "vmg-neo4j-primary-18e96b892c77968413e9",
+    "nodes": 36797,
+    "edges": 54191,
+    "relation_types": 17,
+    "hops": 2
+  },
+  "browser": {
+    "status": "pass",
+    "snapshot": "neo4j_primary",
+    "scope": "vmg-neo4j-primary-18e96b892c77968413e9",
+    "nodes": 36797,
+    "relationships": 54191,
+    "relation_types": 17,
+    "live_cypher_path_hops": 2,
+    "chat_mode": "slm_verified_verbalization",
+    "chat_sources": 2,
+    "chat_model": "qwen2.5:3b-instruct-q4_K_M",
+    "chat_provider": "local_model",
+    "router_fallback_reason": null,
+    "checks": [
+      "dashboard",
+      "search",
+      "artist",
+      "explorer",
+      "pagerank",
+      "live_path",
+      "graphqa",
+      "source_links"
+    ]
+  }
+}
