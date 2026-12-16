@@ -15,20 +15,20 @@
       "requirement": "Entity recognition and linking",
       "status": "PARTIAL",
       "implementation": "scripts/score_career_heldout.py",
-      "execution_evidence": "New revision-held-out: Artist hybrid NER Micro-F1 63.83%→69.39%, EL 82.35%→94.74%",
-      "result_file": "reports/research_execution/final_project_freeze/README.md",
+      "execution_evidence": "64 document-held-out passages: NER Micro-F1 63.36%, EL 80.50%",
+      "result_file": "reports/research_execution/extraction_improvement/README.md",
       "figure": null,
-      "limitation": "7 purposively selected AI-annotated excerpts; no test response was truncated"
+      "limitation": "Both below targets; assisted reference; selected rather than representative passages"
     },
     {
       "rubric_group": "Knowledge enrichment",
       "requirement": "Relation extraction",
       "status": "PARTIAL",
       "implementation": "scripts/score_career_heldout.py",
-      "execution_evidence": "New held-out: baseline 28.57%, raw pairs 44.44%, verified pairs 33.33% Micro-F1; verified oracle 44.44%",
-      "result_file": "reports/research_execution/final_project_freeze/README.md",
-      "figure": "reports/research_execution/final_project_freeze/final_extraction.pdf",
-      "limitation": "Five reference relations, no positive exclusive-writing case, verified recall 20%"
+      "execution_evidence": "Test: entity-cluster Micro-F1 77.27%, exact-span 68.18%, oracle 80.00%",
+      "result_file": "reports/research_execution/extraction_improvement/README.md",
+      "figure": "reports/research_execution/extraction_improvement/independent_test.pdf",
+      "limitation": "No positive exclusive-writing example; exact-span result below 70%"
     },
     {
       "rubric_group": "Knowledge enrichment",
@@ -201,6 +201,12 @@
     "final_extraction": {
       "status": "PARTIAL",
       "evidence": "reports/research_execution/final_project_freeze/README.md"
+    },
+    "extraction_improvement": {
+      "status": "PARTIAL",
+      "reference": "reports/research_execution/extraction_improvement/README.md",
+      "selection": "validation-only",
+      "test_windows": 64
     }
   }
 }

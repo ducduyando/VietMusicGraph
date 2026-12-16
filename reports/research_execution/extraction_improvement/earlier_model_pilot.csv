@@ -1,0 +1,3 @@
+model,validation_re_f1,scope
+Qwen2.5-3B,0.0,Earlier 8-passage pilot with a separate protocol
+Qwen3.5-4B,0.0,Same earlier validation cohort; no independent test

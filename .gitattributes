@@ -5,3 +5,4 @@ tests/fixtures/*.json text eol=lf
 reports/research_execution/final_knowledge_graph/** -text whitespace=cr-at-eol
 reports/research_execution/acceptance_remediation/** -text whitespace=cr-at-eol
 reports/research_execution/final_project_freeze/** -text whitespace=cr-at-eol
+reports/research_execution/extraction_improvement/** -text whitespace=cr-at-eol

@@ -42,6 +42,10 @@ Trên 7 đoạn có revision khác development và held-out trước, hybrid Art
 
 Trên cùng tập mới, RE end-to-end free-form đạt **28,57%** Micro-F1 (P 50%, R 20%). Phân loại theo cặp thô đạt **44,44%** (P 50%, R 40%); sau xác minh bằng chứng đạt **33,33%** (P 100%, R 20%). Với span oracle, baseline và phân loại cặp đã xác minh đều đạt **44,44%**. Có 5 quan hệ và chưa có mẫu dương cho sáng tác độc quyền. Giữ nhánh hybrid Artist làm kết quả NER/EL tốt nhất trên tập mới và nhánh phân loại cặp qua xác minh làm ứng viên RE ưu tiên precision. Các tiêu chí trích xuất vẫn PARTIAL và không thay quy trình của Knowledge Graph đã khóa. [Protocol, bảng theo loại, Excel và figure](reports/research_execution/final_project_freeze/README.md)
 
+### Kết quả trích xuất mở rộng theo tài liệu nguồn
+
+Phương án chọn từ sáu vòng validation trên 59 đoạn, sau đó kiểm tra một lần trên 64 đoạn thuộc 27 tài liệu độc lập. Trên test, **NER 63,36%** và **EL 80,50%** Micro-F1. RE end-to-end đạt **77,27% theo cụm thực thể** (P 94,44%, R 65,38%) và **68,18% theo exact span** (P 83,33%, R 57,69%). Oracle endpoints đạt **80,00%** theo cả hai cách chấm. Có 26 quan hệ tham chiếu và không có ca dương sáng tác độc quyền. Các tiêu chí trích xuất vẫn PARTIAL. Những số liệu này đến từ benchmark riêng với các tập held-out nhỏ đã ghi ở trên. Người dùng báo tác giả đã xác nhận kết quả trước đó; bộ test mở rộng vẫn giữ provenance hỗ trợ AI và chưa có biên bản xác nhận từng mẫu. [Protocol, bảng và figure](reports/research_execution/extraction_improvement/README.md)
+
 ### Lưu trữ Neo4j nội bộ
 
 Đã import và kiểm chứng bằng Cypher độc lập tập con **491 nút, 1.025 cạnh, 10 loại quan hệ** và đường **2 hop**. Tập con chứa các quan hệ qua storage gate, với ID, loại và provenance tối thiểu. So với Knowledge Graph chính thức còn thiếu **5.280 nút, 4.399 cạnh và 7 loại quan hệ**. Toàn bộ lượt nạp chính thức chưa được thực hiện, nên tiêu chí Neo4j là PARTIAL. [Hướng dẫn và biên bản đã lược thông tin nhạy cảm](reports/research_execution/final_project_freeze/NEO4J.md)

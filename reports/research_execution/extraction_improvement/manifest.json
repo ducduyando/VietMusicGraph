@@ -1,0 +1,20 @@
+{
+  "prior_graph_freeze_sha256": "ff1545f7cd92b3fbaef684b2d3a1d5d0b2b03b07e9f5b2adce341c2dcea215d3",
+  "frozen_files_rechecked": 60,
+  "publication_sha256": {
+    "earlier_model_pilot.csv": "3794eb95e8b06bc6be8191652c6d1e5d7a6a3ffe0baf4ad43345ec4cea05593e",
+    "extraction_metrics.xlsx": "8eb4c4a5ec2d4d5c3393784caadaaa9e3f06d1acbcc0414b75f4217bc3a69f51",
+    "independent_test.pdf": "a4c503634d056a7f6f422e7028f4a4aa0afa77172c5898751195fad5f6160583",
+    "independent_test.png": "6ae7da7e44661aca7f955ff0e670ae96f68607e0a8a4019e8a570fa76e49ee79",
+    "independent_test.svg": "73cbfaa4884e536f1bd0c312c59888fd1ed725272dcb527cf285b0bd75d3bd3c",
+    "metrics.csv": "e6551185c6287f2e86703229c7b4b9cc41d90f63c858a813f218fbe1b48ec2a3",
+    "micro.csv": "42ebb59216580c9f4ae70c77ce01e33cadf5af23057da381dfec9434e42d80e5",
+    "protocol.json": "215e2e571e6a18b26934c6f561655198ddc85cbe1bb739d2fbf8dcec9b073c08",
+    "README.md": "d87e275394becba4668b06567abc01dac374667f869ffd6e960135a99b5f2369",
+    "test_support.csv": "0e961c2b33cbd47dab215da25f7538a28cfa4777fc73d63458e3612988657ed7",
+    "validation_iterations.csv": "adc87b4e5fa156be2314a45e1e0612061c46c12f510e85cd4548ab3f30f360b1"
+  },
+  "local_test_reference_sha256": "0ef81735f3bbdd17bdbe6adad4a9083a89245eb05c0dad3d5f8760a37df6cf85",
+  "local_review_workbook_sha256": "5981bb81202b2fa1445ca6cd45d93b60f89bb2aab77f8b7967c329f08ac610ff",
+  "local_test_predictions_sha256": "c984ddfc6d3451561c21c37880af141ddfc7553b325cac7544f27c65dbd47d0e"
+}
