@@ -40,3 +40,14 @@ dist/
 
 # Entity-level research outputs remain local.
 /reports/text_corpus/figures/underrepresented_seed_details.csv
+
+# Selected attributed export. Raw inputs and mixed private snapshots stay ignored.
+!/data/exports/
+!/data/exports/vmg-v2-wikipedia/
+!/data/exports/vmg-v2-wikipedia/manifest.json
+!/data/exports/vmg-v2-wikipedia/metrics.json
+!/data/exports/vmg-v2-wikipedia/nodes.csv
+!/data/exports/vmg-v2-wikipedia/edges.csv
+!/data/exports/vmg-v2-wikipedia/preview.json
+!/data/exports/vmg-v2-wikipedia/README.md
+!/data/exports/vmg-v2-wikipedia/.gitattributes

@@ -1,0 +1,34 @@
+{
+  "nodes": 1339,
+  "relationships": 3488,
+  "nodes_by_type": {
+    "Competition": 10,
+    "Artist": 996,
+    "Collective": 82,
+    "Album": 23,
+    "Song": 177,
+    "Genre": 51
+  },
+  "relationships_by_type": {
+    "COACH_IN": 16,
+    "JUDGE_IN": 7,
+    "CONTESTANT_IN": 225,
+    "COACHED_BY": 131,
+    "AFFILIATED_WITH": 310,
+    "STAGE_OF": 23,
+    "CONTAINS": 177,
+    "PERFORMED": 302,
+    "HAS_GENRE": 2297
+  },
+  "relationships_by_status": {
+    "source_supported_candidate": 3488
+  },
+  "relationships_by_rights": {
+    "CC-BY-SA_attribution_required": 3488
+  },
+  "relationships_with_evidence": 3488,
+  "isolated_nodes": 0,
+  "weak_components": 4,
+  "largest_weak_component": 1332,
+  "duplicate_external_id_occurrences": 0
+}

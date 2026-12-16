@@ -23,6 +23,9 @@ def _parser():
     )
     parser.add_argument("--log-level", choices=("DEBUG", "INFO", "WARNING", "ERROR"), default="WARNING")
     commands = parser.add_subparsers(dest="command", required=True)
+    atlas = commands.add_parser("expand-atlas", help="assemble a private preview from cached music sources")
+    atlas.add_argument("--run-id", required=True)
+    atlas.add_argument("--save", action="store_true")
     run = commands.add_parser("build", help="build or resume an evidence-labelled private graph preview")
     run.add_argument("--config", type=Path, default=Path("configs/pipeline.yaml"))
     run.add_argument("--run-id", required=True)
@@ -135,6 +138,10 @@ def main(argv=None):
 
     try:
         match args.command:
+            case "expand-atlas":
+                from .workflows.atlas_expand import expand
+
+                result = expand(root, args.run_id, args.save)
             case "build":
                 result = run_pipeline(
                     root=root,
