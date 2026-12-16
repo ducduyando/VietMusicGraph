@@ -127,3 +127,5 @@ Các ngưỡng dưới đây đối chiếu yêu cầu người dùng đã giao 
 Ứng dụng demo dùng Knowledge Graph chính thức cùng các artifact đã kiểm chứng. Bản mở rộng Wikipedia có manifest riêng với 1.339 nút, 3.488 cạnh ứng viên và 9 loại quan hệ. Các kết quả extraction độc lập giữ trạng thái PARTIAL. [Biên bản tích hợp](INTEGRATION_REPORT.md)
 
 The contributor's separate full Atlas preview is reported at 36,693 nodes and 60,584 candidate or inferred relationships. Its files are absent from the checked workspace. The official counts and quality measurements above apply to the frozen Knowledge Graph. [Handover inventory](docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md)
+
+The Wikipedia-only integration trial is a pipeline check. It does not supply a replacement for the current Knowledge Graph metrics. [Trial scope and intake](docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md)

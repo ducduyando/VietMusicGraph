@@ -217,6 +217,17 @@
       "ner_micro_f1": 0.6650366748166259,
       "el_micro_f1": 0.868421052631579,
       "re_exact_micro_f1": 0.2777777777777778
+    },
+    "full_atlas_integration": {
+      "status": "BLOCKED",
+      "limitation": "Full vmg-v2-002 snapshot and authorized transfer are pending. Directory and archive workflows were tested on the Wikipedia projection.",
+      "trial": {
+        "nodes": 6567,
+        "edges": 7728,
+        "predicates": 17,
+        "quality_scored": false
+      },
+      "evidence": "docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md"
     }
   }
 }

@@ -110,3 +110,7 @@ On the source-screened 60-passage cohort, the selected pipeline tied iter06 at 6
 The same artist/song reranker and iter06 checkpoint remain available locally. NER recovered 7/44 song mentions at exact spans. Seventeen of 24 missed relation triples lacked an exact endpoint, and the remaining seven had both endpoints available. The separate Song-only BIO ablation used the historical development checkpoint and validation exclusively. Its best arm lowered NER and EL by 1.64 and 0.26 percentage points without changing RE, so it was not promoted. The 60-passage evaluation is now a fixed historical result for any further selection.
 
 [Independent test results, source audit, workbook and figure](reports/research_execution/extraction_independent/20261216/README.md)
+
+## Atlas full-snapshot integration preparation
+
+Implemented the integrate-atlas CLI for checksum-bound directory and archive intake, conservative identity matching, evidence retention, discovery partitioning and locked quality sample export. Tested directory and ZIP inputs against the Wikipedia projection. The private trial produced 6,567 nodes, 7,728 edges and 17 predicates. Full-run quality review, workbook, downstream experiments, authorized Neo4j projection and frontend activation await the full vmg-v2-002 inputs. The original Knowledge Graph and frozen experiment results remain active. [Command and handover contract](docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md)

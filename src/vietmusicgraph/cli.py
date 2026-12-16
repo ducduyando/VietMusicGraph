@@ -23,6 +23,14 @@ def _parser():
     )
     parser.add_argument("--log-level", choices=("DEBUG", "INFO", "WARNING", "ERROR"), default="WARNING")
     commands = parser.add_subparsers(dest="command", required=True)
+    integrate = commands.add_parser("integrate-atlas", help="build a private Atlas integration candidate")
+    for option in ("baseline", "atlas", "output", "authorization"):
+        integrate.add_argument(f"--{option}", type=Path, required=True)
+    integrate.add_argument("--parent", type=Path)
+    integrate.add_argument("--identities", type=Path)
+    integrate.add_argument("--seed", type=int, default=20261216)
+    integrate.add_argument("--revision", required=True)
+    integrate.add_argument("--wikipedia-trial", action="store_true")
     atlas = commands.add_parser("expand-atlas", help="assemble a private preview from cached music sources")
     atlas.add_argument("--run-id", required=True)
     atlas.add_argument("--save", action="store_true")
@@ -138,6 +146,20 @@ def main(argv=None):
 
     try:
         match args.command:
+            case "integrate-atlas":
+                from .workflows.atlas_integration import build
+
+                result = build(
+                    path(args.baseline),
+                    path(args.atlas),
+                    path(args.output),
+                    path(args.authorization),
+                    path(args.parent),
+                    path(args.identities),
+                    seed=args.seed,
+                    revision=args.revision,
+                    subset=args.wikipedia_trial,
+                )
             case "expand-atlas":
                 from .workflows.atlas_expand import expand
 
