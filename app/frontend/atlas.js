@@ -38,6 +38,7 @@ const get=(p,s=document)=>s.querySelector(p);
 const action=(p,callback,where=main)=>{const element=get(`[data-do="${p}"]`,where);if(element)element.onclick=callback;};
 let lastArtist=featured, charts=[];
 const baselineLabel="Mạng cơ sở";
+const snapshotLabels={knowledge_graph:"Knowledge Graph",G0:baselineLabel,expanded_research:"Đồ thị mở rộng · nghiên cứu"};
 function error(target,e,retry) {
   if(!target.isConnected)return;
   target.innerHTML=`<p class="state error" role="alert">${E(e.message)}</p>${retry?btn("Thử lại","retry"):""}`;
@@ -63,7 +64,8 @@ function external(raw){
 }
 function mediaImage(node,priority=false){
   const portrait=portraits[node.id];
-  const source=portrait?.image||node.wiki_image||(node.itunes_artist_id||(/^itunes:artist:\d+$/.test(node.id))?`/api/v1/artists/${enc(node.id)}/portrait?snapshot=${enc(scope.snapshot)}`:null);
+  const catalog=scope.snapshot!=="expanded_research"&&(node.itunes_artist_id||(/^itunes:artist:\d+$/.test(node.id)));
+  const source=portrait?.image||node.wiki_image||(catalog?`/api/v1/artists/${enc(node.id)}/portrait?snapshot=${enc(scope.snapshot)}`:null);
   const initials=node.name.split(/\s+/).filter(Boolean).slice(0,2).map(word=>word[0]).join("").toLocaleUpperCase("vi");
   return `<span class="portrait-art"><span class="portrait-fallback" aria-hidden="true">${E(initials)}</span>
     ${source?`<img data-portrait src="${E(source)}" alt="Ảnh nghệ sĩ ${E(node.name)}" referrerpolicy="no-referrer" ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`:""}</span>`;
@@ -327,7 +329,7 @@ function atlasView(){
   api("analytics/atlas-experiment").then(result=>{
     if(!experiment.isConnected)return;
     experiment.innerHTML=`<div class="section-head"><h2>Đồ thị mở rộng</h2></div>
-      <p>Số liệu nghiên cứu tổng hợp. Tìm kiếm, bản đồ và chatbot sử dụng Knowledge Graph đã kiểm chứng.</p>
+      <p>Số liệu nghiên cứu tổng hợp. Danh sách xếp hạng và cộng đồng phía trên dùng đồ thị đang chọn.</p>
       <div class="stat-pair"><div>Nút mở rộng<strong>${fmt(result.nodes)}</strong></div>
       <div>Cạnh ứng viên (working)<strong>${fmt(result.working_edges)}</strong></div>
       <div>Cạnh ứng viên (strict)<strong>${fmt(result.strict_edges)}</strong></div>
@@ -354,8 +356,9 @@ function atlasView(){
     }catch(e){if(epoch===req)error(ranking,e,ranks);}
   }
   metric.onchange=ranks;floor.onchange=ranks;void ranks();
-  load(get("#compare"),()=>Promise.allSettled(["G0","knowledge_graph"].map(snapshot=>api("analytics/overview",{snapshot}))),(target,data)=>{
-    target.innerHTML=`<div class="stat-pair">${data.map((item,i)=>`<div>${i?"Knowledge Graph":E(baselineLabel)}<strong>${item.status==="fulfilled"?fmt(item.value.network?.edges):"Chưa có dữ liệu"}</strong></div>`).join("")}</div>`;
+  const comparisonScopes=scope.snapshot==="expanded_research"?["knowledge_graph",scope.snapshot]:["G0","knowledge_graph"];
+  load(get("#compare"),()=>Promise.allSettled(comparisonScopes.map(snapshot=>api("analytics/overview",{snapshot}))),(target,data)=>{
+    target.innerHTML=`<div class="stat-pair">${data.map((item,i)=>`<div>${E(snapshotLabels[comparisonScopes[i]])}<strong>${item.status==="fulfilled"?fmt(item.value.network?.edges):"Chưa có dữ liệu"}</strong></div>`).join("")}</div>`;
   });
   load(get("#groups"),()=>api("analytics/communities"),(target,data)=>{
     const groups=data.communities.filter(g=>g.size>1).slice(0,6);
@@ -461,7 +464,8 @@ document.addEventListener("keydown",e=>{
 });
 let scopeRequest=0;
 async function scopeOptions(){
-  const token=++scopeRequest, p=sf.elements.projection;
+  const token=++scopeRequest, p=sf.elements.projection, apply=sf.querySelector("button[type=submit]");
+  apply.disabled=true;
   try{
     const result=await api("analytics/projections",{snapshot:sf.elements.snapshot.value,policy:sf.elements.policy.value});
     if(token!==scopeRequest)return;
@@ -469,13 +473,16 @@ async function scopeOptions(){
     if(!ids.includes(result.default_projection))ids.unshift(result.default_projection);
     p.innerHTML=ids.map(id=>`<option value="${E(id)}">${E(projectionNames[id]||id)}</option>`).join("");
     p.value=ids.includes(old)?old:result.default_projection;
-  }catch{}
+  }catch{}finally{
+    if(token===scopeRequest)apply.disabled=false;
+  }
 }
 sf.elements.snapshot.onchange=scopeOptions;sf.elements.policy.onchange=scopeOptions;
 sf.onsubmit=e=>{
   e.preventDefault();
   const fields=new FormData(sf);for(const key of Object.keys(scope))scope[key]=fields.get(key);
-  get("#scope-label").textContent=scope.snapshot==="knowledge_graph"?"Knowledge Graph":baselineLabel;
+  if(scope.snapshot==="expanded_research")scope.projection="music_credit";
+  get("#scope-label").textContent=snapshotLabels[scope.snapshot];
   get("#policy-label").textContent=scope.policy==="working"?"Working":"Strict";
   get("#projection-label").textContent=projectionNames[scope.projection]||scope.projection;
   get("#scope-control").open=false;render(true);
@@ -490,4 +497,9 @@ document.addEventListener("load",event=>{
   }
 },true);
 void scopeOptions();
+api("health").then(result=>{
+  if(result.expanded_research_enabled){
+    sf.elements.snapshot.add(new Option(snapshotLabels.expanded_research,"expanded_research"));
+  }
+}).catch(()=>{});
 render();

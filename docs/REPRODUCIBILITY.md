@@ -37,3 +37,5 @@ Bỏ `--channel chrome` nếu đã cài Chromium bằng `python -m playwright in
 | Hình và Excel | `scripts/render_consolidation_assets.py figure` và `workbook` đọc trực tiếp CSV công bố. Dùng [danh mục](../REPORT_ASSET_INDEX.md) để xác định phiên bản phù hợp. |
 
 Giữ nguyên kết quả đã khóa khi đầu vào và cấu hình trùng checksum. Truy vấn lại nguồn có thể cho kết quả khác do bản ghi catalog thay đổi hoặc không còn truy cập được. Quyền dữ liệu được kiểm tra độc lập với chất lượng bằng chứng.
+
+Lượt mở lại 31 cạnh dùng `scripts/recheck_expanded_edges.py` với `--data reports/consolidation` để đọc đúng bảng chấm ban đầu. Kết quả mới nằm trong [expanded_followup](../reports/consolidation/expanded_followup/). Chạy ứng dụng mở rộng theo [Frontend Handover](FRONTEND_HANDOVER.md#đồ-thị-mở-rộng-trên-máy-nghiên-cứu). Chức năng import Neo4j mở rộng chỉ lưu assertion có bằng chứng đủ quyền và provenance tối thiểu. Đọc lại theo đúng namespace trong receipt mới.

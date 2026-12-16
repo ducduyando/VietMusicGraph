@@ -1,0 +1,60 @@
+{
+  "base_revision": "787a321da7e8a123990135b9902243405238330a",
+  "candidate_sha256": "f1ac33941df5fae579c2242d7b3e2a88a2ef098952b6abf91f567e1442830b03",
+  "sample_lock": {
+    "seed": 20261216,
+    "random_edge_count": 200,
+    "random_entity_count": 100,
+    "stratified_new_edge_count": 100,
+    "edge_lock": "a2ba8f344cea7d758a2df53ff2c3cde49085350d533303bfb2a9a694ff3d02ef",
+    "entity_lock": "47929123483cf9d28f622d5ea756d942dbd5a108f9b162123d91e602aa55bdf5",
+    "stratified_lock": "d342eebc59092419f879506a39d1b1121da3b2420f82ad0b43edf7c9f813bf15",
+    "edge_origins": {
+      "both": 17,
+      "atlas": 183
+    },
+    "entity_origins": {
+      "atlas": 81,
+      "both": 19
+    }
+  },
+  "reopened": 31,
+  "new_confirmed": 30,
+  "unresolved": 1,
+  "verification": "AI-assisted. Reuses the sample, graph, earlier decisions and entity labels. 19 Apple recording confirmations and 11 Wikipedia revision confirmations. Catalog co-credit remained ambiguous for the unresolved release identity.",
+  "storage_policy": {
+    "file": "configs/source_rights.yaml",
+    "policy_changed": false,
+    "all_relationship_rows_checked": 54191,
+    "basis": [
+      "https://performance-partners.apple.com/search-api",
+      "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "https://www.wikidata.org/wiki/Wikidata:Data_access",
+      "https://musicbrainz.org/doc/About/Data_License"
+    ],
+    "endpoint_links_are_not_standalone_storage_grants": true
+  },
+  "validation": {
+    "ruff": "pass",
+    "unittest_discovered": 143,
+    "unittest_skipped": 11,
+    "integration_discovered": 5,
+    "integration_skipped": 2,
+    "frontend_build": "pass",
+    "public_host_rejected": 403
+  },
+  "sha256": {
+    "acceptance_matrix.csv": "01d23c37155f70d52ad2ce06380eb62b556038fd9dbbbd3ab3349595e1e55b5c",
+    "browser_smoke.json": "df94f1efa65fdc5e1a0f0157cb319f4b7bc8c613dadee47b47e0af7b519ca92f",
+    "browser_smoke_knowledge_graph.json": "03aa71ae12ca8bcd10d1c371b154c8ab0d34868a95b256f28165565c81343c49",
+    "edge_reviews.csv": "d3f621a2d65ea1ae55a52bbba4de530d3f9f899e8cf69a6f19a45f9ee36b4035",
+    "expanded_edge_recheck.csv": "0aa7972b21c9632ee281eb8f13f44f9d29974c09c0e38c5fff4436d3db9568ba",
+    "final_research_tables.xlsx": "88bcc7920ee95d58d4010d7bed777c518f07ac8c91c99bfe5f2388c0fb27a4d2",
+    "neo4j_readback.json": "51d4477a06ab25af4360c5fda038f7fea60ea924649f1d984ab8ae6f936b941c",
+    "neo4j_scope.csv": "b31b6de93a9ca46c477731a0b5a1d390c60d16a4a37076ab55235644b4b9fb91",
+    "quality_comparison.pdf": "4ac310692b94c9ea9ac5c8b4e68c21e76f9bf5a2c87e70f318fa6cbebdff5a4c",
+    "quality_comparison.png": "90cfcd3958bede647ec2bf3f35d9997b1a1d01ed33084a2ab55d60b8aa953532",
+    "quality_comparison.svg": "700cc8468eb16ee12e5a4d24ab5f25535a48b2c0dfbba6d18a7b743bc1eca233",
+    "quality_metrics.csv": "a1b78f7ea0888f97e3274d92ea4af8c597900f89cc67258f58d044892e9e4386"
+  }
+}

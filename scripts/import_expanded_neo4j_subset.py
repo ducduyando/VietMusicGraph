@@ -27,7 +27,7 @@ def run(args):
     if args.output.exists():
         raise FileExistsError(args.output)
     return import_verified_preview(
-        graph, "atlas-recording-credit-correction", digest, args.policy, args.output
+        graph, "atlas-recording-credit-correction", digest, args.policy, args.output, licensed_projection=True
     )
 
 

@@ -2,7 +2,7 @@
 
 **Bản khóa kỹ thuật 16/12/2026.** Đây là nguồn tổng hợp số liệu hiện hành để viết báo cáo và slide. [Danh mục bảng và hình](REPORT_ASSET_INDEX.md) ghi phạm vi và đường dẫn cho từng artifact.
 
-**Nghiệm thu nghiên cứu cục bộ.** Đồ thị mở rộng là bộ dữ liệu hợp nhất chốt cho thực nghiệm mở rộng. Nó đạt quy mô nhưng chưa chứng minh Edge Precision trên 90%. Knowledge Graph đã kiểm chứng vẫn là dữ liệu tương tác của demo. Demo hiển thị riêng kết quả tổng hợp của đồ thị mở rộng. Neo4j đã nạp và đọc lại tập con được cấp quyền, nên nghiệm thu lưu trữ toàn bộ ở mức PARTIAL. [Acceptance matrix](reports/consolidation/acceptance_matrix.csv)
+**Nghiệm thu nghiên cứu cục bộ.** Đồ thị mở rộng đạt cả ba ngưỡng quy mô và vượt 90% trong lượt kiểm chứng lại. Demo cho phép chọn Knowledge Graph hoặc đồ thị mở rộng trong bộ nhớ trên loopback. Neo4j đã nạp và đọc lại tập con có bằng chứng nguồn đủ quyền. Nghiệm thu lưu trữ toàn bộ ở mức PARTIAL. [Acceptance matrix](reports/consolidation/expanded_followup/acceptance_matrix.csv)
 
 ## Dữ liệu và chất lượng Knowledge Graph
 
@@ -142,15 +142,15 @@ The corrected working music-credit network has a 340-artist largest component an
 
 | Mẫu ngẫu nhiên | Correct | Incorrect | Uncertain | Tỷ lệ xác nhận | Wilson 95% CI |
 |---|---:|---:|---:|---:|---:|
-| Edge Precision · working | 169 | 0 | 31 | **84,50%** | 78,84–88,86% |
-| Edge Precision · strict | 139 | 0 | 25 | **84,76%** | 78,46–89,46% |
-| Cạnh chỉ thuộc working | 30 | 0 | 6 | **83,33%** | 68,11–92,13% |
+| Edge Precision · working | 199 | 0 | 1 | **99,50%** | 97,22–99,91% |
+| Edge Precision · strict | 163 | 0 | 1 | **99,39%** | 96,63–99,89% |
+| Cạnh chỉ thuộc working | 36 | 0 | 0 | **100,00%** | 90,36–100,00% |
 | Entity Accuracy | 99 | 0 | 1 | **99,00%** | 94,55–99,82% |
 
-Seed 20261216 khóa 200 cạnh và 100 thực thể của đúng ứng viên đã chạy SNA và GraphRAG. Chấm hỗ trợ AI bằng dữ liệu catalog truy vấn theo ID và revision Wikipedia của mẫu. Kiểm tra tên, ID, loại, chiều và vai trò khi nguồn hiển thị đủ dữ kiện. Ca chưa xác minh được nằm trong Uncertain và tính vào mẫu số. Không có nhãn Incorrect trong lượt chấm này, trong khi 31 cạnh vẫn chưa được xác lập. Một mẫu phân tầng bổ sung gồm 100 cạnh Atlas dùng để chẩn đoán. Tỷ lệ theo nhóm nhỏ có khoảng tin cậy rộng. 20/31 cạnh working chưa xác nhận thuộc PERFORMED. Hai bảng chất lượng có phạm vi và quy trình khác nhau, vì vậy mức chênh lệch không tự chứng minh đồ thị mở rộng có nhiều cạnh sai hơn. [CSV chất lượng](reports/consolidation/quality_metrics.csv) · [Hình](reports/consolidation/quality_comparison.pdf)
+Seed 20261216 khóa 200 cạnh và 100 thực thể của đúng ứng viên đã chạy SNA và GraphRAG. Chấm hỗ trợ AI bằng dữ liệu catalog truy vấn theo ID và revision Wikipedia của mẫu. Kiểm tra tên, ID, loại, chiều và vai trò khi nguồn hiển thị đủ dữ kiện. Ca chưa xác minh được nằm trong Uncertain và tính vào mẫu số. Lần đầu xác nhận 169/200 cạnh. Lượt tiếp theo mở lại đúng 31 cạnh Uncertain và xác nhận thêm 30, gồm toàn bộ 20 PERFORMED và 6 HAS_GENRE. Với credit catalog, đối chiếu bản ghi và ID nghệ sĩ qua crosswalk Atlas đã kiểm chứng. Với Wikipedia, kiểm tra revision, mục thể loại và ô của bảng gốc. Một RELEASED vẫn Uncertain do chưa gắn được chính xác nghệ sĩ với credit phát hành. Mẫu phân tầng 100 cạnh dùng chẩn đoán và giữ nguyên kết quả. Các khoảng tin cậy phản ánh sai số lấy mẫu theo quy trình hỗ trợ AI. [CSV chất lượng](reports/consolidation/expanded_followup/quality_metrics.csv) · [31 quyết định](reports/consolidation/expanded_followup/expanded_edge_recheck.csv) · [Hình](reports/consolidation/expanded_followup/quality_comparison.pdf)
 
 ### Nghiệm thu kỹ thuật và giới hạn
 
-- Neo4j lưu tập con mở rộng **1.063 nút, 1.799 cạnh và 10 loại quan hệ**. Phiên đọc Cypher độc lập so khớp mọi hàng trong tập con và kiểm tra **2 hop**. Còn **35.734 nút, 52.392 cạnh và 7 loại quan hệ** ngoài Neo4j. Tập con đã kiểm chứng trước đó giữ namespace riêng. [Biên bản Neo4j](reports/consolidation/neo4j_readback.json)
-- Demo phục vụ Knowledge Graph đã kiểm chứng cho dashboard, hồ sơ nghệ sĩ, tìm kiếm, explorer, xếp hạng, cộng đồng, k-core và GraphRAG. Trang Atlas hiển thị chỉ số mở rộng từ manifest đã đối chiếu checksum. Lượt smoke Chromium chạy Qwen2.5-3B thật và xác nhận câu trả lời có hai nguồn cùng một đường 2 hop. [Biên bản demo](reports/consolidation/browser_smoke.json)
-- Các mục tiêu NER, EL, RE exact-span và Edge Precision trên đồ thị mở rộng vẫn chưa đạt. Benchmark GraphRAG có 43 câu tham chiếu lịch sử. Quyền lưu toàn bộ catalog và bản preview cha Atlas còn thiếu. [Tái lập](docs/REPRODUCIBILITY.md) · [Acceptance matrix](reports/consolidation/acceptance_matrix.csv)
+- Neo4j lưu tập con nguồn mở **1.445 nút, 3.867 cạnh và 14 loại quan hệ**, tăng từ tập con mở rộng trước đó (1.063 nút, 1.799 cạnh, 10 loại). Phiên đọc Cypher độc lập so khớp toàn bộ hàng và kiểm tra **2 hop**. Còn **35.352 nút, 50.324 cạnh và 3 loại quan hệ** ngoài namespace đã xác minh. Bản chiếu chỉ giữ các assertion có provenance được phép lưu và dùng ID riêng. Chính sách của catalog chưa thiết lập quyền lưu toàn bộ. [Biên bản Neo4j](reports/consolidation/expanded_followup/neo4j_readback.json)
+- Demo có hai phạm vi. Chế độ nghiên cứu cục bộ xác minh digest rồi nạp đồ thị mở rộng vào bộ nhớ. Dashboard, Artist 360, Search, Explorer, PageRank, cộng đồng, k-core và GraphRAG dùng cùng snapshot, với phép chiếu credit chung cho phân tích trực tuyến. Qwen chạy tại chỗ và phản hồi sinh trong chế độ này không đưa vào cache trên đĩa. [Biên bản demo](reports/consolidation/expanded_followup/browser_smoke.json)
+- Các mục tiêu NER, EL và RE exact-span vẫn chưa đạt. Benchmark GraphRAG có 43 câu tham chiếu lịch sử. Bản preview cha Atlas và quyền lưu toàn bộ catalog còn thiếu. [Tái lập](docs/REPRODUCIBILITY.md) · [Acceptance matrix](reports/consolidation/expanded_followup/acceptance_matrix.csv)

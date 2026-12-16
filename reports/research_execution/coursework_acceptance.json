@@ -219,23 +219,23 @@
       "re_exact_micro_f1": 0.2777777777777778
     },
     "full_atlas_integration": {
-      "status": "RESEARCH_COMPLETE_PARTIAL_DEPLOYMENT",
+      "status": "RESEARCH_AND_LOCAL_DEMO_COMPLETE_PARTIAL_STORAGE",
       "scope": "Corrected expanded graph processed in memory",
       "nodes": 36797,
       "candidate_edges": 54191,
       "relation_types": 17,
-      "quality_metrics": "reports/consolidation/quality_metrics.csv",
-      "neo4j": "reports/consolidation/neo4j_readback.json",
-      "limitation": "Expanded edge precision over 90% not demonstrated; full persistence and per-record demo still restricted."
+      "quality_metrics": "reports/consolidation/expanded_followup/quality_metrics.csv",
+      "neo4j": "reports/consolidation/expanded_followup/neo4j_readback.json",
+      "limitation": "Local research mode only. Full persistence and public deployment remain restricted."
     }
   },
   "consolidated_acceptance": {
-    "matrix": "reports/consolidation/acceptance_matrix.csv",
+    "matrix": "reports/consolidation/expanded_followup/acceptance_matrix.csv",
     "summary": "FINAL_RESEARCH_SUMMARY.md",
-    "status": "TECHNICAL_FREEZE_PARTIAL",
-    "expanded_graph_quality": "NOT_DEMONSTRATED",
+    "status": "TECHNICAL_FOLLOWUP_PARTIAL_STORAGE",
+    "expanded_graph_quality": "PASS_AI_ASSISTED",
     "expanded_neo4j": "PARTIAL",
     "verified_graph_quality": "PASS",
-    "per_record_expanded_demo": "BLOCKED"
+    "per_record_expanded_demo": "PASS_LOOPBACK_ONLY"
   }
 }

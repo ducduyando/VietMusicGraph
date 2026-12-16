@@ -16,12 +16,13 @@ from vietmusicgraph.knowledge_graph.evidence import edge_evidence
 from vietmusicgraph.knowledge_graph.schema import relationship_id
 from vietmusicgraph.knowledge_graph.snapshot import verify_run
 from vietmusicgraph.preprocessing.normalize import accentless_candidate_key, match_key
+from . import expanded
 
 ROOT = Path(__file__).resolve().parents[2]
 POLICIES = {"strict": {"strict"}, "working": {"strict", "working_only"}}
 OFFICIAL_SNAPSHOT = "knowledge_graph"
 OFFICIAL_ALIASES = {OFFICIAL_SNAPSHOT, "G2_TOPIC"}
-SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC", OFFICIAL_SNAPSHOT)
+SNAPSHOTS = ("G0", "G2", "G2_IMPROVED", "G2_TOPIC", OFFICIAL_SNAPSHOT, expanded.NAME)
 DATA_ROOT = Path(os.getenv("VMG_APP_DATA_ROOT", str(ROOT))).resolve()
 FINAL_TOPIC_ID = "G3-semantic-corrected"
 FINAL_SNA = Path(os.getenv("VMG_APP_FINAL_SNA", str(DATA_ROOT / "results/final-knowledge-graph-sna")))
@@ -168,7 +169,10 @@ class SnapshotView:
         manifest = verify_run(path)
         if name in OFFICIAL_ALIASES and manifest["id"] != FINAL_TOPIC_ID:
             raise ValueError("Knowledge Graph path does not identify the official snapshot")
-        graph = read_json(path / "preview.json")
+        return cls.from_preview(name, manifest, read_json(path / "preview.json"))
+
+    @classmethod
+    def from_preview(cls, name, manifest, graph):
         nodes = {row["id"]: _public_node(row) for row in graph["nodes"]}
         lookup = []
         for node in nodes.values():
@@ -375,6 +379,10 @@ def _load(name, path, modified):
 
 
 def load(name):
+    if name == expanded.NAME:
+        if not expanded.enabled():
+            raise FileNotFoundError("Expanded research snapshot is not configured")
+        return expanded.view()
     if name in OFFICIAL_ALIASES:
         name = OFFICIAL_SNAPSHOT
     path = snapshot_path(name)
@@ -466,12 +474,16 @@ def analytics(view, policy):
 
 
 def final_table(view, policy, projection, name):
+    if view.name == expanded.NAME:
+        return expanded.analysis(policy)[1].get(name) if projection == "music_credit" else None
     from .final_network import table
 
     return table(view, FINAL_SNA, snapshot_path(view.name), policy, projection, name)
 
 
 def projection_edges(view, policy, projection):
+    if view.name == expanded.NAME:
+        return expanded.analysis(policy)[2] if projection == "music_credit" else None
     from .final_network import FinalArtifactError, projected_edges
 
     rows = final_table(view, policy, projection, "topology")
@@ -568,6 +580,8 @@ def collaboration_graph(view, ids, edges, scores):
 
 
 def network_rows(view, policy, projection="music_credit"):
+    if view.name == expanded.NAME:
+        return (expanded.analysis(policy)[0] if projection == "music_credit" else {}), FINAL_SNA
     from .final_network import analytics as verified_analytics
 
     final = verified_analytics(view, FINAL_SNA, snapshot_path(view.name), policy, projection)

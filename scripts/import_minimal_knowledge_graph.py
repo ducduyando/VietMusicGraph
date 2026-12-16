@@ -181,9 +181,23 @@ def run(args):
     )
 
 
-def import_verified_preview(preview, snapshot_id, snapshot_digest, policy_path, output):
+def import_verified_preview(preview, snapshot_id, snapshot_digest, policy_path, output, *, licensed_projection=False):
     policy = UsagePolicy.load(policy_path)
-    nodes, edges, exclusions = project(preview, policy)
+    if licensed_projection:
+        from vietmusicgraph.knowledge_graph.storage_projection import rights_projection
+
+        licensed, exclusions = rights_projection(preview, policy)
+        nodes, edges, remaining = project(licensed, policy)
+        if remaining:
+            raise ValueError("Licensed projection still contains blocked records")
+        incident = {row["id"] for row in nodes}
+        nodes.extend(
+            {"id": row["id"], "kind": row["type"], "source_urls": row["source_urls"]}
+            for row in licensed["nodes"] if row["id"] not in incident
+        )
+        nodes.sort(key=lambda row: row["id"])
+    else:
+        nodes, edges, exclusions = project(preview, policy)
     data = {
         "parent": snapshot_id,
         "parent_sha256": snapshot_digest,

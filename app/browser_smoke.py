@@ -8,10 +8,20 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
-def smoke(url, output, channel=None):
+def select_expanded(page):
+    page.locator("#scope-control summary").click()
+    page.locator("#scope-form select[name=snapshot]").select_option("expanded_research")
+    expect(page.locator("#scope-form select[name=projection]")).to_have_value("music_credit")
+    page.locator("#scope-form button[type=submit]").click()
+    expect(page.locator("#scope-label")).to_contain_text("Đồ thị mở rộng")
+    expect(page.locator("#graph-overview strong").first).to_have_text(re.compile(r"36[.,]?797"))
+
+
+def smoke(url, output, channel=None, research=False):
     output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright, playwright.chromium.launch(channel=channel) as browser:
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
+        expect.set_options(timeout=40000 if research else 5000)
         errors, api_errors, console_errors, network_failures = [], [], [], []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on(
@@ -48,6 +58,12 @@ def smoke(url, output, channel=None):
         assert (overview["nodes"], overview["semantic_relationships"]) == (5771, 5424)
         expect(page.locator("#graph-overview strong").first).to_have_text(re.compile(r"5[.,]?771"))
         expect(page.locator("#scope-label")).to_have_text("Knowledge Graph")
+        snapshot = "knowledge_graph"
+        if research:
+            snapshot = "expanded_research"
+            select_expanded(page)
+            overview = page.request.get(f"{url}/api/v1/graph/statistics", params={"snapshot": snapshot}).json()
+            assert (overview["nodes"], overview["semantic_relationships"]) == (36797, 54191)
         page.locator("#portrait-shelf img").last.scroll_into_view_if_needed(timeout=5000)
         page.wait_for_function(
             "Array.from(document.querySelectorAll('img[data-portrait]')).every(image => image.complete)",
@@ -95,13 +111,14 @@ def smoke(url, output, channel=None):
         response = answer.value
         assert response.ok, response.status
         result = response.json()
+        assert result["snapshot"] == snapshot and result["snapshot_id"] == overview["snapshot_id"]
         assert not result["abstained"] and result["sources"]
         hops = max(len(item["relationship_ids"]) for item in result["paths"])
         assert hops >= 2, hops
         endpoints = result["paths"][0]["entity_ids"]
         path = page.request.get(
             f"{url}/api/v1/graph/path",
-            params={"source": endpoints[0], "target": endpoints[-1], "max_hops": 4},
+            params={"source": endpoints[0], "target": endpoints[-1], "max_hops": 4, "snapshot": snapshot},
         )
         assert path.ok and path.json()["found"] and len(path.json()["edges"]) >= 2
         expect(page.locator("#chat-source a[href^='https:']").first).to_be_visible()
@@ -111,6 +128,8 @@ def smoke(url, output, channel=None):
         mobile.on("pageerror", lambda error: errors.append(str(error)))
         mobile.goto(url, wait_until="domcontentloaded")
         expect(mobile.locator(".hero .primary")).to_be_visible()
+        if research:
+            select_expanded(mobile)
         assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         mobile.screenshot(path=output / "discover-mobile.png", full_page=True)
         assert not errors, errors
@@ -131,6 +150,7 @@ def smoke(url, output, channel=None):
             "mobile",
         ],
         "snapshot_counts": {"nodes": overview["nodes"], "semantic_edges": overview["semantic_relationships"]},
+        "mode": snapshot,
         "chat_mode": result.get("execution_mode"),
         "chat_fallback": result.get("fallback_reason"),
         "chat_sources": len(result["sources"]),
@@ -151,5 +171,6 @@ if __name__ == "__main__":
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--output", type=Path, default=Path("results/application"))
     parser.add_argument("--channel", choices=("chrome", "msedge"))
+    parser.add_argument("--research", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(smoke(args.url.rstrip("/"), args.output, args.channel)))
+    print(json.dumps(smoke(args.url.rstrip("/"), args.output, args.channel, args.research)))

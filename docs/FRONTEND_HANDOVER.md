@@ -2,7 +2,7 @@
 
 FastAPI phục vụ Bản đồ Nhạc Việt và API chỉ đọc trên loopback. Cùng một Knowledge Graph chính thức được dùng cho hồ sơ nghệ sĩ, tìm kiếm, bằng chứng, phân tích mạng và chatbot. Bảng mạng được kiểm tra checksum và liên kết với đúng manifest snapshot.
 
-Trang Atlas lấy các chỉ số của đồ thị mở rộng từ `GET /api/v1/analytics/atlas-experiment`. Endpoint kiểm tra digest của lần chạy mở rộng và snapshot dùng làm mốc so sánh. API đọc từng bản ghi tiếp tục dùng Knowledge Graph đã kiểm chứng. [Kết quả và giới hạn](../FINAL_RESEARCH_SUMMARY.md#nghiệm-thu-kỹ-thuật-và-giới-hạn)
+Trang Atlas lấy số liệu so sánh từ `GET /api/v1/analytics/atlas-experiment`. Chế độ nghiên cứu cục bộ là tùy chọn và phục vụ dữ liệu mở rộng đã đối chiếu digest trong bộ nhớ. API đồ thị, tìm kiếm, đồ thị nghệ sĩ, PageRank, cộng đồng, k-core và GraphRAG lấy cùng phạm vi đã chọn. [Kết quả và giới hạn](../FINAL_RESEARCH_SUMMARY.md#nghiệm-thu-kỹ-thuật-và-giới-hạn)
 
 ## Chạy trên Windows
 
@@ -16,6 +16,17 @@ $env:VMG_APP_DATA_ROOT = 'E:\VietMusicGraph'
 ```
 
 Mở [ứng dụng](http://127.0.0.1:8000/) và [OpenAPI](http://127.0.0.1:8000/docs). Bỏ `-NoModel` nếu máy đã cài Ollama và đúng mô hình Qwen2.5-3B đã khóa trong cấu hình. Chế độ không dùng mô hình trả lời bằng suy luận đồ thị xác định. Ứng dụng và API chỉ cần một tiến trình FastAPI sau khi Vite build.
+
+### Đồ thị mở rộng trên máy nghiên cứu
+
+```powershell
+$env:VMG_APP_DATA_ROOT = 'E:/VietMusicGraph'
+.\app\start.ps1 -Port 8049 -ExpandedAtlas 'E:/VietMusicGraph/results/atlas-handover-b357b6c/vmg-v2-002'
+```
+
+Mở giao diện cục bộ, chọn **Đổi phạm vi → Đồ thị mở rộng · nghiên cứu → Áp dụng**. Chế độ chỉ chấp nhận kết nối loopback và dùng Qwen cục bộ nếu bật mô hình. Lần tải đầu xây chỉ mục và phép chiếu credit chung trong bộ nhớ. Hai nút nguồn đóng gói đã cấp quyền và manifest phải khớp checkout. Cửa sổ dòng lệnh phục vụ chế độ này tắt access log để tránh lưu truy vấn mẫu.
+
+Kiểm tra riêng chế độ bằng `python app/browser_smoke.py --channel chrome --url http://127.0.0.1:8049 --research`.
 
 - `VMG_APP_KNOWLEDGE_GRAPH` trỏ thẳng đến thư mục snapshot có manifest nếu đặt khác vị trí mặc định dưới `results/` của data root.
 - `VMG_APP_FINAL_SNA` trỏ đến gói `results/final-knowledge-graph-sna` tương ứng. Thiếu hoặc lệch checksum sẽ làm phân tích liên quan báo không khả dụng.

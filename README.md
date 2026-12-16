@@ -1,6 +1,6 @@
 ﻿# VietMusicGraph
 
-VietMusicGraph kết hợp Knowledge Graph âm nhạc Việt Nam, phân tích mạng cộng tác và GraphRAG có trích dẫn. [FINAL_RESEARCH_SUMMARY.md](FINAL_RESEARCH_SUMMARY.md) là nguồn số liệu hiện hành để viết báo cáo. Đồ thị mở rộng được chốt cho thực nghiệm trong bộ nhớ. Demo tương tác dùng Knowledge Graph đã kiểm chứng và hiển thị riêng các kết quả tổng hợp của đồ thị mở rộng.
+VietMusicGraph kết hợp Knowledge Graph âm nhạc Việt Nam, phân tích mạng cộng tác và GraphRAG có trích dẫn. [FINAL_RESEARCH_SUMMARY.md](FINAL_RESEARCH_SUMMARY.md) là nguồn số liệu hiện hành để viết báo cáo. Đồ thị mở rộng được chốt cho thực nghiệm trong bộ nhớ. Demo mặc định dùng Knowledge Graph. Bật chế độ nghiên cứu cục bộ để khám phá đồ thị mở rộng trong bộ nhớ.
 
 ## Chạy ứng dụng cục bộ
 
@@ -38,5 +38,5 @@ Git lưu mã và kết quả tổng hợp được phép chia sẻ. Snapshot, co
 - [Danh mục bảng và hình](REPORT_ASSET_INDEX.md)
 - [Tái lập thực nghiệm](docs/REPRODUCIBILITY.md)
 - [Kiến trúc](docs/ARCHITECTURE.md)
-- [Acceptance matrix](reports/consolidation/acceptance_matrix.csv)
+- [Acceptance matrix](reports/consolidation/expanded_followup/acceptance_matrix.csv)
 - [Tích hợp và giới hạn](INTEGRATION_REPORT.md)

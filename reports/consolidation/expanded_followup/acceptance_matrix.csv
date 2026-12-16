@@ -1,0 +1,22 @@
+requirement,status,scope,observed,evidence
+At least 2000 graph nodes,PASS,Expanded graph,36797 nodes,../dataset_statistics.csv
+At least 5000 graph relationships,PASS,Expanded graph,54191 working candidates and 45547 strict candidates; discovery excluded,../dataset_statistics.csv
+At least 10 instantiated relation types,PASS,Expanded graph,17 predicates,../dataset_statistics.csv
+Graph edge precision above 90%,PASS,Expanded graph,199/200 confirmed; 99.50%; one Uncertain; Wilson 95% interval 97.22% to 99.91%,quality_metrics.csv
+Entity accuracy above 90%,PASS,Expanded graph,99/100 confirmed with 1 uncertain; Wilson 95% interval 94.55% to 99.82%,quality_metrics.csv
+Graph quality above 90%,PASS,Verified Knowledge Graph,197/200 working edges and 98/100 entities confirmed,../../research_execution/final_knowledge_graph/quality_metrics.csv
+Vietnamese corpus collection,PASS,Frozen extraction corpus,132 Wikipedia documents and 4063 prepared windows,../../research_execution/career_relations/full_inference/corpus_inference.json
+NER above 80% and EL above 90%,PARTIAL,Independent extraction test,66.50% NER and 86.84% EL Micro-F1 over 60 passages,../../research_execution/extraction_independent/20261216/README.md
+RE exact-span end-to-end above 70%,PARTIAL,Independent extraction test,27.78% end-to-end and 43.24% oracle Micro-F1,../../research_execution/extraction_independent/20261216/README.md
+Topology and degree distribution,PASS,Expanded graph,2344 artist pairs and 771 isolates under working music credit,../../integration/atlas_credit_correction/full_topology.csv
+PageRank and centrality,PASS,Expanded graph,Scores computed with PageRank damping 0.85; artist-level output stays in memory,../../integration/atlas_credit_correction/sensitivity.csv
+Small-world and sensitivity,PASS,Expanded graph,Degree-preserving sigma 2.614; 100 replicates per null family and 1000 bootstrap draws,../../integration/atlas_credit_correction/small_world.csv
+Louvain and Leiden and K-core,PASS,Expanded graph,Community trials and stability saved; maximum working credit core 20,../../integration/atlas_credit_correction/community_trials.csv
+SLM at most 9B parameters,PASS,Evaluation and demo,Pinned Qwen2.5-3B with 3085938688 parameters,../../integration/atlas_credit_correction/experiment_manifest.json
+GraphRAG M0 to M6 and deterministic QA,PASS,Expanded graph,43 questions per method; M6 and deterministic F1 52.92%,../../integration/atlas_credit_correction/model_metrics.csv
+Multi-hop and ablation,PASS,Expanded graph,Seven ablations; removing multi-hop gives 34.70% F1,../../integration/atlas_credit_correction/qa_historical_comparison.csv
+Dashboard and artist exploration and evidence,PASS,Expanded graph research mode,Expanded snapshot browser smoke and same-snapshot evidence path,browser_smoke.json
+Chatbot and verified source citations,PASS,Expanded graph research mode,Expanded snapshot browser smoke and same-snapshot evidence path,browser_smoke.json
+Full interactive expanded snapshot,PASS,Expanded graph,Local-only in-memory demo with the checksum-bound expanded graph; public deployment not authorized,browser_smoke.json
+Persistent Neo4j and independent Cypher readback,PARTIAL,Expanded graph,1445 nodes and 3867 edges and 14 types; independent readback and two-hop path; full storage pending,neo4j_readback.json
+Reproducibility and follow-up evidence,PASS,Integrated checkout,Locked quality decisions and scoped exports,receipt.json

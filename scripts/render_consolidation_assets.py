@@ -18,14 +18,14 @@ def rows(path):
         return list(csv.reader(stream))
 
 
-def quality_figure():
+def quality_figure(output=OUT):
     import matplotlib as mpl
 
     mpl.use("Agg")
     import matplotlib.pyplot as plt
 
     base = {r[0]: r for r in rows(BASE / "quality_metrics.csv")[1:]}
-    atlas = {r[0]: r for r in rows(OUT / "quality_metrics.csv")[1:]}
+    atlas = {r[0]: r for r in rows(output / "quality_metrics.csv")[1:]}
     groups = (
         ("Edge precision, working", base["Edge precision / working"], atlas["working_edges"]),
         ("Edge precision, strict", base["Edge precision / strict"], atlas["strict_edges"]),
@@ -62,24 +62,24 @@ def quality_figure():
     ax.spines[["right", "top"]].set_visible(False)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncols=3, frameon=False)
     for extension in ("pdf", "svg", "png"):
-        output = OUT / f"quality_comparison.{extension}"
-        fig.savefig(output, dpi=300)
+        file = output / f"quality_comparison.{extension}"
+        fig.savefig(file, dpi=300)
         if extension == "svg":
-            lines = output.read_text(encoding="utf-8").splitlines()
-            output.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
+            lines = file.read_text(encoding="utf-8").splitlines()
+            file.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
     plt.close(fig)
 
 
-def workbook():
+def workbook(output=OUT):
     from openpyxl import Workbook
     from openpyxl.styles import Font, PatternFill
     from openpyxl.utils import get_column_letter
 
     tabs = {
-        "Acceptance": OUT / "acceptance_matrix.csv",
+        "Acceptance": output / "acceptance_matrix.csv",
         "Dataset": OUT / "dataset_statistics.csv",
         "Knowledge Graph quality": BASE / "quality_metrics.csv",
-        "Expanded quality": OUT / "quality_metrics.csv",
+        "Expanded quality": output / "quality_metrics.csv",
         "Independent extraction": EXTRACTION / "test_metrics.csv",
         "Network topology": ATLAS / "full_topology.csv",
         "Degree distribution": ATLAS / "distributions.csv",
@@ -90,7 +90,7 @@ def workbook():
         "GraphRAG and ablation": ATLAS / "qa_historical_comparison.csv",
         "GraphRAG by hop": ATLAS / "model_by_hop.csv",
         "Deterministic by hop": ATLAS / "deterministic_by_hop.csv",
-        "Neo4j": OUT / "neo4j_scope.csv",
+        "Neo4j": output / "neo4j_scope.csv",
     }
     book = Workbook()
     book.remove(book.active)
@@ -121,10 +121,12 @@ def workbook():
                 )
                 if cell.row == 1:
                     cell.fill = PatternFill("solid", fgColor="233B50")
-    book.save(OUT / "final_research_tables.xlsx")
+    book.save(output / "final_research_tables.xlsx")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("format", choices=("figure", "workbook"))
-    {"figure": quality_figure, "workbook": workbook}[parser.parse_args().format]()
+    parser.add_argument("--output", type=Path, default=OUT)
+    args = parser.parse_args()
+    {"figure": quality_figure, "workbook": workbook}[args.format](args.output)
