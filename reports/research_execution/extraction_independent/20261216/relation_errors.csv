@@ -1,0 +1,10 @@
+relation_type,outcome,count
+COACHED_BY,classification_or_direction,2
+COACHED_BY,endpoint_missing,2
+MANAGED_BY,endpoint_missing,11
+PERFORMED_WITH,classification_or_direction,3
+PERFORMED_WITH,endpoint_missing,3
+PERFORMED_WITH,exact,3
+WROTE_EXCLUSIVELY_FOR,classification_or_direction,2
+WROTE_EXCLUSIVELY_FOR,endpoint_missing,1
+WROTE_EXCLUSIVELY_FOR,exact,2

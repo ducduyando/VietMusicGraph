@@ -1,0 +1,120 @@
+{
+  "sha256": {
+    "windows": "07a4c6f70047d5777ce8acf8316505ec924ae2b20d81859bef2dd278f5dd87e6",
+    "reference": "0e7d239e14e976bbfca4171fc0fe54f7c740240b2f6ec47365ab1d00386ac9ab",
+    "annotations": "ca62d01f213f1f2294c60229361bc21c8bc44cc5a64426aeb443ba839add5993",
+    "catalogue": "6a301e81a8b48d01a3d7197b3ca3d4aee23dd0c2440a1ed0fafdcb0c88d5c4cc",
+    "config": "8b66bed0f3a2d5409de75663ce542aa706443904f68228da1d59813d0e8409ec",
+    "schema": "afbff8971aed8e9297f9023ae31adaa297fcbf825a967d14ace6e447c508b350",
+    "checkpoint": "a0f33a23ebd6c5dc016d7101c20a611bccc367eebc14ec248265f89a0b782d0a",
+    "runner": "3ed351db6ea07966328130e915d434644cca4b7321ff73903f15bb437184bfbf"
+  },
+  "source_documents": {
+    "41733e67313fca1d": {
+      "event": "nu-hoang",
+      "url": "https://tuoitre.vn/bui-lan-huong-hat-ve-nguoi-phu-nu-dam-say-trong-tinh-yeu-20231016094031878.htm",
+      "group": "writing"
+    },
+    "b795931d776b797c": {
+      "event": "tu-hao-duoc-lam-con",
+      "url": "https://thanhnien.vn/dinh-tien-dat-ra-mat-ca-khuc-tu-hao-duoc-lam-con-185260118224721978.htm",
+      "group": "writing"
+    },
+    "444d1336ad58f719": {
+      "event": "lam-phuong-thai-chau-interview",
+      "url": "https://thanhnien.vn/danh-ca-thai-chau-nghen-ngao-nho-nhac-si-lam-phuong-18526061807180415.htm",
+      "group": "writing"
+    },
+    "f975f7f3552b6685": {
+      "event": "congb-asiix-debut",
+      "url": "https://thanhnien.vn/ca-si-la-thuc-tap-sinh-o-han-noi-ly-do-ve-viet-nam-hoat-dong-185260125093723997.htm",
+      "group": "management"
+    },
+    "5a228721193e2c87": {
+      "event": "the-first-management-launch",
+      "url": "https://vtv.vn/van-hoa-giai-tri/chi-pu-trang-phap-hoang-oanh-ve-chung-mot-nha-20240111210824897.htm",
+      "group": "management"
+    },
+    "36cdc887776d2668": {
+      "event": "bang-chuong-mv-202612",
+      "url": "https://thanhnien.vn/ngoc-son-xin-loi-hoc-tro-vi-chua-day-nhay-so-bi-e-so-185261214194235562.htm",
+      "group": "coaching"
+    },
+    "c0637dd6445cd235": {
+      "event": "me-co-mv-202610",
+      "url": "https://thanhnien.vn/ca-si-la-hoc-tro-ta-minh-tam-ra-sao-sau-khi-lap-ky-luc-viet-nam-185261026012212451.htm",
+      "group": "coaching"
+    },
+    "8ab33996b52c9ef7": {
+      "event": "truong-diem-hay-nghe-toi-hat",
+      "url": "https://thanhnien.vn/ca-si-bolero-la-hoc-tro-dam-vinh-hung-tung-gay-chu-y-khi-thi-hoa-hau-185260307111635651.htm",
+      "group": "coaching"
+    },
+    "1cb34315582381f2": {
+      "event": "sao-mai-2026-gala",
+      "url": "https://vtv.vn/big-story/truc-tiep-gala-sao-mai-2026-cuoc-hoi-ngo-nhieu-the-he-100261115171814473.htm",
+      "group": "performance"
+    },
+    "8e18c7acf26341b2": {
+      "event": "nha-concert-2025",
+      "url": "https://vtv.vn/lan-nha-moi-nsnd-tan-minh-huong-tram-cung-hat-tinh-ca-trong-nha-concert-100251221074909616.htm",
+      "group": "performance"
+    },
+    "9e7c04e60542a2e5": {
+      "event": "ma-xo-film-score",
+      "url": "https://thanhnien.vn/ly-do-nhac-si-ssay-huynh-thuyet-phuc-hien-thuc-hat-ca-khuc-ve-me-185260604192317899.htm",
+      "group": "negative"
+    },
+    "f2112e2fb4356ffa": {
+      "event": "nhac-bao-hy-phenomenon",
+      "url": "https://thanhnien.vn/nhac-bao-hy-noi-dai-doi-song-185250713225344398.htm",
+      "group": "negative"
+    },
+    "6c9647778cfba712": {
+      "event": "wikipedia-sao-mai-diem-hen",
+      "url": "https://vi.wikipedia.org/wiki/Sao_Mai_%C4%91i%E1%BB%83m_h%E1%BA%B9n",
+      "group": "review"
+    },
+    "6aa4fe0c8e514714": {
+      "event": "an-thu-an-tu-than",
+      "url": "https://tuoitre.vn/nld/a-quan-sao-mai-thu-an-khong-ngai-bi-so-sanh-voi-hoa-minzy-hoang-thuy-linh-196240404104806572.htm",
+      "group": "writing"
+    },
+    "28e68f135cae6512": {
+      "event": "dam-vinh-hung-dong-thien-duc-mv",
+      "url": "https://vnexpress.net/con-trai-dam-vinh-hung-dong-mv-4891930.html",
+      "group": "writing"
+    },
+    "7418189ce7d1aa31": {
+      "event": "siu-ba-quoc-vinh-2026",
+      "url": "https://vnexpress.net/siu-black-toi-ban-do-an-online-de-them-thu-nhap-5122665.html",
+      "group": "writing"
+    },
+    "4bc037803dbeac3f": {
+      "event": "thu-huong-graduation-2026",
+      "url": "https://thanhnien.vn/ca-si-thu-huong-tuoi-20-tot-nghiep-thu-khoa-kien-dinh-voi-dong-nhac-bolero-185260702133357197.htm",
+      "group": "coaching"
+    },
+    "65b1abf3d4ff5149": {
+      "event": "loi-ong-buom-duet-2026",
+      "url": "https://tuoitre.vn/ho-ngoc-ha-lan-dau-song-ca-ha-an-huy-khan-gia-xuyt-xoa-vi-qua-hop-100261112231958114.htm",
+      "group": "performance"
+    },
+    "4389c994200a489b": {
+      "event": "thanh-tan-performance-2026",
+      "url": "https://tuoitre.vn/nld/thanh-tan-lap-loat-thanh-tich-top-1-vuong-binh-tung-mv-ket-hop-thuy-chi-196260409074544348.htm",
+      "group": "performance"
+    }
+  },
+  "samples": 60,
+  "negative_passages": 41,
+  "relation_support": {
+    "WROTE_EXCLUSIVELY_FOR": 5,
+    "MANAGED_BY": 11,
+    "COACHED_BY": 4,
+    "PERFORMED_WITH": 9
+  },
+  "selection": "Preselected validation span reranker 0.25 with iter06 linking and relation logic",
+  "seed": 20261216,
+  "reference_review": "AI-assisted, author adjudication pending"
+}

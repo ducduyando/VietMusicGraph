@@ -1,0 +1,18 @@
+{
+  "training_pairs": {
+    "NO_RELATION": 2944,
+    "F_PERFORMED_WITH": 37,
+    "R_COACHED_BY": 2,
+    "F_COACHED_BY": 5,
+    "R_MANAGED_BY": 1,
+    "F_MANAGED_BY": 1,
+    "R_WROTE_EXCLUSIVELY_FOR": 2,
+    "F_WROTE_EXCLUSIVELY_FOR": 1
+  },
+  "test_scored": false,
+  "two_stage": true,
+  "exclusive_development_sha256": "83fb2f64e9175c9a5177c7cf90501f13181c59231ec59fe07b0cbfb17828b957",
+  "parent_selection_sha256": "45aa2a6753200318225cf4560be527e32b648ddf1e5b46f89cd4f4e86f2efba6",
+  "runner_sha256": "c8a5642df508f2d74e6f77141c203b1a5288409c73021457a3ec481b2af84a75",
+  "seed": 20261216
+}
