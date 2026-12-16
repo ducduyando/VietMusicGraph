@@ -1,0 +1,12 @@
+{
+  "checkpoint": "FacebookAI/xlm-roberta-base",
+  "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "encoder_parameters": 278043648,
+  "method": "frozen encoder and supervised BIO linear head; punctuation/whitespace token alignment",
+  "head": "unscaled unweighted",
+  "full_context_tokenization": true,
+  "seed": 20261216,
+  "runner_sha256": "5b15557032d54497b91db2e850c4383f68f47e76f47731dc1a55adf790a79221",
+  "test_scored": false,
+  "parent_selection_sha256": "45aa2a6753200318225cf4560be527e32b648ddf1e5b46f89cd4f4e86f2efba6"
+}

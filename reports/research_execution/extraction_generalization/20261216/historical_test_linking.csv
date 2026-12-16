@@ -1,0 +1,8 @@
+type,support,exact_candidate_hit,exact_or_fuzzy_candidate_hit,oracle_mention_correct_link,oracle_mention_emitted_link
+Album,2,2,2,2,2
+Artist,179,169,170,171,171
+Collective,0,0,0,0,0
+Competition,0,0,0,0,0
+Genre,8,8,8,8,8
+Organization,5,5,5,5,5
+Song,21,21,21,21,21

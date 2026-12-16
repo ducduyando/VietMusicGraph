@@ -46,6 +46,8 @@ Trên cùng tập mới, RE end-to-end free-form đạt **28,57%** Micro-F1 (P 5
 
 Phương án chọn từ sáu vòng validation trên 59 đoạn, sau đó kiểm tra một lần trên 64 đoạn thuộc 27 tài liệu độc lập. Trên test, **NER 63,36%** và **EL 80,50%** Micro-F1. RE end-to-end đạt **77,27% theo cụm thực thể** (P 94,44%, R 65,38%) và **68,18% theo exact span** (P 83,33%, R 57,69%). Oracle endpoints đạt **80,00%** theo cả hai cách chấm. Có 26 quan hệ tham chiếu và không có ca dương sáng tác độc quyền. Các tiêu chí trích xuất vẫn PARTIAL. Những số liệu này đến từ benchmark riêng với các tập held-out nhỏ đã ghi ở trên. Người dùng báo tác giả đã xác nhận kết quả trước đó; bộ test mở rộng vẫn giữ provenance hỗ trợ AI và chưa có biên bản xác nhận từng mẫu. [Protocol, bảng và figure](reports/research_execution/extraction_improvement/README.md)
 
+Theo dõi generalization từ `iter06`: bộ xếp hạng span Artist/Song đạt **80,21% NER**, **90,17% EL** và **90,91% RE exact-span** trên validation. BIO bổ sung đạt **94,55% RE exact-span** trên cùng validation, với NER và EL giảm. Chưa chấm các phương án mới trên test độc lập. [Nhật ký nghiên cứu](RESEARCH_PROGRESS.md#generalization-follow-up--2026-12-16)
+
 ### Lưu trữ Neo4j nội bộ
 
 Đã import và kiểm chứng bằng Cypher độc lập tập con **491 nút, 1.025 cạnh, 10 loại quan hệ** và đường **2 hop**. Tập con chứa các quan hệ qua storage gate, với ID, loại và provenance tối thiểu. So với Knowledge Graph chính thức còn thiếu **5.280 nút, 4.399 cạnh và 7 loại quan hệ**. Toàn bộ lượt nạp chính thức chưa được thực hiện, nên tiêu chí Neo4j là PARTIAL. [Hướng dẫn và biên bản đã lược thông tin nhạy cảm](reports/research_execution/final_project_freeze/NEO4J.md)

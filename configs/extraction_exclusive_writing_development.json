@@ -1,0 +1,48 @@
+[
+  {
+    "chunk_id": "5063ab1cac5aafdc0f210b2b",
+    "document_id": "viwiki:19854863:75370519",
+    "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75370519",
+    "text_sha256": "1062d260c3a8eb16402cb93c4cfbcf1163abb8c6ee320f5fcd930350ffe7b703",
+    "artist_pairs": [
+      [
+        [
+          252,
+          266
+        ],
+        [
+          178,
+          192
+        ]
+      ],
+      [
+        [
+          270,
+          281
+        ],
+        [
+          178,
+          192
+        ]
+      ]
+    ]
+  },
+  {
+    "chunk_id": "573e2d237dbc1048202496fb",
+    "document_id": "viwiki:19974432:75855905",
+    "source_url": "https://vi.wikipedia.org/w/index.php?oldid=75855905",
+    "text_sha256": "50b599f6b8da3a63caad7588fd52cd8e85dc623c906667382b3a839dc32a55f3",
+    "artist_pairs": [
+      [
+        [
+          114,
+          126
+        ],
+        [
+          146,
+          155
+        ]
+      ]
+    ]
+  }
+]

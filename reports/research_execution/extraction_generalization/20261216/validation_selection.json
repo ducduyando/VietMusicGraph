@@ -1,0 +1,8 @@
+{
+  "arm": "supervised_span_0.25",
+  "criterion": "sum of validation NER, EL, and exact-span RE Micro-F1",
+  "training_spans": 1243,
+  "positive_spans": 561,
+  "runner_sha256": "f2817545947f2946596eab971ae9563282ebc82eee26245d62b94e119df3ef64",
+  "parent_selection_sha256": "45aa2a6753200318225cf4560be527e32b648ddf1e5b46f89cd4f4e86f2efba6"
+}
