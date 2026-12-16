@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from csv import DictReader
 from hashlib import sha256 as hash_bytes
 from pathlib import Path
 from shutil import copyfile
@@ -9,6 +10,46 @@ from shutil import copyfile
 from final_career_qa import summarize
 from vietmusicgraph.core.io import atomic_json, read_json, sha256
 from vietmusicgraph.core.tables import write_table
+
+
+def compare_historical(qa_identity, output):
+    historical = Path(__file__).resolve().parents[1] / "reports/research_execution/final_knowledge_graph"
+    manifest = read_json(historical / "qa_run_manifest.json")
+    for prior, current in (
+        ("question_sha256", "questions_sha256"),
+        ("config_sha256", "config_sha256"),
+        ("prompt_file_sha256", "prompt_sha256"),
+    ):
+        if manifest[prior] != qa_identity[current]:
+            raise ValueError(f"Historical QA comparison mismatch: {prior}")
+    if manifest["model"]["revision"] != qa_identity["model"]["revision"]:
+        raise ValueError("Historical QA used a different model revision")
+
+    def read_metrics(path):
+        with path.open(encoding="utf-8", newline="") as stream:
+            return {row["method"]: row for row in DictReader(stream)}
+
+    official = {
+        **read_metrics(historical / "qa_method_comparison.csv"),
+        **read_metrics(historical / "qa_ablation_results.csv"),
+    }
+    candidate = read_metrics(output / "model_metrics.csv")
+    rows = []
+    for method, row in candidate.items():
+        prior = official[method]
+        if row["n"] != prior["n"]:
+            raise ValueError(f"QA question counts differ for {method}")
+        a, b = float(prior["f1"]), float(row["f1"])
+        rows.append(
+            {
+                "method": method,
+                "questions": int(row["n"]),
+                "official_f1": a,
+                "candidate_f1": b,
+                "delta_percentage_points": 100 * (b - a),
+            }
+        )
+    write_table(output / "qa_historical_comparison.csv", rows)
 
 
 def collect(qa, sna, output):
@@ -19,6 +60,8 @@ def collect(qa, sna, output):
         if identity[field] != deterministic["identity"][field]:
             raise ValueError(f"QA checkpoints disagree on {field}")
     target = len(deterministic["scores"])
+    for file in ("deterministic_metrics.csv", "deterministic_by_hop.csv"):
+        copyfile(qa / file, output / file)
     methods = identity["methods"]
     measurements = model["scores"]
     counts = Counter(row["method"] for row in measurements.values())
@@ -35,6 +78,7 @@ def collect(qa, sna, output):
     if (qa / "model_metrics.csv").is_file() and all(counts[m] == target for m in methods):
         for file in ("model_metrics.csv", "model_by_hop.csv"):
             copyfile(qa / file, output / file)
+        compare_historical(identity, output)
         (output / "model_interim_matched.csv").unlink(missing_ok=True)
     elif matched:
         write_table(output / "model_interim_matched.csv", summarize(matched, ("method",)))
@@ -54,7 +98,6 @@ def collect(qa, sna, output):
             "coreness",
             "sensitivity",
             "community_distribution",
-            "degree_distribution",
         ):
             file = stem + ".csv"
             if sha256(sna / file) != recorded["outputs"][file]:

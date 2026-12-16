@@ -37,6 +37,37 @@ def figure(path):
         fig.savefig(path / f"projection_comparison.{extension}", dpi=300)
     plt.close(fig)
 
+    comparison = path / "qa_historical_comparison.csv"
+    if not comparison.is_file():
+        return
+    by_method = {row["method"]: row for row in read_rows(comparison)}
+    keys = ("M6", "deterministic_graph_qa", "without_multi_hop", "without_sna", "without_schema_constraints")
+    labels = ("M6", "Deterministic QA", "Without multi-hop", "Without SNA", "Without schema constraints")
+    fig, ax = plt.subplots(figsize=(6.4, 2.9), layout="constrained")
+    lines = ax.vlines(
+        range(len(keys)),
+        [100 * float(by_method[key]["candidate_f1"]) for key in keys],
+        [100 * float(by_method[key]["official_f1"]) for key in keys],
+        color="#b8c4cc",
+        linewidth=1.4,
+    )
+    lines.set_zorder(1)
+    for field, title, color, marker in (
+        ("official_f1", "Knowledge Graph", "#597a95", "o"),
+        ("candidate_f1", "Corrected candidate", "#bd7846", "s"),
+    ):
+        ax.scatter(range(len(keys)), [100 * float(by_method[key][field]) for key in keys],
+                   label=title, c=color, marker=marker, zorder=2)
+    ax.set_xticks(range(len(keys)), labels, rotation=13, ha="right")
+    ax.set(ylabel="Answer F1 (%)", ylim=(0, 100), title="GraphRAG on 43 historical questions")
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#e3e7eb", linewidth=0.65)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(loc="upper center", ncols=2, frameon=False)
+    for extension in ("pdf", "png"):
+        fig.savefig(path / f"qa_comparison.{extension}", dpi=300)
+    plt.close(fig)
+
 
 def workbook(path):
     from openpyxl import Workbook
@@ -53,12 +84,15 @@ def workbook(path):
         "Distribution": "distributions",
         "Small world": "small_world",
         "Network sensitivity": "sensitivity",
+        "Community trials": "community_trials",
+        "Coreness": "coreness",
         "Deterministic QA": "deterministic_metrics",
         "Deterministic by hop": "deterministic_by_hop",
         "Qwen completion": "model_completion",
         "Qwen matched subset": "model_interim_matched",
         "Qwen and ablations": "model_metrics",
         "Qwen by hop": "model_by_hop",
+        "QA historical comparison": "qa_historical_comparison",
     }
     book = Workbook()
     book.remove(book.active)

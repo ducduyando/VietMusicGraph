@@ -113,7 +113,7 @@ def draw(out, rows):
     plt.close(fig)
 
 
-def run(args, *, candidate=None, candidate_digest=None, aggregates_only=False):
+def run(args, *, candidate=None, candidate_digest=None, aggregates_only=False, null_workers=1):
     cfg = _load_config(args.config)
     seed = cfg["seed"]
     paths = {"G0": args.g0, "G2": args.g2}
@@ -210,7 +210,11 @@ def run(args, *, candidate=None, candidate_digest=None, aggregates_only=False):
                     random = read_json(cache)
                 else:
                     random = null_metrics(
-                        graph, seed, cfg["null_realizations"], cfg["degree_swap_attempts_per_edge"]
+                        graph,
+                        seed,
+                        cfg["null_realizations"],
+                        cfg["degree_swap_attempts_per_edge"],
+                        workers=null_workers,
                     )
                     atomic_json(cache, random)
                 small = summarize_nulls(stats, random, seed, cfg["bootstrap_samples"])
@@ -259,7 +263,15 @@ def run(args, *, candidate=None, candidate_digest=None, aggregates_only=False):
                         ("null_replicates", random),
                         ("community_trials", trials),
                         ("community_stability", stability),
-                        ("community_distribution", groups),
+                        (
+                            "community_distribution",
+                            [
+                                {key: value for key, value in group.items() if key != "representatives"}
+                                for group in groups
+                            ]
+                            if aggregates_only
+                            else groups,
+                        ),
                         ("unavailable", skips),
                         ("centrality", ranks),
                         (

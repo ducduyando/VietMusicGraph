@@ -1,12 +1,15 @@
 """Topology metrics and reproducible null ensembles for the artist network."""
 
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from itertools import combinations
 from random import Random
 from statistics import fmean, stdev
 
 import networkx as nx
 import numpy as np
+from scipy.sparse.csgraph import shortest_path
 
 NULL_MODELS = ("erdos_renyi_gnm", "degree_preserving")
 
@@ -85,39 +88,55 @@ def degree_null(graph: nx.Graph, seed: int, attempts_per_edge: int) -> tuple[nx.
     return result, attempts, number_of_swaps
 
 
-def null_metrics(graph: nx.Graph, seed: int, repetitions: int, attempts_per_edge: int) -> list[dict]:
+def _null_replicate(graph, attempts_per_edge, replicate):
+    iteration, model, replicate_seed = replicate
+    if model == "erdos_renyi_gnm":
+        null = nx.gnm_random_graph(len(graph), graph.number_of_edges(), seed=replicate_seed)
+        attempts = swaps = None
+    else:
+        null, attempts, swaps = degree_null(graph, replicate_seed, attempts_per_edge)
+    components = ordered_components(null)
+    largest = null.subgraph(components[0] if components else set())
+    n_lcc = len(largest)
+    mean_path = None
+    if n_lcc >= 2:
+        adjacency = nx.to_scipy_sparse_array(largest, dtype=np.float64, format="csr")
+        distances = shortest_path(adjacency, method="D", directed=False, unweighted=True)
+        mean_path = float(distances.sum()) / (n_lcc * (n_lcc - 1))
+    return {
+        "model": model,
+        "replicate": iteration,
+        "seed": replicate_seed,
+        "nodes": len(null),
+        "edges": null.number_of_edges(),
+        "components": len(components),
+        "lcc_nodes": n_lcc,
+        "lcc_ratio": n_lcc / len(null) if len(null) else None,
+        "transitivity": nx.transitivity(largest) if n_lcc >= 2 else None,
+        "mean_path_length": mean_path,
+        "swap_attempts": attempts,
+        "successful_swaps": swaps,
+    }
+
+
+def null_metrics(
+    graph: nx.Graph, seed: int, repetitions: int, attempts_per_edge: int, *, workers: int = 1
+) -> list[dict]:
     """Match full-graph n and m. Take the LCC of every observation and replicate."""
     rng = Random(seed)
-    rows = []
-    for iteration in range(1, repetitions + 1):
-        for model in NULL_MODELS:
-            replicate_seed = rng.randrange(2**31)
-            if model == "erdos_renyi_gnm":
-                null = nx.gnm_random_graph(len(graph), graph.number_of_edges(), seed=replicate_seed)
-                attempts = swaps = None
-            else:
-                null, attempts, swaps = degree_null(graph, replicate_seed, attempts_per_edge)
-            components = ordered_components(null)
-            largest = null.subgraph(components[0] if components else set())
-            rows.append(
-                {
-                    "model": model,
-                    "replicate": iteration,
-                    "seed": replicate_seed,
-                    "nodes": len(null),
-                    "edges": null.number_of_edges(),
-                    "components": len(components),
-                    "lcc_nodes": len(largest),
-                    "lcc_ratio": len(largest) / len(null) if len(null) else None,
-                    "transitivity": nx.transitivity(largest) if len(largest) >= 2 else None,
-                    "mean_path_length": (
-                        nx.average_shortest_path_length(largest) if len(largest) >= 2 else None
-                    ),
-                    "swap_attempts": attempts,
-                    "successful_swaps": swaps,
-                }
-            )
-    return rows
+    replicates = [
+        (iteration, model, rng.randrange(2**31))
+        for iteration in range(1, repetitions + 1)
+        for model in NULL_MODELS
+    ]
+    if workers == 1:
+        return [_null_replicate(graph, attempts_per_edge, replicate) for replicate in replicates]
+    structure = nx.Graph()
+    structure.add_nodes_from(graph)
+    structure.add_edges_from(graph.edges)
+    measure = partial(_null_replicate, structure, attempts_per_edge)
+    with ProcessPoolExecutor(max_workers=workers) as executor:
+        return list(executor.map(measure, replicates, chunksize=4))
 
 
 def _sigma(clustering, path_length, random_clustering, random_path) -> float | None:

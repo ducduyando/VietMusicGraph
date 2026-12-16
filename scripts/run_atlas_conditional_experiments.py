@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from functools import lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -23,6 +24,21 @@ from vietmusicgraph.graphrag.service import GraphQA
 from vietmusicgraph.knowledge_graph.snapshot import read_preview, verify_run
 from vietmusicgraph.workflows.atlas_integration import merge
 from vietmusicgraph.workflows.research_inputs import read_jsonl
+
+
+def reuse_identical_model_requests(model):
+    """Cache identical successful Qwen requests in RAM for this benchmark process."""
+    generate = model.generate
+
+    @lru_cache(maxsize=128)
+    def cached(prompt, serialized_schema):
+        return generate(prompt, json.loads(serialized_schema))
+
+    def run(prompt, schema=None):
+        # Copy the result because downstream code can attach method-specific fields.
+        return dict(cached(prompt, json.dumps(schema)))
+
+    model.generate = run
 
 
 def evaluate(args, graph, digest):
@@ -50,6 +66,7 @@ def evaluate(args, graph, digest):
         if model.metadata["revision"] != spec["primary_revision"]:
             raise ValueError("Unexpected model revision")
         model.cache = None
+        reuse_identical_model_requests(model)
         methods = (*qa.METHODS, *qa.ABLATIONS)
     identity = {
         "candidate_sha256": digest,
@@ -91,7 +108,10 @@ def main():
         parser.add_argument(f"--{name}", type=Path, required=True)
     parser.add_argument("--analytics", type=Path)
     parser.add_argument("--questions", type=Path)
+    parser.add_argument("--null-workers", type=int, default=1)
     args = parser.parse_args()
+    if args.null_workers < 1:
+        parser.error("--null-workers must be positive")
     for path in (args.baseline, args.atlas):
         verify_run(path)
     graph, _, _, _ = merge(
@@ -106,7 +126,9 @@ def main():
         params = SimpleNamespace(
             g0=args.baseline, g2=args.atlas, output=args.output, config=Path("configs/network_analysis.yaml")
         )
-        sna.run(params, candidate=graph, candidate_digest=digest, aggregates_only=True)
+        sna.run(
+            params, candidate=graph, candidate_digest=digest, aggregates_only=True, null_workers=args.null_workers
+        )
     else:
         evaluate(args, graph, digest)
 
