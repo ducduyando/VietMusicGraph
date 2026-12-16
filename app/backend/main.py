@@ -564,10 +564,12 @@ def rankings(
     metric: Literal["pagerank", "degree", "betweenness", "closeness", "core", "weighted_degree"] = "pagerank",
     projection: Projection = "music_credit",
     limit: Annotated[int, Query(ge=1, le=40)] = 20,
+    min_core: Annotated[int, Query(ge=0)] = 0,
 ):
     view = _view(snapshot)
     values, _ = network_rows(view, policy, projection)
-    ranked = sorted(values.get("artists", []), key=lambda row: (-float(row.get(metric) or 0), row["id"]))
+    eligible = (row for row in values.get("artists", []) if (row.get("core") or 0) >= min_core)
+    ranked = sorted(eligible, key=lambda row: (-float(row.get(metric) or 0), row["id"]))
     return {
         **_scope(view, policy, projection, values),
         "available": bool(values),
@@ -775,7 +777,9 @@ def chat(body: ChatRequest):
         router_configured = bool(os.getenv("VMG_APP_9ROUTER_MODEL", "").strip())
         if router_configured:
             try:
-                result = production_answer(engine, RouterModel.from_environment(), question, max_hops=body.max_hops)
+                result = production_answer(
+                    engine, RouterModel.from_environment(), question, max_hops=body.max_hops
+                )
                 result["llm_provider"] = "9Router"
             except (OSError, ValueError, TypeError, requests.RequestException) as error:
                 fallback_reason = type(error).__name__

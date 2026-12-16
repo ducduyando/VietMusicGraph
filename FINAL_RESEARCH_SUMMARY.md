@@ -121,3 +121,7 @@ Các ngưỡng dưới đây đối chiếu yêu cầu người dùng đã giao 
 - [Manifest khóa kết quả, snapshot và corpus](reports/research_execution/final_knowledge_graph/research_freeze.json), [manifest SNA](reports/research_execution/final_knowledge_graph/network_run_manifest.json) và [manifest GraphRAG](reports/research_execution/final_knowledge_graph/qa_run_manifest.json).
 - Trong workspace được cấp quyền, giữ nguyên thư mục snapshot kỹ thuật ghi trong manifest, corpus `data/canonical/corpus`, artifact `results/final-knowledge-graph-sna`, `results/final-knowledge-graph-qa` và khóa mẫu/workbook tại `results/G3-semantic-corrected-quality`. Không đưa corpus, cache, bằng chứng cấp mẫu và credential lên Git.
 - [Hướng dẫn khởi chạy](docs/FRONTEND_HANDOVER.md). Script `scripts/final_career_sna.py` dùng `configs/network_analysis.yaml` và hai thư mục snapshot đóng băng. Script `scripts/final_career_qa.py` dùng `configs/graphrag.yaml`, đầu ra SNA, corpus/cache được cấp quyền và bản sao file 43 câu đã khóa trong thư mục output mới. Các tham số `--g0` và `--g2` là tên CLI tương thích cho cặp input. Xác minh hash tham chiếu trước khi chạy. Giữ kết quả cũ và dùng thư mục mới ở mọi lần tái lập.
+
+## Tích hợp ứng dụng và dữ liệu mở rộng
+
+Ứng dụng demo dùng Knowledge Graph chính thức cùng các artifact đã kiểm chứng. Bản mở rộng Wikipedia có manifest riêng với 1.339 nút, 3.488 cạnh ứng viên và 9 loại quan hệ. Các kết quả extraction độc lập giữ trạng thái PARTIAL. [Biên bản tích hợp](INTEGRATION_REPORT.md)

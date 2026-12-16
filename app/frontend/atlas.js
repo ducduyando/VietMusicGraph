@@ -2,7 +2,7 @@ import cytoscape from "cytoscape";
 
 "use strict";
 const main=document.querySelector("#content"), dlg=document.querySelector("#search-dialog"), search=document.querySelector("#search-field"), sf=document.querySelector("#scope-form");
-const featured="itunes:artist:1492872981", scope={snapshot:"G2_TOPIC",policy:"working",projection:"music_credit"};
+const featured="itunes:artist:1492872981", scope={snapshot:"knowledge_graph",policy:"working",projection:"music_credit"};
 const portraits = {
   [featured]:{
     name:"tlinh",
@@ -37,7 +37,7 @@ const head=(title,desc,tag="")=>`<header class="page-head">${tag?`<p class="kick
 const get=(p,s=document)=>s.querySelector(p);
 const action=(p,callback,where=main)=>{const element=get(`[data-do="${p}"]`,where);if(element)element.onclick=callback;};
 let lastArtist=featured, charts=[];
-let g0Label="G0 cơ sở";
+const baselineLabel="Mạng cơ sở";
 function error(target,e,retry) {
   if(!target.isConnected)return;
   target.innerHTML=`<p class="state error" role="alert">${E(e.message)}</p>${retry?btn("Thử lại","retry"):""}`;
@@ -92,11 +92,15 @@ function discover(){
   main.innerHTML=`<div class="landing"><section class="hero"><div class="hero-copy"><p class="product-name">The Vietnamese Music Atlas</p>
   <h1>Bản đồ<br>nhạc Việt.</h1><p>Từ một nghệ sĩ, lần theo những người đã cùng họ làm nhạc.</p>
   <div class="actions">${link("Khám phá tlinh ↗",route("artist",featured),"primary")}${btn("Tìm nghệ sĩ","search")}</div></div>${photo({id:featured,name:portraits[featured].name,type:"Artist"},true)}</section>
+  <section class="section" id="graph-overview" aria-label="Knowledge Graph"></section>
   <section class="section" id="portrait-shelf"></section>
   <section class="section"><div class="section-head"><h2>Chọn một lối vào</h2></div><div class="route-grid">
   <a class="route" href="${route("graph",featured)}"><h3>Ai đứng sau một bài hát?</h3><p>Lần theo tên nghệ sĩ, ca khúc và credit trong đồ thị.</p><span class="route-arrow" aria-hidden="true">↗</span></a>
   <a class="route" href="#atlas"><h3>Những cụm cộng tác</h3><p>Đọc mạng nhạc Việt qua cộng đồng và vị trí nghệ sĩ.</p><span class="route-arrow" aria-hidden="true">↗</span></a></div></section><section id="artist-index" class="section"></section></div>`;
   action("search",()=>openSearch());
+  load(get("#graph-overview"),()=>api("graph/statistics"),(target,data)=>{
+    target.innerHTML=`<div class="stat-pair"><div>Nút<strong>${fmt(data.nodes)}</strong></div><div>Cạnh theo chính sách bằng chứng<strong>${fmt(data.policy_relationships)}</strong></div></div>`;
+  });
   renderPortraitShelf(get("#portrait-shelf"));
   load(get("#artist-index"),()=>api("analytics/rankings",{limit:5}),(target,result)=>{
     target.innerHTML=`<div class="section-head"><h2>Đi từ một cái tên</h2><span>PageRank · ${E(projectionNames[scope.projection])}</span></div>
@@ -315,7 +319,7 @@ function atlasView(){
   main.innerHTML=head("Atlas mạng","Đọc cấu trúc cộng tác qua thứ hạng, cộng đồng và lõi mạng.")+`<div class="reading-grid"><section class="editorial"><h2 class="story-title">Vị trí trong mạng</h2><div class="filters">
   <label>Chỉ số <select id="metric"><option value="pagerank">PageRank</option><option value="degree">Bậc</option><option value="betweenness">Trung gian</option><option value="core">Lõi k</option></select></label>
   <label>Lõi k tối thiểu <input type="number" id="floor" value="0" min="0" max="99"></label></div><p id="metric-context" class="caption"></p><div id="ranks"></div></section>
-  <section class="editorial"><h2 class="story-title">G0 và G2</h2><p class="subtle">Số cạnh chiếu theo cùng chính sách bằng chứng.</p><div id="compare"></div><h3>Cộng đồng</h3><div id="groups"></div></section></div>
+  <section class="editorial"><h2 class="story-title">So sánh mạng</h2><p class="subtle">Số cạnh chiếu theo cùng chính sách bằng chứng.</p><div id="compare"></div><h3>Cộng đồng</h3><div id="groups"></div></section></div>
   <section class="section" id="community-focus"></section>`;
   const ranking=get("#ranks"), metric=get("#metric"), floor=get("#floor");
   let epoch=0;
@@ -328,15 +332,15 @@ function atlasView(){
       core:"Ai thuộc những phần liên kết dày nhất của mạng?",
     }[k];
     try{
-      const query=min?api("analytics/tables/centrality",{limit:500}).then(d=>d.rows.filter(r=>r.core>=min).sort((a,b)=>Number(b[k])-Number(a[k]))):api("analytics/rankings",{metric:k,limit:10}).then(d=>d.artists);
+      const query=api("analytics/rankings",{metric:k,min_core:min,limit:10}).then(d=>d.artists);
       const rows=(await query).slice(0,10), max=Math.max(0,...rows.map(r=>Number(r[k])||0));
       if(!ranking.isConnected || epoch!==req)return;
       ranking.innerHTML=rows.length?rows.map(r=>`<div class="rank-row"><a href="${route("artist",r.id)}">${E(r.name)}</a><div class="bar" aria-hidden="true"><span style="width:${max?100*Number(r[k]||0)/max:0}%"></span></div><strong>${fmt(r[k],["pagerank","betweenness"].includes(k)?6:0)}</strong></div>`).join(""):empty("Không có nghệ sĩ phù hợp.");
     }catch(e){if(epoch===req)error(ranking,e,ranks);}
   }
   metric.onchange=ranks;floor.onchange=ranks;void ranks();
-  load(get("#compare"),()=>Promise.allSettled(["G0","G2_TOPIC"].map(snapshot=>api("analytics/overview",{snapshot}))),(target,data)=>{
-    target.innerHTML=`<div class="stat-pair">${data.map((item,i)=>`<div>${i?"G3 chính thức":E(g0Label)}<strong>${item.status==="fulfilled"?fmt(item.value.network?.edges):"Chưa có dữ liệu"}</strong></div>`).join("")}</div>`;
+  load(get("#compare"),()=>Promise.allSettled(["G0","knowledge_graph"].map(snapshot=>api("analytics/overview",{snapshot}))),(target,data)=>{
+    target.innerHTML=`<div class="stat-pair">${data.map((item,i)=>`<div>${i?"Knowledge Graph":E(baselineLabel)}<strong>${item.status==="fulfilled"?fmt(item.value.network?.edges):"Chưa có dữ liệu"}</strong></div>`).join("")}</div>`;
   });
   load(get("#groups"),()=>api("analytics/communities"),(target,data)=>{
     const groups=data.communities.filter(g=>g.size>1).slice(0,6);
@@ -384,9 +388,17 @@ function askView(id){
       get("[data-path]",map)?.click();
     }catch(e){if(token===currentToken)error(answer,e,()=>input.form.requestSubmit());}
   };
-  action("example",()=>{
-    input.value='Tìm đường đi giữa "Phan Mạnh Quỳnh" và "Hà Trần" trong đồ thị âm nhạc.';
-    input.form.requestSubmit();
+  action("example",async()=>{
+    const targetScope={...scope};
+    answer.innerHTML=wait;
+    try{
+      const examples=await api("chat/examples",targetScope);
+      if(!input.isConnected || Object.keys(targetScope).some(key=>targetScope[key]!==scope[key]))return;
+      const question=examples.find(value=>value.startsWith("Đường đi "))||examples[0];
+      if(!question){answer.innerHTML=empty("Chưa có câu hỏi mẫu cho phạm vi này.");return;}
+      input.value=question;
+      input.form.requestSubmit();
+    }catch(e){if(answer.isConnected)error(answer,e,()=>get("[data-do=example]").click());}
   });
 }
 function render(focus=false){
@@ -448,7 +460,7 @@ sf.elements.snapshot.onchange=scopeOptions;sf.elements.policy.onchange=scopeOpti
 sf.onsubmit=e=>{
   e.preventDefault();
   const fields=new FormData(sf);for(const key of Object.keys(scope))scope[key]=fields.get(key);
-  get("#scope-label").textContent=scope.snapshot==="G2_TOPIC"?"G3 chính thức":g0Label;
+  get("#scope-label").textContent=scope.snapshot==="knowledge_graph"?"Knowledge Graph":baselineLabel;
   get("#policy-label").textContent=scope.policy==="working"?"Working":"Strict";
   get("#projection-label").textContent=projectionNames[scope.projection]||scope.projection;
   get("#scope-control").open=false;render(true);
@@ -459,25 +471,8 @@ document.addEventListener("error",event=>{
 },true);
 document.addEventListener("load",event=>{
   if(event.target instanceof HTMLImageElement && event.target.hasAttribute("data-portrait")){
-    event.target.previousElementSibling?.setAttribute("aria-hidden","true");
+    if(event.target.previousElementSibling)event.target.previousElementSibling.hidden=true;
   }
 },true);
-async function initializeAtlas(){
-  try{
-    const health=await api("health");
-    if(health.snapshots.G0?.startsWith("vmg-v1.4")){
-      g0Label="V1.4 · Bản xem nội bộ";
-      sf.elements.snapshot.querySelector('[value="G0"]').textContent=g0Label;
-    }
-    if(!health.snapshots.knowledge_graph&&health.snapshots.G0){
-      scope.snapshot="G0";
-      sf.elements.snapshot.value="G0";
-      get("#scope-label").textContent=g0Label;
-    }
-  }catch{
-    // Each view reports connection failures and can be retried independently.
-  }
-  void scopeOptions();
-  render();
-}
-void initializeAtlas();
+void scopeOptions();
+render();

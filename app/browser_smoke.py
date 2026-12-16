@@ -12,13 +12,48 @@ def smoke(url, output):
     output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright, playwright.chromium.launch() as browser:
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
-        errors = []
+        errors, api_errors, console_errors, network_failures = [], [], [], []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on(
+            "response",
+            lambda response: (
+                api_errors.append([response.status, response.url.split("?")[0]])
+                if response.url.startswith(f"{url}/api/v1/")
+                and response.status >= 400
+                and not response.url.split("?")[0].endswith("/portrait")
+                else None
+            ),
+        )
+        page.on(
+            "console",
+            lambda message: console_errors.append(message.text) if message.type == "error" else None,
+        )
+        page.on(
+            "requestfailed",
+            lambda request: network_failures.append(
+                {
+                    "resource": request.resource_type,
+                    "local": request.url.startswith(url),
+                    "reason": request.failure,
+                }
+            ),
+        )
         page.goto(url, wait_until="domcontentloaded")
         expect(page.get_by_role("heading", level=1)).to_have_text(re.compile("Bản đồ.*nhạc Việt", re.S))
         expect(page.locator(".hero .primary")).to_be_visible()
         health = page.request.get(f"{url}/api/v1/health")
         assert health.ok and health.json()["read_only"]
+        assert health.json()["snapshots"]["knowledge_graph"] == health.json()["official_snapshot_id"]
+        overview = page.request.get(f"{url}/api/v1/graph/statistics").json()
+        assert (overview["nodes"], overview["semantic_relationships"]) == (5771, 5424)
+        expect(page.locator("#graph-overview strong").first).to_have_text(re.compile(r"5[.,]?771"))
+        expect(page.locator("#scope-label")).to_have_text("Knowledge Graph")
+        page.locator("#portrait-shelf img").last.scroll_into_view_if_needed(timeout=5000)
+        page.wait_for_function(
+            "Array.from(document.querySelectorAll('img[data-portrait]')).every(image => image.complete)",
+            timeout=15000,
+        )
+        page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=output / "discover.png", full_page=True)
 
         page.locator("#search-open").click()
@@ -33,10 +68,40 @@ def smoke(url, output):
 
         page.locator('[data-tab="graph"]').click()
         expect(page.get_by_role("heading", name="Bằng chứng")).to_be_visible()
+        page.locator(".graph-access summary").first.click()
+        page.locator('.graph-access [data-kind="node"]').first.click()
+        expect(page.locator(".inspector")).to_contain_text(re.compile("tlinh|Ngu\u1ed3n", re.I))
+        page.locator('.graph-access [data-kind="edge"]').first.click()
+        expect(page.locator(".inspector a[href^='https:']").first).to_be_visible()
         page.locator('[data-tab="atlas"]').click()
-        expect(page.get_by_role("heading", name="G0 và G2")).to_be_visible()
+        expect(page.get_by_role("heading", name="So sánh mạng")).to_be_visible()
+        expect(page.locator("#ranks .rank-row").first).to_be_visible()
+        page.locator("#metric").select_option("core")
+        with page.expect_response(lambda r: "/analytics/rankings?" in r.url and "min_core=2" in r.url):
+            page.locator("#floor").fill("2")
+            page.locator("#floor").press("Tab")
+        expect(page.locator("#ranks .rank-row").first).to_be_visible()
+        page.locator("#groups [data-community]").first.click()
+        expect(page.locator("#community-focus canvas").first).to_be_visible()
         page.locator('[data-tab="ask"]').click()
         expect(page.get_by_role("heading", level=1)).to_be_visible()
+
+        with page.expect_response(lambda r: "/chat/query?" in r.url, timeout=150_000) as answer:
+            page.locator('[data-do="example"]').click()
+        response = answer.value
+        assert response.ok, response.status
+        result = response.json()
+        assert not result["abstained"] and result["sources"]
+        hops = max(len(item["relationship_ids"]) for item in result["paths"])
+        assert hops >= 2, hops
+        endpoints = result["paths"][0]["entity_ids"]
+        path = page.request.get(
+            f"{url}/api/v1/graph/path",
+            params={"source": endpoints[0], "target": endpoints[-1], "max_hops": 4},
+        )
+        assert path.ok and path.json()["found"] and len(path.json()["edges"]) >= 2
+        expect(page.locator("#chat-source a[href^='https:']").first).to_be_visible()
+        expect(page.locator("#answer-graph canvas").first).to_be_visible()
 
         mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         mobile.on("pageerror", lambda error: errors.append(str(error)))
@@ -45,7 +110,32 @@ def smoke(url, output):
         assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         mobile.screenshot(path=output / "discover-mobile.png", full_page=True)
         assert not errors, errors
-    report = {"status": "pass", "checks": ["discover", "search", "artist", "graph", "atlas", "ask", "mobile"]}
+        assert not api_errors, api_errors
+    report = {
+        "status": "pass",
+        "checks": [
+            "overview",
+            "search",
+            "artist",
+            "graph_evidence",
+            "pagerank",
+            "core",
+            "communities",
+            "chat",
+            "mobile",
+        ],
+        "snapshot_counts": {"nodes": overview["nodes"], "semantic_edges": overview["semantic_relationships"]},
+        "chat_mode": result.get("execution_mode"),
+        "chat_fallback": result.get("fallback_reason"),
+        "chat_sources": len(result["sources"]),
+        "chat_hops": hops,
+        "page_errors": errors,
+        "unexpected_api_errors": api_errors,
+        "console_error_count": len(console_errors),
+        "network_failures": network_failures,
+        "chat_generation_status": result.get("generation_status"),
+        "chat_model": (result.get("model") or {}).get("model"),
+    }
     (output / "browser_smoke.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 

@@ -1,0 +1,49 @@
+# Tích hợp VietMusicGraph
+
+## Nguồn và phạm vi
+
+| Thành phần | Nguồn |
+|---|---|
+| Knowledge Graph chính thức, nghiên cứu, SNA và GraphRAG | research/vietmusicgraph-final tại 8ab63ab |
+| Mã extraction, benchmark, checkpoint manifest, kết quả và biểu đồ | research/extraction-continued tại ed7abf0, merge 16c5ee1 |
+| Atlas, API bổ sung và ứng viên Wikipedia | atlas-enhancements tại 5c80f5a, gồm 5dc3cef, merge 0fa8d16 |
+
+Git hợp nhất cả hai nhánh mà không có conflict. Mỗi worktree cũ giữ nguyên vị trí và nhánh. Bundle đầy đủ đã được xác minh trước khi hợp nhất. Bản sao cục bộ còn giữ patch và các tệp chưa theo dõi của bốn worktree. Bản sao được lưu ngoài Git. Các hình Section 5 chưa commit và các tệp tạm vẫn ở worktree nguồn.
+
+## Dữ liệu
+
+| Phạm vi | Nút | Cạnh | Loại quan hệ |
+|---|---:|---:|---:|
+| Knowledge Graph chính thức trước và sau tích hợp | 5.771 | 5.424 semantic | 17 |
+| Bản mở rộng Wikipedia | 1.339 | 3.488 ứng viên | 9 |
+| Tập con Neo4j được phép lưu | 491 | 1.025 | 10 |
+
+Edge Precision 98,50% và Entity Accuracy 98,00% là kết quả kiểm chứng có hỗ trợ AI của Knowledge Graph chính thức. Bản mở rộng có 3.488 cạnh với bằng chứng và bản ghi nguồn, gồm 3.478 cạnh dẫn Wikipedia tiếng Việt và 10 cạnh dẫn Wikipedia tiếng Anh. Tất cả được đánh dấu source_supported_candidate và mang trạng thái yêu cầu ghi công CC BY-SA. [Điều khoản Wikimedia](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+Đã xác minh checksum và kiểu đầu mút theo schema. Có 499 ID và 1.026 khóa cạnh theo phạm vi trùng Knowledge Graph chính thức. Có 840 ID và 2.462 khóa cạnh chưa xuất hiện theo đối chiếu chính xác. Có 10 cụm tên chuẩn hóa trùng trong bản mở rộng, 538 khóa tên cùng loại trùng giữa hai đồ thị và 559 nút ứng viên có tên khớp sau bỏ dấu. Toàn bộ 9 predicate đã tồn tại ở đồ thị chính thức. Cấu hình của thành viên còn lại ghi liên kết MCK / RPT MCK có dẫn trang Wikipedia và hồ sơ Apple Music. Phép audit tên chỉ cung cấp ứng viên để phân giải. [Audit dữ liệu](reports/integration/candidate_audit.json) · [Manifest extension](data/exports/vmg-v2-wikipedia/manifest.json)
+
+Bản mở rộng được giữ độc lập. Ứng dụng mặc định và các kết quả SNA, GraphRAG sử dụng Knowledge Graph chính thức. Kho tích hợp có bản xuất Wikipedia đã ghi công. Bản preview đầy đủ và cache catalog của thành viên còn lại không có mặt trong checkout. Việc nâng bản mở rộng thành đồ thị chính thức cần kiểm tra quyền theo trường, đối chiếu danh tính và bí danh, kiểm chứng cạnh theo nguồn, đo lại chất lượng trên mẫu độc lập và chạy lại các thực nghiệm SNA, GraphRAG và ablation bị ảnh hưởng.
+
+## Ứng dụng và demo
+
+Atlas giữ bố cục, ảnh đã cấu hình, Artist 360, tìm kiếm, tương tác nút và cạnh, xem nguồn, PageRank, cộng đồng, lọc k-core và chatbot. Trang tổng quan và bảng so sánh lấy số liệu từ API. Bộ lọc k-core chạy trên toàn bộ danh sách backend trước khi giới hạn kết quả. Nút hỏi thử lấy câu hỏi từ API theo chính sách và projection hiện tại. Ví dụ lịch sử từng phụ thuộc vào một cạnh đã bị loại khi hiệu chỉnh ngữ nghĩa.
+
+    py -3.12 -m venv .venv
+    .venv/Scripts/python.exe -m pip install -e ".[app,graphrag]"
+    $env:VMG_APP_DATA_ROOT = 'E:\VietMusicGraph'
+    .\app\start.ps1 -Port 8042
+
+Mở [Atlas](http://127.0.0.1:8042/) hoặc [OpenAPI](http://127.0.0.1:8042/docs). Máy demo cần dữ liệu được cấp quyền và bản Qwen2.5-3B đúng revision trong Ollama. Dùng -NoModel nếu chỉ demo truy vấn đồ thị xác định. Ảnh dùng URL hồ sơ đã liên kết và hiển thị chữ đại diện khi nguồn bên ngoài không phản hồi. Ứng dụng chính thức lấy bằng chứng từ snapshot. Adapter Aura của thành viên còn lại phục vụ receipt có schema tương ứng. Tập con Neo4j học tập có schema lưu trữ riêng.
+
+## Nghiệm thu nghiên cứu
+
+Giữ nguyên benchmark 64 đoạn và test độc lập 60 đoạn. Trên test 60 đoạn, NER đạt 66,50%, EL 86,84%, RE exact-span end-to-end 27,78% và oracle RE 43,24%. Ba chỉ tiêu extraction vẫn PARTIAL. Hai merge tích hợp toàn bộ số liệu cũ và mới. [Kết quả và protocol](reports/research_execution/extraction_independent/20261216/README.md)
+
+Neo4j local đã đọc độc lập đủ 491 nút, 1.025 cạnh, 10 loại và một đường hai bước. Trạng thái lưu trữ toàn bộ Knowledge Graph vẫn PARTIAL. [Biên nhận kiểm tra](reports/integration/neo4j_readback.json)
+
+## Kiểm thử tích hợp
+
+- Vite build, FastAPI startup, Ruff và unittest đạt. Unittest phát hiện 133 ca, trong đó 11 ca bỏ qua.
+- Chromium desktop và mobile kiểm tra trang tổng quan, tìm kiếm, Artist 360, bằng chứng nút và cạnh, PageRank, k-core và cộng đồng. Biên nhận ghi 0 lỗi console và 0 lỗi mạng trong luồng kiểm tra.
+- Qwen2.5-3B qua Ollama trả lời câu hỏi mẫu Negav và Isaac với đường hai bước và hai nguồn. API đường đi độc lập cũng xác nhận kết nối. Chưa kiểm tra live Aura hoặc 9Router.
+- [Biên nhận trình duyệt](reports/integration/browser_smoke.json)

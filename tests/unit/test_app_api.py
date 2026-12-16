@@ -109,12 +109,24 @@ class AppApiTests(unittest.TestCase):
         table = self.get("/analytics/tables/small_world").json()
         self.assertEqual(table["rows"][0]["sigma"], 1.25)
 
+    def test_rankings_filter_by_core_before_applying_limit(self):
+        artists = [
+            {"id": "artist:1", "core": 1, "pagerank": 0.9},
+            {"id": "artist:2", "core": 2, "pagerank": 0.1},
+        ]
+        with patch.object(main, "network_rows", return_value=({"artists": artists}, self.tables)):
+            response = self.get("/analytics/rankings", min_core=2, limit=1)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["artists"], artists[1:])
+
     def test_neo4j_neighborhood_is_scoped_and_falls_back(self):
         path = "/graph/neighborhood"
         local = self.get(path, id="artist:1").json()
         aura = {**local, "data_source": "neo4j"}
         with (
-            patch.dict("os.environ", {"VMG_APP_NEO4J_ENV_FILE": "fixture.env", "VMG_APP_NEO4J_RUN_ID": "example"}),
+            patch.dict(
+                "os.environ", {"VMG_APP_NEO4J_ENV_FILE": "fixture.env", "VMG_APP_NEO4J_RUN_ID": "example"}
+            ),
             patch.object(main, "aura_neighborhood", return_value=aura) as load_aura,
         ):
             response = self.get(path, id="artist:1")
