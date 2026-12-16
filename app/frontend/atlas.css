@@ -392,3 +392,31 @@ dialog::backdrop{background:#26261fb8}
  .discover-lower>section{padding-inline:14px}
  .chat-composer textarea{font-size:16px}
 }
+
+/* Discography */
+.album-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin:0;padding:0;list-style:none}
+.album-tile{position:relative;display:grid;align-items:end;aspect-ratio:1;text-decoration:none;isolation:isolate;overflow:hidden;border-radius:14px;color:#fff}
+.release-cover{position:relative;display:grid;place-items:center;overflow:hidden;background:#252432;color:#dad3fa;flex:none;isolation:isolate}
+.release-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.release-cover img[hidden]{display:none}
+.album-tile .release-cover{position:absolute;inset:0;z-index:-2}
+.album-tile .release-placeholder{font-size:clamp(38px,8vw,110px);transform:translateY(-10%);opacity:.65}
+.album-tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,#111017d9 77%,#111017 100%)}
+.album-caption{display:grid;gap:3px;align-content:end;max-height:80%;overflow:hidden;padding:clamp(9px,1.5vw,20px)}
+.album-caption strong{font:700 clamp(14px,1.6vw,25px)/1.16 var(--display);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.album-caption small{font-size:11px;font-weight:700}
+.album-tile:hover strong{text-decoration:underline;text-underline-offset:3px}
+.album-shelf .graph-access .album-grid{margin-top:12px}
+.track-link{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0}
+.track-link .release-cover{width:46px;aspect-ratio:1;border-radius:7px}
+.track-link time{margin-left:auto}
+.track-items .profile-relation{margin-left:56px}
+@media(max-width:680px){
+ .album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .track-link .release-cover{width:42px}
+ .track-items .profile-relation{margin-left:52px}
+}
+.workbench>div{min-width:0}
+.track-link>span:not(.release-cover){min-width:0;overflow-wrap:anywhere}
+
+.contestant-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));padding:0;list-style:none;gap:10px}

@@ -79,9 +79,13 @@ def _public_node(row):
         "type": row["type"],
         "aliases": _aliases(row.get("aliases")),
         "itunes_artist_id": str(row.get("itunes_artist_id") or ""),
+        "itunes_collection_id": str(row.get("itunes_collection_id") or ""),
+        "itunes_track_id": str(row.get("itunes_track_id") or ""),
+        "album_type": row.get("album_type"),
         "release_date": row.get("release_date"),
         "wiki_image": row.get("wiki_image"),
         "image_source": row.get("image_source"),
+        "contest_details": row.get("contest_details", []),
         "profile_facts": row.get("profile_facts", []),
         "wiki_revision": row.get("wiki_revision"),
         "primary_role": row.get("primary_role"),
@@ -512,7 +516,8 @@ def recent_songs(entries):
     unique = {}
     for released, song in sorted(dated, key=lambda pair: pair[0], reverse=True):
         unique.setdefault(match_key(song["name"]), {
-            "id": song["id"], "name": song["name"], "date": released.isoformat()
+            "id": song["id"], "name": song["name"], "date": released.isoformat(),
+            "itunes_track_id": song.get("itunes_track_id", ""),
         })
     return list(unique.values())[:6]
 

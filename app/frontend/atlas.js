@@ -154,8 +154,17 @@ function overview(){
 function productLinks(data,edge){
   return edge.products.map(id=>`<a class="song-link" href="${route("graph",id)}">${E(data.products[id])} ↗</a>`).join("");
 }
-function songList(rows){
-  return rows.map(s=>`<a class="song-link" href="${route("graph",s.id)}"><span>${E(s.name)} ↗</span><time>${s.date.split("-").reverse().join("/")}</time></a>`).join("");
+function releaseCover(node,album=false){
+  const linked=album?node.itunes_collection_id:node.itunes_track_id;
+  const source=`/api/v1/graph/nodes/${enc(node.id)}/artwork?snapshot=${enc(scope.snapshot)}`;
+  return `<span class="release-cover" aria-hidden="true"><span class="release-placeholder">♪</span>
+    ${linked?`<img src="${E(source)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-artwork>`:""}</span>`;
+}
+function songList(rows,withCovers=false){
+  return rows.map(song=>`<a class="song-link${withCovers?" track-link":""}" href="${route("graph",song.id)}">
+    ${withCovers?releaseCover(song):""}<span>${E(song.name)}</span>
+    <time datetime="${E(song.date)}">${E(song.date.split("-").reverse().join("/"))}</time>
+  </a>`).join("");
 }
 async function quickReply(question,queryScope,signal){
   const q=fold(question).replace(/[?!.]+$/,"").replace(/["“”]/g,"");
@@ -263,7 +272,7 @@ function discover(){
         <span class="mini-cover">${mediaImage(artist)}</span><strong>${E(artist.name)}</strong>
       </a></li>`).join("")}</ul><p class="state" id="shuffle-state" hidden></p>
     </section>
-    <div class="discover-lower section"><section id="artist-index"></section><section id="duet-index"></section></div></div>`;
+    <div class="actions">${link("Khám phá các mùa thi","#competitions")}</div><div class="discover-lower section"><section id="artist-index"></section><section id="duet-index"></section></div></div>`;
   action("search",()=>openSearch());
   let index=0;
   function showPick(step){
@@ -403,15 +412,32 @@ function renderMap(frame,list,data,root,onSelect,onContext){
   });
   return cy;
 }
+function albumShelf(profile){
+  const albums=profile.groups?.Album||[];
+  if(!albums.length)return "";
+  const cards=items=>`<ul class="album-grid">${items.map(({node})=>`<li>
+    <a class="album-tile" href="${route("graph",node.id)}">
+      ${releaseCover(node,true)}
+      <span class="album-caption"><strong>${E(node.name)}</strong>${node.album_type==="ep"&&!/\bEP$/i.test(node.name)?"<small>EP</small>":""}</span>
+    </a></li>`).join("")}</ul>`;
+  return `<section class="section album-shelf">
+    <div class="section-head"><h2>Album và EP</h2><span>${fmt(profile.counts.Album)} ấn phẩm</span></div>
+    ${cards(albums.slice(0,4))}
+    ${albums.length>4?`<details class="graph-access"><summary>Xem thêm album và EP</summary>${cards(albums.slice(4))}</details>`:""}
+    ${profile.counts.Album>albums.length?link("Xem các quan hệ trong đồ thị",route("graph",profile.artist.id)):""}
+  </section>`;
+}
 function artistGroup(profile,type,title){
   const entries=profile.groups?.[type]||[], count=profile.counts?.[type]||0;
   if(!entries.length)return "";
-  const item=({node,relations:links})=>`<li><a href="${route("graph",node.id)}">${E(node.name)}</a>
+  const item=({node,relations:links})=>`<li>
+    ${type==="Song"?`<a class="track-link" href="${route("graph",node.id)}">${releaseCover(node)}<span>${E(node.name)}</span></a>`:
+      `<a href="${route("graph",node.id)}">${E(node.name)}</a>`}
     <span class="profile-relation">${[...new Set(links.map(edge=>rel(edge.relation)))].join(" · ")}</span></li>`;
   return `<section class="editorial"><h2>${title} <small>${fmt(count)}</small></h2>
-    <ul class="plain-list profile-items">${entries.slice(0,5).map(item).join("")}</ul>
+    <ul class="plain-list profile-items${type==="Song"?" track-items":""}">${entries.slice(0,5).map(item).join("")}</ul>
     ${entries.length>5?`<details class="graph-access"><summary>Xem thêm trong hồ sơ</summary>
-    <ul class="plain-list profile-items">${entries.slice(5).map(item).join("")}</ul></details>`:""}
+    <ul class="plain-list profile-items${type==="Song"?" track-items":""}">${entries.slice(5).map(item).join("")}</ul></details>`:""}
     ${count>entries.length?link("Xem các quan hệ trong đồ thị",route("graph",profile.artist.id)):""}</section>`;
 }
 function artistView(id){
@@ -433,9 +459,13 @@ function artistView(id){
       ${artist.profile_facts?.length?`<p>${artist.profile_facts.map(E).join("<br>")}<br>${external(artist.wiki_revision)} · CC BY-SA</p>`:profile.biography?.text?`<p>${E(profile.biography.text.slice(0,260))} ${external(profile.biography.url)}</p>`:""}
       ${highlights.length?`<dl class="profile-counts">${highlights.map(([type,label])=>`<div><dt>${label}</dt><dd>${fmt(profile.counts[type])}</dd></div>`).join("")}</dl>`:""}
       <div class="actions">${link("Mở bản đồ quan hệ",route("graph",id),"primary")}${link("Hỏi về nghệ sĩ",route("ask",id))}</div></div></section>
-      ${profile.recent_songs?.length?`<section class="section latest"><div class="section-head"><h2>Mới phát hành</h2><span>Theo ngày phát hành trong dữ liệu</span></div><div>${songList(profile.recent_songs)}</div></section>`:""}
+      ${artist.contest_details?.length?`<section class="section"><div class="section-head"><h2>Hành trình thi đấu</h2></div>
+        ${artist.contest_details.map(item=>`<article class="editorial"><h3>${E(item.season)}</h3>
+        <ul>${item.details.map(detail=>`<li>${E(detail)}</li>`).join("")}</ul>${external(item.url)}</article>`).join("")}</section>`:""}
+      ${albumShelf(profile)}
+      ${profile.recent_songs?.length?`<section class="section latest"><div class="section-head"><h2>Mới phát hành</h2><span>Theo ngày phát hành trong dữ liệu</span></div><div>${songList(profile.recent_songs,true)}</div></section>`:""}
       <div class="secondary-grid profile-library">
-        ${artistGroup(profile,"Album","Album và EP")}${artistGroup(profile,"Song","Bài hát")}
+        ${artistGroup(profile,"Song","Bài hát")}
         ${artistGroup(profile,"Competition","Cuộc thi")}${artistGroup(profile,"Collective","Nhóm và đội")}
       </div>
       <section class="section"><div class="section-head"><h2>Mạng cộng tác</h2><span>${E(projectionNames[scope.projection])}</span></div>
@@ -451,6 +481,12 @@ function artistView(id){
     const inspector=get(".inspector",target);
     renderMap(get(".graph-frame",target),get(".map-list",target),network?.graph,id,(kind,key)=>inspect(inspector,kind,key,scope.projection));
     target.querySelectorAll("[data-record]").forEach(b=>b.onclick=()=>{inspect(inspector,"edge",b.dataset.record);inspector.scrollIntoView({block:"nearest"});});
+  });
+}
+function competitionsView(){
+  main.innerHTML=head("Cuộc thi âm nhạc","Chọn một mùa để xem thí sinh và hồ sơ nghệ sĩ.")+'<section class="season-index"></section>';
+  load(get(".season-index"),()=>api("competitions"),(box,seasons)=>{
+    box.innerHTML=seasons.map(s=>`<a class="song-link" href="${route("graph",s.id)}"><strong>${E(s.name)}</strong><span>${fmt(s.count)} thí sinh</span></a>`).join("")||empty("Chưa có mùa thi.");
   });
 }
 function graphView(id){
@@ -513,6 +549,13 @@ function graphView(id){
         const center=data.nodes.find(n=>n.id===key);
         if(center){
           get(".page-title",main).textContent=center.name;
+          if(center.type==="Competition"){
+            let roster=get("#contestants");
+            if(!roster){main.insertAdjacentHTML("beforeend",'<section class="section" id="contestants"></section>');roster=get("#contestants");}
+            load(roster,()=>api("competitions/"+enc(key)+"/contestants"),(box,rows)=>{
+              box.innerHTML=`<div class="section-head"><h2>Thí sinh</h2><span>${fmt(rows.length)} hồ sơ</span></div><ul class="contestant-list">${rows.map(n=>`<li><a href="${route("artist",n.id)}">${E(n.name)}</a></li>`).join("")}</ul>`;
+            });
+          }
           if(center.type==="Artist")side.insertAdjacentHTML("afterbegin",link("Mở hồ sơ ↗",route("artist",key),"primary"));
         }
       }
@@ -731,14 +774,14 @@ function render(focus=false){
   const [path,query]=location.hash.slice(1).split("?");
   const draft=new URLSearchParams(query).get("q");
   let [view,id]=path.split("/");
-  if(!["discover","artist","graph","atlas","ask"].includes(view))view="discover";
+  if(!["discover","artist","graph","atlas","ask","competitions"].includes(view))view="discover";
   try{id=id?decodeURIComponent(id):undefined;}catch{id=undefined;}
   if(view==="artist" && id)lastArtist=id;
   document.querySelectorAll("[data-tab]").forEach(a=>{
     if(a.dataset.tab===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     if(a.dataset.tab==="artist")a.href=route(a.dataset.tab,lastArtist);
   });
-  ({discover,artist:artistView,graph:id?graphView:overview,atlas:atlasView,ask:askView})[view](view==="ask"?id:(id||lastArtist),draft);
+  ({discover,competitions:competitionsView,artist:artistView,graph:id?graphView:overview,atlas:atlasView,ask:askView})[view](view==="ask"?id:(id||lastArtist),draft);
   if(focus){window.scrollTo(0,0);main.focus({preventScroll:true});}
 }
 let searchMode, timer, request;
@@ -794,7 +837,7 @@ sf.onsubmit=e=>{
 };
 window.addEventListener("hashchange",()=>render(true));
 document.addEventListener("error",event=>{
-  if(event.target instanceof HTMLImageElement && event.target.hasAttribute("data-portrait"))event.target.hidden=true;
+  if(event.target instanceof HTMLImageElement && event.target.matches("[data-portrait],[data-artwork]"))event.target.hidden=true;
 },true);
 document.addEventListener("load",event=>{
   if(event.target instanceof HTMLImageElement && event.target.hasAttribute("data-portrait")){

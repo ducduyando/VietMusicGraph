@@ -122,7 +122,7 @@ def _name_cell(cell):
     return name, title
 
 
-def _table_grid(table):
+def _table_grid(table, max_columns=10):
     """Yield logical columns with rowspan/colspan expanded and source row retained."""
     active = {}
     for row_index, tr in enumerate(table.find_all("tr"), 1):
@@ -139,7 +139,7 @@ def _table_grid(table):
                 height = int(cell.get("rowspan", 1))
             except ValueError:
                 width = height = 0
-            if not 1 <= width <= 10 or not 1 <= height <= 50:
+            if not 1 <= width <= max_columns or not 1 <= height <= 50:
                 raise ValueError("Invalid competition table span")
             for offset in range(width):
                 if column + offset in row:

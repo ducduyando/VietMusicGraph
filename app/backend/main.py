@@ -17,7 +17,7 @@ from vietmusicgraph.core.io import file_lock
 
 from .final_network import PROJECTIONS, TABLES, FinalArtifactError
 from .neo4j_view import AuraReadError, aura_neighborhood
-from .portraits import artist_image
+from .portraits import artist_image, release_image
 from .router_model import RouterModel
 from .views import (
     ROOT,
@@ -445,6 +445,33 @@ def explore_network(
     return network_overview(_view(snapshot), policy, projection)
 
 
+@router.get("/competitions")
+def competitions(snapshot: Snapshot = "knowledge_graph", policy: Policy = "working"):
+    view = _view(snapshot)
+    seasons = []
+    for identifier, node in view.nodes.items():
+        if node["type"] != "Competition":
+            continue
+        artists = {
+            edge["source"] for edge in view.incident[identifier]
+            if edge["relation"] == "CONTESTANT_IN" and edge["eligibility"] in POLICIES[policy]
+        }
+        seasons.append({"id": identifier, "name": node["name"], "count": len(artists)})
+    return sorted(seasons, key=lambda row: row["name"])
+
+
+@router.get("/competitions/{id}/contestants")
+def contestants(id: str, snapshot: Snapshot = "knowledge_graph", policy: Policy = "working"):
+    view = _view(snapshot)
+    _node(view, id, "Competition")
+    artists = {
+        edge["source"] for edge in view.incident[id]
+        if edge["relation"] == "CONTESTANT_IN" and edge["eligibility"] in POLICIES[policy]
+    }
+    return sorted(({"id": key, "name": view.nodes[key]["name"]} for key in artists),
+                  key=lambda row: row["name"])
+
+
 @router.get("/artists/{id}")
 def artist(
     id: str,
@@ -465,6 +492,14 @@ def portrait(id: str, snapshot: Snapshot = "knowledge_graph"):
     url = artist_image(artist_id if prefix == "itunes:artist" else node.get("itunes_artist_id", ""))
     if not url:
         raise HTTPException(404, "Chưa có ảnh nghệ sĩ từ nguồn đã liên kết.")
+    return RedirectResponse(url)
+
+
+@router.get("/graph/nodes/{id}/artwork")
+def artwork(id: str, snapshot: Snapshot = "knowledge_graph"):
+    url = release_image(_node(_view(snapshot), id))
+    if not url:
+        raise HTTPException(404, "Chưa có ảnh bìa từ nguồn đã liên kết.")
     return RedirectResponse(url)
 
 

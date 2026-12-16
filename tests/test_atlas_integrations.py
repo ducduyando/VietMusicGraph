@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
-from app.backend.portraits import _apple_music_image
+from app.backend.portraits import _apple_music_image, _release_image, release_image
 from app.backend.router_model import RouterModel
 
 
@@ -42,3 +42,17 @@ class AtlasIntegrationTests(unittest.TestCase):
         self.assertIsNone(_apple_music_image("456", 1))
         get.return_value.text = '<meta property="og:image" content="https://other.example/artist.jpg">'
         self.assertIsNone(_apple_music_image("123", 2))
+
+    @patch("app.backend.portraits.requests.get")
+    def test_release_artwork_matches_apple_page_and_preserves_cover_scale(self, get):
+        self.addCleanup(_release_image.cache_clear)
+        path = "https://is1-ssl.mzstatic.com/image/thumb/Music123/cover.jpg/"
+        get.return_value = Mock(
+            url="https://music.apple.com/vn/album/example/123",
+            text=f'<meta property="og:image" content="{path}1200x630wp-60.jpg">',
+        )
+        self.assertEqual(release_image({"type": "Album", "itunes_collection_id": "123"}), path + "600x600bb.jpg")
+        self.assertIsNone(release_image({"type": "Album", "itunes_collection_id": "124"}))
+        get.return_value.url = "https://music.apple.com/vn/song/example/321"
+        self.assertEqual(release_image({"type": "Song", "itunes_track_id": "321"}), path + "160x160bb.jpg")
+        self.assertIsNone(release_image({"type": "Song", "itunes_track_id": ""}))

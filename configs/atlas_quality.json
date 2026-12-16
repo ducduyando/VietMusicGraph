@@ -1,0 +1,984 @@
+{
+  "parent": "vmg-v2-008",
+  "merges": [
+    {
+      "names": [
+        "LoR",
+        "LoR"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:417806aa7fb0bc1355f29a03",
+        "contest:artist:9305ef72e751bae1cb50"
+      ],
+      "reason": "Tên trong bảng thi · Nguyễn Thanh Long",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Tez",
+        "Tez",
+        "Tez"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:9ecf3013568ae96116871846",
+        "contest:artist:104b7546b86d0586e732",
+        "contest:artist:ea30c9f459d70623c04a"
+      ],
+      "reason": "Tên trong bảng thi · Nguyễn Đình Dương",
+      "reference": "https://tuoitre.vn/qua-nhieu-rapper-tham-gia-anh-trai-say-hi-mua-2-vu-cat-tuong-gay-tranh-luan-20250816190719434.htm"
+    },
+    {
+      "names": [
+        "Hydra",
+        "Hydra"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:efe97f8b1aab9a17a625b037",
+        "contest:artist:3fc77c8254044f12ef75"
+      ],
+      "reason": "Tên trong bảng thi · Dương Tiến Thành",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Yuno Bigboi",
+        "Yuno Bigboi"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:773d1113718341f775680e81",
+        "contest:artist:d0f00de3b02c8e8dad96"
+      ],
+      "reason": "Tên trong bảng thi · Nguyễn Anh Vũ",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Gill",
+        "Gill",
+        "Gill"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:a9abbc9b341bd4bdfaf4bab3",
+        "contest:artist:83197dc4c8bbaaa3f685",
+        "contest:artist:bb7beb1d7371a3044a37"
+      ],
+      "reason": "Tên trong bảng thi · Vũ Trường Giang",
+      "reference": "https://tuoitre.vn/qua-nhieu-rapper-tham-gia-anh-trai-say-hi-mua-2-vu-cat-tuong-gay-tranh-luan-20250816190719434.htm"
+    },
+    {
+      "names": [
+        "Night T",
+        "Night T"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:5ef18537c54a624cf80bd704",
+        "contest:artist:f2c879e9de10e817a9dc"
+      ],
+      "reason": "Tên trong bảng thi · Lê Phước Thành",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Killic",
+        "Killic"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:3c3ac304d94c490b3761ba64",
+        "contest:artist:54e81270f170b177e10e"
+      ],
+      "reason": "Tên trong bảng thi · Nguyễn Ngọc Hưng",
+      "reference": ""
+    },
+    {
+      "names": [
+        "V#",
+        "V#"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:60326d11038882563086326b",
+        "contest:artist:47d0873ef2f81c68698e"
+      ],
+      "reason": "Tên trong bảng thi · Phạm Thị Yến Vi",
+      "reference": ""
+    },
+    {
+      "names": [
+        "VSoul",
+        "VSoul"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:81ff49157428f615e9be5d3a",
+        "contest:artist:c49c20e5b98ed059414f"
+      ],
+      "reason": "Tên trong bảng thi · Ngô Cao Hoàng Việt",
+      "reference": "https://www.hutech.edu.vn/ttvhnt/hoat-dong-trung-tam/14598490-rapper-vsoul-chang-trai-hutech-gay-sot-tai-rap-viet-mua-2"
+    },
+    {
+      "names": [
+        "RAF",
+        "RAF"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:e8ed8508247a13d2856416b7",
+        "contest:artist:fcf03dd4766a07c58a5f"
+      ],
+      "reason": "Tên trong bảng thi · Nguyễn Quang Tùng Dương",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Dlow",
+        "DLow"
+      ],
+      "ids": [
+        "contest:artist:bbc7ef22aabffa2868e8",
+        "wikipedia:scoped-artist:fdf76d3af6512c3f6b533eaa"
+      ],
+      "reason": "Tên trong bảng thi · Mai Thanh An",
+      "reference": "https://www.youtube.com/watch?v=MKFgRz9dxDw"
+    },
+    {
+      "names": [
+        "Dablo",
+        "Dablo"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:e72802cf5af13fc412f8daec",
+        "contest:artist:e8f8efbb1ecbef0443c9"
+      ],
+      "reason": "Tên trong bảng thi · Nguyễn Anh Dũng",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Nhật Hoàng",
+        "Nhật Hoàng",
+        "Nhật Hoàng"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:bdfa4de67642823a441906b2",
+        "contest:artist:4c90d5987e9c39571b0f",
+        "contest:artist:5e9a271acc51d41fa5ba"
+      ],
+      "reason": "Tên trong bảng thi · Nguyễn Đắc Nhật Hoàng",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Ngắn",
+        "Ngắn"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:e69ed31e63252f3a0c813d8d",
+        "contest:artist:c9b7bd94d8fe0179e6c3"
+      ],
+      "reason": "Tên trong bảng thi · Phạm Đức Thành",
+      "reference": ""
+    },
+    {
+      "names": [
+        "gung0cay",
+        "Gừng"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:a0f782bcc49c2d10063d9b76",
+        "wikipedia:scoped-artist:20cd4bf3b22d132070ca7462"
+      ],
+      "reason": "Đối chiếu tên khai sinh và chương trình",
+      "reference": ""
+    },
+    {
+      "names": [
+        "DT Tập Rap",
+        "D.T"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:d6c6939ab7ac954784ca88ad",
+        "contest:artist:3f96be722cace033fda1"
+      ],
+      "reason": "Đối chiếu tên khai sinh và chương trình",
+      "reference": ""
+    },
+    {
+      "names": [
+        "24K.Right",
+        "Right"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:960b3f351b68fde747fdf048",
+        "contest:artist:0312c1975040b93d53df"
+      ],
+      "reason": "Đối chiếu tên khai sinh và chương trình",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Billy100",
+        "Billy"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:18b9a1b69934a3829c677002",
+        "contest:artist:0b61946dbe73c1563c28"
+      ],
+      "reason": "Đối chiếu tên khai sinh và chương trình",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Lona Kiều Loan",
+        "Lona"
+      ],
+      "ids": [
+        "wikipedia:artist:vi-19542469",
+        "contest:artist:3e9a41f3251650a927e2"
+      ],
+      "reason": "Đối chiếu tên khai sinh và chương trình",
+      "reference": ""
+    },
+    {
+      "names": [
+        "ICD (rapper)",
+        "ICD"
+      ],
+      "ids": [
+        "wikipedia:artist:vi-19494265",
+        "contest:artist:dc2b74690d61c4555428"
+      ],
+      "reason": "Đối chiếu tên khai sinh và chương trình",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Nhật Thủy",
+        "Trần Nhật Thủy"
+      ],
+      "ids": [
+        "wikipedia:artist:vi-19637987",
+        "contest:artist:37eef64502771d4ac970"
+      ],
+      "reason": "Đối chiếu tên khai sinh và chương trình",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Mason nguyen",
+        "Mason Nguyễn",
+        "Mason Nguyễn",
+        "Mas"
+      ],
+      "ids": [
+        "itunes:artist:1512180672",
+        "wikipedia:scoped-artist:a2b1562d6071780c39271766",
+        "contest:artist:1d64c5a8093de544eb69",
+        "contest:artist:99fe9764e637cf0c5622"
+      ],
+      "reason": "Nghệ danh và nguồn đối chiếu cuộc thi hoặc bản thu",
+      "reference": "https://taomeoticket.com/artists/mason-nguyen"
+    },
+    {
+      "names": [
+        "Tage",
+        "Tage"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:7bd897433fd587f530651112",
+        "contest:artist:ae7cfc3f8bb3439d57fa"
+      ],
+      "reason": "Nghệ danh và nguồn đối chiếu cuộc thi hoặc bản thu",
+      "reference": "https://www.beatport.com/artist/tage/624806/tracks"
+    },
+    {
+      "names": [
+        "HURRYKNG",
+        "HURRYKNG"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:967120c2959ff2cfb4419322",
+        "contest:artist:3b483a662929476d6001"
+      ],
+      "reason": "Nghệ danh và nguồn đối chiếu cuộc thi hoặc bản thu",
+      "reference": "https://www.beatport.com/artist/tage/624806/tracks"
+    },
+    {
+      "names": [
+        "OgeNus",
+        "OgeNus"
+      ],
+      "ids": [
+        "wikipedia:artist:58a9ebf969e21290a5fc6aef",
+        "contest:artist:32e1ccd633e725ddb470"
+      ],
+      "reason": "Nghệ danh và nguồn đối chiếu cuộc thi hoặc bản thu",
+      "reference": "https://tuoitre.vn/qua-nhieu-rapper-tham-gia-anh-trai-say-hi-mua-2-vu-cat-tuong-gay-tranh-luan-20250816190719434.htm"
+    },
+    {
+      "names": [
+        "Saabirose",
+        "Saabirose"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:8c53ebe7c7b76d0442fdcc50",
+        "contest:artist:e1e01f024763c82b6794"
+      ],
+      "reason": "Nghệ danh và nguồn đối chiếu cuộc thi hoặc bản thu",
+      "reference": "https://www.youtube.com/watch?v=DRunh_7KPQ8"
+    },
+    {
+      "names": [
+        "DANMY",
+        "Danmy"
+      ],
+      "ids": [
+        "wikipedia:scoped-artist:d537b607bf5ac2382d2979aa",
+        "contest:artist:808b77e55b036c466ba0"
+      ],
+      "reason": "Nghệ danh và nguồn đối chiếu cuộc thi hoặc bản thu",
+      "reference": "https://www.youtube.com/watch?v=DRunh_7KPQ8"
+    },
+    {
+      "names": [
+        "Vũ.",
+        "Vũ"
+      ],
+      "ids": [
+        "itunes:artist:1369025793",
+        "wiki:artist:15702324"
+      ],
+      "reason": "Nghệ danh và nguồn đối chiếu cuộc thi hoặc bản thu",
+      "reference": "https://cuoi.tuoitre.vn/ca-si-mat-na-phi-hanh-gia-heo-bi-chang-lua-qua-mat-phai-lo-dien-20220807110752445.htm"
+    },
+    {
+      "names": [
+        "SpideyBoy",
+        "Spideyboy"
+      ],
+      "ids": [
+        "itunes:artist:1563494446",
+        "contest:artist:7345882f98d9fbc40688"
+      ],
+      "reason": "Nghệ danh và nguồn đối chiếu cuộc thi hoặc bản thu",
+      "reference": "https://www.saostar.vn/giai-tri/king-of-rap-danh-sach-20-thi-sinh-co-luong-voting-cao-nhat-20201012153753869.html"
+    },
+    {
+      "names": [
+        "Rica",
+        "Rica"
+      ],
+      "ids": [
+        "itunes:artist:1269696065",
+        "contest:artist:f185f8aa2d4f56feb0b0"
+      ],
+      "reason": "Nghệ danh và nguồn đối chiếu cuộc thi hoặc bản thu",
+      "reference": "https://www.youtube.com/watch?v=rabonNk5_NI"
+    },
+    {
+      "names": [
+        "K'sor Đức",
+        "Ksor Đức"
+      ],
+      "ids": [
+        "contest:artist:aae20c557e9724ee81bf",
+        "contest:artist:5d3e36fcd10c43a1010e"
+      ],
+      "reason": "Biến thể tên trong các vòng của cùng mùa",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Y Kroc",
+        "Y Krốc"
+      ],
+      "ids": [
+        "contest:artist:719f22d4b5a7095bdf7c",
+        "contest:artist:ab533e32f39214bc51d6"
+      ],
+      "reason": "Biến thể tên trong các vòng của cùng mùa",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Gịp Lỷ Mùi",
+        "Gịp Lý Mùi"
+      ],
+      "ids": [
+        "contest:artist:7942e673bf9773c34a15",
+        "contest:artist:2e748195d5b083b2a355"
+      ],
+      "reason": "Biến thể tên trong các vòng của cùng mùa",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Vũ Xuân Đạt (Đạt Ozy)",
+        "Vũ Xuân Đạt"
+      ],
+      "ids": [
+        "contest:artist:263aa72bd038ba44612a",
+        "contest:artist:1ab155e86fa3b17dc617"
+      ],
+      "reason": "Biến thể tên trong các vòng của cùng mùa",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Shana Huỳnh",
+        "Shana Huỳnh (Huỳnh Thụy Trúc Lam)"
+      ],
+      "ids": [
+        "contest:artist:0548b35e5849e844c2a9",
+        "contest:artist:130ed2cb793baeb5ee94"
+      ],
+      "reason": "Biến thể tên trong các vòng của cùng mùa",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Vương Thu Hà (Suha)",
+        "Vương Thu Hà"
+      ],
+      "ids": [
+        "contest:artist:405292ef196f12d8f2fd",
+        "contest:artist:b3b5781df872f2a03b17"
+      ],
+      "reason": "Biến thể tên trong các vòng của cùng mùa",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Diệp Hoàng Phương Quyên (Pittu Quyên)",
+        "Phương Quyên (Pittu Quyên)"
+      ],
+      "ids": [
+        "contest:artist:231c15b382cb8d8f25f5",
+        "contest:artist:696e7c0001f5ec63cc3f"
+      ],
+      "reason": "Biến thể tên trong các vòng của cùng mùa",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Trần Quang Trung (Quang Trung)",
+        "Quang Trung"
+      ],
+      "ids": [
+        "contest:artist:8e649cb86a76cc9d2d3c",
+        "contest:artist:e183e72ec7d9ba7fa891"
+      ],
+      "reason": "Tên gọi trong ngoặc cùng mùa",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Lohan",
+        "Dương Thành Đạt (Lohan)",
+        "Dương Thành Đạt"
+      ],
+      "ids": [
+        "wikipedia:artist:82f895a87096fd9fcadadec1",
+        "contest:artist:0b646382e6b8660e8cc0",
+        "contest:artist:2784ed19a0258c75cf4e"
+      ],
+      "reason": "Nghệ danh ghi trong bảng thi và hồ sơ nghệ sĩ",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Lamoon",
+        "Diễm Hằng (Lamoon)"
+      ],
+      "ids": [
+        "wikipedia:artist:01e53282414f5746eb68621a",
+        "contest:artist:857f02a7ca821308f6b9"
+      ],
+      "reason": "Nghệ danh ghi trong bảng thi và hồ sơ nghệ sĩ",
+      "reference": ""
+    },
+    {
+      "names": [
+        "PiaLinh",
+        "Hương Linh (PiaLinh)"
+      ],
+      "ids": [
+        "itunes:artist:1687453484",
+        "contest:artist:b2c77354443bb10a1026"
+      ],
+      "reason": "Nghệ danh ghi trong bảng thi và hồ sơ nghệ sĩ",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Muộii",
+        "Thanh Thảo (Muộii)"
+      ],
+      "ids": [
+        "wikipedia:artist:3bf5671cfca8802a0ec72daf",
+        "contest:artist:86d49b642fc58b8d5660"
+      ],
+      "reason": "Nghệ danh ghi trong bảng thi và hồ sơ nghệ sĩ",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Janice Phương",
+        "Janice A Buco (Janice Phương)"
+      ],
+      "ids": [
+        "contest:artist:1493570ef6cff193daf2",
+        "contest:artist:56578bf7ecce74923177"
+      ],
+      "reason": "Nghệ danh ghi trong bảng thi và hồ sơ nghệ sĩ",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Thơm (ca sĩ)",
+        "Thơm (JGKiD of Da LAB)"
+      ],
+      "ids": [
+        "wikipedia:artist:vi-20046368",
+        "contest:artist:9c1cf152492e583eeec2"
+      ],
+      "reason": "Nghệ danh ghi trong bảng thi và hồ sơ nghệ sĩ",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Thỏ (ca sĩ)",
+        "Thỏ (Rabbit Run of Da LAB)"
+      ],
+      "ids": [
+        "wikipedia:artist:vi-20046147",
+        "contest:artist:b984d1000c5488c640d9"
+      ],
+      "reason": "Nghệ danh ghi trong bảng thi và hồ sơ nghệ sĩ",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Bảo Anh",
+        "Bảo Anh"
+      ],
+      "ids": [
+        "wikipedia:artist:d9f57fee86e11e0d2e78c023",
+        "wiki:artist:3432246"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://vietnamnet.vn/ca-si-bao-anh-tag1553570640518724415.html"
+    },
+    {
+      "names": [
+        "Nguyễn Văn Chung",
+        "Nguyen Van Chung"
+      ],
+      "ids": [
+        "wikipedia:artist:57ea3d358eb433c9491b1a60",
+        "itunes:artist:433003033"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://vtv.vn/nhac-si-ty-view-quan-quan-vietnam-idol-gia-nhap-anh-trai-vuot-ngan-chong-gai-2026-100260512193138344.htm"
+    },
+    {
+      "names": [
+        "Hoàng Dũng (ca sĩ)",
+        "Hoàng Dũng"
+      ],
+      "ids": [
+        "wikipedia:artist:vi-16753446",
+        "contest:artist:c21e8e81f7f3c5c324bc"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://vtv.vn/loat-goi-y-da-co-dap-an-hoang-dung-chinh-thuc-thi-anh-trai-vuot-ngan-chong-gai-2026-100260522190322487.htm"
+    },
+    {
+      "names": [
+        "Phạm Anh Duy",
+        "Phạm Anh Duy"
+      ],
+      "ids": [
+        "contest:artist:3b584c8d6d1c13f93d33",
+        "contest:artist:6fa279c11f9c555224d4"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://thanhnien.vn/nam-ca-si-9x-tung-chat-vat-muon-bo-nghe-tiet-lo-moi-on-voi-tran-thanh-185260812184630851.htm"
+    },
+    {
+      "names": [
+        "Trần Lập",
+        "Trần Lập"
+      ],
+      "ids": [
+        "itunes:artist:1102894725",
+        "contest:artist:271621a0c3e194f7c835"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://vnexpress.net/tung-duong-hoa-giong-tran-lap-4106900.html"
+    },
+    {
+      "names": [
+        "Thai VG",
+        "Thái VG",
+        "Thái VG"
+      ],
+      "ids": [
+        "itunes:artist:892943019",
+        "wikipedia:scoped-coach:6621339460bbfc794bbaf51c",
+        "contest:artist:3e7bc9812456bbd69c55"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://tuoitre.vn/anh-tai-thai-vg-muon-nhap-tich-viet-nam-khan-gia-goi-y-hoi-xuan-son-hoang-hen-100260909173254878.htm"
+    },
+    {
+      "names": [
+        "Khoi Vu",
+        "Khoi Vu"
+      ],
+      "ids": [
+        "itunes:artist:1585821858",
+        "contest:artist:93d4e4f051e8fad09833"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://www.youtube.com/watch?v=VuYvp49vwp8"
+    },
+    {
+      "names": [
+        "Bùi Trường Linh",
+        "buitruonglinh"
+      ],
+      "ids": [
+        "wikipedia:artist:vi-19988523",
+        "itunes:artist:1470596882"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://www.youtube.com/watch?v=VuYvp49vwp8"
+    },
+    {
+      "names": [
+        "Prettyxix",
+        "Pretty XIX"
+      ],
+      "ids": [
+        "itunes:artist:1226369385",
+        "wikipedia:scoped-artist:3caa091e2270cb9f819308e1"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://www.youtube.com/channel/UCZ8PvnsZrgcX0MoVyz8UGHg"
+    },
+    {
+      "names": [
+        "Rich Choi",
+        "RichChoi"
+      ],
+      "ids": [
+        "itunes:artist:1516256580",
+        "contest:artist:59c1e6f48447c69e516c"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Hải Đăng Doo",
+        "Hải Đăng Doo"
+      ],
+      "ids": [
+        "itunes:artist:1569142130",
+        "contest:artist:0701c97d20465d6fc739"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://thanhnien.vn/hai-dang-doo-dang-gay-xon-xao-mang-xa-hoi-la-ai-185260507222237572.htm"
+    },
+    {
+      "names": [
+        "Hoàng Rob",
+        "Hoàng Rob"
+      ],
+      "ids": [
+        "itunes:artist:1474613989",
+        "wiki:artist:18598411"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://vtv.vn/nhac-si-ty-view-quan-quan-vietnam-idol-gia-nhap-anh-trai-vuot-ngan-chong-gai-2026-100260512193138344.htm"
+    },
+    {
+      "names": [
+        "Dương Edward",
+        "Dương Edward"
+      ],
+      "ids": [
+        "itunes:artist:1478286659",
+        "contest:artist:ec6ed9831be1d2a27935"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://dantri.com.vn/giai-tri/ky-lan-lang-tu-duong-edward-he-lo-ly-do-tu-tay-xoa-3-mv-trieu-view-20231013224109525.htm"
+    },
+    {
+      "names": [
+        "Weeza",
+        "Weeza"
+      ],
+      "ids": [
+        "itunes:artist:1542917352",
+        "contest:artist:11ab331411b895bca897"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": ""
+    },
+    {
+      "names": [
+        "KayC",
+        "KayC"
+      ],
+      "ids": [
+        "itunes:artist:1155193411",
+        "contest:artist:ea79610acae7a73df6ed"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": ""
+    },
+    {
+      "names": [
+        "Xuân Định KY",
+        "Xuân Định KY"
+      ],
+      "ids": [
+        "contest:artist:0aea97e23926d99ee4c8",
+        "contest:artist:c35d647121f750e1e639"
+      ],
+      "reason": "Đối chiếu vai trò, nghệ danh và danh mục nhạc Việt",
+      "reference": "https://ngoisao.vnexpress.net/xuan-dinh-ky-dung-chan-o-the-masked-singer-5152788.html"
+    },
+    {
+      "names": [
+        "Hà Trần",
+        "Trần Thu Hà"
+      ],
+      "ids": [
+        "itunes:artist:320225202",
+        "wikipedia:artist:vi-57252"
+      ],
+      "reason": "Hà Trần, Phượng Hoàng Lửa",
+      "reference": "https://the-masked-singer.fandom.com/wiki/Ph%C6%B0%E1%BB%A3ng_Ho%C3%A0ng_L%E1%BB%ADa"
+    },
+    {
+      "ids": [
+        "contest:artist:9493ae7fbe205a1fe3a4",
+        "contest:artist:3fc9700173944c330846"
+      ],
+      "names": [
+        "Y Lux",
+        "Y Lux"
+      ],
+      "reason": "Kon Tum, Vietnam Idol 2016 và Giọng hát Việt 2018",
+      "reference": "https://tuoitre.vn/ngam-10-giong-ca-hua-hen-cua-toc-tien-tai-giong-hat-viet-2018-20180620160435245.htm"
+    },
+    {
+      "ids": [
+        "contest:artist:72c0469f6c48b2407028",
+        "contest:artist:6d2fd96e2a81a930d946",
+        "contest:artist:964d024b1161e7e000ac"
+      ],
+      "names": [
+        "Trần Thị Tố Ny",
+        "Trần Thị Tố Ny",
+        "Trần Thị Tố Ny"
+      ],
+      "reason": "Vòng Giấu mặt và Vietnam Idol 2012, Giọng hát Việt 2015",
+      "reference": "https://vietnamnet.vn/giong-hat-viet-tran-ngap-cac-guong-mat-cu-241820.html"
+    },
+    {
+      "ids": [
+        "itunes:artist:1534902288",
+        "contest:artist:7716acfcf14427f02871"
+      ],
+      "names": [
+        "Phạm Việt Thắng",
+        "Phạm Việt Thắng"
+      ],
+      "reason": "Vietnam Idol 2016 và bản thu MUOITRENMUOI",
+      "reference": "https://voh.com.vn/show/pham-viet-thang-dau-the-lam-vua-y-tat-ca-moi-nguoi-btv215-508436.html"
+    },
+    {
+      "ids": [
+        "contest:artist:688eaede84889e88a692",
+        "contest:artist:5e523d83ec295144d2cf"
+      ],
+      "names": [
+        "Đặng Tuấn Phong",
+        "Đặng Tuấn Phong"
+      ],
+      "reason": "Hà Nội, bài Vì mất đi ánh mặt trời, Giọng hát Việt 2017",
+      "reference": "https://vietnammoi.vn/biet-gi-ve-chang-trai-tung-don-tim-toc-tien-tai-the-voice-2017-dang-tuan-phong-22024.htm"
+    },
+    {
+      "ids": [
+        "contest:artist:208b37123512b952fe8b",
+        "contest:artist:7a27dd2938866c7e0fd6"
+      ],
+      "names": [
+        "Nguyễn Việt Trinh",
+        "Nguyễn Việt Trinh"
+      ],
+      "reason": "Thanh Hóa, Vietnam Idol 2016",
+      "reference": "https://nguoinoitieng.tv/nghe-nghiep/ca-si/nguyen-viet-trinh/bb0s"
+    }
+  ],
+  "hold": {
+    "wikipedia:artist:1ba60711356b4aea6f9d2c81": "Ngoài phạm vi danh mục nhạc Việt",
+    "wikipedia:artist:da50910ac50de5f90e903d39": "Ngoài phạm vi danh mục nhạc Việt",
+    "itunes:artist:21769": "Ngoài phạm vi danh mục nhạc Việt",
+    "itunes:artist:359922398": "Ngoài phạm vi danh mục nhạc Việt",
+    "itunes:artist:418259470": "Ngoài phạm vi danh mục nhạc Việt",
+    "itunes:artist:52877251": "Ngoài phạm vi danh mục nhạc Việt",
+    "itunes:artist:365913153": "Ngoài phạm vi danh mục nhạc Việt",
+    "itunes:artist:323018384": "Ngoài phạm vi danh mục nhạc Việt",
+    "wikipedia:artist:vi-825904": "Ngoài phạm vi danh mục nhạc Việt",
+    "wikipedia:artist:vi-19884531": "Ngoài phạm vi danh mục nhạc Việt",
+    "itunes:artist:1566494521": "Tổ chức hoặc danh mục không đủ bằng chứng",
+    "itunes:artist:1838876203": "Tổ chức hoặc danh mục không đủ bằng chứng",
+    "itunes:artist:1670104545": "Tổ chức hoặc danh mục không đủ bằng chứng",
+    "itunes:artist:321747323": "Tổ chức hoặc danh mục không đủ bằng chứng",
+    "itunes:artist:1481453309": "Tổ chức hoặc danh mục không đủ bằng chứng",
+    "itunes:artist:1215756413": "Tổ chức hoặc danh mục không đủ bằng chứng",
+    "itunes:artist:1540084921": "Tổ chức hoặc danh mục không đủ bằng chứng",
+    "itunes:artist:1523586537": "Tổ chức hoặc danh mục không đủ bằng chứng",
+    "itunes:artist:6779147858": "Chỉ có credit rời rạc, chưa xác minh hồ sơ",
+    "itunes:artist:1695878118": "Chỉ có credit rời rạc, chưa xác minh hồ sơ",
+    "itunes:artist:1833833852": "Chỉ có credit rời rạc, chưa xác minh hồ sơ",
+    "itunes:artist:1832432593": "Chỉ có credit rời rạc, chưa xác minh hồ sơ",
+    "itunes:artist:1323520642": "Chỉ có credit rời rạc, chưa xác minh hồ sơ",
+    "itunes:artist:1618393714": "Chỉ có credit rời rạc, chưa xác minh hồ sơ",
+    "itunes:artist:1507638187": "Chỉ có credit rời rạc, chưa xác minh hồ sơ",
+    "itunes:artist:1501417473": "Chỉ có credit rời rạc, chưa xác minh hồ sơ",
+    "itunes:artist:1680283201": "Chỉ có credit rời rạc, chưa xác minh hồ sơ",
+    "itunes:artist:1713418947": "Chỉ có credit rời rạc, chưa xác minh hồ sơ",
+    "itunes:artist:1849409750": "Chỉ có credit rời rạc, chưa xác minh hồ sơ"
+  },
+  "untrusted": {
+    "1506163082": "Phaos",
+    "1186535007": "Free",
+    "365904818": "Kellie",
+    "16983014": "RAF",
+    "1500658233": "DLow",
+    "1633425243": "SMO",
+    "1269696065": "Rica",
+    "325728961": "Dian",
+    "1290167709": "EMD",
+    "1446212511": "DP",
+    "985622220": "RAF",
+    "1591621033": "Kenji",
+    "278854257": "KN",
+    "4691493": "Billy",
+    "1457135459": "Mes",
+    "3221929": "Kick",
+    "1072682931": "LowKey",
+    "15031263": "Gizmo",
+    "1029401638": "Passed",
+    "196472826": "Mas",
+    "1475284572": "MaxWell",
+    "1529897188": "GTM",
+    "1588094323": "Slick",
+    "334093614": "THY"
+  },
+  "mixed": {
+    "1557279881": "Isaac",
+    "1766808845": "Captain",
+    "791122930": "Touliver",
+    "1534912579": "Young Milo",
+    "892943019": "Thai VG",
+    "1521344963": "RedT",
+    "1511516973": "Mỹ Anh",
+    "285004783": "Mr.A",
+    "1540084921": "Trần Mai Anh",
+    "1528476961": "RPT Duke",
+    "23583800": "Nguyên Lê",
+    "1510791261": "Thanh",
+    "1462974537": "Blacka",
+    "1292394032": "Arthur",
+    "1656951615": "Hoàng Anh",
+    "1492903072": "Xám",
+    "1690337533": "Cadmium",
+    "1710787699": "wAvy",
+    "1688370397": "Dacia",
+    "6841514147": "Queen B",
+    "1775826188": "YP",
+    "1585860416": "Lower",
+    "1462975739": "Orange",
+    "151975111": "Shiki",
+    "615126214": "ICD (rapper)",
+    "350724647": "Bằng Cường",
+    "1155193411": "KayC",
+    "1578486346": "TGSN",
+    "417512889": "Mr. T",
+    "1498741948": "Tùng",
+    "1584414969": "NVM",
+    "1502990062": "Ccmk",
+    "1508392724": "WOKEUP",
+    "1679576121": "Sona",
+    "1617839815": "Dlow",
+    "1679411199": "ZINDO",
+    "1580055579": "V#",
+    "490508780": "Winno",
+    "1531715157": "Color",
+    "1554234350": "Lona",
+    "1476348108": "Rica",
+    "1600514648": "Hazel",
+    "1380075272": "Mcee Blue",
+    "1453443107": "Thịnh Suy",
+    "1528325772": "Lâm Bảo Ngọc",
+    "1553454885": "Cậu Phát",
+    "1419913936": "Thanh Duy",
+    "1508265221": "Châu Bùi",
+    "1628610381": "Mỹ Mỹ",
+    "1507756096": "LyLy",
+    "1830193868": "Nguyễn Hùng (ca sĩ)",
+    "1300017488": "Osad",
+    "1623518544": "Rio",
+    "748440739": "Trọng Hiếu",
+    "1269863595": "Will (ca sĩ)",
+    "1480566315": "Đinh Hương",
+    "1453925048": "Emily (ca sĩ)",
+    "1504096407": "Pháo (rapper)",
+    "1638842052": "Mono (ca sĩ)",
+    "536186426": "Kaisoul",
+    "1479995671": "T.R.I",
+    "1622045662": "Tez",
+    "1564346547": "Gill",
+    "1469826635": "1nG",
+    "995135534": "Droppy"
+  },
+  "allow_albums": [
+    "itunes:album:1723834520",
+    "itunes:album:6819132185",
+    "itunes:album:1860553918",
+    "itunes:album:1804336251",
+    "itunes:album:1785494911",
+    "itunes:album:307510150",
+    "itunes:album:1790197305",
+    "itunes:album:1710017624",
+    "itunes:album:1598366288"
+  ],
+  "exclude_albums": [
+    "itunes:album:1801828658",
+    "itunes:album:6810362073",
+    "itunes:album:1760912597",
+    "itunes:album:1854415931",
+    "itunes:album:1835748008",
+    "itunes:album:1765996569",
+    "itunes:album:1874384522",
+    "itunes:album:1635499440",
+    "itunes:album:6805763742",
+    "itunes:album:1760426628"
+  ],
+  "display": {
+    "1546649458": "VSOUL",
+    "1512180672": "Mason Nguyễn",
+    "1617839815": "DLow",
+    "892943019": "Thái VG",
+    "433003033": "Nguyễn Văn Chung",
+    "1470596882": "buitruonglinh",
+    "1226369385": "prettyXIX"
+  },
+  "exclude_tracks": {
+    "itunes:song:6767715806": "Tên bản thu chỉ có dấu thời gian, chờ xác nhận"
+  }
+}
