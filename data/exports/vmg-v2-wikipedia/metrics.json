@@ -1,9 +1,9 @@
 {
-  "nodes": 1340,
+  "nodes": 1339,
   "relationships": 3488,
   "nodes_by_type": {
     "Competition": 10,
-    "Artist": 997,
+    "Artist": 996,
     "Collective": 82,
     "Album": 23,
     "Song": 177,
@@ -29,6 +29,6 @@
   "relationships_with_evidence": 3488,
   "isolated_nodes": 0,
   "weak_components": 4,
-  "largest_weak_component": 1333,
+  "largest_weak_component": 1332,
   "duplicate_external_id_occurrences": 0
 }

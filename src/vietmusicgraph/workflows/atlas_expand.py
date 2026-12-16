@@ -53,6 +53,8 @@ def expand(root, run, save=False):
     out = root / "data/runs" / run
     if save and out.exists():
         raise FileExistsError(out)
+    identity_path = root / "configs/atlas_identity_links.json"
+    identity_links = json.loads(identity_path.read_bytes())
     manifest = verify_run(parent)
     original = json.loads((parent / "preview.json").read_bytes())
     nodes = {n["id"]: dict(n, run_id=run) for n in original["nodes"]}
@@ -151,6 +153,7 @@ def expand(root, run, save=False):
     }
     page_names = Counter(base(p["title"]) for p in pages)
     old_keys = {plain(k) for k in by_name}
+    applied_identity_links = {}
     for p in pages:
         title = p["title"]
         pid = str(p["pageid"])
@@ -164,7 +167,19 @@ def expand(root, run, save=False):
         ):
             review.append([title, "Nhóm hoặc trang chuyển hướng", pid])
             continue
-        n = by_title.get(key(title))
+        identity = identity_links.get(pid)
+        if identity:
+            n = nodes.get(identity["artist_id"])
+            if not n or n["type"] != "Artist" or title != identity["wikipedia_title"]:
+                raise ValueError(f"Identity link no longer matches Wikipedia page {pid}")
+            aliases = n.get("aliases") or []
+            if isinstance(aliases, str):
+                aliases = aliases.split("|")
+            n["aliases"] = list(dict.fromkeys([*aliases, *identity["aliases"]]))
+            n["wiki_aliases"] = identity["aliases"]
+            applied_identity_links[pid] = identity
+        else:
+            n = by_title.get(key(title))
         same = by_name[base(title)]
         if not n and not same and plain(base(title)) in old_keys:
             review.append([title, "Gần tên hồ sơ cũ", pid])
@@ -453,6 +468,7 @@ def expand(root, run, save=False):
     audit = dict(
         old_unmatched=audit_old,
         review=review,
+        curated_identity_links=applied_identity_links,
         unresolved_credits=unresolved.most_common(),
         wiki_pages=len(pages),
         links=article_links.most_common(),
@@ -483,6 +499,7 @@ def expand(root, run, save=False):
                 "priority": PRIORITY,
                 "parent_hash": sha256(parent / "manifest.json"),
                 "workflow_hash": sha256(Path(__file__)),
+                "identity_links_sha256": sha256(identity_path),
             },
             sources=[manifest["id"], "vi.wikipedia.org", "itunes.apple.com"],
             code_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),

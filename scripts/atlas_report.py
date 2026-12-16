@@ -15,10 +15,11 @@ parser = ArgumentParser(description=__doc__)
 parser.add_argument(
     "--github", action="store_true", help="write the report with an attributed Wikipedia directory"
 )
+parser.add_argument("--run-id", default="vmg-v2-002")
 args = parser.parse_args()
 
-root = Path("data/runs/vmg-v2-001")
-results = Path("results/vmg-v2-001-network")
+root = Path("data/runs") / args.run_id
+results = Path("results") / f"{args.run_id}-network"
 manifest = verify_run(root)
 
 
@@ -190,6 +191,7 @@ for group in (audit, summary, receipt, stats, stats["relationships_by_status"]):
         if isinstance(v, int):
             data[k] = fmt(v)
 data.update(
+    run_id=escape(manifest["id"]),
     remote_nodes=fmt(receipt["nodes"]),
     remote_edges=fmt(receipt["edges"]),
     profile_count=fmt(nprofiles),

@@ -45,7 +45,14 @@ class AtlasExpansion(unittest.TestCase):
 
     def test_projection_drops_pending_records(self):
         nodes = [
-            dict(id="itunes:artist:1", name="A", type="Artist", itunes_artist_id="1"),
+            dict(
+                id="itunes:artist:1",
+                name="A",
+                type="Artist",
+                itunes_artist_id="1",
+                aliases=["B", "C"],
+                wiki_aliases=["B"],
+            ),
             dict(id="b", type="Song", name="B"),
         ]
         e = dict(
@@ -60,4 +67,5 @@ class AtlasExpansion(unittest.TestCase):
         )
         self.assertEqual(len(data["edges"]), 1)
         self.assertNotIn("itunes", str(data))
+        self.assertEqual(data["nodes"][0]["aliases"], ["B"])
         self.assertEqual(data["edges"][0]["source"], data["nodes"][0]["id"])

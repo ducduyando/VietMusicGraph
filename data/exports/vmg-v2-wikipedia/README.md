@@ -1,6 +1,6 @@
 # VietMusicGraph V2 · dữ liệu Wikipedia
 
-Bản xuất có 1.340 nút và 3.488 quan hệ có dẫn nguồn Wikipedia. Mỗi quan hệ ghi lại nguồn, căn cứ và trạng thái kiểm định. Đây là dữ liệu ứng viên cho nghiên cứu.
+Bản xuất có 1.339 nút và 3.488 quan hệ có dẫn nguồn Wikipedia. Mỗi quan hệ ghi lại nguồn, căn cứ và trạng thái kiểm định. Đây là dữ liệu ứng viên cho nghiên cứu.
 
 - [Nút](nodes.csv), [quan hệ](edges.csv) và [bản đồ thị JSON](preview.json)
 - [Thống kê](metrics.json) và [manifest kèm checksum](manifest.json)

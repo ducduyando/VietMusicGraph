@@ -50,5 +50,7 @@ def projection(preview):
             ]
             if n.get(k)
         }
+        if n.get("wiki_aliases"):
+            row["aliases"] = n["wiki_aliases"]
         nodes.append(dict(row, id=graph_id(n["id"]), source_urls=sorted(sources[n["id"]])))
     return dict(run_id=preview["run_id"], scope=preview["scope"], nodes=nodes, edges=edges)

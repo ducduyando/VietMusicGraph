@@ -1,25 +1,25 @@
 {
-  "id": "vmg-v2-001",
+  "id": "vmg-v2-002",
   "lifecycle": "wikipedia_export",
   "parent_snapshot": "vmg-v1.4-competition-006",
   "schema_version": "vmg-kg-2",
-  "created_at": "2026-12-16T04:57:24.665769+00:00",
+  "created_at": "2026-12-16T05:07:27.609904+00:00",
   "source_references": [
     "https://vi.wikipedia.org/",
     "https://en.wikipedia.org/"
   ],
   "configuration": {
-    "source_snapshot": "vmg-v2-001",
-    "source_sha256": "76f0eacd4bd9a0d02cdd161eae778fa04229071469ceaaa27374bdcbcbe08a9d",
+    "source_snapshot": "vmg-v2-002",
+    "source_sha256": "99f163a559015f534015ce9c914610fd24032df575744964db0015f92e0b01a8",
     "scope": "wikipedia_only"
   },
-  "code_commit": "62a8c315858e468555d10be65e5c6abd89b7bca7",
+  "code_commit": "5dc3cef83845174b21e1d36b9f818cb85e4a14c7",
   "record_counts": {
-    "nodes": 1340,
+    "nodes": 1339,
     "relationships": 3488,
     "nodes_by_type": {
       "Competition": 10,
-      "Artist": 997,
+      "Artist": 996,
       "Collective": 82,
       "Album": 23,
       "Song": 177,
@@ -45,14 +45,14 @@
     "relationships_with_evidence": 3488,
     "isolated_nodes": 0,
     "weak_components": 4,
-    "largest_weak_component": 1333,
+    "largest_weak_component": 1332,
     "duplicate_external_id_occurrences": 0
   },
   "checksums": {
-    "preview.json": "a326a2a3c59ffbddac5cf856a611486961a7dbafbd98902d417fd1aca8442d28",
-    "nodes.csv": "9e45f297bd3da9a2d7334b4ce46845f431b97e79444658694cd43881e2f0b600",
-    "edges.csv": "b6d371f5714e863c546da3c5c131601cca4ba9929c6696538c21735d7021b496",
-    "metrics.json": "3758bab3424347b0fc4363f0aed4ae9d4a0225afca0ed9824a753fdd68229bad"
+    "preview.json": "5362c9951f95027a24a4e78d28abe70e703115220629ab82d57b02846fc38a84",
+    "nodes.csv": "eb4adaa4d65ee45c4f6df346e6e86f577503d0e88a7a1c711b3dc1aa14422641",
+    "edges.csv": "121be605a69220d1fc89b60152f164d2edb306ea240980530978d7292dd48655",
+    "metrics.json": "a4853038a67a4b08572b26d4736e63b71cc8885f5c26c0af5d910bc98203a6a2"
   },
   "validation_status": "schema_valid_candidate_preview",
   "source_rights_status": "CC-BY-SA_attribution_required"

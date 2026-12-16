@@ -30,11 +30,11 @@ section{padding:36px 0;border-bottom:1px solid #cad4dd}h2{font-size:clamp(28px,4
 <p>Tám hồ sơ có PageRank cao nhất được xếp theo mạng credit. Chỉ số trung gian phản ánh vị trí trên đường đi ngắn giữa các nghệ sĩ. Kết quả phụ thuộc vào độ phủ của danh mục và những bản thu tập thể.</p>@@top@@
 <small>Phân tích lại ở hai chế độ strict và working, gồm PageRank, betweenness và cộng đồng Louvain. Chạy 5 lần mô phỏng cho mỗi mô hình đối chứng để kiểm tra sơ bộ. Không dùng các mô phỏng này để kết luận ý nghĩa thống kê.</small></section>
 <section><h2>Dữ liệu nằm ở đâu?</h2><p><strong>Atlas trên máy</strong> ghép @@total@@ nút và @@n_edges@@ quan hệ trong bản xem trước riêng. Khi mất kết nối Aura, web có thể dùng dữ liệu cục bộ.</p>
-<p><strong>Neo4j Aura</strong> đã đọc lại @@remote_nodes@@ nút và @@remote_edges@@ quan hệ Wikipedia thuộc bản V2. Hãy lọc theo <code>run_id = 'vmg-v2-001'</code> để tách khỏi V1.4. Phần danh mục iTunes đang chờ xác nhận quyền lưu trữ lâu dài nên chỉ dùng tại máy.</p>
+<p><strong>Neo4j Aura</strong> đã đọc lại @@remote_nodes@@ nút và @@remote_edges@@ quan hệ Wikipedia thuộc bản V2. Hãy lọc theo <code>run_id = '@@run_id@@'</code> để tách khỏi V1.4. Phần danh mục iTunes đang chờ xác nhận quyền lưu trữ lâu dài nên chỉ dùng tại máy.</p>
 <p>Thông tin Wikipedia được chuyển thành các trường dữ liệu, kèm liên kết phiên bản để xem lịch sử tác giả theo <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a>. Dữ liệu Apple dùng để tra cứu riêng. Chưa phát hành bộ dữ liệu ra ngoài.</p>
 <small>Mã kiểm tra Aura rút gọn · @@hash_short@@</small></section>
 <section class="find"><h2>Tra cứu hồ sơ</h2><p>@@directory_note@@</p><label for="search">Tìm theo tên, có hoặc không dấu</label><br><input id="search" type="search" placeholder="Ví dụ: Bui Anh Tuan"><span id="count" aria-live="polite"></span>@@allrows@@</section>
-</main><footer>VietMusicGraph · vmg-v2-001 <a href="http://127.0.0.1:8001/">Mở Atlas</a><a href="#">Về đầu trang</a></footer>
+</main><footer>VietMusicGraph · @@run_id@@ <a href="http://127.0.0.1:8001/">Mở Atlas</a><a href="#">Về đầu trang</a></footer>
 <script>
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\$/g,'s').trim();
 const rows=[...document.querySelectorAll('.find tbody tr')].map(r=>[r,norm(r.cells[0].textContent)]);

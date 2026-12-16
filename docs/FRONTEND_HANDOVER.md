@@ -54,13 +54,13 @@ Kết quả kiểm tra và screenshot lưu trong `results/application/` của wo
 
 ### Atlas V2 private preview
 
-The local launcher `tmp/start-atlas.sh` selects `data/runs/vmg-v2-001` and
-`results/vmg-v2-001-network`. The original launcher is retained as
+The local launcher `tmp/start-atlas.sh` selects `data/runs/vmg-v2-002` and
+`results/vmg-v2-002-network`. The original launcher is retained as
 `tmp/start-atlas-v1.4.sh`. Use one at a time on port 8001. The local report
 at `/bao-cao-v2` is also available as `results/VietMusicGraph-V2.html`.
 Its search works offline. Artist and graph links require the local app.
 
-Use `python -m vietmusicgraph.cli expand-atlas --run-id vmg-v2-002` for a
+Use `python -m vietmusicgraph.cli expand-atlas --run-id vmg-v2-003` for a
 dry run with the existing local V2 cache. Add `--save` to freeze a new private
 preview. Recompute network analysis against the new manifest and a new
 output directory before switching the app. The 5 null replicates in
@@ -69,11 +69,11 @@ same parent snapshot, `python -m vietmusicgraph.ingestion.adapters.atlas_sources
 collects live inputs. The upstream catalogs can change between runs.
 
 Only the attributed Wikipedia projection is imported by
-`python -m scripts.import_atlas_wiki data/runs/vmg-v2-001 --env ../../../.env`.
+`python -m scripts.import_atlas_wiki data/runs/vmg-v2-002 --env ../../../.env`.
 Keep `VMG_APP_NEO4J_WIKI_ONLY=1` with this receipt. The app overlays the local
 catalog on live Wikipedia assertions using scoped edge IDs. Do not redistribute
-the private preview, source cache or report. Run `python -m scripts.atlas_report`
-to rebuild the V2-001 report after confirming the snapshot and analytics hashes.
+the private preview or source cache. Run `python -m scripts.atlas_report`
+to rebuild the V2-002 report after confirming the snapshot and analytics hashes.
 
 ### GitHub checkout
 
@@ -83,7 +83,7 @@ to serve it on a fresh checkout. The app serves the [GitHub report](VietMusicGra
 at `/bao-cao-v2` when the local full report is unavailable. Download the HTML
 file from GitHub and open it in a browser to use its interactive directory.
 
-From the local full run, `python -m scripts.export_atlas_wikipedia data/runs/vmg-v2-001 data/exports/vmg-v2-wikipedia`
+From the local full run, `python -m scripts.export_atlas_wikipedia data/runs/vmg-v2-002 data/exports/vmg-v2-wikipedia`
 creates the attributed dataset in an empty export directory.
 `python -m scripts.atlas_report --github` writes the GitHub report using
 the measured V2 statistics and a directory limited to artists with Wikipedia sources.
