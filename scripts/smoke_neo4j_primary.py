@@ -17,13 +17,19 @@ def run(url, receipt):
         page.on("pageerror", lambda error: errors.append(str(error)))
         expect.set_options(timeout=45000)
         page.goto(url)
+        defaults = page.request.get(f"{url}/api/v1/graph/defaults").json()
+        params = {"snapshot": "neo4j_primary"}
+        if defaults["snapshot"] != params["snapshot"]:
+            page.locator("#scope-control summary").click()
+            page.locator("#scope-form select[name=snapshot]").select_option(params["snapshot"])
+            page.locator("#scope-form button[type=submit]").click()
         expect(page.locator("#scope-label")).to_have_text("Neo4j cục bộ")
         expect(page.locator(".spotlight .sleeves a").first).to_be_visible()
-        statistics = page.request.get(f"{url}/api/v1/graph/statistics").json()
+        statistics = page.request.get(f"{url}/api/v1/graph/statistics", params=params).json()
         assert statistics["snapshot"] == "neo4j_primary"
         assert statistics["snapshot_id"] == scoped["scope"]
         assert (statistics["nodes"], statistics["relationships"]) == (expected["nodes"], expected["edges"])
-        assert page.request.get(f"{url}/api/v1/graph/nodes/unknown").status == 404
+        assert page.request.get(f"{url}/api/v1/graph/nodes/unknown", params=params).status == 404
         page.locator("#search-open").click()
         page.locator("#search-field").fill("Negav")
         expect(page.get_by_role("button", name="Negav", exact=False).last).to_be_visible()
@@ -32,13 +38,13 @@ def run(url, receipt):
         expect(page.locator(".graph-frame canvas").first).to_be_visible()
         page.locator('[data-tab="graph"]').click()
         expect(page.locator("#sky canvas").first).to_be_visible()
-        artist = page.request.get(f"{url}/api/v1/artists", params={"q": "Negav", "limit": 1}).json()[0]
+        artist = page.request.get(f"{url}/api/v1/artists", params={**params, "q": "Negav", "limit": 1}).json()[0]
         page.evaluate("(id) => {location.hash = '#graph/' + id;}", quote(artist["id"], safe=""))
         expect(page.locator(".graph-note").first).to_contain_text("Neo4j cục bộ")
         page.locator('[data-tab="atlas"]').click()
         expect(page.locator("#ranks .rank-row").first).to_be_visible()
         page.locator('[data-tab="ask"]').click()
-        examples = page.request.get(f"{url}/api/v1/chat/examples").json()
+        examples = page.request.get(f"{url}/api/v1/chat/examples", params=params).json()
         question = next(item for item in examples if item.startswith("Đường đi "))
         page.locator("#question").fill(question)
         with page.expect_response(lambda response: "/chat/query" in response.url, timeout=150000) as answer:
@@ -52,7 +58,7 @@ def run(url, receipt):
         endpoints = result["paths"][0]["entity_ids"]
         path = page.request.get(
             f"{url}/api/v1/graph/path",
-            params={"source": endpoints[0], "target": endpoints[-1], "max_hops": 6},
+            params={**params, "source": endpoints[0], "target": endpoints[-1], "max_hops": 6},
         ).json()
         assert path["found"] and path["hops"] >= 2 and path["data_source"] == "neo4j"
         page.get_by_role("button", name="Xem căn cứ").click()

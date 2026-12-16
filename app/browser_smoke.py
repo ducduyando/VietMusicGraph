@@ -10,6 +10,8 @@ from playwright.sync_api import expect, sync_playwright
 
 
 def select_expanded(page):
+    if page.locator("#scope-form select[name=snapshot]").input_value() == "expanded_research":
+        return
     page.locator("#scope-control summary").click()
     page.locator("#scope-form select[name=snapshot]").select_option("expanded_research")
     expect(page.locator("#scope-form select[name=projection]")).to_have_value("music_credit")
@@ -55,16 +57,21 @@ def smoke(url, output, channel=None, research=False):
         health = page.request.get(f"{url}/api/v1/health")
         assert health.ok and health.json()["read_only"]
         assert health.json()["snapshots"]["knowledge_graph"] == health.json()["official_snapshot_id"]
-        overview = page.request.get(f"{url}/api/v1/graph/statistics").json()
-        assert (overview["nodes"], overview["semantic_relationships"]) == (5771, 5424)
         expect(page.locator(".spotlight .sleeves a").first).to_be_visible()
-        expect(page.locator("#scope-label")).to_have_text("Knowledge Graph")
         snapshot = "knowledge_graph"
         if research:
             snapshot = "expanded_research"
             select_expanded(page)
             overview = page.request.get(f"{url}/api/v1/graph/statistics", params={"snapshot": snapshot}).json()
             assert (overview["nodes"], overview["semantic_relationships"]) == (36797, 54191)
+        else:
+            if page.locator("#scope-form select[name=snapshot]").input_value() != snapshot:
+                page.locator("#scope-control summary").click()
+                page.locator("#scope-form select[name=snapshot]").select_option(snapshot)
+                page.locator("#scope-form button[type=submit]").click()
+            expect(page.locator("#scope-label")).to_have_text("Knowledge Graph")
+            overview = page.request.get(f"{url}/api/v1/graph/statistics", params={"snapshot": snapshot}).json()
+            assert (overview["nodes"], overview["semantic_relationships"]) == (5771, 5424)
         page.locator(".spotlight img").last.scroll_into_view_if_needed(timeout=5000)
         page.wait_for_function(
             "Array.from(document.querySelectorAll('img[data-portrait]')).every(image => image.complete)",

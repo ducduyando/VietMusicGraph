@@ -12,9 +12,9 @@ $env:VMG_APP_DATA_ROOT = 'E:/VietMusicGraph'
 .\app\start.ps1 -Port 8051 -ExpandedAtlas 'E:/VietMusicGraph/results/atlas-handover-b357b6c/vmg-v2-002' -Neo4jReceipt 'reports/neo4j_local/readback.json'
 ```
 
-Open [Neo4j-backed demo](http://127.0.0.1:8051/). In this launch configuration, the page and API default to the local Neo4j namespace. The full merged snapshot is still selectable as a separate in-memory research mode. A missing or mismatched database namespace returns an error in Neo4j mode. The launcher binds to loopback and disables request logging for the local research environment.
+Open the [local demo](http://127.0.0.1:8051/). With `-ExpandedAtlas`, the page and API default to the full merged snapshot in memory. To query the licensed Neo4j namespace, select **Neo4j cục bộ** in the scope menu or pass `snapshot=neo4j_primary` to the API. A missing or mismatched database namespace returns an error in Neo4j mode. The launcher binds to loopback and disables request logging for the local research environment.
 
-For the Atlas Luna chatbot, configure `VMG_APP_9ROUTER_BASE_URL=http://127.0.0.1:20128/v1`, `VMG_APP_9ROUTER_MODEL=cx/gpt-6-luna` and the local gateway API key outside Git. When Neo4j is primary, 9Router handles only the licensed Neo4j graph and receives no retrieval context from the local corpus. The expanded in-memory graph uses the local model. The chat identifies Luna only after a verified Luna response. If the provider rejects the request, the pinned local Qwen model can answer from the same graph.
+For the Atlas Luna chatbot, configure `VMG_APP_9ROUTER_BASE_URL=http://127.0.0.1:20128/v1`, `VMG_APP_9ROUTER_MODEL=cx/gpt-6-luna` and the local gateway API key outside Git. In the combined demo, 9Router handles only the licensed Neo4j graph and receives no retrieval context from the local corpus. The expanded in-memory graph uses the local model. The chat identifies Luna only after a verified Luna response. If the provider rejects the request, the pinned local Qwen model can answer from the same graph.
 
 ## Import and verify
 

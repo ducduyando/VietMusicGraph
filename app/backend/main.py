@@ -46,7 +46,9 @@ from .views import (
 Snapshot = Literal[
     "G0", "G2", "G2_IMPROVED", "G2_TOPIC", "knowledge_graph", "expanded_research", "neo4j_primary"
 ]
-DEFAULT_SNAPSHOT = neo4j_primary.NAME if neo4j_primary.enabled() else "knowledge_graph"
+DEFAULT_SNAPSHOT = (
+    expanded.NAME if expanded.enabled() else neo4j_primary.NAME if neo4j_primary.enabled() else "knowledge_graph"
+)
 Policy = Literal["strict", "working"]
 Projection = Literal[
     "music_credit",
@@ -337,8 +339,9 @@ def health():
 @router.get("/graph/defaults")
 def graph_defaults():
     return {
-        "snapshot": neo4j_primary.NAME if neo4j_primary.enabled() else "knowledge_graph",
+        "snapshot": DEFAULT_SNAPSHOT,
         "expanded_research_enabled": expanded.enabled(),
+        "neo4j_primary_enabled": neo4j_primary.enabled(),
     }
 
 

@@ -814,10 +814,18 @@ async function scopeOptions(){
   }
 }
 sf.elements.snapshot.onchange=scopeOptions;sf.elements.policy.onchange=scopeOptions;
-sf.onsubmit=e=>{
+sf.onsubmit=async e=>{
   e.preventDefault();
   const previous=scope.snapshot;
-  const fields=new FormData(sf);for(const key of Object.keys(scope))scope[key]=fields.get(key);
+  const fields=new FormData(sf);
+  if(fields.get("snapshot")==="neo4j_primary"){
+    const apply=sf.querySelector("button[type=submit]");
+    apply.disabled=true;
+    try{await loadNeo4jFeatured();}
+    catch(cause){sf.elements.snapshot.value=previous;error(main,cause,initialize);return;}
+    finally{apply.disabled=false;}
+  }
+  for(const key of Object.keys(scope))scope[key]=fields.get(key);
   if(["expanded_research","neo4j_primary"].includes(scope.snapshot))scope.projection="music_credit";
   get("#scope-label").textContent=snapshotLabels[scope.snapshot];
   get("#policy-label").textContent=scope.policy==="working"?"Working":"Strict";
@@ -838,34 +846,39 @@ document.addEventListener("load",event=>{
     if(event.target.previousElementSibling)event.target.previousElementSibling.hidden=true;
   }
 },true);
-async function initialize(){
-  try {
-  const result=await api("graph/defaults");
-  if(result.expanded_research_enabled){
-    sf.elements.snapshot.add(new Option(snapshotLabels.expanded_research,"expanded_research"));
-  }
-  if(result.snapshot==="neo4j_primary"){
-    sf.elements.snapshot.add(new Option(snapshotLabels.neo4j_primary,"neo4j_primary"));
-    scope.snapshot=sf.elements.snapshot.value="neo4j_primary";
-    get("#scope-label").textContent=snapshotLabels.neo4j_primary;
+async function loadNeo4jFeatured(){
+    if(neo4jFeatured.length)return;
     const matches=await Promise.all(featuredArtists.map(async artist=>{
-      const rows=await api("artists",{q:artist.name,limit:4});
+      const rows=await api("artists",{snapshot:"neo4j_primary",q:artist.name,limit:4});
       const match=rows.find(item=>fold(item.name)===fold(artist.name));
       return match?{...artist,...match}:null;
     }));
     neo4jFeatured=matches.filter(Boolean);
     neo4jArtist=neo4jFeatured[0];
     if(!neo4jArtist){
-      const ranking=await api("analytics/rankings",{limit:1});
+      const ranking=await api("analytics/rankings",{snapshot:"neo4j_primary",projection:"music_credit",limit:1});
       if(ranking.artists[0]){
         neo4jArtist={...ranking.artists[0],type:"Artist",color:sleeveColors[0]};
         neo4jFeatured=[neo4jArtist];
       }
     }
-    lastArtist=neo4jArtist?.id;
-  }
+}
+async function initialize(){
+  try {
+    const result=await api("graph/defaults");
+    for(const [name, enabled] of [["expanded_research",result.expanded_research_enabled],["neo4j_primary",result.neo4j_primary_enabled]]){
+      if(enabled&&!sf.elements.snapshot.querySelector(`[value="${name}"]`)){
+        sf.elements.snapshot.add(new Option(snapshotLabels[name],name));
+      }
+    }
+    scope.snapshot=sf.elements.snapshot.value=result.snapshot;
+    get("#scope-label").textContent=snapshotLabels[scope.snapshot];
+    if(scope.snapshot==="neo4j_primary"){
+      await loadNeo4jFeatured();
+      lastArtist=neo4jArtist?.id;
+    }
   }catch(e){
-    if(scope.snapshot==="neo4j_primary"){error(main,e,initialize);return;}
+    error(main,e,initialize);return;
   }
   void scopeOptions();
   render();
