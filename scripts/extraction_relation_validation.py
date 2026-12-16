@@ -118,13 +118,81 @@ def supported_training_pairs(path, windows, development_docs):
             yield features(text, creator, beneficiary), f"{direction}_WROTE_EXCLUSIVELY_FOR"
 
 
+class FocalPairModel:
+    """Fit a weighted softmax with optional model-mined negative pairs."""
+
+    def __init__(self, gamma):
+        self.gamma = gamma
+
+    def fit(self, x, y, hard_negatives):
+        import numpy as np
+        import torch
+
+        torch.manual_seed(20261216)
+        torch.set_num_threads(3)
+        self.vectorizer = DictVectorizer()
+        matrix = self.vectorizer.fit_transform(x)
+        self.classes_, targets = np.unique(y, return_inverse=True)
+        negative_class = self.classes_.tolist().index(NO)
+        positives = np.flatnonzero(targets != negative_class)
+        negatives = np.flatnonzero(targets == negative_class)
+        class_counts = np.bincount(targets)
+        weights = torch.tensor((class_counts.max() / class_counts) ** 0.4, dtype=torch.float32)
+        self.classifier = torch.nn.Linear(matrix.shape[1], len(self.classes_))
+        optimizer = torch.optim.AdamW(self.classifier.parameters(), lr=0.002)
+        random = np.random.default_rng(20261216)
+        for epoch in range(12):
+            indices = np.arange(len(y))
+            if hard_negatives and epoch >= 2:
+                negative_scores = self._predict(matrix[negatives])[:, negative_class]
+                hardest = negatives[np.argsort(negative_scores, kind="stable")[: 4 * len(positives)]]
+                others = np.setdiff1d(negatives, hardest)
+                random_negatives = random.choice(
+                    others, size=min(len(others), 4 * len(positives)), replace=False
+                )
+                indices = np.concatenate((positives, hardest, random_negatives))
+            for batch in np.array_split(random.permutation(indices), max(1, len(indices) // 64)):
+                data = torch.tensor(matrix[batch].toarray(), dtype=torch.float32)
+                expected = torch.tensor(targets[batch], dtype=torch.long)
+                logits = self.classifier(data)
+                ce = torch.nn.functional.cross_entropy(logits, expected, reduction="none")
+                loss = (weights[expected] * (1 - (-ce).exp()).pow(self.gamma) * ce).mean()
+                optimizer.zero_grad(set_to_none=True)
+                loss.backward()
+                optimizer.step()
+        return self
+
+    def _predict(self, matrix):
+        import numpy as np
+        import torch
+
+        with torch.inference_mode():
+            return np.concatenate(
+                [
+                    self.classifier(torch.tensor(matrix[start : start + 128].toarray(), dtype=torch.float32))
+                    .softmax(dim=-1)
+                    .numpy()
+                    for start in range(0, matrix.shape[0], 128)
+                ]
+            )
+
+    def predict_proba(self, rows):
+        return self._predict(self.vectorizer.transform(rows))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parent", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--exclusive-development", type=Path)
     parser.add_argument("--two-stage", action="store_true")
+    parser.add_argument("--loss", choices=("logistic", "weighted", "focal"), default="logistic")
+    parser.add_argument("--hard-negatives", action="store_true")
     args = parser.parse_args()
+    if args.two_stage and args.loss != "logistic":
+        parser.error("--two-stage requires logistic loss")
+    if args.hard_negatives and args.loss == "logistic":
+        parser.error("--hard-negatives requires weighted or focal loss")
     args.output.mkdir(parents=True, exist_ok=False)
     schema = yaml.safe_load(Path("configs/graph_schema.yaml").read_text(encoding="utf8"))
     windows = load_windows()
@@ -148,7 +216,9 @@ def main():
         DictVectorizer(), LogisticRegression(max_iter=500, random_state=20261216, class_weight="balanced")
     )
     detector = None
-    if args.two_stage:
+    if args.loss != "logistic":
+        model = FocalPairModel(gamma=2 if args.loss == "focal" else 0).fit(x, y, args.hard_negatives)
+    elif args.two_stage:
         detector = make_pipeline(
             DictVectorizer(), LogisticRegression(max_iter=500, random_state=20261216, class_weight="balanced")
         )
@@ -185,6 +255,8 @@ def main():
             "training_pairs": dict(Counter(y)),
             "test_scored": False,
             "two_stage": args.two_stage,
+            "loss": args.loss,
+            "hard_negatives": args.hard_negatives,
             "exclusive_development_sha256": sha256(args.exclusive_development)
             if args.exclusive_development
             else None,

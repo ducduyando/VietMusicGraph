@@ -1,0 +1,13 @@
+{
+  "seed": 20261216,
+  "model": "FacebookAI/xlm-roberta-base",
+  "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+  "device": "cpu",
+  "epoch_completed": 3,
+  "selection": "xlmr_span_epoch1_0.5",
+  "trainable_encoder_parameters": 7087872,
+  "span_checkpoint_sha256": "a0f33a23ebd6c5dc016d7101c20a611bccc367eebc14ec248265f89a0b782d0a",
+  "parent_selection_sha256": "45aa2a6753200318225cf4560be527e32b648ddf1e5b46f89cd4f4e86f2efba6",
+  "runner_sha256": "27e45d47687627744acca3b4e5f641a385c2b6a62dcc4a560090706e81ad8049",
+  "test_scored": false
+}

@@ -78,3 +78,13 @@ Checkpoints and cached source/annotation inputs are local. Aggregate scores are 
 - Research split protocol for the next evaluation: hold out whole source documents and exclude duplicates and near-duplicate accounts of the same source event. Record spans, identities, directed relations and evidence, covering all four relation groups plus valid negative pairs. Keep annotation and adjudication separate from candidate-model predictions. Select on development and validation, pin code, model, config and annotation hashes, then score the new test once.
 
 The follow-up XLM-R run tokenized complete passages using native offset mappings. With the unweighted head it again matched iter06 in additive mode. The frozen encoder experiments provide no evidence of improvement on validation, and the encoder itself was not fine-tuned.
+
+## New-source benchmark and XLM-R fine-tuning
+
+Resumed from commit `105f258` on `research/extraction-continued`, using the local Artist/Song span checkpoint and prior source lock. The public metadata queue contains 20 leads; 18 bodies were retrieved into the private research cache, including one Vietnamese Wikipedia article. Two Wikipedia leads failed retrieval. The staging script indexes five-gram overlap against the historical windows and keeps event review pending. For example, the KIM roster article shares 14 five-grams with a historical window and needs review for repeat roster facts. Source groups are search strata and carry no gold labels. The queue is not yet a locked independent test.
+
+Fine-tuned the last XLM-R encoder block plus a BIO head on the 100 development passages. Training loss fell from 1.0322 to 0.8893 across three epochs. The additives tied the span-only arm on validation at NER 80.21%, EL 90.17%, and exact-span RE 90.91%, with 246 of 343 unseen Artist/Song mentions recovered at exact spans. The joint validation score does not justify adding this fine-tuned block. A continuation from its validation checkpoint is evaluating a lower outside-tag weight.
+
+Compared weighted cross-entropy and focal loss (gamma 2) for directed schema-filtered pairs. Both focused on model-mined hard negatives after two warm-up epochs. Both replacements had exact-span F1 of 0% on predicted and oracle endpoints at every tested threshold. Both additive arms tied iter06 at 90.91%. The fit used the original three supplemental exclusive-writing pairs, and coverage is still sparse. No new test score was generated.
+
+Private caches and model checkpoints were kept off Git. The aggregate results and source URL queue are in `reports/research_execution/extraction_generalization/20261216_followup/`.
