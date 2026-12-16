@@ -30,5 +30,7 @@ def _apple_music_image(artist_id, _hour):
         return None
     image_url = urlsplit(photo["content"])
     if image_url.scheme == "https" and (image_url.hostname or "").endswith(".mzstatic.com"):
+        if "/image/thumb/" in image_url.path and image_url.path.endswith("/1200x630cw.png"):
+            return photo["content"].rsplit("/", 1)[0] + "/800x800bb.jpg"
         return photo["content"]
     return None

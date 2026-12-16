@@ -9,16 +9,18 @@ Start the existing local container if needed. Set `NEO4J_USERNAME` and `NEO4J_PA
 ```powershell
 docker start vietmusicgraph-neo4j
 $env:VMG_APP_DATA_ROOT = 'E:/VietMusicGraph'
-.\app\start.ps1 -Port 8050 -ExpandedAtlas 'E:/VietMusicGraph/results/atlas-handover-b357b6c/vmg-v2-002' -Neo4jReceipt 'reports/neo4j_local/readback.json'
+.\app\start.ps1 -Port 8051 -ExpandedAtlas 'E:/VietMusicGraph/results/atlas-handover-b357b6c/vmg-v2-002' -Neo4jReceipt 'reports/neo4j_local/readback.json'
 ```
 
-Open [Neo4j-backed demo](http://127.0.0.1:8050/). In this launch configuration, the page and API default to the local Neo4j namespace. The full merged snapshot is still selectable as a separate in-memory research mode. A missing or mismatched database namespace returns an error in Neo4j mode. The launcher binds to loopback and disables request logging for the local research environment.
+Open [Neo4j-backed demo](http://127.0.0.1:8051/). In this launch configuration, the page and API default to the local Neo4j namespace. The full merged snapshot is still selectable as a separate in-memory research mode. A missing or mismatched database namespace returns an error in Neo4j mode. The launcher binds to loopback and disables request logging for the local research environment.
+
+For the Atlas Luna chatbot, configure `VMG_APP_9ROUTER_BASE_URL=http://127.0.0.1:20128/v1`, `VMG_APP_9ROUTER_MODEL=cx/gpt-6-luna` and the local gateway API key outside Git. When Neo4j is primary, 9Router handles only the licensed Neo4j graph and receives no retrieval context from the local corpus. The expanded in-memory graph uses the local model. The chat identifies Luna only after a verified Luna response. If the provider rejects the request, the pinned local Qwen model can answer from the same graph.
 
 ## Import and verify
 
 ```powershell
 .venv/Scripts/python.exe scripts/import_expanded_neo4j_subset.py --baseline E:/VietMusicGraph/results/G3-semantic-corrected --atlas E:/VietMusicGraph/results/atlas-handover-b357b6c/vmg-v2-002 --experiment reports/integration/atlas_credit_correction/experiment_manifest.json --policy configs/source_rights.yaml --output results/neo4j-primary-reimport
-.venv/Scripts/python.exe scripts/smoke_neo4j_primary.py --receipt reports/neo4j_local/readback.json --output results/neo4j-primary-smoke.json
+.venv/Scripts/python.exe scripts/smoke_neo4j_primary.py --url http://127.0.0.1:8051 --receipt reports/neo4j_local/readback.json --output results/neo4j-primary-smoke.json
 ```
 
 The importer writes up to 500 records per UNWIND command inside an atomic transaction. It creates scoped node, receipt and relationship constraints and a scoped node kind index. An independent read transaction verifies every row and a two-hop path before the namespace receipt is published. Use the exact namespace in the receipt for [independent Cypher queries](../queries/cypher/knowledge_graph_subset_readback.cypher).

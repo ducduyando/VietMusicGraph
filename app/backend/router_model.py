@@ -9,7 +9,7 @@ import requests
 
 
 class RouterModel:
-    def __init__(self, base_url, model, key):
+    def __init__(self, base_url, model, key, *, loopback_only=False):
         url = urlsplit(base_url)
         loopback = url.hostname in {"localhost", "127.0.0.1", "::1"}
         if (
@@ -18,6 +18,7 @@ class RouterModel:
             or url.password is not None
             or url.query
             or url.fragment
+            or (loopback_only and not loopback)
             or not (url.scheme == "https" or (url.scheme == "http" and loopback))
         ):
             raise ValueError("Use an HTTPS 9Router URL or a local HTTP URL")
@@ -26,12 +27,12 @@ class RouterModel:
         self.headers = {"Authorization": f"Bearer {key}"} if key else {}
 
     @classmethod
-    def from_environment(cls):
+    def from_environment(cls, *, loopback_only=False):
         model = os.getenv("VMG_APP_9ROUTER_MODEL", "").strip()
         if not model:
             return None
         base_url = os.getenv("VMG_APP_9ROUTER_BASE_URL", "http://127.0.0.1:20128/v1").strip()
-        return cls(base_url, model, os.getenv("VMG_APP_9ROUTER_API_KEY", "").strip())
+        return cls(base_url, model, os.getenv("VMG_APP_9ROUTER_API_KEY", "").strip(), loopback_only=loopback_only)
 
     def generate(self, prompt, schema):
         started = perf_counter()

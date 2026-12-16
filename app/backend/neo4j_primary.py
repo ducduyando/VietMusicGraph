@@ -118,7 +118,7 @@ def _preview():
         }
         for e in edges
     ]
-    return {"run_id": scope, "nodes": graph_nodes, "edges": graph_edges}
+    return {"run_id": scope, "nodes": graph_nodes, "edges": graph_edges, "complete": complete}
 
 
 def preview():

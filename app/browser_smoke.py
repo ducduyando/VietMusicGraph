@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -14,7 +15,7 @@ def select_expanded(page):
     expect(page.locator("#scope-form select[name=projection]")).to_have_value("music_credit")
     page.locator("#scope-form button[type=submit]").click()
     expect(page.locator("#scope-label")).to_contain_text("Đồ thị mở rộng")
-    expect(page.locator("#graph-overview strong").first).to_have_text(re.compile(r"36[.,]?797"))
+    expect(page.locator(".spotlight .sleeves a").first).to_be_visible()
 
 
 def smoke(url, output, channel=None, research=False):
@@ -56,7 +57,7 @@ def smoke(url, output, channel=None, research=False):
         assert health.json()["snapshots"]["knowledge_graph"] == health.json()["official_snapshot_id"]
         overview = page.request.get(f"{url}/api/v1/graph/statistics").json()
         assert (overview["nodes"], overview["semantic_relationships"]) == (5771, 5424)
-        expect(page.locator("#graph-overview strong").first).to_have_text(re.compile(r"5[.,]?771"))
+        expect(page.locator(".spotlight .sleeves a").first).to_be_visible()
         expect(page.locator("#scope-label")).to_have_text("Knowledge Graph")
         snapshot = "knowledge_graph"
         if research:
@@ -64,7 +65,7 @@ def smoke(url, output, channel=None, research=False):
             select_expanded(page)
             overview = page.request.get(f"{url}/api/v1/graph/statistics", params={"snapshot": snapshot}).json()
             assert (overview["nodes"], overview["semantic_relationships"]) == (36797, 54191)
-        page.locator("#portrait-shelf img").last.scroll_into_view_if_needed(timeout=5000)
+        page.locator(".spotlight img").last.scroll_into_view_if_needed(timeout=5000)
         page.wait_for_function(
             "Array.from(document.querySelectorAll('img[data-portrait]')).every(image => image.complete)",
             timeout=15000,
@@ -78,11 +79,16 @@ def smoke(url, output, channel=None, research=False):
         expect(page.get_by_role("button", name=re.compile("tlinh", re.I)).last).to_be_visible()
         page.locator("#search-dialog button[type=submit]").click()
 
-        page.get_by_role("link", name=re.compile("Khám phá tlinh")).click()
+        page.locator(".spotlight a").filter(has_text="tlinh").first.click()
         expect(page.get_by_role("heading", level=1)).to_have_text(re.compile("tlinh", re.I))
         expect(page.locator(".graph-frame canvas").first).to_be_visible()
 
         page.locator('[data-tab="graph"]').click()
+        expect(page.locator("#sky canvas").first).to_be_visible()
+        artist = page.request.get(
+            f"{url}/api/v1/artists", params={"q": "tlinh", "snapshot": snapshot, "limit": 1}
+        ).json()[0]
+        page.evaluate("(id) => {location.hash = '#graph/' + id;}", quote(artist["id"], safe=""))
         expect(page.get_by_role("heading", name="Bằng chứng")).to_be_visible()
         page.locator(".graph-access summary").first.click()
         page.locator('.graph-access [data-kind="node"]').first.click()
@@ -105,9 +111,12 @@ def smoke(url, output, channel=None, research=False):
         expect(page.locator("#community-focus canvas").first).to_be_visible()
         page.locator('[data-tab="ask"]').click()
         expect(page.get_by_role("heading", level=1)).to_be_visible()
+        examples = page.request.get(f"{url}/api/v1/chat/examples", params={"snapshot": snapshot}).json()
+        question = next(item for item in examples if item.startswith("Đường đi "))
+        page.locator("#question").fill(question)
 
         with page.expect_response(lambda r: "/chat/query?" in r.url, timeout=150_000) as answer:
-            page.locator('[data-do="example"]').click()
+            page.locator(".chat-composer button[type=submit]").click()
         response = answer.value
         assert response.ok, response.status
         result = response.json()
@@ -121,8 +130,9 @@ def smoke(url, output, channel=None, research=False):
             params={"source": endpoints[0], "target": endpoints[-1], "max_hops": 4, "snapshot": snapshot},
         )
         assert path.ok and path.json()["found"] and len(path.json()["edges"]) >= 2
-        expect(page.locator("#chat-source a[href^='https:']").first).to_be_visible()
-        expect(page.locator("#answer-graph canvas").first).to_be_visible()
+        page.get_by_role("button", name="Xem căn cứ").click()
+        expect(page.locator(".chat-proof a[href^='https:']").first).to_be_visible()
+        expect(page.locator(".chat-proof canvas").first).to_be_visible()
 
         mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         mobile.on("pageerror", lambda error: errors.append(str(error)))

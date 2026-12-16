@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -17,7 +18,7 @@ def run(url, receipt):
         expect.set_options(timeout=45000)
         page.goto(url)
         expect(page.locator("#scope-label")).to_have_text("Neo4j cục bộ")
-        expect(page.locator("#graph-overview strong").first).to_be_visible()
+        expect(page.locator(".spotlight .sleeves a").first).to_be_visible()
         statistics = page.request.get(f"{url}/api/v1/graph/statistics").json()
         assert statistics["snapshot"] == "neo4j_primary"
         assert statistics["snapshot_id"] == scoped["scope"]
@@ -30,12 +31,18 @@ def run(url, receipt):
         page.locator('[data-tab="artist"]').click()
         expect(page.locator(".graph-frame canvas").first).to_be_visible()
         page.locator('[data-tab="graph"]').click()
+        expect(page.locator("#sky canvas").first).to_be_visible()
+        artist = page.request.get(f"{url}/api/v1/artists", params={"q": "Negav", "limit": 1}).json()[0]
+        page.evaluate("(id) => {location.hash = '#graph/' + id;}", quote(artist["id"], safe=""))
         expect(page.locator(".graph-note").first).to_contain_text("Neo4j cục bộ")
         page.locator('[data-tab="atlas"]').click()
         expect(page.locator("#ranks .rank-row").first).to_be_visible()
         page.locator('[data-tab="ask"]').click()
+        examples = page.request.get(f"{url}/api/v1/chat/examples").json()
+        question = next(item for item in examples if item.startswith("Đường đi "))
+        page.locator("#question").fill(question)
         with page.expect_response(lambda response: "/chat/query" in response.url, timeout=150000) as answer:
-            page.locator('[data-do="example"]').click()
+            page.locator(".chat-composer button[type=submit]").click()
         response = answer.value
         assert response.ok, response.status
         result = response.json()
@@ -48,7 +55,8 @@ def run(url, receipt):
             params={"source": endpoints[0], "target": endpoints[-1], "max_hops": 6},
         ).json()
         assert path["found"] and path["hops"] >= 2 and path["data_source"] == "neo4j"
-        expect(page.locator("#chat-source a[href^='https:']").first).to_be_visible()
+        page.get_by_role("button", name="Xem căn cứ").click()
+        expect(page.locator(".chat-proof a[href^='https:']").first).to_be_visible()
         assert not errors, errors
     return {
         "status": "pass",
@@ -61,6 +69,8 @@ def run(url, receipt):
         "chat_mode": result["execution_mode"],
         "chat_sources": len(result["sources"]),
         "chat_model": result.get("model", {}).get("model"),
+        "chat_provider": result.get("llm_provider") or "local_model",
+        "router_fallback_reason": result.get("fallback_reason"),
         "checks": [
             "dashboard",
             "search",

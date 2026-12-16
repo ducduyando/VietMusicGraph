@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, replace
+from datetime import date
 from functools import lru_cache
 from itertools import combinations
 import json
@@ -79,6 +80,7 @@ def _public_node(row):
         "type": row["type"],
         "aliases": _aliases(row.get("aliases")),
         "itunes_artist_id": str(row.get("itunes_artist_id") or ""),
+        "release_date": row.get("release_date"),
         "wiki_image": row.get("wiki_image"),
         "image_source": row.get("image_source"),
         "profile_facts": row.get("profile_facts", []),
@@ -359,6 +361,7 @@ class SnapshotView:
             "artist": node,
             "counts": counts,
             "groups": entries,
+            "recent_songs": recent_songs(grouped.get("Song", {}).values()),
             "credits": credits[:30],
             "sources": sources[:16],
             "biography": biography(node),
@@ -507,6 +510,63 @@ def projected_view(view, policy, projection):
         incident[edge["source"]].append(edge)
         incident[edge["target"]].append(edge)
     return replace(view, edges=edges, incident=incident)
+
+
+def recent_songs(entries):
+    today = date.today()
+    dated = []
+    for entry in entries:
+        song = entry["node"]
+        try:
+            released = date.fromisoformat((song.get("release_date") or "")[:10])
+        except (ValueError, TypeError):
+            continue
+        if released <= today:
+            dated.append((released, song))
+    unique = {}
+    for released, song in sorted(dated, key=lambda pair: pair[0], reverse=True):
+        unique.setdefault(
+            match_key(song["name"]), {"id": song["id"], "name": song["name"], "date": released.isoformat()}
+        )
+    return list(unique.values())[:6]
+
+
+def network_overview(view, policy, projection):
+    metrics, path = network_rows(view, policy, projection)
+    edges = projection_edges(view, policy, projection)
+    if edges is None and projection == "music_credit":
+        graph = _legacy_projection(path, policy)
+        if graph and graph.get("snapshot_id") == view.manifest["id"]:
+            edges = graph["edges"]
+    scores = {row["id"]: row for row in (metrics or {}).get("artists", [])}
+    nodes = []
+    for key, node in view.nodes.items():
+        if node["type"] == "Artist":
+            nodes.append(
+                {
+                    "id": key,
+                    "name": node["name"],
+                    "aliases": node.get("aliases", []),
+                    "community": scores.get(key, {}).get("community"),
+                }
+            )
+    links = []
+    products = {}
+    artist_ids = {node["id"] for node in nodes}
+    for edge in edges or []:
+        if edge["source"] not in artist_ids or edge["target"] not in artist_ids:
+            continue
+        ids = [key for key in edge.get("product_ids", []) if key in view.nodes]
+        products.update({key: view.nodes[key]["name"] for key in ids})
+        links.append(
+            {
+                "source": edge["source"],
+                "target": edge["target"],
+                "weight": edge.get("weight", 1),
+                "products": ids,
+            }
+        )
+    return {"nodes": nodes, "edges": links, "products": products, "available": edges is not None}
 
 
 def artist_network(view, identifier, policy, projection="music_credit"):

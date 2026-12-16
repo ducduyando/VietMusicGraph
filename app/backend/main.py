@@ -36,13 +36,16 @@ from .views import (
     projection_edges,
     revision_from_url,
     load,
+    network_overview,
     network_rows,
     public_evidence,
     score_graph,
     snapshot_path,
 )
 
-Snapshot = Literal["G0", "G2", "G2_IMPROVED", "G2_TOPIC", "knowledge_graph", "expanded_research", "neo4j_primary"]
+Snapshot = Literal[
+    "G0", "G2", "G2_IMPROVED", "G2_TOPIC", "knowledge_graph", "expanded_research", "neo4j_primary"
+]
 DEFAULT_SNAPSHOT = neo4j_primary.NAME if neo4j_primary.enabled() else "knowledge_graph"
 Policy = Literal["strict", "working"]
 Projection = Literal[
@@ -351,9 +354,15 @@ def snapshots():
                     "available": True,
                     "id": view.manifest["id"],
                     "rights": view.manifest.get("source_rights_status"),
-                    "label": ("Knowledge Graph" if view.manifest["id"] == FINAL_TOPIC_ID else
-                              "Expanded research graph" if name == expanded.NAME else
-                              "Local Neo4j" if name == neo4j_primary.NAME else "Historical reference"),
+                    "label": (
+                        "Knowledge Graph"
+                        if view.manifest["id"] == FINAL_TOPIC_ID
+                        else "Expanded research graph"
+                        if name == expanded.NAME
+                        else "Local Neo4j"
+                        if name == neo4j_primary.NAME
+                        else "Historical reference"
+                    ),
                     "official": view.manifest["id"] == FINAL_TOPIC_ID,
                 }
             )
@@ -485,6 +494,15 @@ def artists(
     limit: Annotated[int, Query(ge=1, le=35)] = 12,
 ):
     return _view(snapshot).search(q.strip(), "Artist", limit)
+
+
+@router.get("/explore/network")
+def explore_network(
+    snapshot: Snapshot = DEFAULT_SNAPSHOT,
+    policy: Policy = "working",
+    projection: Projection = "music_credit",
+):
+    return network_overview(_view(snapshot), policy, projection)
 
 
 @router.get("/artists/{id}")
@@ -769,7 +787,8 @@ def _qa_engine(name, snapshot, corpus, analytics_file, policy, projection, _arti
         engine = GraphQA(
             LocalGraphRepository(
                 neo4j_primary.preview() if name == neo4j_primary.NAME else expanded.preview(),
-                eligibility=policy, validate=False,
+                eligibility=policy,
+                validate=False,
             ),
             TextIndex.from_path(corpus) if corpus else None,
         )
@@ -817,11 +836,15 @@ def chat(body: ChatRequest):
     metrics, result_path = network_rows(view, body.policy, body.projection)
     research = body.snapshot in {expanded.NAME, neo4j_primary.NAME}
     snapshot = None if research else snapshot_path(body.snapshot)
-    corpus = CORPUS_PATH
+    licensed_neo4j = body.snapshot == neo4j_primary.NAME and not neo4j_primary.preview()["complete"]
+    router_configured = bool(os.getenv("VMG_APP_9ROUTER_MODEL", "").strip()) and (
+        licensed_neo4j or (not research and not neo4j_primary.enabled())
+    )
+    corpus = None if licensed_neo4j and router_configured else CORPUS_PATH
     analytics = None if research else result_path / "artist_metrics.json"
     tracked_files = (
         snapshot / "manifest.json" if snapshot else None,
-        corpus / "manifest.json",
+        corpus / "manifest.json" if corpus else None,
         analytics,
         FINAL_SNA / "run_manifest.json",
         FINAL_SNA / "centrality.csv",
@@ -844,20 +867,27 @@ def chat(body: ChatRequest):
         question = body.question.strip()
         result = None
         fallback_reason = "model_disabled" if not tag else "model_busy"
-        router_configured = not research and bool(os.getenv("VMG_APP_9ROUTER_MODEL", "").strip())
         if router_configured:
             try:
-                result = production_answer(
-                    engine, RouterModel.from_environment(), question, max_hops=body.max_hops
-                )
-                result["llm_provider"] = "9Router"
+                router_model = RouterModel.from_environment(loopback_only=licensed_neo4j)
+                routed = production_answer(engine, router_model, question, max_hops=body.max_hops)
+                if routed["execution_mode"] == "slm_verified_verbalization":
+                    result = routed
+                    result["llm_provider"] = "9Router"
+                    result["router_model"] = router_model.model
+                else:
+                    fallback_reason = routed.get("generation_status") or routed["execution_mode"]
             except (OSError, ValueError, TypeError, requests.RequestException) as error:
                 fallback_reason = type(error).__name__
                 LOGGER.info("Using deterministic QA because the 9Router request failed")
-        elif tag and INFERENCE_LOCK.acquire(blocking=False):
+        if result is None and tag and INFERENCE_LOCK.acquire(blocking=False):
             try:
                 with file_lock(DATA_ROOT / "data/cache/ollama-inference.lock", timeout=0):
-                    result = production_answer(engine, _qa_model(tag, research), question, max_hops=body.max_hops)
+                    result = production_answer(
+                        engine, _qa_model(tag, research), question, max_hops=body.max_hops
+                    )
+                    if router_configured:
+                        result["fallback_reason"] = fallback_reason
             except (OSError, ValueError, KeyError, TimeoutError, requests.RequestException) as error:
                 fallback_reason = type(error).__name__
                 LOGGER.info("Using deterministic QA while the local model is busy or unavailable")
