@@ -47,3 +47,9 @@ Neo4j local đã đọc độc lập đủ 491 nút, 1.025 cạnh, 10 loại và
 - Chromium desktop và mobile kiểm tra trang tổng quan, tìm kiếm, Artist 360, bằng chứng nút và cạnh, PageRank, k-core và cộng đồng. Biên nhận ghi 0 lỗi console và 0 lỗi mạng trong luồng kiểm tra.
 - Qwen2.5-3B qua Ollama trả lời câu hỏi mẫu Negav và Isaac với đường hai bước và hai nguồn. API đường đi độc lập cũng xác nhận kết nối. Chưa kiểm tra live Aura hoặc 9Router.
 - [Biên nhận trình duyệt](reports/integration/browser_smoke.json)
+
+## Full Atlas snapshot handover
+
+The Atlas report describes a private snapshot with 36,693 nodes, 60,584 relationships, 1,123 artists, 29,565 song records and 5,849 albums, EPs or stages. It reports 45,219 source-supported candidates and 15,365 inferred candidates. These are reported snapshot counts. The export included in the integration is the 1,339-node, 3,488-edge Wikipedia projection. [Contributor report](docs/VietMusicGraph-V2.html)
+
+Fetch and inspection covered all five remote branches, three remote tags, five local worktrees, the integration backup, local manifests, and both Git revisions of the durable archive from main. The full snapshot and its import receipt were absent from the checked locations. The private dataset stays with its custodian until it can be shared under the applicable source terms. [Handover inventory](docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md)
