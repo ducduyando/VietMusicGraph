@@ -51,3 +51,8 @@ dist/
 !/data/exports/vmg-v2-wikipedia/preview.json
 !/data/exports/vmg-v2-wikipedia/README.md
 !/data/exports/vmg-v2-wikipedia/.gitattributes
+
+# Exact V2 snapshot archive for the private repository.
+!/data/backups/
+!/data/backups/README.md
+!/data/backups/vmg-v2-002.tar.gz
