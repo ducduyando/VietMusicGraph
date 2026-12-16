@@ -1,12 +1,55 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from tests.unit.test_graph_schema import sample_preview
 from vietmusicgraph.core.rights import UsagePolicy
 from vietmusicgraph.knowledge_graph.evidence import evidence_record
-from vietmusicgraph.knowledge_graph.storage_projection import rights_projection
+from vietmusicgraph.knowledge_graph.storage_projection import (
+    complete_storage_rows,
+    local_storage_authorization,
+    rights_projection,
+)
 
 
 class StorageProjectionTests(unittest.TestCase):
+    def test_full_projection_preserves_rights_metadata_and_isolated_nodes(self):
+        graph = sample_preview()
+        graph["nodes"].append(
+            {"id": "artist:isolated", "type": "Artist", "source_urls": [], "storage_rights": "pending"}
+        )
+        edge = graph["edges"][0]
+        evidence = evidence_record({**edge, "storage_rights": "pending", "source_revision": "100"})
+        edge["evidence_records"] = [evidence]
+        edge["source_license"] = "fixture license"
+        nodes, edges = complete_storage_rows(graph)
+        self.assertEqual(len(nodes), 3)
+        isolated = next(node for node in nodes if node["id"] == "artist:isolated")
+        self.assertEqual(json.loads(isolated["source_metadata"]), {"storage_rights": "pending"})
+        provenance = json.loads(edges[0]["provenance"])
+        self.assertEqual(provenance["relationship"]["source_license"], "fixture license")
+        [record] = provenance["records"]
+        self.assertEqual(record, {key: value for key, value in evidence.items() if key != "evidence"})
+        self.assertEqual(edge["evidence_records"], [evidence])
+
+    def test_authorization_is_bound_to_candidate_and_scope(self):
+        decision = {
+            "candidate_sha256": "test-candidate",
+            "scope": "neo4j_local_graph_metadata",
+            "basis_reference": "synthetic fixture only",
+            "authorized_by": "test operator",
+        }
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "authorization.json"
+            path.write_text(json.dumps(decision), encoding="utf-8")
+            self.assertEqual(len(local_storage_authorization(path, "test-candidate")), 64)
+            with self.assertRaises(ValueError):
+                local_storage_authorization(path, "different-candidate")
+            path.write_text(json.dumps({**decision, "scope": "public_distribution"}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                local_storage_authorization(path, "test-candidate")
+
     def test_licensed_fact_retains_scope_without_vendor_fields(self):
         graph = sample_preview()
         edge = graph["edges"][0]

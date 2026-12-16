@@ -6,16 +6,14 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
 
 from neo4j import GraphDatabase
 
 from vietmusicgraph.core.io import atomic_json, sha256
-from vietmusicgraph.core.rights import UsageBlocked, UsagePolicy
-from vietmusicgraph.knowledge_graph.evidence import edge_evidence
-from vietmusicgraph.knowledge_graph.neo4j import require_storage
-from vietmusicgraph.knowledge_graph.schema import SCHEMA, relationship_id
+from vietmusicgraph.core.rights import UsagePolicy
+from vietmusicgraph.knowledge_graph.schema import SCHEMA
 from vietmusicgraph.knowledge_graph.snapshot import read_preview, verify_run
+from vietmusicgraph.knowledge_graph.storage_projection import policy_storage_rows
 
 LABEL = "VMGResearchSubset"
 BATCH_SIZE = 500
@@ -24,62 +22,6 @@ BATCH_SIZE = 500
 def batches(rows):
     for start in range(0, len(rows), BATCH_SIZE):
         yield rows[start : start + BATCH_SIZE]
-
-
-def provenance(records):
-    return json.dumps(
-        sorted(
-            {
-                (
-                    record["source_url"],
-                    str(
-                        record.get("source_revision")
-                        or parse_qs(urlsplit(record["source_url"]).query).get("oldid", [""])[0]
-                    ),
-                    record.get("source_license") or record["storage_rights"],
-                )
-                for record in records
-            }
-        ),
-        ensure_ascii=False,
-        separators=(",", ":"),
-    )
-
-
-def project(preview, policy):
-    nodes = {row["id"]: row for row in preview["nodes"]}
-    edge_rows = []
-    incident = set()
-    exclusions = Counter()
-    for edge in preview["edges"]:
-        left, right = edge["source"], edge["target"]
-        try:
-            require_storage(
-                {
-                    "nodes": [nodes[left], nodes[right]],
-                    "edges": [edge],
-                    "is_fixture": preview.get("is_fixture", False),
-                },
-                policy,
-            )
-        except UsageBlocked as exc:
-            exclusions[str(exc)] += 1
-            continue
-        incident.update((left, right))
-        edge_rows.append(
-            {
-                "id": relationship_id(edge),
-                "source": left,
-                "target": right,
-                "predicate": edge["relation"],
-                "provenance": provenance(edge_evidence(edge)),
-            }
-        )
-    node_rows = [
-        {"id": key, "kind": nodes[key]["type"], "source_urls": sorted(set(nodes[key]["source_urls"]))}
-        for key in sorted(incident)
-    ]
-    return node_rows, sorted(edge_rows, key=lambda row: row["id"]), exclusions
 
 
 def example_pair(node_ids, edges):
@@ -112,7 +54,7 @@ def store(tx, scope, digest, nodes, edges):
     for batch in batches(nodes):
         tx.run(
             "UNWIND $rows AS row MERGE (n:VMGResearchSubset {scope:$scope,id:row.id}) "
-            "SET n.kind=row.kind,n.source_urls=row.source_urls",
+            "SET n.kind=row.kind,n.source_urls=row.source_urls,n.source_metadata=row.source_metadata",
             rows=batch,
             scope=scope,
         ).consume()
@@ -133,10 +75,11 @@ def store(tx, scope, digest, nodes, edges):
                 raise ValueError("Import endpoint mismatch")
 
 
-def readback(session, scope, nodes, edges):
+def readback(session, scope, nodes, edges, complete):
+    metadata = ",n.source_metadata AS source_metadata" if complete else ""
     observed_nodes = session.run(
         "MATCH (n:VMGResearchSubset {scope:$scope}) "
-        "RETURN n.id AS id,n.kind AS kind,n.source_urls AS source_urls ORDER BY id",
+        f"RETURN n.id AS id,n.kind AS kind,n.source_urls AS source_urls{metadata} ORDER BY id",
         scope=scope,
     ).data()
     observed_edges = session.run(
@@ -184,66 +127,39 @@ def run(args):
     if manifest["id"] != "G3-semantic-corrected":
         raise ValueError("Expected the official snapshot")
     preview = read_preview(args.snapshot / "preview.json")
-    return import_verified_preview(
-        preview, manifest["id"], manifest["checksums"]["preview.json"], args.policy, args.output
+    rows = policy_storage_rows(preview, UsagePolicy.load(args.policy))
+    return import_rows(
+        preview, manifest["id"], manifest["checksums"]["preview.json"], sha256(args.policy), args.output, rows
     )
 
 
-def import_verified_preview(
-    preview,
-    snapshot_id,
-    snapshot_digest,
-    policy_path,
-    output,
-    *,
-    licensed_projection=False,
-    require_complete=False,
+def import_rows(
+    preview, snapshot_id, snapshot_digest, policy_digest, output, rows, *, primary=False, authorization_digest=None
 ):
-    policy = UsagePolicy.load(policy_path)
-    if require_complete:
-        require_storage(preview, policy)
-    if licensed_projection:
-        from vietmusicgraph.knowledge_graph.storage_projection import rights_projection
-
-        licensed, exclusions = rights_projection(preview, policy)
-        nodes, edges, remaining = project(licensed, policy)
-        if remaining:
-            raise ValueError("Licensed projection still contains blocked records")
-        incident = {row["id"] for row in nodes}
-        nodes.extend(
-            {"id": row["id"], "kind": row["type"], "source_urls": row["source_urls"]}
-            for row in licensed["nodes"]
-            if row["id"] not in incident
-        )
-        nodes.sort(key=lambda row: row["id"])
-    else:
-        nodes, edges, exclusions = project(preview, policy)
-        if require_complete:
-            incident = {row["id"] for row in nodes}
-            nodes.extend(
-                {"id": row["id"], "kind": row["type"], "source_urls": sorted(set(row["source_urls"]))}
-                for row in preview["nodes"]
-                if row["id"] not in incident
-            )
-            nodes.sort(key=lambda row: row["id"])
+    """Write already selected rows, then publish the verified namespace."""
+    nodes, edges, exclusions = rows
+    complete = authorization_digest is not None
     if len({row["id"] for row in edges}) != len(edges):
         raise ValueError("Duplicate scoped relationship IDs")
-    if require_complete and (len(nodes), len(edges)) != (len(preview["nodes"]), len(preview["edges"])):
-        raise ValueError("Complete Neo4j deployment requires every source record to pass the storage gate")
+    if complete and (len(nodes), len(edges)) != (len(preview["nodes"]), len(preview["edges"])):
+        raise ValueError("Complete Neo4j deployment requires all snapshot nodes and relationships")
     data = {
         "parent": snapshot_id,
         "parent_sha256": snapshot_digest,
-        "policy_sha256": sha256(policy_path),
+        "policy_sha256": policy_digest,
         "nodes": nodes,
         "edges": edges,
     }
+    if complete:
+        data["authorization_sha256"] = authorization_digest
     digest = hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     scope = (
         "vmg-neo4j-primary-" + digest[:20]
-        if licensed_projection or require_complete
+        if primary
         else ("vmg-licensed-minimal-" + digest[:20])
     )
-    atomic_json(output / "authorized_subset.json", {**data, "scope": scope, "sha256": digest})
+    if not complete:
+        atomic_json(output / "authorized_subset.json", {**data, "scope": scope, "sha256": digest})
     with GraphDatabase.driver(
         "bolt://127.0.0.1:17687", auth=(os.environ["NEO4J_USERNAME"], os.environ["NEO4J_PASSWORD"])
     ) as driver:
@@ -269,17 +185,19 @@ def import_verified_preview(
             writer.run("CALL db.awaitIndexes(60)").consume()
             writer.execute_write(store, scope, digest, nodes, edges)
         with driver.session(database="neo4j", default_access_mode="READ") as reader:
-            path = reader.execute_read(readback, scope, nodes, edges)
+            path = reader.execute_read(readback, scope, nodes, edges, complete)
         with driver.session(database="neo4j") as publisher:
             publisher.run(
                 "MATCH (m:VMGResearchSubsetReceipt {scope:$scope,digest:$digest}) "
-                "SET m.verified=true,m.parent_digest=$parent,m.policy_digest=$policy,m.complete=$complete "
+                "SET m.verified=true,m.parent_digest=$parent,m.policy_digest=$policy, "
+                "m.complete=$complete,m.authorization_digest=$authorization "
                 "RETURN m.scope AS scope",
                 scope=scope,
                 digest=digest,
                 parent=snapshot_digest,
                 policy=data["policy_sha256"],
-                complete=require_complete,
+                complete=complete,
+                authorization=authorization_digest,
             ).single(strict=True)
     counts = Counter(row["predicate"] for row in edges)
     official = Counter(row["relation"] for row in preview["edges"])
@@ -290,7 +208,7 @@ def import_verified_preview(
         "candidate_sha256": snapshot_digest,
         "policy_sha256": data["policy_sha256"],
         "batch_size": BATCH_SIZE,
-        "complete": require_complete,
+        "complete": complete,
         "official": {
             "nodes": len(preview["nodes"]),
             "edges": len(preview["edges"]),
@@ -307,6 +225,8 @@ def import_verified_preview(
         "multi_hop": path,
         "all_scoped_rows_match": True,
     }
+    if complete:
+        receipt["authorization_sha256"] = authorization_digest
     atomic_json(output / "readback.json", receipt)
     print(json.dumps({**receipt, "multi_hop": {"hops": path["hops"]}}, ensure_ascii=False))
     return receipt

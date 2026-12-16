@@ -2,12 +2,111 @@
 
 from collections import Counter, defaultdict
 from hashlib import sha256
+import json
 from urllib.parse import parse_qs, urlsplit
+
+from vietmusicgraph.core.rights import UsageBlocked
 
 from .contracts import DataRightsStatus
 from .evidence import edge_evidence
 from .neo4j import require_storage
-from .schema import relationship_key
+from .schema import relationship_id, relationship_key
+
+
+def local_storage_authorization(path, candidate_digest):
+    """Bind the operator's documented storage basis to this exact local export."""
+    raw = path.read_bytes()
+    decision = json.loads(raw)
+    if (
+        not isinstance(decision, dict)
+        or decision.get("candidate_sha256") != candidate_digest
+        or decision.get("scope") != "neo4j_local_graph_metadata"
+        or any(
+            not isinstance(decision.get(field), str) or not decision[field].strip()
+            for field in ("basis_reference", "authorized_by")
+        )
+    ):
+        raise ValueError("Provide a storage basis and responsible operator for this candidate and local export scope")
+    return sha256(raw).hexdigest()
+
+
+def complete_storage_rows(preview):
+    """Project topology and provenance without interpreting source-rights metadata."""
+    source_fields = ("source_system", "source_license", "storage_rights", "source_revision", "source_record")
+    nodes = []
+    for node in preview["nodes"]:
+        metadata = {key: node[key] for key in source_fields if key in node}
+        nodes.append(
+            {
+                "id": node["id"],
+                "kind": node["type"],
+                "source_urls": sorted(set(node.get("source_urls", []))),
+                "source_metadata": json.dumps(metadata, ensure_ascii=False, sort_keys=True),
+            }
+        )
+    edges = []
+    relation_fields = (*source_fields, "source_url", "relationship_scope", "stage_scope", "competition_id")
+    for edge in preview["edges"]:
+        provenance = {
+            "relationship": {key: edge[key] for key in relation_fields if key in edge},
+            "records": [
+                {key: value for key, value in record.items() if key != "evidence"} for record in edge_evidence(edge)
+            ],
+        }
+        edges.append(
+            {
+                "id": relationship_id(edge),
+                "source": edge["source"],
+                "target": edge["target"],
+                "predicate": edge["relation"],
+                "provenance": json.dumps(provenance, ensure_ascii=False, sort_keys=True),
+            }
+        )
+    return sorted(nodes, key=lambda row: row["id"]), sorted(edges, key=lambda row: row["id"])
+
+
+def policy_storage_rows(preview, policy, *, include_isolates=False):
+    """Select and encode records that pass the repository's legacy source policy."""
+    nodes = {row["id"]: row for row in preview["nodes"]}
+    edge_rows = []
+    incident = set(nodes) if include_isolates else set()
+    exclusions = Counter()
+    for edge in preview["edges"]:
+        left, right = edge["source"], edge["target"]
+        try:
+            require_storage(
+                {"nodes": [nodes[left], nodes[right]], "edges": [edge], "is_fixture": preview.get("is_fixture", False)},
+                policy,
+            )
+        except UsageBlocked as exc:
+            exclusions[str(exc)] += 1
+            continue
+        incident.update((left, right))
+        records = {
+            (
+                record["source_url"],
+                str(
+                    record.get("source_revision")
+                    or parse_qs(urlsplit(record["source_url"]).query).get("oldid", [""])[0]
+                ),
+                record.get("source_license") or record["storage_rights"],
+            )
+            for record in edge_evidence(edge)
+        }
+        edge_rows.append(
+            {
+                "id": relationship_id(edge),
+                "source": left,
+                "target": right,
+                "predicate": edge["relation"],
+                "provenance": json.dumps(sorted(records), ensure_ascii=False, separators=(",", ":")),
+            }
+        )
+    node_rows = [
+        {"id": key, "kind": nodes[key]["type"], "source_urls": sorted(set(nodes[key]["source_urls"]))}
+        for key in sorted(incident)
+    ]
+    return node_rows, sorted(edge_rows, key=lambda row: row["id"]), exclusions
 
 
 def open_source(url):

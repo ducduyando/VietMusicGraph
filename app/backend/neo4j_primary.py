@@ -35,12 +35,14 @@ def connection():
 def read_rows(tx, scope):
     manifest = tx.run(
         "MATCH (m:VMGResearchSubsetReceipt {scope:$scope,verified:true}) "
-        "RETURN m.digest AS digest,m.parent_digest AS parent,m.policy_digest AS policy,m.complete AS complete",
+        "RETURN m.digest AS digest,m.parent_digest AS parent,m.policy_digest AS policy,"
+        "m.complete AS complete,m.authorization_digest AS authorization",
         scope=scope,
     ).single(strict=True)
+    metadata = ",n.source_metadata AS source_metadata" if manifest["authorization"] else ""
     nodes = tx.run(
         "MATCH (n:VMGResearchSubset {scope:$scope}) "
-        "RETURN n.id AS id,n.kind AS kind,n.source_urls AS source_urls ORDER BY id",
+        f"RETURN n.id AS id,n.kind AS kind,n.source_urls AS source_urls{metadata} ORDER BY id",
         scope=scope,
     ).data()
     edges = tx.run(
@@ -73,25 +75,24 @@ def _preview():
     parent = sha256(json.dumps(frozen, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     scope = receipt["scope"]
     manifest, nodes, edges = execute_read(read_rows, scope)
-    digest = sha256(
-        json.dumps(
-            {
-                "parent": receipt["snapshot"],
-                "parent_sha256": parent,
-                "policy_sha256": manifest["policy"],
-                "nodes": nodes,
-                "edges": edges,
-            },
-            sort_keys=True,
-            ensure_ascii=False,
-        ).encode()
-    ).hexdigest()
+    content = {
+        "parent": receipt["snapshot"],
+        "parent_sha256": parent,
+        "policy_sha256": manifest["policy"],
+        "nodes": nodes,
+        "edges": edges,
+    }
+    if manifest["authorization"]:
+        content["authorization_sha256"] = manifest["authorization"]
+    digest = sha256(json.dumps(content, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     policy_path = ROOT / "configs/source_rights.yaml"
     if (
         digest != manifest["digest"]
         or digest != receipt["projection_digest"]
         or manifest["parent"] != parent
-        or manifest["policy"] != sha256(policy_path.read_bytes()).hexdigest()
+        or manifest["authorization"] != receipt.get("authorization_sha256")
+        or manifest["complete"] != receipt["complete"]
+        or (not manifest["authorization"] and manifest["policy"] != sha256(policy_path.read_bytes()).hexdigest())
     ):
         raise ValueError("Neo4j namespace differs from the verified deployment")
     complete = manifest["complete"]

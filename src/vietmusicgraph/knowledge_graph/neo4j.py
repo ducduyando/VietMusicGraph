@@ -52,25 +52,22 @@ def require_storage(preview, policy):
 def import_rebuild(driver, preview, *, database="neo4j", policy):
     if preview.get("scope") != "fresh_rebuild_v1_private":
         raise ValueError("Wrong preview scope")
-    return _import_snapshot(driver, preview, database=database, policy=policy, label="VMGRebuildV1")
+    validate_preview(preview)
+    require_storage(preview, policy)
+    return _import_snapshot(driver, preview, database=database, label="VMGRebuildV1")
 
 
 def import_knowledge_graph(driver, directory, *, database="neo4j", policy):
     manifest = verify_run(directory)
     if manifest["id"] != "G3-semantic-corrected":
         raise ValueError("Expected the official Knowledge Graph export")
-    return _import_snapshot(
-        driver,
-        read_preview(directory / "preview.json"),
-        database=database,
-        policy=policy,
-        label="VMGKnowledgeGraph",
-    )
-
-
-def _import_snapshot(driver, preview, *, database, policy, label):
+    preview = read_preview(directory / "preview.json")
     validate_preview(preview)
     require_storage(preview, policy)
+    return _import_snapshot(driver, preview, database=database, label="VMGKnowledgeGraph")
+
+
+def _import_snapshot(driver, preview, *, database, label):
     run_id = preview["run_id"]
     nodes, edges = preview["nodes"], preview["edges"]
     digest = hashlib.sha256(
