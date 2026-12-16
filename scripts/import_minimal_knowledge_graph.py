@@ -54,7 +54,7 @@ def store(tx, scope, digest, nodes, edges):
     for batch in batches(nodes):
         tx.run(
             "UNWIND $rows AS row MERGE (n:VMGResearchSubset {scope:$scope,id:row.id}) "
-            "SET n.kind=row.kind,n.source_urls=row.source_urls,n.source_metadata=row.source_metadata",
+            "SET n.kind=row.kind,n.name=row.name,n.source_urls=row.source_urls,n.source_metadata=row.source_metadata",
             rows=batch,
             scope=scope,
         ).consume()
@@ -76,7 +76,7 @@ def store(tx, scope, digest, nodes, edges):
 
 
 def readback(session, scope, nodes, edges, complete):
-    metadata = ",n.source_metadata AS source_metadata" if complete else ""
+    metadata = ",n.name AS name,n.source_metadata AS source_metadata" if complete else ""
     observed_nodes = session.run(
         "MATCH (n:VMGResearchSubset {scope:$scope}) "
         f"RETURN n.id AS id,n.kind AS kind,n.source_urls AS source_urls{metadata} ORDER BY id",

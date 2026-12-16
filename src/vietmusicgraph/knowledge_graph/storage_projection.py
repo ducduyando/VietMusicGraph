@@ -40,6 +40,7 @@ def complete_storage_rows(preview):
             {
                 "id": node["id"],
                 "kind": node["type"],
+                "name": node["name"],
                 "source_urls": sorted(set(node.get("source_urls", []))),
                 "source_metadata": json.dumps(metadata, ensure_ascii=False, sort_keys=True),
             }

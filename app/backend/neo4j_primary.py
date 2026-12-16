@@ -39,7 +39,7 @@ def read_rows(tx, scope):
         "m.complete AS complete,m.authorization_digest AS authorization",
         scope=scope,
     ).single(strict=True)
-    metadata = ",n.source_metadata AS source_metadata" if manifest["authorization"] else ""
+    metadata = ",n.name AS name,n.source_metadata AS source_metadata" if manifest["authorization"] else ""
     nodes = tx.run(
         "MATCH (n:VMGResearchSubset {scope:$scope}) "
         f"RETURN n.id AS id,n.kind AS kind,n.source_urls AS source_urls{metadata} ORDER BY id",
@@ -97,13 +97,13 @@ def _preview():
         raise ValueError("Neo4j namespace differs from the verified deployment")
     complete = manifest["complete"]
     project = frozen if complete else rights_projection(frozen, UsagePolicy.load(policy_path))[0]
-    names = {(n["id"] if complete else licensed_id(n["id"])): n["name"] for n in frozen["nodes"]}
+    names = {} if complete else {licensed_id(n["id"]): n["name"] for n in frozen["nodes"]}
     evidence = {relationship_id(e): e for e in project["edges"]}
     graph_nodes = [
         {
             "id": n["id"],
             "type": n["kind"],
-            "name": names[n["id"]],
+            "name": n["name"] if complete else names[n["id"]],
             "source_urls": n["source_urls"],
             "run_id": scope,
         }

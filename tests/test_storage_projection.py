@@ -17,7 +17,8 @@ class StorageProjectionTests(unittest.TestCase):
     def test_full_projection_preserves_rights_metadata_and_isolated_nodes(self):
         graph = sample_preview()
         graph["nodes"].append(
-            {"id": "artist:isolated", "type": "Artist", "source_urls": [], "storage_rights": "pending"}
+            {"id": "artist:isolated", "type": "Artist", "name": "Isolated artist", "source_urls": [],
+             "storage_rights": "pending"}
         )
         edge = graph["edges"][0]
         evidence = evidence_record({**edge, "storage_rights": "pending", "source_revision": "100"})
@@ -26,6 +27,7 @@ class StorageProjectionTests(unittest.TestCase):
         nodes, edges = complete_storage_rows(graph)
         self.assertEqual(len(nodes), 3)
         isolated = next(node for node in nodes if node["id"] == "artist:isolated")
+        self.assertEqual(isolated["name"], "Isolated artist")
         self.assertEqual(json.loads(isolated["source_metadata"]), {"storage_rights": "pending"})
         provenance = json.loads(edges[0]["provenance"])
         self.assertEqual(provenance["relationship"]["source_license"], "fixture license")
