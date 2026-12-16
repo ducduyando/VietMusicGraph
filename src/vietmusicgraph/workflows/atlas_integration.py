@@ -7,7 +7,8 @@ from shutil import copyfileobj
 import tarfile
 from tempfile import TemporaryDirectory
 import zipfile
-from urllib.parse import urlsplit
+import re
+from urllib.parse import parse_qs, urlsplit
 
 from vietmusicgraph.core.io import atomic_json, read_json, sha256
 from vietmusicgraph.core.tables import write_table
@@ -16,6 +17,9 @@ from vietmusicgraph.knowledge_graph.atlas_wikipedia import graph_id
 from vietmusicgraph.knowledge_graph.evidence import edge_evidence
 from vietmusicgraph.knowledge_graph.schema import SYMMETRIC_RELATIONS, relationship_key
 from vietmusicgraph.knowledge_graph.snapshot import export_run, read_preview, verify_run
+
+from vietmusicgraph.preprocessing.atlas_wiki import key as name_key
+from vietmusicgraph.workflows.atlas_expand import names as recording_names
 
 FILES = {
     "manifest.json",
@@ -73,6 +77,45 @@ def source_keys(node):
                     continue
                 value = f"{host}:{value}"
             yield field, value
+
+
+def recording_credit_supported(edge, artist, song):
+    """Bind the Atlas literal track credit to both source IDs and the claimed role."""
+    if edge["relation"] not in {"PERFORMED", "FEATURED_ON"}:
+        return False
+    match = re.fullmatch(r"trackId=(\d+);artistId=(\d+)", edge["source_record"])
+    if not match or artist["type"] != "Artist" or song["type"] != "Song":
+        return False
+    track_id, artist_id = match.groups()
+    if str(song.get("itunes_track_id")) != track_id or str(artist.get("itunes_artist_id")) != artist_id:
+        return False
+    url = urlsplit(edge["source_url"])
+    if (
+        url.scheme != "https"
+        or url.hostname not in {"itunes.apple.com", "music.apple.com"}
+        or parse_qs(url.query).get("i") != [track_id]
+    ):
+        return False
+    title = song.get("title") or song["name"]
+    credit, separator, recorded_title = edge["evidence"].rpartition(" \u2014 ")
+    if not separator or not credit or name_key(recorded_title) != name_key(title):
+        return False
+    aliases = artist.get("aliases") or []
+    if isinstance(aliases, str):
+        aliases = aliases.split("|")
+    wiki_aliases = artist.get("wiki_aliases") or []
+    if isinstance(wiki_aliases, str):
+        wiki_aliases = wiki_aliases.split("|")
+    names = (artist["name"], *aliases, *wiki_aliases)
+    surfaces = {name_key(name) for name in names}
+    # Wikipedia title disambiguators are not part of a credited stage name.
+    # Artist-ID and track-ID checks above still bind any shorter surface.
+    qualifier = r"\s+\((?:ca s\u0129|nh\u1ea1c s\u0129|rapper|singer|musician|songwriter|producer)\)$"
+    surfaces.update(re.sub(qualifier, "", name) for name in tuple(surfaces))
+    return any(
+        name in surfaces and relation == edge["relation"]
+        for name, relation in recording_names({"artistName": credit, "trackName": recorded_title})
+    )
 
 
 def merge(base, atlas, run, mappings):
@@ -137,6 +180,7 @@ def merge(base, atlas, run, mappings):
     edges = {relationship_key(row): {**row, "run_id": run} for row in base["edges"]}
     old_keys = set(edges)
     discovery, observed = [], set()
+    atlas_nodes = {row["id"]: row for row in atlas["nodes"]}
     for original in atlas["edges"]:
         row = {**original, "run_id": run}
         row.pop("edge_id", None)
@@ -147,15 +191,24 @@ def merge(base, atlas, run, mappings):
         method = row["attribution_method"]
         if row["source"] == row["target"]:
             reason = "identity_collapse"
+        elif method == "itunes_explicit_credit":
+            supported = recording_credit_supported(
+                original, atlas_nodes[original["source"]], atlas_nodes[original["target"]]
+            )
+            reason = (
+                None
+                if supported
+                and row["validation_status"]
+                in {"source_supported_candidate", "inferred_candidate", "human_verified"}
+                else "recording_credit_not_corroborated"
+            )
+        elif row["relation"] in ROLES and (method == "artist_default_role" or "catalog" in method):
+            reason = "catalog_credit_without_verified_role"
         elif row["relation"] == "CATALOG_ASSOCIATION" or row["validation_status"] not in {
             "source_supported_candidate",
             "human_verified",
         }:
             reason = "discovery_or_unreviewed_inference"
-        elif row["relation"] in ROLES and (
-            method in {"artist_default_role", "itunes_explicit_credit"} or "catalog" in method
-        ):
-            reason = "catalog_credit_without_verified_role"
         else:
             reason = None
         if reason:

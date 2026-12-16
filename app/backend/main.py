@@ -348,7 +348,7 @@ def snapshots():
 
 @router.get("/analytics/atlas-experiment")
 def atlas_experiment():
-    report = ROOT / "reports/integration/atlas_conditional/frontend_summary.json"
+    report = ROOT / "reports/integration/atlas_credit_correction/frontend_summary.json"
     if not report.is_file():
         raise HTTPException(404, "Chua co ket qua phan tich Atlas")
     return FileResponse(report, media_type="application/json")

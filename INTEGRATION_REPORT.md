@@ -75,3 +75,29 @@ Deterministic Graph QA finished all 43 historical questions. F1 was 60.29% on th
 Quality sampling locked 200 random edges, 100 random nodes and 100 stratified Atlas-only edges. Structural checks found complete evidence fields on all 200 sampled edges. Source adjudication identified one correct edge and left two uncertain in the first reviewed records. Precision, entity accuracy and Wilson intervals remain pending the full review.
 
 The music-credit small-world comparison completed for both policies using 100 replicates per null family and 1,000 bootstrap draws. Under working eligibility, degree-preserving sigma was 1.2994 for both graphs, and random-graph sigma fell from 710.64 to 428.14. The model interim table uses the same 10 completed questions for every method and ablation. It is a progress snapshot while the 43-question run continues. [Small-world results](reports/integration/atlas_conditional/primary_small_world.csv) / [Model interim](reports/integration/atlas_conditional/model_interim_matched.csv)
+
+
+## Atlas recording credit correction
+
+The producer's original music-credit projection reproduced **2,658 working collaboration pairs** with 740 isolates. The original Atlas producer set weak credit status whenever the credited artist ID differed from the queried catalog owner. This marked many literal co-performer and featured credits as inferred. The old merge rejected these before reading evidence and routed structured Apple credits to discovery solely because of their attribution method.
+
+The replacement checks matching artist and recording IDs, a track-specific Apple URL, the literal recording title, and a matching artist name or known alias in the performer field or featured credit. The merge retains the original validation status, source rights and provenance. Generic roles from the queried catalog artist and inferred assertions without corroborating recording credits remain outside the candidate edge layer.
+
+| Incoming Atlas recording credit | Checked | Retained | Left outside candidate |
+|---|---:|---:|---:|
+| Source-supported PERFORMED | 20,373 | 20,317 | 56 |
+| Inferred PERFORMED | 6,261 | 6,251 | 10 |
+| Inferred FEATURED_ON | 2,180 | 2,173 | 7 |
+
+In total, the merge retained **28,741** additional recording credits and preserved all **5,424** official edge keys. The remaining 314 original Atlas working pairs had support excluded for catalog-only roles (168 pairs), catalog roles plus separate unsupported inference (121), or a recording credit that could not be corroborated (25). The 4,431 default-role PERFORMED assertions and 230 default-role PRODUCED assertions remain outside the edge layer.
+
+| Graph | Nodes | Graph edges | Working pairs | Working isolates | Strict pairs |
+|---|---:|---:|---:|---:|---:|
+| Frozen Knowledge Graph | 5,771 | 5,424 | 306 | 237 | 280 |
+| Original Atlas | 36,693 | 60,584 | 2,658 | 740 | 280 |
+| Previous merge | 36,797 | 25,450 | 306 | 1,018 | 280 |
+| Corrected candidate | 36,797 | 54,191 | 2,344 | 771 | 280 |
+
+For the corrected working credit projection, 166 of the 781 newly integrated artists have at least one collaboration partner. The largest component grew from 31 to 340 artists and maximum k-core from 12 to 20. Largest-component transitivity fell from 0.694 to 0.341. The direct-artist projection retained 143 working pairs. Deterministic QA on the 43 historical questions returned 52.92% F1. By hop count (0 through 4), F1 was 50.00%, 49.61%, 70.83%, 75.00%, and 40.00%. The benchmark references and questions were kept fixed across runs, so the comparison measures compatibility with the historical task under the changed graph.
+
+The corrected candidate was processed in memory. Source assertions and rights remain as received. These evidence checks do not estimate graph-wide precision or confer authorization for persistence. The frontend Atlas comparison reads corrected aggregate measurements and continues to serve the official Knowledge Graph for normal queries. [Reproducible aggregate results](reports/integration/atlas_credit_correction/)

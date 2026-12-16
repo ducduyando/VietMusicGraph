@@ -1,0 +1,9 @@
+graph,policy,nodes,edges,artists,collaboration_pairs,isolates
+official,strict,5771,5424,345,280,283
+official,working,5771,5424,345,306,237
+atlas_original,strict,36693,60584,1123,280,1061
+atlas_original,working,36693,60584,1123,2658,740
+corrected,strict,36797,54191,1126,280,1064
+corrected,working,36797,54191,1126,2344,771
+previous_merge,strict,36797,25450,1126,280,1064
+previous_merge,working,36797,25450,1126,306,1018

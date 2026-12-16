@@ -1,0 +1,52 @@
+{
+  "run_id": "atlas-recording-credit-correction",
+  "qa_identity": {
+    "candidate_sha256": "f1ac33941df5fae579c2242d7b3e2a88a2ef098952b6abf91f567e1442830b03",
+    "questions_sha256": "9cf79fdaf6f2520627f3ae9ae456df82b003e6407fadce0d670c5f1f5f512f39",
+    "config_sha256": "68d0aebcf52ea3dad27e821382caf56a61c6c87bfe2947c35848d7d07032ce6e",
+    "prompt_sha256": "f4f46a3f2bc888497b70ac1c419987ea999aa6c1ad692b6f534ab70e838f1670",
+    "methods": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "deterministic_graph_qa",
+      "without_multi_hop",
+      "without_sna",
+      "without_vector_retrieval",
+      "without_schema_constraints",
+      "without_evidence_validation",
+      "without_slm_planning",
+      "without_slm_verbalization"
+    ],
+    "model": {
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "revision": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "parameters": 3085938688,
+      "quantization": "Q4_K_M",
+      "architecture": "qwen2",
+      "weight_bytes": 1929912432,
+      "runtime": "Ollama",
+      "license": "Qwen Research License",
+      "runtime_version": "0.40.19"
+    }
+  },
+  "deterministic_question_count": 43,
+  "model_matched_question_count": 10,
+  "sna_identity": null,
+  "table_sha256_lf": {
+    "credit_trace.csv": "e30751ddbe561c71f6c5247140fdd4d531db7f017a57d5767af7d6e9f5f81593",
+    "deterministic_by_hop.csv": "21a723c9afc747c3019fc371651a3252736329a77bcfca49a6dc42b2ab3df7f5",
+    "deterministic_metrics.csv": "cdf82cbb8d7c58907329cc702034e86acd95314bfc991e927b861d986520c2aa",
+    "distributions.csv": "94746d2ce1b5e0811ac99135165ab0e7ab91856a7ed4a506d440ff0aafc0b5cc",
+    "missing_pair_reasons.csv": "9deae4bc6efe14ac67ca95f16a0bd7815970b621950322c137598b2e6f486d0f",
+    "model_completion.csv": "c9c1a55c281f4fb329003d89af79d2d40da63f00a4fd4c75057ff03f461c0169",
+    "model_interim_matched.csv": "a4e952d031c287577c882c2cb33d9e76c2b6f2c4fa9b73a6e28cab375488b691",
+    "new_artist_connectivity.csv": "24ab490f678f2c0d526b3fe1b30981e11e2ecc9c99b3a482036b7d2ae5933ec7",
+    "projection_before_after.csv": "ec2e2c6983b433079fb5bed15268c31847557787aa37786d72c2a39303448a0f",
+    "topology.csv": "37d0b6e06ce83c32f00179bf989b2103b069e5279f77616c316d9980d18535e6"
+  }
+}
