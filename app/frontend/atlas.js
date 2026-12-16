@@ -173,11 +173,23 @@ function songList(rows,withCovers=false){
 async function quickReply(question,queryScope,signal){
   const q=fold(question).replace(/[?!.]+$/,"").replace(/["“”]/g,"");
   const duo=q.match(/^(.+?) (?:va|voi|&) (.+?) (?:co bai gi chung|co bai nao chung|co nhung bai hat nao chung|tung hop tac chua|hat chung bai gi)$/);
-  const recent=q.match(/^(?:bai|bai hat|ca khuc) moi nhat cua (.+)$/)||q.match(/^(.+?) co bai gi moi$/);
+  const recent=q.match(/^(?:bai|bai hat|ca khuc) moi nhat cua (.+?)(?: la (?:gi|bai nao))?$/)||q.match(/^(.+?) co bai gi moi$/);
   const partners=q.match(/^(.+?) (?:da |tung )?(?:hop tac|hat chung|ket hop|lam nhac) (?:voi |cung )?ai$/);
   const bio=q.match(/^(.+?) la ai$/);
   const match=duo||recent||partners||bio;
   if(!match)return;
+  if(recent){
+    const key=recent[1];
+    const candidates=await api("artists",{...queryScope,q:key},null,signal);
+    const exact=candidates.filter(n=>fold(n.name)===key);
+    const found=exact.length?exact:candidates.filter(n=>n.aliases.some(alias=>fold(alias)===key));
+    if(found.length!==1)return;
+    const a=found[0];
+    const profile=await api("artists/"+enc(a.id),queryScope,null,signal);
+    const latest=profile.recent_songs[0];
+    const link=`<a href="${route("artist",a.id)}">${E(a.name)}</a>`;
+    return {a,html:link+(latest?" · Bài mới nhất có ngày phát hành trong dữ liệu"+songList([latest]):" chưa có bài hát kèm ngày phát hành trong dữ liệu.")};
+  }
   const data=await api("explore/network",{...queryScope,projection:"music_credit"},null,signal);
   function resolve(key){
     const exact=data.nodes.filter(n=>fold(n.name)===key);
@@ -200,8 +212,7 @@ async function quickReply(question,queryScope,signal){
     }).join("");
   }else{
     const profile=await api("artists/"+enc(a.id),queryScope,null,signal);
-    html=artistLink(a)+(recent?(profile.recent_songs.length?" · Các bài mới nhất trong dữ liệu"+songList(profile.recent_songs):" chưa có bài hát kèm ngày phát hành."):
-      ` · ${E(roles[profile.artist.primary_role]||"Nghệ sĩ")}<p>${E(profile.artist.profile_facts?.join(" · ")||profile.biography?.text?.slice(0,300)||"")}</p>${profile.counts.Song||0} bài hát · ${rows.length} đối tác. ${external(profile.artist.wiki_revision||profile.biography?.url)}`);
+    html=artistLink(a)+` · ${E(roles[profile.artist.primary_role]||"Nghệ sĩ")}<p>${E(profile.artist.profile_facts?.join(" · ")||profile.biography?.text?.slice(0,300)||"")}</p>${profile.counts.Song||0} bài hát · ${rows.length} đối tác. ${external(profile.artist.wiki_revision||profile.biography?.url)}`;
   }
   return {html,a};
 }

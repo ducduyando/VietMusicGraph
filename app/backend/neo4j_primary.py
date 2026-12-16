@@ -97,13 +97,15 @@ def _preview():
         raise ValueError("Neo4j namespace differs from the verified deployment")
     complete = manifest["complete"]
     project = frozen if complete else rights_projection(frozen, UsagePolicy.load(policy_path))[0]
-    names = {} if complete else {licensed_id(n["id"]): n["name"] for n in frozen["nodes"]}
+    catalog = {(n["id"] if complete else licensed_id(n["id"])): n for n in frozen["nodes"]}
     evidence = {relationship_id(e): e for e in project["edges"]}
     graph_nodes = [
         {
             "id": n["id"],
             "type": n["kind"],
-            "name": n["name"] if complete else names[n["id"]],
+            "name": n["name"] if complete else catalog[n["id"]]["name"],
+            "aliases": catalog[n["id"]].get("aliases"),
+            "release_date": catalog[n["id"]].get("release_date") if complete else None,
             "source_urls": n["source_urls"],
             "run_id": scope,
         }
