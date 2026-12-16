@@ -1,0 +1,16 @@
+method,completed_questions,target_questions
+M0,11,43
+M1,11,43
+M2,11,43
+M3,11,43
+M4,11,43
+M5,11,43
+M6,11,43
+deterministic_graph_qa,11,43
+without_evidence_validation,10,43
+without_multi_hop,10,43
+without_schema_constraints,10,43
+without_slm_planning,10,43
+without_slm_verbalization,10,43
+without_sna,10,43
+without_vector_retrieval,10,43

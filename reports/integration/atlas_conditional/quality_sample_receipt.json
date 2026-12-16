@@ -1,0 +1,49 @@
+{
+  "seed": 20261216,
+  "random_edge_count": 200,
+  "random_entity_count": 100,
+  "stratified_new_edge_count": 100,
+  "edge_lock": "1a38c086f031df3e07be058f95f4f4a7619b1a4298d61353fa70875c47214a82",
+  "entity_lock": "db300e1ef3c896db4b80f3b115b2ee5f350ce9bb75a43e42ea8d2b7e8927aa14",
+  "stratified_lock": "9f95f2bc1ff221dcb84cff676a02d6f04c35823755b11832892b9bc6002db120",
+  "edge_origins": {
+    "both": 35,
+    "atlas": 161,
+    "baseline": 4
+  },
+  "entity_origins": {
+    "atlas": 80,
+    "both": 20
+  },
+  "edge_records_with_complete_fields": 200,
+  "entity_records_with_source_url": 100,
+  "facts_adjudicated": 1,
+  "edge_review": {
+    "correct": 1,
+    "incorrect": 0,
+    "uncertain": 2,
+    "unreviewed": 197
+  },
+  "entity_review": {
+    "correct": 0,
+    "incorrect": 0,
+    "uncertain": 0,
+    "unreviewed": 100
+  },
+  "review_index_base": 0,
+  "reviewed_edge_positions": {
+    "144": {
+      "decision": "Correct",
+      "basis": "Exact source revision cached section lists the artist among season one contestants."
+    },
+    "55": {
+      "decision": "Uncertain",
+      "basis": "Cached text names the artist but does not establish team membership sufficiently."
+    },
+    "96": {
+      "decision": "Uncertain",
+      "basis": "The cited English Wikipedia revision could not be opened."
+    }
+  },
+  "review_method": "AI-assisted source verification"
+}

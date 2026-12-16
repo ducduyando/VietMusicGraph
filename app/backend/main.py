@@ -346,6 +346,14 @@ def snapshots():
     return output
 
 
+@router.get("/analytics/atlas-experiment")
+def atlas_experiment():
+    report = ROOT / "reports/integration/atlas_conditional/frontend_summary.json"
+    if not report.is_file():
+        raise HTTPException(404, "Chua co ket qua phan tich Atlas")
+    return FileResponse(report, media_type="application/json")
+
+
 @router.get("/graph/statistics")
 def statistics(snapshot: Snapshot = "knowledge_graph", policy: Policy = "working"):
     return _view(snapshot).statistics(policy)

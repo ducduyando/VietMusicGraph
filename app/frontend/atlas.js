@@ -321,6 +321,16 @@ function atlasView(){
   <label>Lõi k tối thiểu <input type="number" id="floor" value="0" min="0" max="99"></label></div><p id="metric-context" class="caption"></p><div id="ranks"></div></section>
   <section class="editorial"><h2 class="story-title">So sánh mạng</h2><p class="subtle">Số cạnh chiếu theo cùng chính sách bằng chứng.</p><div id="compare"></div><h3>Cộng đồng</h3><div id="groups"></div></section></div>
   <section class="section" id="community-focus"></section>`;
+  const experiment=document.createElement("section");
+  experiment.className="section";
+  main.append(experiment);
+  api("analytics/atlas-experiment").then(result=>{
+    if(!experiment.isConnected)return;
+    experiment.innerHTML=`<div class="section-head"><h2>Thử nghiệm Atlas mở rộng</h2></div>
+      <p>So sánh số cặp nghệ sĩ trong phép chiếu credit chung (working).</p>
+      <div class="stat-pair"><div>Knowledge Graph<strong>${fmt(result.official_credit_edges)}</strong></div>
+      <div>Ứng viên Atlas<strong>${fmt(result.candidate_credit_edges)}</strong></div></div>`;
+  }).catch(()=>{});
   const ranking=get("#ranks"), metric=get("#metric"), floor=get("#floor");
   let epoch=0;
   async function ranks() {

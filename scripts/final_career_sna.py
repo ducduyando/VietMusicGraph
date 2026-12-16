@@ -113,23 +113,36 @@ def draw(out, rows):
     plt.close(fig)
 
 
-def run(args):
+def run(args, *, candidate=None, candidate_digest=None, aggregates_only=False):
     cfg = _load_config(args.config)
     seed = cfg["seed"]
     paths = {"G0": args.g0, "G2": args.g2}
     previews = {}
     for label, folder in paths.items():
-        verify_run(folder)
-        previews[label] = read_preview(folder / "preview.json")
-    if previews["G2"]["run_id"] not in {"career-relations-full-inference-g2", "G3-semantic-corrected"}:
+        if label == "G2" and candidate is not None:
+            previews[label] = candidate
+        else:
+            verify_run(folder)
+            previews[label] = read_preview(folder / "preview.json")
+    if candidate is None and previews["G2"]["run_id"] not in {
+        "career-relations-full-inference-g2",
+        "G3-semantic-corrected",
+    }:
         raise ValueError("Unexpected comparison snapshot")
     out = args.output
     out.mkdir(parents=True, exist_ok=True)
     identity = {
         "snapshots": {
-            k: {"id": previews[k]["run_id"], "sha256": sha256(p / "preview.json")} for k, p in paths.items()
+            k: {
+                "id": previews[k]["run_id"],
+                "sha256": candidate_digest
+                if k == "G2" and candidate is not None
+                else sha256(p / "preview.json"),
+            }
+            for k, p in paths.items()
         },
         "configuration": cfg,
+        **({"aggregates_only": True} if aggregates_only else {}),
         "versions": _versions(),
         "code_sha256": sha256(Path(__file__)),
     }
@@ -345,11 +358,28 @@ def run(args):
                         "value_g2": b,
                     }
                 )
+    if aggregates_only:
+        tables = {
+            k: v
+            for k, v in tables.items()
+            if k
+            in {
+                "topology",
+                "small_world",
+                "null_replicates",
+                "community_trials",
+                "community_stability",
+                "coreness",
+                "sensitivity",
+                "community_distribution",
+                "degree_distribution",
+            }
+        }
     for name, rows in sorted(tables.items()):
         write_table(out / (name + ".csv"), rows)
     atomic_json(out / "summary.json", {"topology": tables["topology"], "small_world": tables["small_world"]})
     draw(out, tables["topology"])
-    for stage, policies in analytics.items():
+    for stage, policies in ({} if aggregates_only else analytics).items():
         atomic_json(
             out / (stage + "_artist_metrics.json"),
             {"snapshot_id": previews[stage]["run_id"], "policies": policies},

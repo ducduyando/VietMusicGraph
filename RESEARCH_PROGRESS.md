@@ -116,3 +116,7 @@ The same artist/song reranker and iter06 checkpoint remain available locally. NE
 Implemented the integrate-atlas CLI for checksum-bound directory and archive intake, conservative identity matching, evidence retention, discovery partitioning and locked quality sample export. Tested directory and ZIP inputs against the Wikipedia projection. The private trial produced 6,567 nodes, 7,728 edges and 17 predicates. Full-run quality review, workbook, downstream experiments, authorized Neo4j projection and frontend activation await the full vmg-v2-002 inputs. The original Knowledge Graph and frozen experiment results remain active. [Command and handover contract](docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md)
 
 Full Atlas snapshot received at b357b6c. Verified the archive, embedded parent manifest, and curated identity configuration. Full graph reconciliation ran in memory and preserved every official edge key. The exact producer parent preview and documented permissions for persistent derivatives are required before the full candidate can be exported. [Aggregate and remaining inputs](INTEGRATION_REPORT.md#full-atlas-archive-received)
+
+## Atlas in-memory experiments
+
+Deterministic QA, primary topology/centrality comparisons, quality sample lock, workbook, comparison charts and frontend aggregate comparison are available. Full model and full projection SNA jobs were launched with their original parameters. Aggregate checkpoints allow model continuation without keeping raw generated answers.

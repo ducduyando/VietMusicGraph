@@ -77,8 +77,8 @@ def _generated_answer(base, row, service, model, prompt_template, *, method, cac
         )
     )
     key = _hash({"prompt": prompt, "model_identity": identity})
-    stored = cache / f"{key}.json"
-    if stored.exists():
+    stored = cache / f"{key}.json" if cache is not None else None
+    if stored is not None and stored.exists():
         record = read_json(stored)
         raw, generation_ms = record["raw"], record["generation_ms"]
     else:
@@ -87,7 +87,8 @@ def _generated_answer(base, row, service, model, prompt_template, *, method, cac
         if not isinstance(raw, str) or len(raw) > 50_000:
             raise ValueError("Expected bounded text from the configured language model")
         generation_ms = (perf_counter() - started) * 1000
-        atomic_json(stored, {"raw": raw, "generation_ms": generation_ms})
+        if stored is not None:
+            atomic_json(stored, {"raw": raw, "generation_ms": generation_ms})
     base.update(
         model={"identity": identity},
         generation_ms=generation_ms,

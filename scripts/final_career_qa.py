@@ -402,7 +402,7 @@ def predict(service, model, row, method, output, prompt):
                 lambda instruction: model.generate(instruction, TEXT_MODEL_SCHEMA)["text"],
                 prompt,
                 method="M0" if method == "M0" else "M2",
-                cache=output / "text_generation",
+                cache=output / "text_generation" if output is not None else None,
                 identity={**model.metadata, "options": model.options},
             )
             return {**result, "execution_mode": "pure_slm" if method == "M0" else "vector_rag"}

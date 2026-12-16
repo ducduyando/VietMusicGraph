@@ -131,3 +131,5 @@ The contributor's separate full Atlas preview is reported at 36,693 nodes and 60
 The Wikipedia-only integration trial is a pipeline check. It does not supply a replacement for the current Knowledge Graph metrics. [Trial scope and intake](docs/ATLAS_FULL_SNAPSHOT_HANDOVER.md)
 
 The full Atlas archive has now been received and verified. Private in-memory reconciliation passed schema checks. The exact producer parent preview and authorization for persistent derived outputs remain pending. The integration diagnostic supplies no new measured quality or downstream results. [Full archive reconciliation](INTEGRATION_REPORT.md#full-atlas-archive-received)
+
+The Atlas conditional trial completed deterministic QA on 43 historical questions at 60.29% F1. The official historical run scored 65.32%. Under the working credit projection, both graphs have 306 artist pairs, with 237 isolates in the official graph and 1,018 in the candidate. These measurements are conditional on the candidate and do not modify the official benchmark. [Aggregate results](reports/integration/atlas_conditional/)

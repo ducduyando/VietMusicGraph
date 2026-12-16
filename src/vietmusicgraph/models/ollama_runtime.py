@@ -102,8 +102,8 @@ class LocalModel:
             message["format"] = schema
         identity = {**self.metadata, "request": message}
         key = sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-        path = self.cache / f"{key}.json"
-        if path.exists():
+        path = self.cache / f"{key}.json" if self.cache is not None else None
+        if path is not None and path.exists():
             return {**read_json(path), "cache_hit": True}
         started = perf_counter()
         response = self._post("/api/chat", message)
@@ -126,7 +126,8 @@ class LocalModel:
             "cache_key": key,
             "model": self.metadata,
         }
-        atomic_json(path, output)
+        if path is not None:
+            atomic_json(path, output)
         return output
 
     def answer(self, prompt):
